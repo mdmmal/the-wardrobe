@@ -2,7 +2,7 @@
  * Search owns no persistence, rendering, sample fixtures or retail data. */
 (function(root){
 'use strict';
-const W=root.Wardrobe||(typeof require==='function'?require('../prototype/closet-v0101/core.js'):null);
+const W=root.Wardrobe||(typeof require==='function'?require('./wardrobe-core.js'):null);
 const required=['top','bottom','shoe'],optional=['layer','accessory'],roles=[...required,...optional];
 const names={top:'top',bottom:'bottom',shoe:'footwear',layer:'layer',accessory:'accessory'};
 const key=ids=>JSON.stringify(roles.map(r=>ids[r]||null));

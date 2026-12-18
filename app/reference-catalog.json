@@ -1,0 +1,1407 @@
+{
+  "version": "reference-1",
+  "entries": [
+    {
+      "id": "T01",
+      "name": "Washed black oversized tee",
+      "role": "top",
+      "subtype": "tee",
+      "cut": "oversized",
+      "material": "cotton",
+      "basePalette": [
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "01-tops.webp",
+      "cell": 1,
+      "rows": 4,
+      "construction": {
+        "sleeves": "short",
+        "collar": "crewneck"
+      }
+    },
+    {
+      "id": "T02",
+      "name": "White regular crewneck tee",
+      "role": "top",
+      "subtype": "tee",
+      "cut": "regular",
+      "material": null,
+      "basePalette": [
+        "white"
+      ],
+      "status": "reference-only",
+      "board": "01-tops.webp",
+      "cell": 2,
+      "rows": 4,
+      "construction": {
+        "sleeves": "short",
+        "collar": "crewneck"
+      }
+    },
+    {
+      "id": "T03",
+      "name": "Charcoal cropped boxy tee",
+      "role": "top",
+      "subtype": "tee",
+      "cut": "boxy",
+      "material": null,
+      "basePalette": [
+        "charcoal"
+      ],
+      "status": "reference-only",
+      "board": "01-tops.webp",
+      "cell": 3,
+      "rows": 4,
+      "construction": {
+        "length": "cropped",
+        "sleeves": "short"
+      }
+    },
+    {
+      "id": "T04",
+      "name": "Espresso ribbed tank",
+      "role": "top",
+      "subtype": "tank",
+      "cut": null,
+      "material": "rib knit",
+      "basePalette": [
+        "brown"
+      ],
+      "status": "reference-only",
+      "board": "01-tops.webp",
+      "cell": 4,
+      "rows": 4,
+      "construction": {
+        "sleeves": "sleeveless"
+      }
+    },
+    {
+      "id": "T05",
+      "name": "Ecru heavyweight long-sleeve tee",
+      "role": "top",
+      "subtype": "tee",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "cream"
+      ],
+      "status": "reference-only",
+      "board": "01-tops.webp",
+      "cell": 5,
+      "rows": 4,
+      "construction": {
+        "sleeves": "long"
+      }
+    },
+    {
+      "id": "T06",
+      "name": "Muted burgundy graphic tee",
+      "role": "top",
+      "subtype": "tee",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "burgundy"
+      ],
+      "status": "reference-only",
+      "board": "01-tops.webp",
+      "cell": 6,
+      "rows": 4,
+      "construction": {
+        "pattern": "graphic"
+      }
+    },
+    {
+      "id": "T07",
+      "name": "Navy striped Breton tee",
+      "role": "top",
+      "subtype": "tee",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "navy",
+        "cream"
+      ],
+      "status": "reference-only",
+      "board": "01-tops.webp",
+      "cell": 7,
+      "rows": 4,
+      "construction": {
+        "pattern": "striped"
+      }
+    },
+    {
+      "id": "T08",
+      "name": "Olive thermal Henley",
+      "role": "top",
+      "subtype": "henley",
+      "cut": null,
+      "material": "thermal knit",
+      "basePalette": [
+        "olive"
+      ],
+      "status": "reference-only",
+      "board": "01-tops.webp",
+      "cell": 8,
+      "rows": 4,
+      "construction": {
+        "collar": "henley"
+      }
+    },
+    {
+      "id": "T09",
+      "name": "Cream short-sleeve knit polo",
+      "role": "top",
+      "subtype": "polo",
+      "cut": null,
+      "material": "knit",
+      "basePalette": [
+        "cream"
+      ],
+      "status": "reference-only",
+      "board": "01-tops.webp",
+      "cell": 9,
+      "rows": 4,
+      "construction": {
+        "sleeves": "short",
+        "collar": "polo"
+      }
+    },
+    {
+      "id": "T10",
+      "name": "Black pique polo",
+      "role": "top",
+      "subtype": "polo",
+      "cut": null,
+      "material": "pique",
+      "basePalette": [
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "01-tops.webp",
+      "cell": 10,
+      "rows": 4,
+      "construction": {
+        "collar": "polo"
+      }
+    },
+    {
+      "id": "T11",
+      "name": "Navy and cream rugby shirt",
+      "role": "top",
+      "subtype": "rugby",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "navy",
+        "cream"
+      ],
+      "status": "reference-only",
+      "board": "01-tops.webp",
+      "cell": 11,
+      "rows": 4,
+      "construction": {
+        "pattern": "striped",
+        "collar": "polo"
+      }
+    },
+    {
+      "id": "T12",
+      "name": "Sky-blue Oxford button-down",
+      "role": "top",
+      "subtype": "button-shirt",
+      "cut": null,
+      "material": "Oxford cloth",
+      "basePalette": [
+        "lightblue"
+      ],
+      "status": "reference-only",
+      "board": "01-tops.webp",
+      "cell": 12,
+      "rows": 4,
+      "construction": {
+        "collar": "button-down"
+      }
+    },
+    {
+      "id": "T13",
+      "name": "White relaxed poplin shirt",
+      "role": "top",
+      "subtype": "button-shirt",
+      "cut": "relaxed",
+      "material": "poplin",
+      "basePalette": [
+        "white"
+      ],
+      "status": "reference-only",
+      "board": "01-tops.webp",
+      "cell": 13,
+      "rows": 4
+    },
+    {
+      "id": "T14",
+      "name": "Brown camp-collar shirt",
+      "role": "top",
+      "subtype": "button-shirt",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "brown"
+      ],
+      "status": "reference-only",
+      "board": "01-tops.webp",
+      "cell": 14,
+      "rows": 4,
+      "construction": {
+        "collar": "camp",
+        "sleeves": "short"
+      }
+    },
+    {
+      "id": "T15",
+      "name": "Stone linen short-sleeve shirt",
+      "role": "top",
+      "subtype": "button-shirt",
+      "cut": null,
+      "material": "linen",
+      "basePalette": [
+        "stone"
+      ],
+      "status": "reference-only",
+      "board": "01-tops.webp",
+      "cell": 15,
+      "rows": 4,
+      "construction": {
+        "sleeves": "short"
+      }
+    },
+    {
+      "id": "T16",
+      "name": "Washed black denim shirt",
+      "role": "top",
+      "subtype": "button-shirt",
+      "cut": null,
+      "material": "denim",
+      "basePalette": [
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "01-tops.webp",
+      "cell": 16,
+      "rows": 4
+    },
+    {
+      "id": "L01",
+      "name": "Navy crew sweatshirt",
+      "role": "layer",
+      "subtype": "sweatshirt",
+      "cut": "regular",
+      "material": null,
+      "basePalette": [
+        "navy"
+      ],
+      "status": "reference-only",
+      "board": "02-knitwear-and-outerwear.webp",
+      "cell": 1,
+      "rows": 4
+    },
+    {
+      "id": "L02",
+      "name": "Oatmeal cable-knit sweater",
+      "role": "layer",
+      "subtype": "sweater",
+      "cut": null,
+      "material": "cable knit",
+      "basePalette": [
+        "cream"
+      ],
+      "status": "reference-only",
+      "board": "02-knitwear-and-outerwear.webp",
+      "cell": 2,
+      "rows": 4
+    },
+    {
+      "id": "L03",
+      "name": "Charcoal oversized hoodie",
+      "role": "layer",
+      "subtype": "hoodie",
+      "cut": "oversized",
+      "material": null,
+      "basePalette": [
+        "charcoal"
+      ],
+      "status": "reference-only",
+      "board": "02-knitwear-and-outerwear.webp",
+      "cell": 3,
+      "rows": 4
+    },
+    {
+      "id": "L04",
+      "name": "Washed black open zip hoodie",
+      "role": "layer",
+      "subtype": "hoodie",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "02-knitwear-and-outerwear.webp",
+      "cell": 4,
+      "rows": 4,
+      "construction": {
+        "closure": "zip"
+      }
+    },
+    {
+      "id": "L05",
+      "name": "Brown waffle-knit crew sweater",
+      "role": "layer",
+      "subtype": "sweater",
+      "cut": null,
+      "material": "waffle knit",
+      "basePalette": [
+        "brown"
+      ],
+      "status": "reference-only",
+      "board": "02-knitwear-and-outerwear.webp",
+      "cell": 5,
+      "rows": 4
+    },
+    {
+      "id": "L06",
+      "name": "Cream knit vest",
+      "role": "layer",
+      "subtype": "vest",
+      "cut": null,
+      "material": "knit",
+      "basePalette": [
+        "cream"
+      ],
+      "status": "reference-only",
+      "board": "02-knitwear-and-outerwear.webp",
+      "cell": 6,
+      "rows": 4,
+      "construction": {
+        "sleeves": "sleeveless"
+      }
+    },
+    {
+      "id": "L07",
+      "name": "Navy open knit cardigan",
+      "role": "layer",
+      "subtype": "cardigan",
+      "cut": null,
+      "material": "knit",
+      "basePalette": [
+        "navy"
+      ],
+      "status": "reference-only",
+      "board": "02-knitwear-and-outerwear.webp",
+      "cell": 7,
+      "rows": 4
+    },
+    {
+      "id": "L08",
+      "name": "Forest quarter-zip knit",
+      "role": "layer",
+      "subtype": "quarter-zip",
+      "cut": null,
+      "material": "knit",
+      "basePalette": [
+        "forest"
+      ],
+      "status": "reference-only",
+      "board": "02-knitwear-and-outerwear.webp",
+      "cell": 8,
+      "rows": 4,
+      "construction": {
+        "closure": "quarter-zip"
+      }
+    },
+    {
+      "id": "L09",
+      "name": "Washed black relaxed denim trucker",
+      "role": "layer",
+      "subtype": "jacket",
+      "cut": "relaxed",
+      "material": "denim",
+      "basePalette": [
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "02-knitwear-and-outerwear.webp",
+      "cell": 9,
+      "rows": 4
+    },
+    {
+      "id": "L10",
+      "name": "Tobacco canvas work jacket",
+      "role": "layer",
+      "subtype": "jacket",
+      "cut": null,
+      "material": "canvas",
+      "basePalette": [
+        "brown"
+      ],
+      "status": "reference-only",
+      "board": "02-knitwear-and-outerwear.webp",
+      "cell": 10,
+      "rows": 4
+    },
+    {
+      "id": "L11",
+      "name": "Navy bomber jacket",
+      "role": "layer",
+      "subtype": "jacket",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "navy"
+      ],
+      "status": "reference-only",
+      "board": "02-knitwear-and-outerwear.webp",
+      "cell": 11,
+      "rows": 4
+    },
+    {
+      "id": "L12",
+      "name": "Brown suede jacket",
+      "role": "layer",
+      "subtype": "jacket",
+      "cut": null,
+      "material": "suede",
+      "basePalette": [
+        "brown"
+      ],
+      "status": "reference-only",
+      "board": "02-knitwear-and-outerwear.webp",
+      "cell": 12,
+      "rows": 4
+    },
+    {
+      "id": "L13",
+      "name": "Black leather racer jacket",
+      "role": "layer",
+      "subtype": "jacket",
+      "cut": null,
+      "material": "leather",
+      "basePalette": [
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "02-knitwear-and-outerwear.webp",
+      "cell": 13,
+      "rows": 4
+    },
+    {
+      "id": "L14",
+      "name": "Olive field jacket",
+      "role": "layer",
+      "subtype": "jacket",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "olive"
+      ],
+      "status": "reference-only",
+      "board": "02-knitwear-and-outerwear.webp",
+      "cell": 14,
+      "rows": 4
+    },
+    {
+      "id": "L15",
+      "name": "Stone cropped Harrington",
+      "role": "layer",
+      "subtype": "jacket",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "stone"
+      ],
+      "status": "reference-only",
+      "board": "02-knitwear-and-outerwear.webp",
+      "cell": 15,
+      "rows": 4,
+      "construction": {
+        "length": "cropped"
+      }
+    },
+    {
+      "id": "L16",
+      "name": "Charcoal wool overcoat",
+      "role": "layer",
+      "subtype": "coat",
+      "cut": null,
+      "material": "wool",
+      "basePalette": [
+        "charcoal"
+      ],
+      "status": "reference-only",
+      "board": "02-knitwear-and-outerwear.webp",
+      "cell": 16,
+      "rows": 4
+    },
+    {
+      "id": "B01",
+      "name": "Medium washed blue straight jeans",
+      "role": "bottom",
+      "subtype": "jeans",
+      "cut": "straight",
+      "material": "denim",
+      "basePalette": [
+        "denim"
+      ],
+      "status": "reference-only",
+      "board": "03-bottoms.webp",
+      "cell": 1,
+      "rows": 4
+    },
+    {
+      "id": "B02",
+      "name": "Light washed blue wide jeans",
+      "role": "bottom",
+      "subtype": "jeans",
+      "cut": "wide",
+      "material": "denim",
+      "basePalette": [
+        "denim"
+      ],
+      "status": "reference-only",
+      "board": "03-bottoms.webp",
+      "cell": 2,
+      "rows": 4
+    },
+    {
+      "id": "B03",
+      "name": "Black clean relaxed jeans",
+      "role": "bottom",
+      "subtype": "jeans",
+      "cut": "relaxed",
+      "material": "denim",
+      "basePalette": [
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "03-bottoms.webp",
+      "cell": 3,
+      "rows": 4
+    },
+    {
+      "id": "B04",
+      "name": "Dark indigo slim straight jeans",
+      "role": "bottom",
+      "subtype": "jeans",
+      "cut": "slim",
+      "material": "denim",
+      "basePalette": [
+        "navy"
+      ],
+      "status": "reference-only",
+      "board": "03-bottoms.webp",
+      "cell": 4,
+      "rows": 4
+    },
+    {
+      "id": "B05",
+      "name": "Faded blue baggy jeans",
+      "role": "bottom",
+      "subtype": "jeans",
+      "cut": "baggy",
+      "material": "denim",
+      "basePalette": [
+        "denim"
+      ],
+      "status": "reference-only",
+      "board": "03-bottoms.webp",
+      "cell": 5,
+      "rows": 4
+    },
+    {
+      "id": "B06",
+      "name": "Espresso carpenter pants",
+      "role": "bottom",
+      "subtype": "carpenter",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "brown"
+      ],
+      "status": "reference-only",
+      "board": "03-bottoms.webp",
+      "cell": 6,
+      "rows": 4
+    },
+    {
+      "id": "B07",
+      "name": "Olive relaxed cargo trousers",
+      "role": "bottom",
+      "subtype": "cargo",
+      "cut": "relaxed",
+      "material": null,
+      "basePalette": [
+        "olive"
+      ],
+      "status": "reference-only",
+      "board": "03-bottoms.webp",
+      "cell": 7,
+      "rows": 4
+    },
+    {
+      "id": "B08",
+      "name": "Stone wide utility cargo",
+      "role": "bottom",
+      "subtype": "cargo",
+      "cut": "wide",
+      "material": null,
+      "basePalette": [
+        "stone"
+      ],
+      "status": "reference-only",
+      "board": "03-bottoms.webp",
+      "cell": 8,
+      "rows": 4
+    },
+    {
+      "id": "B09",
+      "name": "Charcoal pleated wide trousers",
+      "role": "bottom",
+      "subtype": "trousers",
+      "cut": "wide",
+      "material": null,
+      "basePalette": [
+        "charcoal"
+      ],
+      "status": "reference-only",
+      "board": "03-bottoms.webp",
+      "cell": 9,
+      "rows": 4,
+      "construction": {
+        "front": "pleated"
+      }
+    },
+    {
+      "id": "B10",
+      "name": "Cream relaxed tailored trousers",
+      "role": "bottom",
+      "subtype": "trousers",
+      "cut": "relaxed",
+      "material": null,
+      "basePalette": [
+        "cream"
+      ],
+      "status": "reference-only",
+      "board": "03-bottoms.webp",
+      "cell": 10,
+      "rows": 4
+    },
+    {
+      "id": "B11",
+      "name": "Navy straight chino",
+      "role": "bottom",
+      "subtype": "chinos",
+      "cut": "straight",
+      "material": null,
+      "basePalette": [
+        "navy"
+      ],
+      "status": "reference-only",
+      "board": "03-bottoms.webp",
+      "cell": 11,
+      "rows": 4
+    },
+    {
+      "id": "B12",
+      "name": "Brown loose corduroy pants",
+      "role": "bottom",
+      "subtype": "trousers",
+      "cut": "relaxed",
+      "material": "corduroy",
+      "basePalette": [
+        "brown"
+      ],
+      "status": "reference-only",
+      "board": "03-bottoms.webp",
+      "cell": 12,
+      "rows": 4
+    },
+    {
+      "id": "B13",
+      "name": "Black straight fleece sweatpants",
+      "role": "bottom",
+      "subtype": "sweatpants",
+      "cut": "straight",
+      "material": "fleece",
+      "basePalette": [
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "03-bottoms.webp",
+      "cell": 13,
+      "rows": 4,
+      "construction": {
+        "hem": "open"
+      }
+    },
+    {
+      "id": "B14",
+      "name": "Heather grey relaxed cuffed joggers",
+      "role": "bottom",
+      "subtype": "joggers",
+      "cut": "relaxed",
+      "material": null,
+      "basePalette": [
+        "gray"
+      ],
+      "status": "reference-only",
+      "board": "03-bottoms.webp",
+      "cell": 14,
+      "rows": 4,
+      "construction": {
+        "hem": "elastic"
+      }
+    },
+    {
+      "id": "B15",
+      "name": "Washed black loose denim shorts",
+      "role": "bottom",
+      "subtype": "shorts",
+      "cut": "relaxed",
+      "material": "denim",
+      "basePalette": [
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "03-bottoms.webp",
+      "cell": 15,
+      "rows": 4
+    },
+    {
+      "id": "B16",
+      "name": "Khaki tailored knee-length shorts",
+      "role": "bottom",
+      "subtype": "shorts",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "tan"
+      ],
+      "status": "reference-only",
+      "board": "03-bottoms.webp",
+      "cell": 16,
+      "rows": 4,
+      "construction": {
+        "length": "knee"
+      }
+    },
+    {
+      "id": "F01",
+      "name": "Air Jordan 1 High",
+      "role": "shoe",
+      "subtype": "sneaker",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "black",
+        "white"
+      ],
+      "status": "reference-only",
+      "board": "04-footwear-front-v2.webp",
+      "cell": 1,
+      "rows": 4,
+      "modelTarget": "Air Jordan 1 High"
+    },
+    {
+      "id": "F02",
+      "name": "Air Jordan 3",
+      "role": "shoe",
+      "subtype": "sneaker",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "white",
+        "gray",
+        "red"
+      ],
+      "status": "reference-only",
+      "board": "04-footwear-front-v2.webp",
+      "cell": 2,
+      "rows": 4,
+      "modelTarget": "Air Jordan 3"
+    },
+    {
+      "id": "F03",
+      "name": "Air Jordan 4",
+      "role": "shoe",
+      "subtype": "sneaker",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "white",
+        "red",
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "04-footwear-front-v2.webp",
+      "cell": 3,
+      "rows": 4,
+      "modelTarget": "Air Jordan 4"
+    },
+    {
+      "id": "F04",
+      "name": "Air Jordan 11",
+      "role": "shoe",
+      "subtype": "sneaker",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "white",
+        "red"
+      ],
+      "status": "reference-only",
+      "board": "04-footwear-front-v2.webp",
+      "cell": 4,
+      "rows": 4,
+      "modelTarget": "Air Jordan 11"
+    },
+    {
+      "id": "F05",
+      "name": "Nike Air Force 1 Low",
+      "role": "shoe",
+      "subtype": "sneaker",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "white"
+      ],
+      "status": "reference-only",
+      "board": "04-footwear-front-v2.webp",
+      "cell": 5,
+      "rows": 4,
+      "modelTarget": "Nike Air Force 1 Low"
+    },
+    {
+      "id": "F06",
+      "name": "Nike Dunk Low",
+      "role": "shoe",
+      "subtype": "sneaker",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "mustard",
+        "white"
+      ],
+      "status": "reference-only",
+      "board": "04-footwear-front-v2.webp",
+      "cell": 6,
+      "rows": 4,
+      "modelTarget": "Nike Dunk Low"
+    },
+    {
+      "id": "F07",
+      "name": "New Balance 9060",
+      "role": "shoe",
+      "subtype": "sneaker",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "cream",
+        "gray"
+      ],
+      "status": "reference-only",
+      "board": "04-footwear-front-v2.webp",
+      "cell": 7,
+      "rows": 4,
+      "modelTarget": "New Balance 9060"
+    },
+    {
+      "id": "F08",
+      "name": "adidas Samba",
+      "role": "shoe",
+      "subtype": "sneaker",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "white",
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "04-footwear-front-v2.webp",
+      "cell": 8,
+      "rows": 4,
+      "modelTarget": "adidas Samba"
+    },
+    {
+      "id": "F09",
+      "name": "Black polished penny loafer",
+      "role": "shoe",
+      "subtype": "loafer",
+      "cut": null,
+      "material": "leather",
+      "basePalette": [
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "04-footwear-front-v2.webp",
+      "cell": 9,
+      "rows": 4
+    },
+    {
+      "id": "F10",
+      "name": "Espresso chunky penny loafer",
+      "role": "shoe",
+      "subtype": "loafer",
+      "cut": null,
+      "material": "leather",
+      "basePalette": [
+        "brown"
+      ],
+      "status": "reference-only",
+      "board": "04-footwear-front-v2.webp",
+      "cell": 10,
+      "rows": 4
+    },
+    {
+      "id": "F11",
+      "name": "Black lug-sole derby",
+      "role": "shoe",
+      "subtype": "derby",
+      "cut": null,
+      "material": "leather",
+      "basePalette": [
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "04-footwear-front-v2.webp",
+      "cell": 11,
+      "rows": 4
+    },
+    {
+      "id": "F12",
+      "name": "Black cap-toe Oxford",
+      "role": "shoe",
+      "subtype": "oxford",
+      "cut": null,
+      "material": "leather",
+      "basePalette": [
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "04-footwear-front-v2.webp",
+      "cell": 12,
+      "rows": 4
+    },
+    {
+      "id": "F13",
+      "name": "Maple suede Wallabee-style shoe",
+      "role": "shoe",
+      "subtype": "moccasin",
+      "cut": null,
+      "material": "suede",
+      "basePalette": [
+        "tan"
+      ],
+      "status": "reference-only",
+      "board": "04-footwear-front-v2.webp",
+      "cell": 13,
+      "rows": 4
+    },
+    {
+      "id": "F14",
+      "name": "Dark brown suede Chelsea boot",
+      "role": "shoe",
+      "subtype": "boot",
+      "cut": null,
+      "material": "suede",
+      "basePalette": [
+        "brown"
+      ],
+      "status": "reference-only",
+      "board": "04-footwear-front-v2.webp",
+      "cell": 14,
+      "rows": 4
+    },
+    {
+      "id": "F15",
+      "name": "Wheat Timberland-style 6-inch boot",
+      "role": "shoe",
+      "subtype": "boot",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "tan"
+      ],
+      "status": "reference-only",
+      "board": "04-footwear-front-v2.webp",
+      "cell": 15,
+      "rows": 4,
+      "modelTarget": "Timberland 6-inch boot"
+    },
+    {
+      "id": "F16",
+      "name": "Taupe Boston-style suede clog",
+      "role": "shoe",
+      "subtype": "clog",
+      "cut": null,
+      "material": "suede",
+      "basePalette": [
+        "stone"
+      ],
+      "status": "reference-only",
+      "board": "04-footwear-front-v2.webp",
+      "cell": 16,
+      "rows": 4
+    },
+    {
+      "id": "S01",
+      "name": "Natural linen long-sleeve shirt",
+      "role": "top",
+      "subtype": "button-shirt",
+      "cut": null,
+      "material": "linen",
+      "basePalette": [
+        "stone"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 1,
+      "rows": 5,
+      "construction": {
+        "sleeves": "long"
+      }
+    },
+    {
+      "id": "S02",
+      "name": "Structured white dress shirt",
+      "role": "top",
+      "subtype": "dress-shirt",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "white"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 2,
+      "rows": 5,
+      "construction": {
+        "sleeves": "long",
+        "collar": "point"
+      }
+    },
+    {
+      "id": "S03",
+      "name": "Espresso fine-knit long-sleeve polo",
+      "role": "top",
+      "subtype": "polo",
+      "cut": null,
+      "material": "knit",
+      "basePalette": [
+        "brown"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 3,
+      "rows": 5,
+      "construction": {
+        "sleeves": "long",
+        "collar": "polo"
+      }
+    },
+    {
+      "id": "S04",
+      "name": "Mustard fine-knit Henley",
+      "role": "top",
+      "subtype": "henley",
+      "cut": null,
+      "material": "knit",
+      "basePalette": [
+        "mustard"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 4,
+      "rows": 5,
+      "construction": {
+        "sleeves": "long",
+        "collar": "henley"
+      }
+    },
+    {
+      "id": "S05",
+      "name": "Forest V-neck sweater",
+      "role": "layer",
+      "subtype": "sweater",
+      "cut": null,
+      "material": "knit",
+      "basePalette": [
+        "forest"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 5,
+      "rows": 5,
+      "construction": {
+        "collar": "v-neck"
+      }
+    },
+    {
+      "id": "S06",
+      "name": "Burgundy closed V-neck cardigan",
+      "role": "layer",
+      "subtype": "cardigan",
+      "cut": null,
+      "material": "knit",
+      "basePalette": [
+        "burgundy"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 6,
+      "rows": 5,
+      "construction": {
+        "collar": "v-neck",
+        "closure": "button"
+      }
+    },
+    {
+      "id": "S07",
+      "name": "Navy high-rise double-pleated cuffed trousers",
+      "role": "bottom",
+      "subtype": "trousers",
+      "cut": "wide",
+      "material": null,
+      "basePalette": [
+        "navy"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 7,
+      "rows": 5,
+      "construction": {
+        "rise": "high",
+        "waistband": "belt-loops",
+        "front": "double-pleated",
+        "hem": "cuffed"
+      }
+    },
+    {
+      "id": "S08",
+      "name": "Charcoal straight flat-front dress trousers",
+      "role": "bottom",
+      "subtype": "trousers",
+      "cut": "straight",
+      "material": null,
+      "basePalette": [
+        "charcoal"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 8,
+      "rows": 5,
+      "construction": {
+        "waistband": "belt-loops",
+        "front": "flat"
+      }
+    },
+    {
+      "id": "S09",
+      "name": "Taupe high-rise pleated side-adjuster trousers",
+      "role": "bottom",
+      "subtype": "trousers",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "stone"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 9,
+      "rows": 5,
+      "construction": {
+        "rise": "high",
+        "waistband": "side-adjuster",
+        "front": "pleated"
+      }
+    },
+    {
+      "id": "S10",
+      "name": "Black straight striped tricot track pants",
+      "role": "bottom",
+      "subtype": "track-pants",
+      "cut": "straight",
+      "material": "tricot",
+      "basePalette": [
+        "black",
+        "white"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 10,
+      "rows": 5,
+      "construction": {
+        "hem": "open",
+        "pattern": "striped"
+      }
+    },
+    {
+      "id": "S11",
+      "name": "Olive relaxed nylon track pants",
+      "role": "bottom",
+      "subtype": "track-pants",
+      "cut": "relaxed",
+      "material": "nylon",
+      "basePalette": [
+        "olive"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 11,
+      "rows": 5,
+      "construction": {
+        "hem": "cinched"
+      }
+    },
+    {
+      "id": "S12",
+      "name": "Grey wide open-hem fleece sweatpants",
+      "role": "bottom",
+      "subtype": "sweatpants",
+      "cut": "wide",
+      "material": "fleece",
+      "basePalette": [
+        "gray"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 12,
+      "rows": 5,
+      "construction": {
+        "hem": "open",
+        "waistband": "drawstring"
+      }
+    },
+    {
+      "id": "S13",
+      "name": "Brown leather belt, brass buckle",
+      "role": "accessory",
+      "subtype": "belt",
+      "cut": null,
+      "material": "leather",
+      "basePalette": [
+        "brown"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 13,
+      "rows": 5
+    },
+    {
+      "id": "S14",
+      "name": "Black narrow dress belt",
+      "role": "accessory",
+      "subtype": "belt",
+      "cut": null,
+      "material": "leather",
+      "basePalette": [
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 14,
+      "rows": 5
+    },
+    {
+      "id": "S15",
+      "name": "Black tie",
+      "role": "accessory",
+      "subtype": "tie",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 15,
+      "rows": 5
+    },
+    {
+      "id": "S16",
+      "name": "Ivory ribbed crew socks",
+      "role": "accessory",
+      "subtype": "socks",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "cream"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 16,
+      "rows": 5
+    },
+    {
+      "id": "S17",
+      "name": "Tortoiseshell optical frame",
+      "role": "accessory",
+      "subtype": "eyewear",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "brown"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 17,
+      "rows": 5
+    },
+    {
+      "id": "S18",
+      "name": "Black rectangular sunglasses",
+      "role": "accessory",
+      "subtype": "eyewear",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 18,
+      "rows": 5
+    },
+    {
+      "id": "S19",
+      "name": "Gold rectangular watch, brown strap",
+      "role": "accessory",
+      "subtype": "watch",
+      "cut": null,
+      "material": null,
+      "basePalette": [
+        "brown",
+        "gold"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 19,
+      "rows": 5
+    },
+    {
+      "id": "S20",
+      "name": "Black leather shoulder tote",
+      "role": "accessory",
+      "subtype": "bag",
+      "cut": null,
+      "material": "leather",
+      "basePalette": [
+        "black"
+      ],
+      "status": "reference-only",
+      "board": "05-style-coverage.webp",
+      "cell": 20,
+      "rows": 5
+    }
+  ]
+}

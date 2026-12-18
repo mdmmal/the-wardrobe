@@ -1,9 +1,10 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const W=require('../prototype/closet-v0101/core.js');
+const W=require('./wardrobe-core.js');
+const C=require('./catalog.js');
 const S=require('./store.js');
 const M=require('./matcher.js');
 const files=['model.js','domain.js'].map(f=>fs.readFileSync(path.join(__dirname,f),'utf8'));
-const ctx={Wardrobe:W,WardrobeMatcher:M,Blob,URL,console,assert,structuredClone};
+const ctx={Wardrobe:W,WardrobeCatalog:C,WardrobeMatcher:M,Blob,URL,console,assert,structuredClone};
 vm.runInNewContext(files.join('\n')+`
 const img=new Blob(['fixture'],{type:'image/png'});
 assert.equal(state.mode,'own');
@@ -100,7 +101,7 @@ assert.equal(M.find(all.map(g=>g.role==='bottom'?{...g,cut:'unknown'}:g),'everyd
 assert.equal(M.find(all,'everyday',{locks:{...locks,top:'missing'}}).results.length,0);
 assert.equal(M.find(all,'everyday',{locks:{shoe:runner.id,top:tee.id},current:{layer:layer.id,accessory:cap.id}}).results[0].ids.layer,layer.id);
 assert.equal(M.find(all,'everyday',{locks:{shoe:runner.id,top:tee.id},current:{layer:layer.id,accessory:cap.id}}).results[0].ids.accessory,cap.id);
-const vmctx={Wardrobe:W,WardrobeMatcher:M,Blob,URL,console,assert,structuredClone,owned:all.filter(W.usable),locks};
+const vmctx={Wardrobe:W,WardrobeCatalog:C,WardrobeMatcher:M,Blob,URL,console,assert,structuredClone,owned:all.filter(W.usable),locks};
 vm.runInNewContext(files.join('\n')+`
 const d=W.empty();d.items=owned;syncOwned(d);
 const w=work();
@@ -207,12 +208,12 @@ const B=require('./backup.js');
  await assert.rejects(()=>B.decode(input(bad),{verify:async()=>{}}),/encoding/);
  const sample=structuredClone(parsed);sample.state.items[0].provenance='sample';
  await assert.rejects(()=>B.decode(input(sample),{verify:async()=>{throw Error('should not decode image before validating structure');}}),/Invalid garment/);
- const unknown=structuredClone(parsed);unknown.state.schema=2;
+ const unknown=structuredClone(parsed);unknown.state.schema=999;
  await assert.rejects(()=>B.decode(input(unknown),{verify:async()=>{}}),/schema/);
  await assert.rejects(()=>B.decode(new Blob(['not JSON'])),/valid JSON/);
- const legacy=structuredClone(parsed);delete legacy.state.items[0].contentVersion;delete legacy.state.worn[0].method;legacy.state.items[0].privateExtra='ignored';
+ const legacy=structuredClone(parsed);legacy.state.schema=1;delete legacy.state.items[0].contentVersion;delete legacy.state.worn[0].method;legacy.state.items[0].privateExtra='ignored';
  const legacyDecoded=await B.decode(input(legacy),{verify:async()=>{}});
- assert.equal(legacyDecoded.items[0].contentVersion,undefined);assert.equal(legacyDecoded.worn[0].method,undefined);assert.equal(legacyDecoded.items[0].privateExtra,undefined);
+ assert.equal(legacyDecoded.schema,2);assert.equal(legacyDecoded.items[0].contentVersion,undefined);assert.equal(legacyDecoded.worn[0].method,undefined);assert.equal(legacyDecoded.items[0].privateExtra,undefined);
  console.log('PASS: compatible canonical backup, exact UTF-8/base64 budget, sequential photo verification, oversize guard, malformed/schema/sample rejection and legacy normalization.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
 vm.runInNewContext(files.join('\n')+`
@@ -225,4 +226,4 @@ vm.runInNewContext(files.join('\n')+`
  d.items[0]={...d.items[0],available:false};syncOwned(d);
  assert.equal(resolveSavedLook(w,w.saved[0]).missing.length,1);
  console.log('PASS: reuse resolves only live current garment records and flags unavailable or edited pieces.');
-`,{Wardrobe:W,WardrobeMatcher:M,Blob,URL,console,assert,structuredClone,owned});
+`,{Wardrobe:W,WardrobeCatalog:C,WardrobeMatcher:M,Blob,URL,console,assert,structuredClone,owned});

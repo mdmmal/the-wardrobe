@@ -1,7 +1,7 @@
 /* Private V1 storage. Never opens or mutates the historical pilot database. */
 (function(root){
 'use strict';
-const W=root.Wardrobe||(typeof require==='function'?require('../prototype/closet-v0101/core.js'):null);
+const W=root.Wardrobe||(typeof require==='function'?require('./wardrobe-core.js'):null);
 const NAME='wardrobe-v1-local', VERSION=1, KEY='wardrobe';
 function envelope(data=W.empty(),revision=0){
  W.validate(data);
@@ -10,7 +10,7 @@ function envelope(data=W.empty(),revision=0){
 }
 function check(record){
  if(!record||record.version!==VERSION||!Number.isSafeInteger(record.revision)||record.revision<0)throw Error('Missing or unsupported local wardrobe record. No data was reset.');
- return envelope(record.data,record.revision);
+ return envelope(W.migrate(record.data),record.revision);
 }
 function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=>{}}={}){
  return new Promise((resolve,reject)=>{

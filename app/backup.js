@@ -3,21 +3,33 @@
  * No network activity. The backup is not encrypted. */
 (function(root){
 'use strict';
-const W=root.Wardrobe||(typeof require==='function'?require('../prototype/closet-v0101/core.js'):null);
+const W=root.Wardrobe||(typeof require==='function'?require('./wardrobe-core.js'):null);
+const C=root.WardrobeCatalog||(typeof require==='function'?require('./catalog.js'):null);
 const CAP=100*1024*1024,PHOTO_CAP=8*1024*1024;
 const garmentFields=['id','role','name','color','cut','lanes','asset','provenance','available','archived','photo'];
 const lookFields=['id','name','lane','created','photo'];
 const select=(v,keys)=>{if(!v||typeof v!=='object'||Array.isArray(v))throw Error('Invalid backup record.');return Object.fromEntries(keys.map(k=>[k,v[k]]));};
 function canonical(d){
- if(!d||d.schema!==1||!Array.isArray(d.items)||!Array.isArray(d.looks)||!Array.isArray(d.worn))throw Error('Unsupported backup schema.');
+ if(!d||![1,2].includes(d.schema)||!Array.isArray(d.items)||!Array.isArray(d.looks)||!Array.isArray(d.worn))throw Error('Unsupported backup schema.');
  if(d.items.length>150||d.looks.length>100||d.worn.length>100)throw Error('Pilot record limit exceeded.');
- const garment=g=>({...select(g,garmentFields),...(typeof g.contentVersion==='string'&&g.contentVersion.length>0&&g.contentVersion.length<=120?{contentVersion:g.contentVersion}:{})});
+ const garment=g=>{
+  const fields=select(g,garmentFields);
+  // Keep only canonical extension fields. Reject malformed schema-2 details,
+  // not a silent reset or coercion. Schema-1 had no catalog fields.
+  if(d.schema===2){
+   if(!C.validDetails(g.role,g.details)||!C.validReference(g.role,g.details,g.reference))throw Error('Invalid garment catalog details.');
+   if(g.details!==undefined)fields.details=C.normalizeDetails(g.details);
+   if(g.reference!==undefined)fields.reference=g.reference===null?null:{...g.reference};
+  }
+  if(typeof g.contentVersion==='string'&&g.contentVersion.length>0&&g.contentVersion.length<=120)fields.contentVersion=g.contentVersion;
+  return fields;
+ };
  const look=s=>{
   const fields=select(s,lookFields);
   if(!Array.isArray(s.items)||s.items.length<3||s.items.length>5)throw Error('Invalid outfit record.');
   return {...fields,items:s.items.map(garment),...(['rules','manual'].includes(s.method)?{method:s.method}:{})};
  };
- return {schema:1,items:d.items.map(garment),looks:d.looks.map(look),worn:d.worn.map(look)};
+ return {schema:d.schema,items:d.items.map(garment),looks:d.looks.map(look),worn:d.worn.map(look)};
 }
 const wrapper=(state,exported=new Date().toISOString())=>({format:'wardrobe-local-backup',exported,state});
 function estimate(d){
@@ -58,7 +70,7 @@ async function decode(file,{verify=root.WardrobeStorage?.verifyPhoto,cap=CAP}={}
  let parsed;
  try{parsed=JSON.parse(await file.text());}catch{throw Error('Backup is not valid JSON.');}
  if(parsed?.format!=='wardrobe-local-backup')throw Error('Not a Wardrobe backup.');
- const data=canonical(parsed.state);
+ let data=canonical(parsed.state);
  // Validate the record structure before any image decode. Each photo wrapper
  // is checked at its canonical position; unknown fields are not imported.
  const photos=[];
@@ -70,7 +82,7 @@ async function decode(file,{verify=root.WardrobeStorage?.verifyPhoto,cap=CAP}={}
  };
  data.items.forEach(inspect);
  for(const s of [...data.looks,...data.worn]){inspect(s);s.items.forEach(inspect);}
- W.validate(data);
+ data=W.migrate(data);
  if(photos.length&&typeof verify!=='function')throw Error('Photo validation is unavailable.');
  for(const [g,p] of photos){
   let binary;try{binary=atob(p.data);}catch{throw Error('Invalid backup photo encoding.');}

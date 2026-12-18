@@ -1,4 +1,4 @@
-/* Canonical data stays in the existing pilot schema. UI projections are not persisted. */
+/* App schema-2 canonical data. UI projections are not persisted. */
 const W=Wardrobe;
 const titleCase=s=>s[0].toUpperCase()+s.slice(1);
 const uiRole=r=>r==='shoe'?'shoes':r;
@@ -38,16 +38,18 @@ function projectSnapshot(s){
 function ownedLookKey(pieces){
  return JSON.stringify(roles.map(r=>{
   const g=pieces.find(p=>p.role===r)?.canonical;
-  return g?[g.id,typeof g.contentVersion==='string'?g.contentVersion:null,g.role,g.name,g.color,g.cut,g.asset,[...g.lanes].sort(),g.photo?.type||null,g.photo?.size||0]:null;
+  return g?[g.id,typeof g.contentVersion==='string'?g.contentVersion:null,g.role,g.name,g.color,g.cut,g.asset,[...g.lanes].sort(),g.photo?.type||null,g.photo?.size||0,C.detailKey(g.details),C.referenceKey(g.reference)]:null;
  }));
 }
 function currentLookKey(w){return state.mode==='own'?ownedLookKey(roles.map(r=>getItem(w.outfit[r],w)).filter(Boolean)):keyOf(w.outfit);}
 function formRecord(f,existing=null){
  if(!canSaveForm(f))throw Error('Photo, category and color required.');
  const g={id:existing?.id||W.uid(),role:dataRole(f.role),name:formName(f),color:f.color==='Ivory'?'cream':f.color.toLowerCase(),cut:!f.fit||f.fit==='Other'?'unknown':f.fit.toLowerCase(),lanes:f.tags.map(v=>lanesByIntent[v]),asset:formAsset(f),provenance:'owned',available:existing?.available??true,archived:existing?.archived??false,photo:f.photo};
+ const details=C.normalizeDetails(f.details);if(Object.keys(details).length)g.details=details;
+ const reference=formReference(f);if(reference)g.reference=reference;
  // Only an explicit still-valid visual declaration survives the form.
  // Original photos and source provenance remain independent.
- const changed=!existing||['role','name','color','cut','asset','photo'].some(k=>g[k]!==existing[k])||JSON.stringify([...g.lanes].sort())!==JSON.stringify([...existing.lanes].sort());
+ const changed=!existing||['role','name','color','cut','asset','photo'].some(k=>g[k]!==existing[k])||C.detailKey(g.details)!==C.detailKey(existing.details)||C.referenceKey(g.reference)!==C.referenceKey(existing.reference)||JSON.stringify([...g.lanes].sort())!==JSON.stringify([...existing.lanes].sort());
  if(changed)g.contentVersion=W.uid();
  else if(existing.contentVersion)g.contentVersion=existing.contentVersion;
  W.validate({...W.empty(),items:[g]});return g;

@@ -132,3 +132,10 @@ D34 replaces the old proposed geometry/art choices D08/D09/D31. D33 remains open
 | D47 | PROPOSED | One focused 20-cell supplement adds 6 tops/knits, 6 bottom constructions and 8 accessories. Actual reference art generated and archived. Main collection is 84 reference cells, not 84 approved runtime assets. |
 | D48 | PROPOSED | Model tuck, visible waistband, collar/closure and layering as outfit-level choices distinct from owned inventory; support full tuck first with per-waist native artwork and belt-loop depth. Add other states only when verified. |
 | D49 | PROPOSED | Validate eight real style and state-change scenarios in docs/32 using registered base artwork and explicit owner mappings, before region recoloring. Retain unsupported Layout fallback. No claims of newly shipped styling functionality. |
+
+## App catalog and data migration (2026-12-18)
+| ID | Status | Decision / update |
+|---|---|---|
+| D50 | IMPLEMENTED, Node tested | Versioned 84-reference registry, required photo/category/color and optional contextual detail. Manual reference selection is not a production mannequin mapping; no metadata inferred. Preserve six legacy equivalents separately. |
+| D51 | IMPLEMENTED, browser gate pending | Schema 2 canonical records under same IndexedDB envelope, stable IDs, unchanged original blobs and snapshots; schema-1 backup migration. New schema must not be deployed without migration/rollback verification. |
+| D52 | PROPOSED | Keep unassessed new cuts/colors usable manually; extend recommendation rules later rather than falsely inheriting generic suggestions. |

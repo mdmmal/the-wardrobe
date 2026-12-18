@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## App catalog and schema 2 (2026-12-18; source only)
+- Integrated 84 reference-only cells, separate legacy six-equivalent adapter, optional construction and shoe identity fields, reference picker, search, migration and schema-2 backups. No new supported mannequin art or recommendations.
+- Full npm test passed; eight legacy images max channel difference 2. Actual Chromium/UI migration test blocked by missing executable; not published. See docs/35.
+
 ## Owner-directed asset production sequence (2026-12-18)
 - Generate all four reference sheets first (48 clothing designs and 16 named shoes), then prepare/register, map and verify base assets. Removed standalone Jordan proof and recoloring prerequisites; colorway editing follows working base alignment and mapping. Updated AGENTS, decision ledger and sheet briefs. Documentation only; no fabricated generation or implementation claim.
 

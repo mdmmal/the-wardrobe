@@ -3,7 +3,7 @@
  * hypothetical examples only; no retailer data or inferred fit. */
 (function(root){
 'use strict';
-const W=root.Wardrobe||(typeof require==='function'?require('../prototype/closet-v0101/core.js'):null);
+const W=root.Wardrobe||(typeof require==='function'?require('./wardrobe-core.js'):null);
 const required=['top','bottom','shoe'];
 const roleNames={top:'tops',bottom:'bottoms',shoe:'footwear',layer:'layers',accessory:'accessories'};
 const order=(a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id);
@@ -15,7 +15,7 @@ const cues={
  jacket:'Canvas overshirt · relaxed shape · open front',
  cap:'Unstructured cotton · washed finish · check crown fit'
 };
-const known=g=>g.color!=='other'&&g.cut!=='unknown'&&g.lanes.length>0;
+const known=g=>W.assessable(g)&&g.lanes.length>0;
 function find(items,lane,role){
  const fail=reason=>({targets:[],reason});
  if(!W.lanes.includes(lane)||!W.roles.includes(role))return fail('Choose a supported occasion and category.');

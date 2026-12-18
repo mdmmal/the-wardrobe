@@ -1,0 +1,65 @@
+/* Reference designs and legacy illustrated equivalents are different entities.
+ * No reference entry grants renderer support or ownership. */
+(function(root){
+'use strict';
+const pilot=typeof module!=='undefined'?require('../prototype/closet-v0101/core.js'):root.Wardrobe;
+const data=typeof module!=='undefined'?require('./reference-catalog.json'):root.WardrobeReferenceData;
+const types={
+ top:['tee','tank','henley','polo','rugby','button-shirt','dress-shirt','other'],
+ bottom:['jeans','trousers','chinos','cargo','carpenter','sweatpants','joggers','track-pants','shorts','other'],
+ shoe:['sneaker','loafer','derby','oxford','moccasin','boot','clog','sandal','other'],
+ layer:['sweatshirt','hoodie','sweater','vest','cardigan','quarter-zip','overshirt','jacket','coat','other'],
+ accessory:['belt','tie','socks','eyewear','watch','bag','cap','jewelry','other']
+};
+const labels={'tee':'T-shirt','tank':'Tank','henley':'Henley','polo':'Polo','rugby':'Rugby shirt','button-shirt':'Button-up shirt','dress-shirt':'Dress shirt','track-pants':'Track pants','quarter-zip':'Quarter-zip','carpenter':'Carpenter pants','cargo':'Cargo pants','sweatpants':'Sweatpants','eyewear':'Eyewear','oxford':'Oxford shoe','moccasin':'Moccasin / Wallabee','belt-loops':'Belt loops','side-adjuster':'Side adjusters','other':'Other'};
+const label=v=>labels[v]||String(v).replace(/[-_]/g,' ').replace(/^./,c=>c.toUpperCase());
+const values={
+ material:['cotton','denim','linen','wool','knit','fleece','nylon','tricot','polyester','corduroy','canvas','suede','leather','mesh','blend','other'],
+ pattern:['solid','striped','graphic','checked','textured','other'],
+ sleeves:['sleeveless','short','long','other'],
+ collar:['crewneck','v-neck','henley','polo','button-down','point','camp','mock-neck','hood','other'],
+ length:['cropped','regular','long','knee','ankle','other'],
+ waist:['low','mid','high'],
+ waistband:['belt-loops','side-adjuster','elastic','drawstring','other'],
+ front:['flat','pleated','double-pleated','other'],
+ hem:['open','cuffed','elastic','cinched','other'],
+ closure:['pullover','button','zip','quarter-zip','open','other'],
+ shoeHeight:['low','mid','high','boot','open-heel','other']
+};
+const fields={
+ top:['material','pattern','sleeves','collar','length','closure'],
+ bottom:['material','pattern','waist','waistband','front','hem','length'],
+ shoe:['material','pattern','shoeHeight','model','colorway'],
+ layer:['material','pattern','sleeves','collar','length','closure'],
+ accessory:['material','pattern']
+};
+const fieldLabels={material:'Material',pattern:'Pattern',sleeves:'Sleeves',collar:'Neckline / collar',length:'Length',waist:'Rise',waistband:'Waistband',front:'Front',hem:'Hem',closure:'Fastening',shoeHeight:'Shoe height',model:'Actual shoe model (optional)',colorway:'Actual colorway (optional)'};
+const legacyTypes={tee:'tee',denim:'jeans',runner:'sneaker',loafer:'loafer',jacket:'overshirt',cap:'cap'};
+const refs=data.entries;
+if(data.version!=='reference-1'||refs.length!==84||new Set(refs.map(x=>x.id)).size!==84||refs.some(r=>r.status!=='reference-only'||!types[r.role]?.includes(r.subtype)))throw Error('Invalid reference catalog.');
+const legacy=pilot.specs.map(s=>({id:s.id,name:s.name,role:s.role,subtype:legacyTypes[s.id],cut:s.cut,material:null,basePalette:[s.color],status:'legacy-supported-cases',assetVersion:'v09-prepared-1'}));
+const byId=new Map(refs.map(r=>[r.id,r]));
+const find=id=>byId.get(id)||null;
+const list=({role,subtype}={})=>refs.filter(e=>(!role||e.role===role)&&(!subtype||e.subtype===subtype));
+const isRecord=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+function validDetails(role,details){
+ if(details===undefined)return true;
+ if(!isRecord(details)||!types[role])return false;
+ return Object.entries(details).every(([key,value])=>key==='subtype'?types[role].includes(value):
+  fields[role].includes(key)&&(key==='model'||key==='colorway'?typeof value==='string'&&value.trim().length>0&&value.length<=120:values[key]?.includes(value)));
+}
+function validReference(role,details,ref){
+ if(ref===undefined||ref===null)return true;
+ if(!isRecord(ref)||Object.keys(ref).length!==2||ref.version!==data.version)return false;
+ const entry=find(ref.id);
+ return !!entry&&entry.role===role&&details?.subtype===entry.subtype;
+}
+function matchesLegacy(item,spec){
+ return pilot.matchesSpec(item,spec)&&!item.reference&&(!item.details?.subtype||item.details.subtype===legacyTypes[spec.id]);
+}
+const normalizeDetails=d=>Object.fromEntries(Object.entries(d||{}).filter(([,v])=>typeof v==='string'&&v.trim()).sort(([a],[b])=>a.localeCompare(b)));
+const detailKey=d=>JSON.stringify(normalizeDetails(d));
+const referenceKey=r=>r?JSON.stringify([r.id,r.version]):'';
+const api={version:data.version,refs,legacy,types,labels,values,fields,fieldLabels,label,find,list,validDetails,validReference,matchesLegacy,normalizeDetails,detailKey,referenceKey};
+if(typeof module!=='undefined')module.exports=api;else root.WardrobeCatalog=api;
+})(globalThis);
