@@ -1,0 +1,67 @@
+// Synthetic wardrobe counterfactuals; never uses owned photos or live retailers.
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const W=require('./wardrobe-core'),R=require('./style-rules'),C=require('./catalog'),M=require('./matcher'),S=require('./shop'),O=W.construction;
+const make=(id,role,subtype,color,cut='regular',details={},lanes=W.lanes)=>({id,name:id,role,color,cut,details:{subtype,...details},lanes,asset:null,provenance:'owned',available:true,archived:false,photo:null});
+const tee=make('tee','top','tee','white','boxy',{length:'regular'}),rugby=make('rugby','top','rugby','navy','boxy',{pattern:'striped'}),navy=make('navy','bottom','trousers','navy','wide',{waistband:'belt-loops'}),track=make('track','bottom','track-pants','gray','straight',{waistband:'drawstring'}),loafer=make('loafer','shoe','loafer','black'),sneaker=make('sneaker','shoe','sneaker','white','regular',{shoeHeight:'low'},['everyday']),shirt=make('shirt','top','dress-shirt','white','regular',{collar:'point',length:'regular'}),side=make('side','bottom','trousers','tan','wide',{waistband:'side-adjuster'});
+assert.equal(S.specCount,76);
+const inventory=[tee,rugby,navy,sneaker],before=JSON.stringify(inventory);
+const gap=S.find(inventory,'refined','shoe');
+assert(gap.targets.length&&gap.targets.length<=3);
+assert.equal(gap.targets[0].id,'F09');assert.equal(gap.targets[0].evidence.repair,2);
+for(const t of gap.targets){
+ assert.equal(t.kind,'gap');assert.equal(t.evidence.existing,0);assert.equal(t.target.asset,null);
+ assert(C.find(t.id));assert.equal(t.target.previewArt,'reference-'+t.id);assert(C.validDetails(t.target.role,t.target.details));
+ assert(!W.usable(t.target));assert(t.complements.every(W.usable));
+ assert.equal(t.example.filter(g=>g.provenance==='hypothetical').length,1);
+ assert(!R.evaluate(t.example,'refined').ok);
+ assert(R.evaluatePreview(t.example,'refined',t.target.id,O.make(O.infer(t.example).slots,t.tuck)).ok);
+ assert.throws(()=>W.validate({...W.empty(),items:[...inventory,t.target]}));
+}
+assert.equal(JSON.stringify(inventory),before);
+assert.deepEqual(gap,S.find([...inventory].reverse(),'refined','shoe'));
+assert.equal(S.find([...inventory,{...loafer,available:false}],'refined','shoe').targets.length,0);
+assert.equal(S.find([...inventory,{...loafer,archived:true}],'refined','shoe').targets.length,0);
+const partial=[tee,rugby,navy,track,loafer];
+const expansion=S.find(partial,'everyday','shoe');
+assert(expansion.targets.length>0);
+assert.equal(expansion.targets[0].kind,'expansion');
+assert.equal(expansion.targets[0].evidence.repair,2);
+assert.equal(expansion.targets[0].evidence.existing,2);
+assert(expansion.targets.every(t=>t.evidence.repair+t.evidence.extension>=2));
+assert(S.find([...partial,{...tee,id:'duplicate-tee'}],'everyday','shoe').targets[0].evidence.repair===2);
+assert.equal(S.find([tee,navy,loafer,{...tee,id:'duplicate-tee'}],'everyday','shoe').targets.length,0);
+assert(S.possibleDuplicate(sneaker,{...sneaker,details:{subtype:'sneaker',shoeHeight:'low',model:'Other model'},color:'cream'}));
+assert(!S.possibleDuplicate(sneaker,{...sneaker,details:{subtype:'sneaker',shoeHeight:'high'}}));
+assert(!S.possibleDuplicate(navy,{...navy,cut:'straight'}));
+assert(!S.possibleDuplicate(navy,{...navy,details:{subtype:'jeans'}}));
+const optional=S.find([shirt,navy,loafer],'refined','accessory').targets;
+const belt=optional.find(t=>t.target.details.subtype==='belt');assert(belt);
+assert.equal(belt.tuck,'full');assert.equal(belt.comparison.tuck,'full');assert.equal(belt.evidence.finish,1);assert.equal(belt.evidence.repair,0);
+assert(optional.some(t=>t.target.details.subtype==='tie'));
+assert(!S.find([shirt,side,loafer],'refined','accessory').targets.some(t=>t.target.details.subtype==='belt'));
+assert(!S.find([tee,navy,loafer],'refined','accessory').targets.some(t=>t.target.details.subtype==='tie'));
+assert(!S.find([shirt,navy,loafer,{...belt.target,id:'already-belt',provenance:'owned'}],'refined','accessory').targets.some(t=>t.target.details.subtype==='belt'));
+const found=S.checkFound(inventory,'refined','shoe',{subtype:'loafer',color:'black',cut:'regular',material:'leather'});
+assert(found.target);assert.equal(found.target.target.previewArt,null);assert.equal(found.target.evidence.repair,2);
+assert.equal(S.checkFound([tee,sneaker],'refined','shoe',{subtype:'sneaker',color:'cream',cut:'regular',shoeHeight:'low'}).duplicates[0].id,'sneaker');
+assert.equal(S.checkFound([tee,{...sneaker,archived:true}],'refined','shoe',{subtype:'sneaker',color:'white',cut:'regular'}).duplicates[0].archived,true);
+assert.equal(S.checkFound(inventory,'refined','shoe',{subtype:'other',color:'black',cut:'regular'}).target,null);
+assert.equal(S.checkFound(inventory,'refined','shoe',{subtype:'boot',color:'black',cut:'regular'}).target,null);
+assert.equal(S.find([...inventory,{...loafer,details:{},asset:null}],'refined','shoe').targets.length,0);
+assert.equal(S.find([...inventory,...Array.from({length:20},(_,i)=>({...tee,id:'extra-'+i}))],'refined','shoe').targets.length,0);
+const legacy=W.demo().filter(g=>['tee','denim','runner'].includes(g.asset)).map(g=>({...g,asset:null,provenance:'owned'}));
+assert.deepEqual(S.find(legacy,'refined','shoe').targets.map(t=>t.id),['loafer']);
+assert.deepEqual(S.find(legacy,'everyday','layer').targets.map(t=>t.id),['jacket']);
+console.log('PASS: 76 reference-based specifications, typed gap and expansion, deduplicated complement evidence, archived/unavailable duplicate restraint, optional belt/tuck/tie, found-piece check, bounded search, legacy fallback, no ownership or mutation.');
+// Execute real production view function without pretending this is a browser.
+const code=['model.js','domain.js'].map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n');
+const ui=fs.readFileSync(__dirname+'/ui.js','utf8').split("document.addEventListener('click'")[0];
+const ctx={Wardrobe:W,WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:S,Blob,URL,assert,console,structuredClone,inventory,ART:{'reference-F09':'data:image/png;base64,synthetic','reference-F11':'data:image/png;base64,synthetic'},html:''};
+vm.runInNewContext(code+'\n'+ui+`
+record={data:{...W.empty(),items:inventory}};state.mode='own';state.shopIntent='Elevated casual';state.shopCat='Footwear';
+html=shopPage();
+assert(html.includes('Illustrated reference:'));assert(html.includes('data:image/png;base64,synthetic'));
+assert(html.includes('Hypothetical · not owned'));assert(html.includes('Check a found piece'));
+assert(html.includes('Alternatives to explore, not a shopping list'));assert(!html.includes('src="undefined"'));
+`,ctx);
+console.log('PASS: production Shop HTML projects reference art, ownership boundaries, evidence, and found-piece entry point.');

@@ -1,5 +1,10 @@
 # Change ledger — The Wardrobe
 
+## Catalog shopping intelligence (2026-12-18; source only)
+- 76 reference-based shopping specifications, deterministic actual-wardrobe gap/expansion/optional evidence, grouped opportunities, similar and unavailable/archived garment restraint. Legacy fallback retained.
+- Image-first alternatives with actual complements and explicit tuck label; describe a found piece to screen redundancy or checked hypothetical utility. No retailer scans, purchase, ownership or renderer claims.
+- Synthetic engine and production view tests; actual browser/iPhone and owner store trial pending. See docs/39. No deployment.
+
 ## App style recipe engine (2026-12-18; source only)
 - Typed deterministic owner-inspired styling, ranked complete combinations, exact locks/tuck/extra-slot preservation, honest manual abstention and versioned saved/worn assessment. Legacy untyped path retained, art independent.
 - Ten synthetic inspiration cases, rejection/lock/backup/renderer-fallback tests pass. Shop checks for existing owned style options and explicit hypothetical compatibility. Existing six shopping templates not expanded. Actual browser/iPhone and owner taste not tested; no deployment. See docs/38.

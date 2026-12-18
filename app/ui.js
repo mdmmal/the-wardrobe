@@ -67,34 +67,63 @@ function closetPage(){
  (list.length?'<div class="pad stack"><input class="search" id="search" type="search" aria-label="Search closet" placeholder="Search closet" value="'+attr(state.search)+'"><div class="chips" role="group" aria-label="Garment categories">'+['All',...roles].map(r=>btn(r==='All'?'All':roleName[r],'filter',r,'chip','', 'aria-pressed="'+(state.filter===r)+'"')).join('')+'</div><div class="grid">'+items.map(g=>'<button class="tile" data-act="item" data-val="'+attr(g.id)+'">'+art(g)+'<span class="name">'+esc(g.name)+'</span><span class="sub">'+esc(g.color+(g.fit?' · '+g.fit:''))+'</span>'+(own&&(!g.available||g.archived)?'<span class="caption">'+(g.archived?'Archived':'Unavailable')+'</span>':'')+'</button>').join('')+'</div>'+(!items.length?'<p class="sub">No pieces match. Try another category or search.</p>'+btn('Clear filters','clearClosetFilters','','btn'):'')+'</div>':'<div class="empty-page">'+ico('shirt')+'<h2>'+(archived?'Nothing archived.':'Nothing in your active closet yet.')+'</h2><p class="sub">'+(archived?'Archived garments can be restored at any time.':'Start with a few pieces you actually wear. Their original photos stay the focus.')+'</p>'+ (archived?btn('Back to active closet','closetView','Active','btn primary','arrow'):btn('Add your first piece','add','','btn primary','plus'))+'</div>')+'</section>';
 }
 const shopRoles={'Footwear':'shoe','Tops':'top','Bottoms':'bottom','Layers':'layer','Accessories':'accessory'};
-function shopResult(){return WardrobeShop.find(record?.data.items||[],lanesByIntent[state.shopIntent],shopRoles[state.shopCat]);}
+let shopCache=null;
+function shopResult(){
+ const data=record?.data,lane=lanesByIntent[state.shopIntent],role=shopRoles[state.shopCat];
+ if(shopCache&&shopCache.data===data&&shopCache.lane===lane&&shopCache.role===role)return shopCache.result;
+ const result=WardrobeShop.find(data?.items||[],lane,role);shopCache={data,lane,role,result};return result;
+}
 function currentTarget(id){return state.mode==='own'&&!state.shopExample&&shopResult().targets.find(t=>t.id===id);}
 function shopGrid(items){
  return '<div class="shop-grid">'+[...items].sort((a,b)=>W.roles.indexOf(a.role)-W.roles.indexOf(b.role)).map(g=>{
-  const target=g.provenance==='hypothetical',display=target?{name:g.name,art:g.asset,color:titleCase(g.color)}:projectItem(g);
-  return '<div class="'+(target?'target':'')+'">'+art(display)+'<div class="label">'+esc(g.name)+'</div><div class="owned-label">'+(target?'Target · illustration':g.photo?'Owned · original photo':g.asset?'Owned · equivalent art':'Owned · photo missing')+'</div></div>';
+  const target=g.provenance==='hypothetical',display=target?{name:g.name,art:g.previewArt||g.asset,color:titleCase(g.color)}:projectItem(g);
+  return '<div class="'+(target?'target':'')+'">'+art(display)+'<div class="label">'+esc(g.name)+'</div><div class="owned-label">'+(target?(g.previewArt||g.asset?'Target · illustration':'Found piece · described'):g.photo?'Owned · original photo':display.art?'Owned · equivalent art':'Owned · photo missing')+'</div></div>';
  }).join('')+'</div>';
 }
+function shopEvidence(t){
+ const e=t.evidence;if(!e)return '';
+ const count=(n,label)=>n?n+' distinct '+label+(n===1?'':'s'):'';
+ return [count(e.repair,'uncovered complement combination'),count(e.extension,'combination with a new style recipe'),count(e.finish,'base combination with an optional addition')].filter(Boolean).join(' · ');
+}
+function shopKind(t){return t.kind==='gap'?'Potential occasion gap':t.kind==='expansion'?'Adds new options':'Optional styling addition';}
+function shopExplanation(t){
+ const names=t.complements.map(x=>x.name).join(', ');
+ return (t.kind==='gap'?'No supported owned option was found for these complements. Works with ':t.kind==='expansion'?'Adds checked options beyond your existing outfits. Works with ':'The base outfit already works without it. Works with ')+names+'.';
+}
+function tuckNote(t){return t.tuck==='full'?'<p class="caption">Example uses a full tuck.</p>':'';}
 function targetCard(t){
- const g=t.target, names=t.complements.map(x=>x.name).join(', ');
- const explanation=t.kind==='gap'?'No supported owned outfit was found for '+state.shopIntent.toLowerCase()+'. This template works with '+names+'.':'An optional addition that works with '+names+'. The base outfit already works without it.';
- return '<article class="shop-target"><div class="target-img"><span class="source-tag">Hypothetical · not owned</span><img src="'+attr(ART[g.asset])+'" alt="'+attr('Illustrated '+g.name)+'"></div><div class="shop-copy"><div class="stack" style="gap:5px"><h2>'+esc(g.name)+'</h2><p class="strong">'+(t.kind==='gap'?'Potential occasion gap':'Optional styling addition')+'</p><p class="sub">'+esc(explanation)+'</p></div>'+btn('Copy search phrase','copyTarget',t.id,'btn primary','copy')+'<div class="stack" style="gap:4px"><h3>Look for</h3><p>'+esc(t.cues)+'</p><p class="sub">'+esc(t.alternatives)+' (alternatives not checked)</p></div><div class="rule"></div><div class="row between"><h3>Wear it with</h3><span class="caption">Owned + target</span></div>'+shopGrid(t.example)+(t.comparison?btn('Compare with what I own','compareTarget',t.id,'btn','arrow'):'')+btn('Why this target?','whyTarget',t.id,'textbtn','info')+'</div></article>';
+ const g=t.target,src=ART[g.previewArt||g.asset];
+ return '<article class="shop-target"><div class="target-img"><span class="source-tag">Hypothetical · not owned</span>'+(src?'<img src="'+attr(src)+'" alt="'+attr('Illustrated reference: '+(g.referenceName||g.name))+'">':art({name:g.name,color:titleCase(g.color)}))+'</div><div class="shop-copy"><div class="stack" style="gap:5px"><h2>'+esc(g.name)+'</h2><p class="strong">'+shopKind(t)+'</p><p class="sub">'+esc(shopExplanation(t))+'</p><p class="caption">'+esc(shopEvidence(t))+'</p></div>'+btn('Copy search phrase','copyTarget',t.id,'btn primary','copy')+'<div class="stack" style="gap:4px"><h3>Look for</h3><p>'+esc(t.cues)+'</p>'+(g.referenceName&&g.referenceName!==g.name?'<p class="caption">Illustrated reference: '+esc(g.referenceName)+'</p>':'')+'<p class="sub">'+esc(t.alternatives)+' (alternatives not checked)</p></div><div class="rule"></div><div class="row between"><h3>Wear it with</h3><span class="caption">Owned + target</span></div>'+shopGrid(t.example)+tuckNote(t)+(t.comparison?btn('Compare with what I own','compareTarget',t.id,'btn','arrow'):'')+btn('Why this target?','whyTarget',t.id,'textbtn','info')+'</div></article>';
 }
 function shopPage(){
  if(state.mode==='sample'||state.shopExample)return sampleShopPage();
  const result=shopResult();
- return '<section class="page"><div class="page-head"><div class="row between"><h1 class="serif">Shop</h1>'+btn(state.shopCat,'shopCat','','chip','down')+'</div><div class="row between"><p class="sub">From your closet</p>'+btn(state.shopIntent,'shopIntent','','chip','down','aria-label="Shopping occasion: '+attr(state.shopIntent)+'"')+'</div></div>'+
+ return '<section class="page"><div class="page-head"><div class="row between"><h1 class="serif">Shop</h1>'+btn(state.shopCat,'shopCat','','chip','down')+'</div><div class="row between"><p class="sub">From your closet</p>'+btn(state.shopIntent,'shopIntent','','chip','down','aria-label="Shopping occasion: '+attr(state.shopIntent)+'"')+'</div></div><div class="pad stack">'+btn('Check a found piece','foundShop','','btn','search')+(result.targets.length>1?'<p class="caption">Alternatives to explore, not a shopping list. One may fill the same gap.</p>':'')+'</div>'+
  (result.targets.length?result.targets.map(targetCard).join(''):'<div class="empty-page">'+ico('bag')+'<h2>No justified target</h2><p class="sub">'+esc(result.reason)+'</p>'+btn('Review my closet','nav','Closet','btn','arrow')+'</div>')+
- '<div class="shop-tools"><p class="caption">Limited to six reference templates. Check archived pieces before buying. No listings, prices, live stock or fit predictions.</p>'+btn('Make a search phrase','manualShop','','btn','search')+btn('Explore a sample target','shopExample','','textbtn','arrow')+'</div></section>';
+ '<div class="shop-tools"><p class="caption">Reference examples, not listings. No prices, live stock or fit predictions. Check unavailable and archived pieces before buying.</p>'+btn('Make a search phrase','manualShop','','btn','search')+btn('Explore a sample target','shopExample','','textbtn','arrow')+'</div></section>';
 }
 function targetDetails(id){
  const t=currentTarget(id);if(!t)return toast('This target is no longer supported. Review the updated Shop.');
- openSheet('Why this target?','<p class="sub">'+esc(t.target.name)+' is hypothetical. Only its listed template properties and your recorded garment metadata were checked.</p><ul>'+t.reasons.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul><p class="sub">A compatible option is not proof you need it. Try it on; length, fabric, fit and real-life appearance are not verified.</p><h3>Search phrase</h3><p>'+esc(t.phrase)+'</p>'+btn('Copy search phrase','copyTarget',t.id,'btn primary','copy'));
+ openSheet('Why this target?','<p class="sub">'+esc(t.target.name)+' is hypothetical. Only its listed template properties and your recorded garment metadata were checked.</p><p class="strong">'+esc(shopEvidence(t))+'</p><p class="caption">Distinct recorded complement groups, not a count of all possible outfits. '+t.evidence.existing+' groups already support an owned option.</p><ul>'+t.reasons.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul>'+tuckNote(t)+(t.evidence.examples.slice(1).map(x=>'<h3>Another checked combination</h3>'+shopGrid(x.items)+tuckNote(x)).join(''))+'<p class="sub">A compatible option is not proof you need it. Try it on; length, fabric, fit and real-life appearance are not verified.</p><h3>Search phrase</h3><p>'+esc(t.phrase)+'</p>'+btn('Copy search phrase','copyTarget',t.id,'btn primary','copy'));
 }
 function compareTarget(id){
  const t=currentTarget(id);if(!t?.comparison)return toast('No supported comparison available.');
  const c=t.comparison;
- openSheet('Compare with your closet','<p class="sub">Same owned complements. '+(c.without?'Your complete outfit without the optional addition.':'Your current alternative passes the rules for '+esc(intentByLane[c.lane])+', not necessarily this shopping occasion.')+'</p><h3>What you own</h3>'+shopGrid(c.items)+'<div class="rule"></div><h3>With the hypothetical target</h3>'+shopGrid(t.example)+'<p class="caption">Rule checks, not a prediction of fit or appearance.</p>');
+ openSheet('Compare with your closet','<p class="sub">Same owned complements. '+(c.without?'Your complete outfit without the optional addition.':'Your current alternative passes the rules for '+esc(intentByLane[c.lane])+', not necessarily this shopping occasion.')+'</p><h3>What you own</h3>'+shopGrid(c.items)+tuckNote(c)+'<div class="rule"></div><h3>With the hypothetical target</h3>'+shopGrid(t.example)+tuckNote(t)+'<p class="caption">Rule checks, not a prediction of fit or appearance.</p>');
+}
+function foundSelect(id,label,values,placeholder='Choose'){
+ return '<label class="catalog-option" for="'+id+'"><strong>'+esc(label)+'</strong><select class="search" id="'+id+'"><option value="">'+esc(placeholder)+'</option>'+values.map(v=>'<option value="'+attr(v)+'">'+esc(C.label(v))+'</option>').join('')+'</select></label>';
+}
+function foundShop(){
+ if(state.mode!=='own'||state.shopExample)return;
+ const role=shopRoles[state.shopCat];
+ openSheet('Check a found piece','<p class="sub">Checking '+esc(state.shopCat.toLowerCase())+' for '+esc(state.shopIntent.toLowerCase())+'. Describe the piece in front of you; nothing is added to your closet.</p>'+foundSelect('found-type','Type',C.types[role].filter(v=>v!=='other'))+foundSelect('found-color','Main color',Object.keys(W.palette).filter(v=>v!=='other'))+(role==='accessory'?'':foundSelect('found-cut','Cut',W.cuts.filter(v=>v!=='unknown')))+(role==='shoe'?foundSelect('found-height','Shoe height (optional)',C.values.shoeHeight.filter(v=>v!=='other'),'Unknown'):'')+foundSelect('found-material','Material (optional)',C.values.material.filter(v=>v!=='other'),'Unknown')+(role==='bottom'?foundSelect('found-waistband','Waistband (optional)',C.values.waistband.filter(v=>v!=='other'),'Unknown'):'')+(role==='top'?foundSelect('found-collar','Collar (optional)',C.values.collar.filter(v=>v!=='other'),'Unknown'):'')+'<p id="found-error" class="error" role="alert"></p>'+btn('Check against my closet','checkFound','','btn primary','check'));
+}
+function checkFound(){
+ const role=shopRoles[state.shopCat], details={subtype:el('found-type')?.value,color:el('found-color')?.value,cut:el('found-cut')?.value,shoeHeight:el('found-height')?.value,material:el('found-material')?.value,waistband:el('found-waistband')?.value,collar:el('found-collar')?.value};
+ if(!details.subtype||!details.color||(role!=='accessory'&&!details.cut)){el('found-error').textContent='Choose a type, main color and cut first.';return;}
+ const result=WardrobeShop.checkFound(record?.data.items||[],lanesByIntent[state.shopIntent],role,details),t=result.target;
+ openSheet('Found piece check',t?'<h3>'+shopKind(t)+'</h3><p>'+esc(shopExplanation(t))+'</p><p class="caption">'+esc(shopEvidence(t))+'</p>'+shopGrid(t.example)+tuckNote(t)+'<p class="sub">Description only, not a purchase recommendation or confirmed fit. No item or photo recorded.</p>'+btn('Check another piece','foundShop','','btn','rotate'):'<h3>'+(result.duplicates?'Check your existing pieces':'No justified target')+'</h3><p class="sub">'+esc(result.reason)+'</p>'+(result.duplicates||[]).map(g=>'<p><strong>'+esc(g.name)+'</strong> · '+(g.archived?'Archived':g.available?'Available':'Unavailable')+'</p>').join('')+btn('Check another piece','foundShop','','btn','rotate'));
 }
 function manualShop(){
  openSheet('Make a search phrase','<p class="sub">Describe what you want to look for. This is your search, not a wardrobe recommendation.</p><input class="search" id="manualphrase" aria-label="Your search phrase" maxlength="160" placeholder="e.g. relaxed straight jeans">'+btn('Copy my phrase','copyManual','','btn primary','copy'));
@@ -289,7 +318,7 @@ const actions={
  shopIntent:()=>openSheet('Shopping occasion',Object.keys(lanesByIntent).map(v=>btn(v,'setShopIntent',v,'btn'+(state.shopIntent===v?' primary':''))).join('')),
  setShopIntent:v=>{if(Object.hasOwn(lanesByIntent,v)){state.shopIntent=v;refreshAfterModal()}},
  copyTarget:id=>{const t=currentTarget(id);if(t)copyPhrase(t.phrase);else toast('Target no longer supported.');},
- whyTarget:targetDetails,compareTarget,manualShop,
+ whyTarget:targetDetails,compareTarget,manualShop,foundShop,checkFound,
  copyManual:()=>{const v=el('manualphrase')?.value.trim();if(v)copyPhrase(v);else toast('Enter a search phrase first.');},
  lookTab:v=>{state.looks=v;render({reset:true})},look:lookSheet,
  removeLook:id=>{let w=work(),kind=w.saved.some(x=>x.id===id)?'saved':'worn',s=w[kind].find(x=>x.id===id);if(!s)return;w[kind]=w[kind].filter(x=>x.id!==id);refreshAfterModal();toast('Entry removed.',()=>{w[kind].unshift(s);render()})},close:closeSheet

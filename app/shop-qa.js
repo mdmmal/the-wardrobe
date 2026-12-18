@@ -45,6 +45,17 @@
   select('shopIntent','Elevated casual');ok(main().includes('details for available tops')&&!b('copyTarget','loafer'),'missing required complement explains abstention');
   // End on supported state, so the actual phone-size target can be inspected.
   await replace(d=>{d.items=fixtures.filter(g=>g.id!=='qa-loafer');});select('shopIntent','Elevated casual');
+  // Typed catalog targets and an in-store described piece (no image invented).
+  await replace(d=>{d.items=fixtures.filter(g=>g.id!=='qa-loafer').map(g=>({...g,details:{subtype:{top:'tee',bottom:'jeans',shoe:'sneaker'}[g.role]}}));});
+  select('shopIntent','Elevated casual');
+  ok(b('copyTarget','F09')&&main().includes('Alternatives to explore, not a shopping list'),'typed references expand the original six templates');
+  click('foundShop');click('checkFound');ok(doc().getElementById('found-error').textContent.includes('Choose a type'),'found-piece validation stays in sheet');
+  for(const [id,v] of [['found-type','loafer'],['found-color','black'],['found-cut','regular']])doc().getElementById(id).value=v;
+  click('checkFound');ok(sheet().includes('Found piece · described')&&sheet().includes('No item or photo recorded'),'found piece is explicitly hypothetical and not an illustration');
+  click('foundShop'); // result sheet has Check another piece
+  for(const [id,v] of [['found-type','sneaker'],['found-color','cream'],['found-cut','regular']])doc().getElementById(id).value=v;
+  click('checkFound');ok(sheet().includes('Check your existing pieces')&&sheet().includes('QA Cream retro runners'),'near-duplicate found piece flags actual owned item');click('close');
+  const after=await read();ok(after.data.items.length===3&&after.data.looks.length===0&&after.data.worn.length===0,'typed targets and found checks never persist');
   log('ALL SHOP UI CHECKS PASSED');
  }catch(e){log('FAIL '+e.stack);}
  finally{log(navigator.userAgent);document.querySelector('#cleanup').onclick=()=>{frame.src='about:blank';setTimeout(()=>{indexedDB.deleteDatabase(name);log('Disposed synthetic QA workspace.');},300);};}
