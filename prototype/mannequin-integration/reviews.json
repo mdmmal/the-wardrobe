@@ -13,7 +13,17 @@
     "s01-linen-shirt": "Full-tuck natural linen, high buttoned neckline and cuff contact with S07 and S09; untucked not supplied.",
     "s09-side-adjuster": "Beltless high-rise waist with side adjusters, double pleats and independent straight wide hems; two registered tucked shirts.",
     "t01-oversized-tee": "Distinct dropped shoulder and longer hem; corrected master shoulder contact and rear sleeve rims; untucked only.",
-    "s12-wide-fleece": "Wide fleece folds and drawstring waistband, separate long open hems; tested with legacy tucked and untucked tee and T01."
+    "s12-wide-fleece": "Wide fleece folds and drawstring waistband, separate long open hems; tested with legacy tucked and untucked tee and T01.",
+    "s08-straight-dress": "Registered high rise, flat-front crease, shorter uncuffed hem and actual front loops. Bare ankles and socks tested with two loafers; S14 specific black-belt contact tested.",
+    "s16-ivory-socks": "Separate left and right ribbed ankle-visible panels, master-only covered foot mask. Upper sock cuff remains hidden; no shorts/crew-height or barefoot display approval.",
+    "s17-optical": "Independent acetate frame, two transparent lens interiors reveal original face. Fine rim traced from worn derivative.",
+    "s18-sunglasses": "Independent dark lenses and rectangular frame, fixed master face position.",
+    "s19-watch": "Registered screen-right bare wrist, gold-tone rectangular case and brown strap; no long-sleeve wrist compatibility claim.",
+    "s20-shoulder-tote": "Separate rear leather, visible front panel and front strap. Local registration corrected source arm mismatch; exact legacy tee/denim shoulder contact only.",
+    "s14-black-belt": "Narrow leather and silver buckle split at real S07 loops; separate narrower S08 belt variant and S08 cloth loops.",
+    "s03-knit-polo": "Independent espresso fine knit with collar and long sleeve cuffs. Untucked only with exact tested bottoms.",
+    "s04-knit-henley": "Independent mustard fine knit with short button placket and rib cuffs. Untucked only.",
+    "s11-nylon-track": "Relaxed crinkled nylon and cinched ankles, separately traced drawcord with transparent loops. Waist partly hidden, no tuck/adjustable state claim."
   },
   "cases": {
     "s07-tucked-legacy-runner": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
@@ -50,6 +60,22 @@
     "t01-s10-track-f05-af1-white": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
     "s12-legacy-tee-f05-af1-white": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
     "s12-tucked-tee-f05-af1-white": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
-    "s12-tucked-tee-legacy-runner": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
+    "s12-tucked-tee-legacy-runner": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
+    "s08-bare-f09-black-penny": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending.",
+    "s08-socks-f09-black-penny": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending.",
+    "s08-bare-legacy-loafer": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending.",
+    "s08-socks-legacy-loafer": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending.",
+    "s08-socks-black-belt-f09-black-penny": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending.",
+    "s07-black-belt-f09-black-penny": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending.",
+    "s03-knit-polo-s11-nylon-track-f05-af1-white": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending.",
+    "s03-knit-polo-legacy-denim-f05-af1-white": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending.",
+    "s04-knit-henley-legacy-denim-f05-af1-white": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending.",
+    "s04-knit-henley-s11-nylon-track-legacy-runner": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending.",
+    "accessory-optical": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending.",
+    "accessory-sunglasses": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending.",
+    "accessory-watch": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending.",
+    "accessory-tote": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending.",
+    "accessory-optical-watch-tote": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending.",
+    "accessory-sunglass-watch-tote": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending."
   }
 }

@@ -20,5 +20,14 @@ PASS independent cuffed/side-adjuster trousers 279808 px 301,637,691,1487
 PASS independent denim/fleece 218621 px 281,874,698,1509
 PASS independent oversized/relaxed tee 235637 px 213,254,770,884
 PASS independent elastic waist reveal 75896 px 336,474,655,779
+PASS independent socks and exposed ankle 4425 px 347,1418,634,1529
+PASS independent brown/black belt 6819 px 368,648,627,690
+PASS independent S08 black belt 4334 px 373,644,622,683
+PASS independent optical frame 1742 px 428,134,548,172
+PASS independent eyewear swap 3814 px 428,134,556,172
+PASS independent watch 1490 px 679,761,731,794
+PASS independent tote 28438 px 220,305,381,882
+PASS independent nylon/denim 217477 px 306,707,669,1491
+PASS independent polo/Henley 214561 px 242,249,739,804
 PASS source hashes, immutable pose, RGBA/dimensions/origins, asset/mask ownership, 84-cell coverage, case determinism
-Totals 19 assets; 41 parts; 55 cases; reviewed/candidate only, no release claim
+Totals 29 assets; 61 parts; 77 cases; reviewed/candidate only, no release claim

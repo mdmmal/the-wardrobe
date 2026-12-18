@@ -1,5 +1,5 @@
 {
-  "exportVersion": "art-pack-0.2.0",
+  "exportVersion": "art-pack-0.3.0",
   "pose": {
     "id": "pilot-front-a-v3",
     "canvas": [
@@ -521,6 +521,268 @@
       },
       "status": "reviewed",
       "reason": "Wide fleece folds and drawstring waistband, separate long open hems; tested with legacy tucked and untucked tee and T01."
+    },
+    "s08-straight-dress": {
+      "slug": "s08-straight-dress",
+      "referenceCell": "S08",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "flat-front dress trousers",
+      "cut": "high rise straight uncuffed",
+      "material": "wool appearance",
+      "basePalette": [
+        "charcoal"
+      ],
+      "parts": [
+        "s08-trousers-front-v1",
+        "s08-covered-leg-mask-v1",
+        "s08-loop-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s08-s16-worn-v1.png",
+        "sha256": "3c92ac4d6666e6d85773ef8df73f1ea024d9225eefd2941a157baf26f69496de",
+        "referenceCell": "S08",
+        "prompt": "White S02 shirt with charcoal flat-front straight pressed trousers, visible unbelted loops and button, ivory ribbed socks and no shoes. Source canvas 1008x1560; pants and sock pieces translated +10px vertically to registered waist and ankle, not rescaled."
+      },
+      "status": "reviewed",
+      "reason": "Registered high rise, flat-front crease, shorter uncuffed hem and actual front loops. Bare ankles and socks tested with two loafers; S14 specific black-belt contact tested."
+    },
+    "s16-ivory-socks": {
+      "slug": "s16-ivory-socks",
+      "referenceCell": "S16",
+      "version": 1,
+      "category": "accessory",
+      "role": "hosiery",
+      "subtype": "ribbed socks",
+      "cut": "below S08 hem only",
+      "material": "cotton rib appearance",
+      "basePalette": [
+        "ivory"
+      ],
+      "parts": [
+        "s16-sock-left-v1",
+        "s16-sock-right-v1",
+        "s16-foot-contact-mask-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s08-s16-worn-v1.png",
+        "sha256": "3c92ac4d6666e6d85773ef8df73f1ea024d9225eefd2941a157baf26f69496de",
+        "referenceCell": "S16",
+        "prompt": "White S02 shirt with charcoal flat-front straight pressed trousers, visible unbelted loops and button, ivory ribbed socks and no shoes. Source canvas 1008x1560; pants and sock pieces translated +10px vertically to registered waist and ankle, not rescaled."
+      },
+      "status": "reviewed",
+      "reason": "Separate left and right ribbed ankle-visible panels, master-only covered foot mask. Upper sock cuff remains hidden; no shorts/crew-height or barefoot display approval."
+    },
+    "s17-optical": {
+      "slug": "s17-optical",
+      "referenceCell": "S17",
+      "version": 1,
+      "category": "accessory",
+      "role": "eyewear",
+      "subtype": "tortoiseshell optical glasses",
+      "cut": "fixed face registration",
+      "material": "acetate appearance",
+      "basePalette": [
+        "tortoiseshell"
+      ],
+      "parts": [
+        "s17-optical-frame-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s17-s19-s20-worn-v1.png",
+        "sha256": "93dca8ff6557e6da26df0c100aefe2aa3bb6b9be4a84892c1efc54592669f373",
+        "referenceCell": "S17",
+        "prompt": "Legacy relaxed tee outfit with optical glasses, rectangular gold leather-strap watch, and black leather tote over screen-left shoulder; no pose change intended; source 1008x1560; only traced accessory pixels used."
+      },
+      "status": "reviewed",
+      "reason": "Independent acetate frame, two transparent lens interiors reveal original face. Fine rim traced from worn derivative."
+    },
+    "s18-sunglasses": {
+      "slug": "s18-sunglasses",
+      "referenceCell": "S18",
+      "version": 1,
+      "category": "accessory",
+      "role": "eyewear",
+      "subtype": "black rectangular sunglasses",
+      "cut": "fixed face registration",
+      "material": "acetate/dark lens appearance",
+      "basePalette": [
+        "black"
+      ],
+      "parts": [
+        "s18-sunglass-front-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s18-worn-v1.png",
+        "sha256": "d848e68748f413af0197d32cf0aca015b94568334a27beb41897a28e7764a4b7",
+        "referenceCell": "S18",
+        "prompt": "Black rectangular sunglasses alone on legacy tee composition."
+      },
+      "status": "reviewed",
+      "reason": "Independent dark lenses and rectangular frame, fixed master face position."
+    },
+    "s19-watch": {
+      "slug": "s19-watch",
+      "referenceCell": "S19",
+      "version": 1,
+      "category": "accessory",
+      "role": "wristwear",
+      "subtype": "rectangular gold watch",
+      "cut": "screen-right wrist",
+      "material": "gold tone leather strap appearance",
+      "basePalette": [
+        "gold",
+        "brown"
+      ],
+      "parts": [
+        "s19-watch-front-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s17-s19-s20-worn-v1.png",
+        "sha256": "93dca8ff6557e6da26df0c100aefe2aa3bb6b9be4a84892c1efc54592669f373",
+        "referenceCell": "S19",
+        "prompt": "Legacy relaxed tee outfit with optical glasses, rectangular gold leather-strap watch, and black leather tote over screen-left shoulder; no pose change intended; source 1008x1560; only traced accessory pixels used."
+      },
+      "status": "reviewed",
+      "reason": "Registered screen-right bare wrist, gold-tone rectangular case and brown strap; no long-sleeve wrist compatibility claim."
+    },
+    "s20-shoulder-tote": {
+      "slug": "s20-shoulder-tote",
+      "referenceCell": "S20",
+      "version": 1,
+      "category": "accessory",
+      "role": "bag",
+      "subtype": "black leather tote",
+      "cut": "screen-left shoulder under arm",
+      "material": "leather appearance",
+      "basePalette": [
+        "black"
+      ],
+      "parts": [
+        "s20-bag-outer-v1",
+        "s20-strap-front-v1",
+        "s20-bag-inner-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s17-s19-s20-worn-v1.png",
+        "sha256": "93dca8ff6557e6da26df0c100aefe2aa3bb6b9be4a84892c1efc54592669f373",
+        "referenceCell": "S20",
+        "prompt": "Legacy relaxed tee outfit with optical glasses, rectangular gold leather-strap watch, and black leather tote over screen-left shoulder; no pose change intended; source 1008x1560; only traced accessory pixels used."
+      },
+      "status": "reviewed",
+      "reason": "Separate rear leather, visible front panel and front strap. Local registration corrected source arm mismatch; exact legacy tee/denim shoulder contact only."
+    },
+    "s14-black-belt": {
+      "slug": "s14-black-belt",
+      "referenceCell": "S14",
+      "version": 1,
+      "category": "accessory",
+      "role": "belt",
+      "subtype": "narrow black dress belt",
+      "cut": "S07 waist specific",
+      "material": "black leather/silver hardware appearance",
+      "basePalette": [
+        "black",
+        "silver"
+      ],
+      "parts": [
+        "s14-black-leather-v1",
+        "s14-s08-leather-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s14-worn-v1.png",
+        "sha256": "630225f9057f12d9989c4d9f45e793d03df8e45e401ab06c2349065da7dda439",
+        "referenceCell": "S14",
+        "prompt": "S07 full tuck with narrow black leather silver-buckle belt threaded in front loops."
+      },
+      "status": "reviewed",
+      "reason": "Narrow leather and silver buckle split at real S07 loops; separate narrower S08 belt variant and S08 cloth loops."
+    },
+    "s03-knit-polo": {
+      "slug": "s03-knit-polo",
+      "referenceCell": "S03",
+      "version": 1,
+      "category": "top",
+      "role": "base",
+      "subtype": "long sleeve fine knit polo",
+      "cut": "regular relaxed untucked",
+      "material": "fine knit appearance",
+      "basePalette": [
+        "espresso"
+      ],
+      "parts": [
+        "s03-polo-front-v1",
+        "s03-upper-mask-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s03-s11-worn-v1.png",
+        "sha256": "3ceef6f2ac21af41609a43e9d5001e5aa7c3c695f0b6726dedc6acf2c61df28f",
+        "referenceCell": "S03",
+        "prompt": "Espresso fine-knit polo and olive nylon adjustable-ankle pants worn with original runners; no accessory, only cloth traced."
+      },
+      "status": "reviewed",
+      "reason": "Independent espresso fine knit with collar and long sleeve cuffs. Untucked only with exact tested bottoms."
+    },
+    "s04-knit-henley": {
+      "slug": "s04-knit-henley",
+      "referenceCell": "S04",
+      "version": 1,
+      "category": "top",
+      "role": "base",
+      "subtype": "fine knit Henley",
+      "cut": "relaxed untucked",
+      "material": "fine knit appearance",
+      "basePalette": [
+        "mustard"
+      ],
+      "parts": [
+        "s04-henley-front-v1",
+        "s04-upper-mask-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s04-worn-v1.png",
+        "sha256": "7fa1f7b42ad660f39cec9020cc00d277608d5ff37ed59b1eacfedfcb3e2daaab",
+        "referenceCell": "S04",
+        "prompt": "Mustard long sleeve fine-knit Henley on archived outfit, small placket opening."
+      },
+      "status": "reviewed",
+      "reason": "Independent mustard fine knit with short button placket and rib cuffs. Untucked only."
+    },
+    "s11-nylon-track": {
+      "slug": "s11-nylon-track",
+      "referenceCell": "S11",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "adjustable ankle nylon track pants",
+      "cut": "relaxed gathered ankle",
+      "material": "nylon appearance",
+      "basePalette": [
+        "olive"
+      ],
+      "parts": [
+        "s11-nylon-front-v1",
+        "s11-drawcord-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s03-s11-worn-v1.png",
+        "sha256": "3ceef6f2ac21af41609a43e9d5001e5aa7c3c695f0b6726dedc6acf2c61df28f",
+        "referenceCell": "S11",
+        "prompt": "Espresso fine-knit polo and olive nylon adjustable-ankle pants worn with original runners; no accessory, only cloth traced."
+      },
+      "status": "reviewed",
+      "reason": "Relaxed crinkled nylon and cinched ankles, separately traced drawcord with transparent loops. Waist partly hidden, no tuck/adjustable state claim."
     }
   },
   "parts": {
@@ -804,7 +1066,8 @@
       "purpose": "actual unbelted cloth loop foreground; belt-active only",
       "operation": "source-over",
       "applicability": [
-        "s13-brown-belt"
+        "s13-brown-belt",
+        "s14-black-belt"
       ]
     },
     "tee-tucked-under-jacket-s07-v1": {
@@ -1052,6 +1315,319 @@
         "s12-wide-fleece:untucked",
         "s12-wide-fleece:waistband_visible",
         "legacy-tee:full_tuck"
+      ]
+    },
+    "s08-trousers-front-v1": {
+      "path": "assets/s08-trousers-front-v1.png",
+      "sha256": "f94a64818ddb52cb4492e03254465056acf9fe5bcfab576145042f5f04e9f569",
+      "x": 341,
+      "y": 638,
+      "width": 311,
+      "height": 786,
+      "owner": "s08-straight-dress",
+      "purpose": "uncuffed straight crease and visible belt loops",
+      "operation": "source-over",
+      "nativeOffset": [
+        0,
+        10
+      ]
+    },
+    "s08-covered-leg-mask-v1": {
+      "path": "assets/s08-covered-leg-mask-v1.png",
+      "sha256": "34c3598f54a18a1db1a2ce0314f233250020dd9c8b092c186bed4b802d2e074c",
+      "x": 330,
+      "y": 630,
+      "width": 330,
+      "height": 791,
+      "owner": "s08-straight-dress",
+      "purpose": "master-only occlusion of covered pose regions",
+      "operation": "destination-out",
+      "applicability": [
+        "s08-straight-dress"
+      ]
+    },
+    "s16-sock-left-v1": {
+      "path": "assets/s16-sock-left-v1.png",
+      "sha256": "c7ac539607f386a4267802eaeebd0ad02b9389dc45e62cf4cbdfc13c973c8a0e",
+      "x": 324,
+      "y": 1418,
+      "width": 107,
+      "height": 134,
+      "owner": "s16-ivory-socks",
+      "purpose": "screen-left visible ribbed sock under S08, hidden upper cuff not supplied",
+      "operation": "source-over",
+      "nativeOffset": [
+        0,
+        10
+      ],
+      "applicability": [
+        "s08-straight-dress"
+      ]
+    },
+    "s16-sock-right-v1": {
+      "path": "assets/s16-sock-right-v1.png",
+      "sha256": "9b93a976481afd330b80f96d8a4f81f6e38130134808809be8fc67555df6900f",
+      "x": 552,
+      "y": 1418,
+      "width": 108,
+      "height": 135,
+      "owner": "s16-ivory-socks",
+      "purpose": "screen-right visible ribbed sock under S08",
+      "operation": "source-over",
+      "nativeOffset": [
+        0,
+        10
+      ],
+      "applicability": [
+        "s08-straight-dress"
+      ]
+    },
+    "s16-foot-contact-mask-v1": {
+      "path": "assets/s16-foot-contact-mask-v1.png",
+      "sha256": "b9c0817e155f5a5e0de53f7e71573164a69622cdcf2e01db2ebab4bd86b064fe",
+      "x": 290,
+      "y": 1420,
+      "width": 410,
+      "height": 165,
+      "owner": "s16-ivory-socks",
+      "purpose": "master-only occlusion of covered pose regions",
+      "operation": "destination-out",
+      "applicability": [
+        "s08-straight-dress",
+        "s16-ivory-socks"
+      ]
+    },
+    "s17-optical-frame-v1": {
+      "path": "assets/s17-optical-frame-v1.png",
+      "sha256": "e6eadc08f67a9bcee8814228f5d39191fee60ea25e878bb6920d6e705c841d4c",
+      "x": 428,
+      "y": 134,
+      "width": 121,
+      "height": 39,
+      "owner": "s17-optical",
+      "purpose": "clear lens openings reveal original featureless face",
+      "operation": "source-over"
+    },
+    "s18-sunglass-front-v1": {
+      "path": "assets/s18-sunglass-front-v1.png",
+      "sha256": "f824a7da0cf72223aa42619370f4f248de8cc738163783389e8837b45c63ff27",
+      "x": 430,
+      "y": 136,
+      "width": 127,
+      "height": 36,
+      "owner": "s18-sunglasses",
+      "purpose": "dark lenses and opaque frame",
+      "operation": "source-over",
+      "nativeOffset": [
+        0,
+        0
+      ]
+    },
+    "s19-watch-front-v1": {
+      "path": "assets/s19-watch-front-v1.png",
+      "sha256": "8274d1475f38c94f86b1f00d8f7c056dc2a8b138e22d3f8345ec6bf0582304e3",
+      "x": 678,
+      "y": 761,
+      "width": 54,
+      "height": 34,
+      "owner": "s19-watch",
+      "purpose": "strap and gold rectangular watch dial, local wrist offset",
+      "operation": "source-over",
+      "nativeOffset": [
+        3,
+        8
+      ],
+      "applicability": [
+        "legacy-tee",
+        "t01-oversized-tee"
+      ]
+    },
+    "s20-bag-outer-v1": {
+      "path": "assets/s20-bag-outer-v1.png",
+      "sha256": "774770dd6c87580cdaf61454739c00189c0604ee6ebdcaca6a1b40564cb852eb",
+      "x": 220,
+      "y": 626,
+      "width": 53,
+      "height": 248,
+      "owner": "s20-shoulder-tote",
+      "purpose": "bag outer side behind original arm; local x register accounts for source elbow mismatch",
+      "operation": "source-over",
+      "nativeOffset": [
+        27,
+        5
+      ],
+      "applicability": [
+        "legacy-tee"
+      ]
+    },
+    "s20-strap-front-v1": {
+      "path": "assets/s20-strap-front-v1.png",
+      "sha256": "1314bd2c7f818f884ce474feb1c1cec5c10b67092b6d431bde8c022e0a5a1624",
+      "x": 336,
+      "y": 305,
+      "width": 46,
+      "height": 340,
+      "owner": "s20-shoulder-tote",
+      "purpose": "strap front over tee; clipped away from bare arm",
+      "operation": "source-over",
+      "nativeOffset": [
+        3,
+        12
+      ],
+      "applicability": [
+        "legacy-tee"
+      ]
+    },
+    "s20-bag-inner-v1": {
+      "path": "assets/s20-bag-inner-v1.png",
+      "sha256": "b9ffce2b39aa7f0f94afb85b3696a00f5aae08e664a2ff8da8412c32a1c4183a",
+      "x": 284,
+      "y": 633,
+      "width": 83,
+      "height": 250,
+      "owner": "s20-shoulder-tote",
+      "purpose": "front bag panel, manually traced away from original arm and hand",
+      "operation": "source-over",
+      "nativeOffset": [
+        0,
+        5
+      ],
+      "applicability": [
+        "legacy-tee"
+      ]
+    },
+    "s14-black-leather-v1": {
+      "path": "assets/s14-black-leather-v1.png",
+      "sha256": "6c5c93812a4a80129c7d6250596dd847fc03ac32bd43288009b1fab5448060b9",
+      "x": 368,
+      "y": 655,
+      "width": 260,
+      "height": 29,
+      "owner": "s14-black-belt",
+      "purpose": "narrow black leather and silver buckle, split at real front loops",
+      "operation": "source-over",
+      "applicability": [
+        "s07-cuffed-trousers"
+      ]
+    },
+    "s14-s08-leather-v1": {
+      "path": "assets/s14-s08-leather-v1.png",
+      "sha256": "8a001ee8e6d0dbcea50fc602a36f4c01220970c85403d586cdcfd962249cdf18",
+      "x": 373,
+      "y": 655,
+      "width": 250,
+      "height": 29,
+      "owner": "s14-black-belt",
+      "purpose": "S08 narrower waist-specific black leather, independent buckle and behind-loop strip",
+      "operation": "source-over",
+      "applicability": [
+        "s08-straight-dress"
+      ]
+    },
+    "s08-loop-contact-v1": {
+      "path": "assets/s08-loop-contact-v1.png",
+      "sha256": "74fc23ccb8979b9b33c1eb3988654f56130ccf1e601ca021ce636499555a08ae",
+      "x": 420,
+      "y": 644,
+      "width": 155,
+      "height": 47,
+      "owner": "s08-straight-dress",
+      "purpose": "real S08 cloth loops above belt",
+      "operation": "source-over",
+      "nativeOffset": [
+        0,
+        10
+      ],
+      "applicability": [
+        "s14-black-belt"
+      ]
+    },
+    "s03-polo-front-v1": {
+      "path": "assets/s03-polo-front-v1.png",
+      "sha256": "9f35e271df3d18524be5cf9fcc29f23ce5e897b7eeb57b79aeeac67bc69f6186",
+      "x": 241,
+      "y": 249,
+      "width": 501,
+      "height": 556,
+      "owner": "s03-knit-polo",
+      "purpose": "visible fine knit, collar and cuffs",
+      "operation": "source-over",
+      "nativeOffset": [
+        0,
+        0
+      ]
+    },
+    "s04-henley-front-v1": {
+      "path": "assets/s04-henley-front-v1.png",
+      "sha256": "0b409f1c4610e7ca1b3a66363b8fc7a3b5a8af10d461c910bd9e6278b9223836",
+      "x": 238,
+      "y": 254,
+      "width": 504,
+      "height": 550,
+      "owner": "s04-knit-henley",
+      "purpose": "fine knit visible short neckline and rib cuffs",
+      "operation": "source-over",
+      "nativeOffset": [
+        0,
+        0
+      ]
+    },
+    "s03-upper-mask-v1": {
+      "path": "assets/s03-upper-mask-v1.png",
+      "sha256": "b2ee2e2968374808fd6e88a2ffebbe3e91dd169dd2cce483d5c1d183ea583234",
+      "x": 249,
+      "y": 257,
+      "width": 498,
+      "height": 510,
+      "owner": "s03-knit-polo",
+      "purpose": "master-only occlusion of covered pose regions",
+      "operation": "destination-out",
+      "applicability": [
+        "s03-knit-polo"
+      ]
+    },
+    "s04-upper-mask-v1": {
+      "path": "assets/s04-upper-mask-v1.png",
+      "sha256": "b2ee2e2968374808fd6e88a2ffebbe3e91dd169dd2cce483d5c1d183ea583234",
+      "x": 249,
+      "y": 257,
+      "width": 498,
+      "height": 510,
+      "owner": "s04-knit-henley",
+      "purpose": "master-only occlusion of covered pose regions",
+      "operation": "destination-out",
+      "applicability": [
+        "s04-knit-henley"
+      ]
+    },
+    "s11-nylon-front-v1": {
+      "path": "assets/s11-nylon-front-v1.png",
+      "sha256": "922c23abb5b45c49b86beeae58124f5a1e701a255e5648253c062c7ba762028a",
+      "x": 304,
+      "y": 759,
+      "width": 368,
+      "height": 721,
+      "owner": "s11-nylon-track",
+      "purpose": "nylon open fold and cinched fabric; exposed waistband not supplied",
+      "operation": "source-over",
+      "nativeOffset": [
+        0,
+        0
+      ]
+    },
+    "s11-drawcord-contact-v1": {
+      "path": "assets/s11-drawcord-contact-v1.png",
+      "sha256": "609351660d6ae23e2c58074dba2139be1caf9c91535b0942a425f4b84cc4edd2",
+      "x": 327,
+      "y": 1458,
+      "width": 328,
+      "height": 27,
+      "owner": "s11-nylon-track",
+      "purpose": "ankle drawcord visible contact, specific long shoe setting",
+      "operation": "source-over",
+      "applicability": [
+        "legacy-runner",
+        "f05-af1-white"
       ]
     }
   },
@@ -3927,6 +4503,1244 @@
       ],
       "status": "reviewed",
       "reason": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
+    },
+    "s08-bare-f09-black-penny": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s08-straight-dress",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s02-upper-contact-mask-v1",
+            "s08-covered-leg-mask-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s08-trousers-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending."
+    },
+    "s08-socks-f09-black-penny": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s08-straight-dress",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        },
+        {
+          "id": "s16-ivory-socks",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s02-upper-contact-mask-v1",
+            "s08-covered-leg-mask-v1",
+            "s16-foot-contact-mask-v1"
+          ]
+        },
+        {
+          "part": "s16-sock-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s16-sock-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s08-trousers-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending."
+    },
+    "s08-socks-black-belt-f09-black-penny": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s08-straight-dress",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        },
+        {
+          "id": "s16-ivory-socks",
+          "version": 1
+        },
+        {
+          "id": "s14-black-belt",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s02-upper-contact-mask-v1",
+            "s08-covered-leg-mask-v1",
+            "s16-foot-contact-mask-v1"
+          ]
+        },
+        {
+          "part": "s16-sock-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s16-sock-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s08-trousers-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s14-s08-leather-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s08-loop-contact-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending."
+    },
+    "s07-black-belt-f09-black-penny": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        },
+        {
+          "id": "s14-black-belt",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "s07-waist-base-mask-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-full-tuck-s07-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s14-black-leather-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-loop-contact-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending."
+    },
+    "s08-bare-legacy-loafer": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s08-straight-dress",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s02-upper-contact-mask-v1",
+            "s08-covered-leg-mask-v1"
+          ]
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s08-trousers-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending."
+    },
+    "s08-socks-legacy-loafer": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s08-straight-dress",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        },
+        {
+          "id": "s16-ivory-socks",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s02-upper-contact-mask-v1",
+            "s08-covered-leg-mask-v1",
+            "s16-foot-contact-mask-v1"
+          ]
+        },
+        {
+          "part": "s16-sock-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s16-sock-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s08-trousers-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending."
+    },
+    "s08-socks-black-belt-legacy-loafer": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s08-straight-dress",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        },
+        {
+          "id": "s16-ivory-socks",
+          "version": 1
+        },
+        {
+          "id": "s14-black-belt",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s02-upper-contact-mask-v1",
+            "s08-covered-leg-mask-v1",
+            "s16-foot-contact-mask-v1"
+          ]
+        },
+        {
+          "part": "s16-sock-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s16-sock-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s08-trousers-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s14-s08-leather-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s08-loop-contact-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "S08 narrower black belt variant and independent actual trouser loops"
+    },
+    "s07-black-belt-legacy-loafer": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        },
+        {
+          "id": "s14-black-belt",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "s07-waist-base-mask-v1"
+          ]
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-full-tuck-s07-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s14-black-leather-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-loop-contact-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Narrow belt behind real loops"
+    },
+    "s03-knit-polo-legacy-denim-legacy-runner": {
+      "assets": [
+        {
+          "id": "s03-knit-polo",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s03-upper-mask-v1"
+          ]
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s03-polo-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent fine knit and bottom"
+    },
+    "s03-knit-polo-s11-nylon-track-legacy-runner": {
+      "assets": [
+        {
+          "id": "s03-knit-polo",
+          "version": 1
+        },
+        {
+          "id": "s11-nylon-track",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s03-upper-mask-v1"
+          ]
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s11-nylon-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s11-drawcord-contact-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s03-polo-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent fine knit and bottom"
+    },
+    "s03-knit-polo-legacy-denim-f05-af1-white": {
+      "assets": [
+        {
+          "id": "s03-knit-polo",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s03-upper-mask-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s03-polo-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending."
+    },
+    "s03-knit-polo-s11-nylon-track-f05-af1-white": {
+      "assets": [
+        {
+          "id": "s03-knit-polo",
+          "version": 1
+        },
+        {
+          "id": "s11-nylon-track",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s03-upper-mask-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s11-nylon-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s11-drawcord-contact-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s03-polo-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending."
+    },
+    "s04-knit-henley-legacy-denim-legacy-runner": {
+      "assets": [
+        {
+          "id": "s04-knit-henley",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s04-upper-mask-v1"
+          ]
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s04-henley-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent fine knit and bottom"
+    },
+    "s04-knit-henley-s11-nylon-track-legacy-runner": {
+      "assets": [
+        {
+          "id": "s04-knit-henley",
+          "version": 1
+        },
+        {
+          "id": "s11-nylon-track",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s04-upper-mask-v1"
+          ]
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s11-nylon-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s11-drawcord-contact-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s04-henley-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending."
+    },
+    "s04-knit-henley-legacy-denim-f05-af1-white": {
+      "assets": [
+        {
+          "id": "s04-knit-henley",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s04-upper-mask-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s04-henley-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending."
+    },
+    "s04-knit-henley-s11-nylon-track-f05-af1-white": {
+      "assets": [
+        {
+          "id": "s04-knit-henley",
+          "version": 1
+        },
+        {
+          "id": "s11-nylon-track",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s04-upper-mask-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s11-nylon-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s11-drawcord-contact-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s04-henley-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent fine knit and bottom"
+    },
+    "accessory-optical": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        },
+        {
+          "id": "s17-optical",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s17-optical-frame-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending."
+    },
+    "accessory-sunglasses": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        },
+        {
+          "id": "s18-sunglasses",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s18-sunglass-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending."
+    },
+    "accessory-watch": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        },
+        {
+          "id": "s19-watch",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s19-watch-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending."
+    },
+    "accessory-tote": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        },
+        {
+          "id": "s20-shoulder-tote",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "s20-bag-outer-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s20-bag-inner-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s20-strap-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending."
+    },
+    "accessory-optical-watch-tote": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        },
+        {
+          "id": "s17-optical",
+          "version": 1
+        },
+        {
+          "id": "s19-watch",
+          "version": 1
+        },
+        {
+          "id": "s20-shoulder-tote",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "s20-bag-outer-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s20-bag-inner-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s20-strap-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s19-watch-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s17-optical-frame-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending."
+    },
+    "accessory-sunglass-watch-tote": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        },
+        {
+          "id": "s18-sunglasses",
+          "version": 1
+        },
+        {
+          "id": "s19-watch",
+          "version": 1
+        },
+        {
+          "id": "s20-shoulder-tote",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "s20-bag-outer-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s20-bag-inner-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s20-strap-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s19-watch-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s18-sunglass-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of exact registered independent layers at phone-equivalent size or native contact inspection, collectively checked light/dark. Owner and actual device acceptance pending."
     }
   },
   "coverage": {
@@ -4535,8 +6349,9 @@
       "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
       "row": 1,
       "column": 3,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "s03-knit-polo",
+      "reason": "Independent espresso fine knit with collar and long sleeve cuffs. Untucked only with exact tested bottoms."
     },
     "S04": {
       "label": "mustard fine-knit Henley",
@@ -4544,8 +6359,9 @@
       "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
       "row": 1,
       "column": 4,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "s04-knit-henley",
+      "reason": "Independent mustard fine knit with short button placket and rib cuffs. Untucked only."
     },
     "S05": {
       "label": "forest V-neck sweater",
@@ -4583,8 +6399,9 @@
       "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
       "row": 2,
       "column": 4,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "s08-straight-dress",
+      "reason": "Registered high rise, flat-front crease, shorter uncuffed hem and actual front loops. Bare ankles and socks tested with two loafers; S14 specific black-belt contact tested."
     },
     "S09": {
       "label": "taupe high-rise pleated side-adjuster trousers without loops",
@@ -4612,8 +6429,9 @@
       "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
       "row": 3,
       "column": 3,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "s11-nylon-track",
+      "reason": "Relaxed crinkled nylon and cinched ankles, separately traced drawcord with transparent loops. Waist partly hidden, no tuck/adjustable state claim."
     },
     "S12": {
       "label": "grey wide open-hem fleece sweatpants, visible drawstring",
@@ -4641,8 +6459,9 @@
       "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
       "row": 4,
       "column": 2,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "s14-black-belt",
+      "reason": "Narrow leather and silver buckle split at real S07 loops; separate narrower S08 belt variant and S08 cloth loops."
     },
     "S15": {
       "label": "black tie",
@@ -4660,8 +6479,9 @@
       "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
       "row": 4,
       "column": 4,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "s16-ivory-socks",
+      "reason": "Separate left and right ribbed ankle-visible panels, master-only covered foot mask. Upper sock cuff remains hidden; no shorts/crew-height or barefoot display approval."
     },
     "S17": {
       "label": "tortoiseshell optical frame",
@@ -4669,8 +6489,9 @@
       "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
       "row": 5,
       "column": 1,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "s17-optical",
+      "reason": "Independent acetate frame, two transparent lens interiors reveal original face. Fine rim traced from worn derivative."
     },
     "S18": {
       "label": "black rectangular sunglasses",
@@ -4678,8 +6499,9 @@
       "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
       "row": 5,
       "column": 2,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "s18-sunglasses",
+      "reason": "Independent dark lenses and rectangular frame, fixed master face position."
     },
     "S19": {
       "label": "rectangular gold watch, brown strap",
@@ -4687,8 +6509,9 @@
       "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
       "row": 5,
       "column": 3,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "s19-watch",
+      "reason": "Registered screen-right bare wrist, gold-tone rectangular case and brown strap; no long-sleeve wrist compatibility claim."
     },
     "S20": {
       "label": "black leather shoulder tote",
@@ -4696,8 +6519,9 @@
       "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
       "row": 5,
       "column": 4,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "s20-shoulder-tote",
+      "reason": "Separate rear leather, visible front panel and front strap. Local registration corrected source arm mismatch; exact legacy tee/denim shoulder contact only."
     }
   },
   "reviewScope": "Internal desktop art review of exact rendered cases, not owner approval or iPhone test. Only explicitly listed cases are reviewed; omitted cases remain candidates."

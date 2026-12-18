@@ -50,4 +50,5 @@ module.exports=async({m,save,asset,part,erase,master,images,blank,ctx,draw,clip,
  }
  const collar=path.join(root,'collar-knit.cjs');if(fs.existsSync(collar))await require(collar)({m,save,asset,part,erase,master,images,blank,ctx,draw,clip,mask,rectMask,sha,root,W,H,loadImage,Path2D,source,add,teeOps,tuckOps,shoeOps});
  await require("./silhouettes.cjs")({m,save,asset,part,erase,master,images,blank,ctx,draw,clip,mask,rectMask,sha,root,W,H,loadImage,Path2D,source,add,teeOps,tuckOps,shoeOps});
+ await require("./attachments.cjs")({m,save,asset,part,erase,master,images,blank,ctx,draw,clip,mask,rectMask,sha,root,W,H,loadImage,Path2D,source,add,teeOps,tuckOps,shoeOps});
 };

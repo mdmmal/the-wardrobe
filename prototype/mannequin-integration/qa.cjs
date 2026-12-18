@@ -68,6 +68,17 @@ async function main(){
  swap('t01-legacy-denim-f05-af1-white','t01-s12-wide-fleece-f05-af1-white',[270,855,710,1525],'denim/fleece');
  swap('t01-s12-wide-fleece-f05-af1-white','s12-legacy-tee-f05-af1-white',[200,240,785,890],'oversized/relaxed tee');
  swap('s12-tucked-tee-f05-af1-white','s12-legacy-tee-f05-af1-white',[300,460,690,840],'elastic waist reveal');
+ swap('s08-bare-f09-black-penny','s08-socks-f09-black-penny',[285,1415,710,1584],'socks and exposed ankle');
+ swap('s07-belt-f09-black-penny','s07-black-belt-f09-black-penny',[350,630,640,705],'brown/black belt');
+ swap('s08-socks-f09-black-penny','s08-socks-black-belt-f09-black-penny',[350,635,640,705],'S08 black belt');
+ swap('legacy-runner-0-0','accessory-optical',[410,115,570,185],'optical frame');
+ swap('accessory-optical-watch-tote','accessory-sunglass-watch-tote',[410,115,570,185],'eyewear swap');
+ swap('legacy-runner-0-0','accessory-watch',[660,745,750,810],'watch');
+ swap('legacy-runner-0-0','accessory-tote',[180,280,390,900],'tote');
+ swap('s03-knit-polo-legacy-denim-f05-af1-white','s03-knit-polo-s11-nylon-track-f05-af1-white',[285,700,710,1510],'nylon/denim');
+ swap('s03-knit-polo-s11-nylon-track-f05-af1-white','s04-knit-henley-s11-nylon-track-f05-af1-white',[210,230,775,830],'polo/Henley');
+ // Optical lens centres must be actually transparent, not replacement source face pixels.
+ const gl=m.parts['s17-optical-frame-v1'],c=createCanvas(gl.width,gl.height),k=c.getContext('2d');k.drawImage(pack.files['s17-optical-frame-v1'],0,0);for(const [x,y] of [[457,151],[515,151]])assert.equal(k.getImageData(x-gl.x,y-gl.y,1,1).data[3],0,'clear lens centre');
  console.log('PASS source hashes, immutable pose, RGBA/dimensions/origins, asset/mask ownership, 84-cell coverage, case determinism');
  console.log('Totals',Object.keys(m.assets).length,'assets;',Object.keys(m.parts).length,'parts;',Object.keys(m.cases).length,'cases; reviewed/candidate only, no release claim');
 }
