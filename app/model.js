@@ -13,7 +13,7 @@ const sample=[
 const blank=()=>Object.fromEntries(roles.map(r=>[r,null]));
 const initialSample={top:'tee',bottom:'denim',shoes:'runner',layer:'jacket',accessory:null};
 const createWork=(demo=false)=>({items:demo?sample.map(x=>({...x})):[],outfit:demo?{...initialSample}:blank(),locked:[],intent:'Everyday',view:demo?'Mannequin':'Layout',saved:[],worn:[],archived:[],manual:false,match:null,requestMissing:false});
-const state={mode:'own',spaces:{sample:createWork(true),own:createWork()},tab:'Style',looks:'Saved',search:'',filter:'All',closetView:'Active',shopCat:'Footwear',shopExample:false,form:null,editId:null,viewLook:null,notice:null,modal:null};
+const state={mode:'own',spaces:{sample:createWork(true),own:createWork()},tab:'Style',looks:'Saved',search:'',filter:'All',closetView:'Active',shopCat:'Footwear',shopIntent:'Everyday',shopExample:false,form:null,editId:null,viewLook:null,notice:null,modal:null};
 const work=()=>state.spaces[state.mode];
 const getItem=(id,w=work())=>w.items.find(x=>x.id===id)||null;
 const complete=(o)=>!!(o.top&&o.bottom&&o.shoes);

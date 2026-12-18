@@ -1,0 +1,51 @@
+/* Synthetic QA against the real app, isolated from the real closet database. */
+(async()=>{
+ const logEl=document.querySelector('pre'),frame=document.querySelector('iframe'),log=s=>logEl.textContent+=s+'\n';
+ const ok=(x,n)=>{if(!x)throw Error(n);log('PASS '+n);};
+ const pause=ms=>new Promise(r=>setTimeout(r,ms));
+ const wait=async(fn,n)=>{const end=performance.now()+9000;while(performance.now()<end){if(fn())return;await pause(25);}throw Error('Timed out: '+n);};
+ const run=crypto.randomUUID?.()||String(Date.now()),name='wardrobe-v1-intake-qa-'+run;
+ const doc=()=>frame.contentDocument;
+ const b=(a,v='')=>[...doc().querySelectorAll('[data-act]')].find(x=>x.dataset.act===a&&x.dataset.val===v&&!x.closest('[hidden]'));
+ const click=(a,v='')=>{const x=b(a,v);if(!x||x.disabled)throw Error('Missing or disabled action '+a+' '+v);x.click();};
+ const main=()=>doc().getElementById('main').textContent,sheet=()=>doc().getElementById('sheet').textContent;
+ const ready=()=>wait(()=>doc()?.getElementById('main')&&b('nav','Shop')&&!main().includes('Opening your closet'),'boot');
+ const open=async()=>{frame.src='qa-app.html?run='+encodeURIComponent(run)+'&refresh='+Date.now();await ready();};
+ const select=(a,v)=>{click(a);click(a==='shopCat'?'setShopCat':'setShopIntent',v);};
+ const read=async()=>{const s=await LocalStore.open({name});try{return await s.load();}finally{s.close();}};
+ const replace=async(change)=>{frame.src='about:blank';await pause(200);const s=await LocalStore.open({name});try{const r=await s.load();change(r.data);await s.save(r.revision,r.data);}finally{s.close();}await open();click('nav','Shop');};
+ try{
+  await open();click('nav','Shop');
+  ok(main().includes('No justified target')&&main().includes('Add your own clothes first')&&!b('copyTarget','loafer'),'empty real closet abstains');
+  click('manualShop');ok(sheet().includes('not a wardrobe recommendation')&&doc().getElementById('manualphrase'),'manual search available during abstention');click('close');
+  click('shopExample');ok(main().includes('Not your actual closet')&&!b('copyTarget','loafer'),'sample explicitly isolated');
+  select('shopCat','Tops');ok(main().includes('No example in this category')&&b('shopExampleOff'),'sample empty category can return to real targets');click('shopExampleOff');
+  ok(main().includes('No justified target'),'return to own workspace');
+  const photo=await (await fetch('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR4nGNkSGn5z8DAwMDEAAUAHCQB65X6AkAAAAAASUVORK5CYII=')).blob();
+  const fixtures=Wardrobe.demo().filter(g=>['tee','denim','runner','loafer'].includes(g.asset)).map(g=>({...g,id:'qa-'+g.asset,name:'QA '+g.name,asset:null,provenance:'owned',photo}));
+  await replace(d=>{d.items=fixtures.filter(g=>g.id!=='qa-loafer');});
+  ok(main().includes('already have a rule-compatible outfit')&&!b('copyTarget','runner'),'everyday has no purchase justification');
+  select('shopIntent','Elevated casual');
+  ok(main().includes('Potential occasion gap')&&main().includes('QA Ecru heavyweight tee')&&main().includes('QA Washed charcoal jeans')&&b('copyTarget','loafer'),'real occasion gap with named owned complement evidence');
+  ok(doc().querySelector('.target-img .source-tag').textContent.includes('not owned')&&doc().querySelector('.target-img img').src.startsWith('data:image/'),'target image explicitly hypothetical');
+  ok(doc().querySelectorAll('.shop-grid img[src^="blob:"]').length===2&&doc().querySelector('.shop-grid .target').textContent.includes('illustration'),'outfit contains two original owned photos and one target illustration');
+  click('whyTarget','loafer');ok(sheet().includes('men dark brown chunky penny loafers')&&sheet().includes('not proof you need it'),'actual checked search phrase and reasons');click('close');
+  click('compareTarget','loafer');ok(frame.contentWindow.getComputedStyle(doc().querySelector('#sheet .shop-grid')).display==='grid'&&doc().querySelector('#sheet .shop-grid .art').getBoundingClientRect().width<150,'comparison uses compact garment grid at 390px');ok(sheet().includes('QA Cream retro runners')&&sheet().includes('Everyday')&&sheet().includes('not necessarily this shopping occasion'),'comparison preserves complements and honestly labels different occasion');click('close');
+  // Shop-specific occasion must not modify Style's current outfit or intent.
+  click('nav','Style');ok(b('intent').textContent.includes('Everyday'),'Shop occasion independent of Style');click('nav','Shop');
+  const before=await read();ok(before.data.items.length===3&&before.data.looks.length===0&&before.data.worn.length===0,'no target persisted or worn by recommendation and comparison');
+  select('shopIntent','Everyday');select('shopCat','Layers');
+  ok(main().includes('Optional styling addition')&&main().includes('already works without it')&&b('compareTarget','jacket'),'optional layer not described as necessary');
+  click('compareTarget','jacket');ok(sheet().includes('without the optional addition')&&doc().querySelectorAll('#sheet .shop-grid').length===2,'optional comparison with complete owned base');click('close');
+  await replace(d=>d.items.push({...fixtures.find(g=>g.id==='qa-loafer'),available:false}));
+  select('shopIntent','Elevated casual');ok(main().includes('No justified target')&&!b('copyTarget','loafer'),'unavailable duplicate still suppresses purchase');
+  await replace(d=>{d.items=d.items.filter(g=>g.id!=='qa-loafer');d.items.find(g=>g.role==='shoe').lanes=[];});
+  select('shopIntent','Elevated casual');ok(main().includes('Review the missing')&&!b('copyTarget','loafer'),'incomplete category metadata abstains');
+  await replace(d=>{d.items=d.items.filter(g=>g.role!=='top');});
+  select('shopIntent','Elevated casual');ok(main().includes('details for available tops')&&!b('copyTarget','loafer'),'missing required complement explains abstention');
+  // End on supported state, so the actual phone-size target can be inspected.
+  await replace(d=>{d.items=fixtures.filter(g=>g.id!=='qa-loafer');});select('shopIntent','Elevated casual');
+  log('ALL SHOP UI CHECKS PASSED');
+ }catch(e){log('FAIL '+e.stack);}
+ finally{log(navigator.userAgent);document.querySelector('#cleanup').onclick=()=>{frame.src='about:blank';setTimeout(()=>{indexedDB.deleteDatabase(name);log('Disposed synthetic QA workspace.');},300);};}
+})();

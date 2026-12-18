@@ -1,4 +1,4 @@
-# Wardrobe V1 — owned-styling build
+# Wardrobe V1 — owned-styling and shopping build
 This is the new application source, not the historical Design 03 mockup or v0.10.1 pilot. The approved four-tab design is reused without changing existing artwork. The app starts in My closet.
 
 ## Run privately
@@ -18,14 +18,15 @@ Open http://127.0.0.1:8765/ in a normal browser on that computer. The generated 
 - Rule-checked suggestions based only on owned available garments with explicit cut and occasion tags, limited conservative rules, multiple locks, honest abstention and manual slot swap. Sample combinations are separate session fixtures; original photo Layout and explicitly mapped pre-renders only. No runtime generation or fit prediction.
 - Basic save, mark worn, optional actual worn photo and remove/undo handlers use canonical local snapshots. Current draft and selected workspace reset on reload.
 - Settings: export/import the existing schema-1 JSON backup (100 MB maximum). Restore validates then requires explicit whole-closet replacement. Errors do not initialize an existing damaged store as empty; stale writes are rejected.
-- Example target only; no owned shopping recommendation yet.
+- Category-first shopping: limited hypothetical references only when the actual owned wardrobe supports a potential occasion gap or optional addition; conservative abstention, duplicate restraint, original-photo complements, comparison, manual search phrase and copy. No retailer scanning, live price/stock or inferred fit.
 
-Browser intake regression: run the generated `app/dist/intake-qa.html` locally to exercise the actual UI using an isolated QA-only database and synthetic PNG files. Clean up after the test. See [intake checkpoint](../docs/25-v1-closet-intake.md). The generated `matcher-qa.html` uses an isolated synthetic closet to test the integrated matcher; see [styling checkpoint](../docs/26-v1-owned-styling.md).
+Browser intake regression: run the generated `app/dist/intake-qa.html` locally to exercise the actual UI using an isolated QA-only database and synthetic PNG files. Clean up after the test. See [intake checkpoint](../docs/25-v1-closet-intake.md). The generated `matcher-qa.html` uses an isolated synthetic closet to test the integrated matcher; see [styling checkpoint](../docs/26-v1-owned-styling.md). The generated `shop-qa.html` exercises actual shopping UI on a separately isolated synthetic closet; see [shopping checkpoint](../docs/27-v1-owned-shopping.md).
 
 ## Architecture
 - `build.py`: generates a standalone bundle from approved visual template, fonts and reference art, plus unchanged pilot core and photo/backup utilities.
 - `store.js`: versioned envelope, atomic transaction, revision check, open/blocked/error handling. Unknown schema needs an explicit migration instead of silent reset.
 - `matcher.js`: isolated owned-only bounded search and hard multi-slot locks; unchanged pilot rule evaluator.
+- `shop.js`: read-only conservative shopping adapter around the pilot evaluator, with fixed owned complement evidence.
 - `model.js`: separate example fixtures, UI state and draft interactions.
 - `domain.js`: canonical record mapping, snapshot projection, persistent command boundary, temporary photo URLs.
 - `ui.js`: approved visual shell adapted to real and sample workspaces. Owned writes commit before success feedback.

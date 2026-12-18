@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## V1 owned shopping (2026-12-18)
+- Real category-first hypothetical targets with wardrobe evidence, conservative duplicate/metadata restraint, explicit optional additions, owned photo comparisons and manual/copy search phrases. Sample remains separate; no retailer network or new art.
+- 18 synthetic shopping browser checks passed at 390px, including corrected comparison grid; Node regressions passed. Actual in-store value, owner wardrobe, phone, and resilience remain unverified. See docs/27.
+
 ## V1 owned styling (2026-12-18)
 - Integrated deterministic owned-only matcher with multi-slot anchors, supported choices, reasons and no-match. Manual slot swaps and snapshot confidence kept separate; no new art.
 - 18 synthetic browser matcher checks plus 35 intake checks rerun and passed. Actual styling quality and iPhone usability remain unverified. See docs/26.
