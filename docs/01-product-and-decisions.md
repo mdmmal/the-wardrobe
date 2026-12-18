@@ -3,7 +3,7 @@
 ## Problem and intended outcome
 The owner has a consistent taste in clothing but struggles to translate inspiration into practical outfits, recognize garment types and fit, coordinate colors, know what is already owned, identify useful missing pieces and locate inexpensive alternatives. The product should reduce decision friction and improve personal judgment rather than produce endless hypothetical looks.
 
-Primary user: one owner, mobile-first, iPhone, with a Mac available for optional asset preparation. Known approximate body profile: 6 ft 2 in, 195–200 lb, 78 in wingspan, athletic/lankier frame. These are provisional inputs, not sufficient to predict garment size. Actual proportions and size preferences are unmeasured. The location/climate may be used as a manually selected context (e.g. hot Texas day), not a required live weather integration.
+Primary user: one owner, mobile-first, iPhone, with a Mac available for optional asset preparation. The owner has supplied an approximate body profile privately; retain the values in private local data only. These provisional inputs are not sufficient to predict garment size. Actual proportions and size preferences are unmeasured. The location/climate may be used as a manually selected context (e.g. hot Texas day), not a required live weather integration.
 
 ## Product principles
 - Closet first; purchases should solve a real wardrobe need.
