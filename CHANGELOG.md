@@ -1,5 +1,10 @@
 # Change ledger — The Wardrobe
 
+## V1 application foundation (2026-12-18)
+- Added independent `app/` shell from approved design, canonical local owned records with revision-protected storage, sample isolation, basic photo/manual styling/history, backup controls.
+- Existing regression tests and new Node tests passed; Linux Chrome synthetic IndexedDB QA passed. Real iPhone and full photo UI workflow unverified.
+- Owned automatic styling and shopping still abstain; no added artwork, backend or public deployment. See docs/24.
+
 ## V1 design approval and repository bootstrap (2026-12-18)
 - Owner approved Design 03 for V1 MVP; freeze the visual design/IA pending actual usability defects.
 - Imported actual v0.10.1 pilot, previous technical source and verified assets, approved design, selected prior mockups, docs/specs and tests into private GitHub repository. Original full archive retained separately.

@@ -2,9 +2,10 @@
 
 A free, private, local-first personal stylist and closet organizer. Help the owner decide what to wear from their actual wardrobe, remember useful combinations, and shop confidently for gaps — not run a marketplace or subscription SaaS.
 
-**Status: V1 MVP visual design approved by the owner. Engineering integration and iPhone validation remain open.** This repository consolidates the original engineering pilot and design history so the next build starts from real evidence rather than a new visual concept.
+**Status: V1 MVP visual design approved; initial application foundation implemented. Full styling, shopping, intake refinement and iPhone validation remain open.** This repository consolidates the original engineering pilot and design history so the next build starts from real evidence rather than a new visual concept.
 
 ## Start here
+- [Run the V1 foundation](app/README.md) — actual local-first app source, not the design-only mockup. [Foundation checkpoint and QA](docs/24-v1-foundation.md).
 1. [V1 implementation plan](docs/22-v1-implementation-plan.md) — current scope, sequence, and acceptance criteria.
 2. [Approved Design 03 handoff](docs/21-design-handoff-03.md) — information architecture, visual system, interaction rules, states, and tested versus untested behavior.
 3. [Design 03 interactive preview (offline HTML)](design/approved-v1/Wardrobe-Design-03.html) — session-only design prototype, not a real closet. [Owner-only hosted preview](https://wardrobe-design-03.leantrout6.chatgpt.site).
@@ -15,6 +16,7 @@ A free, private, local-first personal stylist and closet organizer. Help the own
 
 | Path | Purpose |
 |---|---|
+| `app/` | New V1 foundation source, private local storage, build and tests. |
 | `docs/` | Original product, technical and research documents; approved design, V1 plan and validation evidence. |
 | `design/approved-v1/` | Approved design implementation reference: editable HTML template, model/view JS, bundled fonts, build script and tests. |
 | `design/concept-02/`, `design/concept-01/` | Prior visual explorations; historical, not authority over Design 03. |

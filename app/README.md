@@ -1,0 +1,32 @@
+# Wardrobe V1 — foundation build
+This is the new application source, not the historical Design 03 mockup or v0.10.1 pilot. The approved four-tab design is reused without changing existing artwork. The app starts in My closet.
+
+## Run privately
+From the repository root, with Python 3, Pillow, and Node 22+:
+```sh
+python3 -m pip install -r requirements.txt
+npm install
+npm run build:app
+npm test
+python3 -m http.server 8765 --bind 127.0.0.1 --directory app/dist
+```
+Open http://127.0.0.1:8765/ in a normal browser on that computer. The generated `app/dist/index.html` bundles the fonts, artwork and scripts; it has no network runtime dependencies. Do not deploy these assets publicly. A phone needs a compatible private serving method; the Mac localhost URL isn't the phone's localhost. A native iOS HTML file preview may not execute the app. This isn't a service-worker/installable PWA yet.
+
+## What works in this increment
+- Real closet/exemplars separate; real data initializes and persists in its own IndexedDB database, `wardrobe-v1-local` v1. Never auto-import the pilot's database.
+- Basic photo/category/color intake, optional cut and occasions and editable name. Actual image blob, not a temporary URL, is saved. Use JPEG, PNG or WebP up to 8 MiB and 36 MP. HEIC is not supported.
+- Manually assemble and lock pieces; sample combinations are separate session fixtures. Existing explicitly mapped pre-renders only. No new rendering or real recommendation integration here.
+- Basic save, mark worn, optional actual worn photo and remove/undo handlers use canonical local snapshots. Current draft and selected workspace reset on reload.
+- Settings: export/import the existing schema-1 JSON backup (100 MB maximum). Restore validates then requires explicit whole-closet replacement. Errors do not initialize an existing damaged store as empty; stale writes are rejected.
+- Example target only; no owned shopping recommendation yet.
+
+## Architecture
+- `build.py`: generates a standalone bundle from approved visual template, fonts and reference art, plus unchanged pilot core and photo/backup utilities.
+- `store.js`: versioned envelope, atomic transaction, revision check, open/blocked/error handling. Unknown schema needs an explicit migration instead of silent reset.
+- `model.js`: separate example fixtures, UI state and draft interactions.
+- `domain.js`: canonical record mapping, snapshot projection, persistent command boundary, temporary photo URLs.
+- `ui.js`: approved visual shell adapted to real and sample workspaces. Owned writes commit before success feedback.
+- `test.cjs`: Node tests; `browser-qa.js` generates `dist/qa.html` for synthetic, disposable browser storage tests. Browser QA never uses the owner's database.
+
+## Before using real wardrobe data
+Export private backups regularly; local browser data is not durable storage and can be removed. Backup includes original images and possible metadata, is not encrypted, and must not be committed or shared. Limits remain the pilot's 150 items, 100 saved, 100 worn and whole-record storage. Large photo-heavy collections and quota behavior have not been validated. Keep originals independently. Read [foundation checkpoint](../docs/24-v1-foundation.md) for evidence and next work. First actual iPhone photo-intake and persistence trial remains required.

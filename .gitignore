@@ -14,3 +14,6 @@ __pycache__/
 # Generated local QA screenshots (historical archived evidence remains in original ZIP)
 **/qa/local/
 # The illustrative renderer art tracked in this PRIVATE repo is not approved for public deployment.
+
+# Reproducible V1 application bundle
+app/dist/

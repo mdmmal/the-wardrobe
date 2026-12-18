@@ -1,0 +1,40 @@
+from pathlib import Path
+import base64,json
+from PIL import Image
+from io import BytesIO
+p=Path(__file__).parent
+root=p.parent/'prototype'
+ref=p.parent/'design/approved-v1'
+folder=root/'closet-v0101'
+def url(data,mime):
+ return 'data:'+mime+';base64,'+base64.b64encode(data).decode()
+art={f.stem:url(f.read_bytes(),'image/jpeg') for f in (folder/'previews').glob('*.jpg')}
+for f in (folder/'thumbs').glob('*.png'):
+ im=Image.open(f).convert('RGBA'); bbox=im.getbbox()
+ if bbox: im=im.crop(bbox)
+ im.thumbnail((500,500))
+ out=BytesIO(); im.save(out,format='PNG',optimize=True)
+ art[f.stem]=url(out.getvalue(),'image/png')
+# Raw archived garment files for larger stage image fidelity; preserve visible fabric, no new art.
+# Use the crop region derived from each original alpha channel.
+raw=root/'outfit-v09/assets'
+for k,n in {'tee':'tee-ecru__worn-cutout.png','denim':'denim-worn-cutout.png','runner':'sneaker-worn-cutout.png','loafer':'loafer-worn-cutout.png'}.items():
+ im=Image.open(raw/n).convert('RGBA')
+ box={'tee':(249,263,744,780),'denim':(309,694,676,1505),'runner':(295,1400,702,1559),'loafer':(291,1428,697,1578)}[k]
+ im=im.crop(box)
+ im.thumbnail((700,700))
+ out=BytesIO();im.save(out,format='PNG',optimize=True);art[k]=url(out.getvalue(),'image/png')
+font=ref/'fonts'
+tpl=(ref/'template.html').read_text().replace('Design 03','V1').replace('</head>','<style>:root{--muted:#60635b} [aria-busy=true]{cursor:progress} .storage-status{margin:12px 16px}</style></head>')
+for k,n in {'DM':'dm-sans/DMSans_400Regular.ttf','DMB':'dm-sans/DMSans_700Bold.ttf','FRAUNCES':'fraunces/Fraunces_400Regular.ttf'}.items():tpl=tpl.replace('@@'+k+'@@',url((font/n).read_bytes(),'font/ttf'))
+tpl=tpl.replace('</head>','<!-- Embedded font licenses:\n'+(font/'dm-sans/OFL.txt').read_text()+'\n'+(font/'fraunces/OFL.txt').read_text()+'\n--></head>')
+core=(folder/'core.js').read_text()+'\n'+(folder/'storage.js').read_text()
+model='\n'.join((p/f).read_text() for f in ['store.js','model.js','domain.js'])
+tpl=tpl.replace('@@ART@@',json.dumps(art,separators=(',',':'))).replace('@@MODEL@@',core+'\n'+model).replace('@@VIEW@@',(p/'ui.js').read_text())
+dist=p/'dist'
+dist.mkdir(exist_ok=True)
+(dist/'index.html').write_text(tpl)
+print('Embedded',len(art),'images:',(dist/'index.html').stat().st_size,'bytes')
+qa='<!doctype html><html lang="en"><meta charset="utf-8"><title>Wardrobe foundation QA</title><h1>Wardrobe synthetic storage checks</h1><p><a href="index.html">Open actual application</a></p><pre style="white-space:pre-wrap"></pre><script>'
+qa+=core+'\n'+(p/'store.js').read_text()+'\n'+(p/'browser-qa.js').read_text()+'</script></html>'
+(dist/'qa.html').write_text(qa)
