@@ -1,0 +1,111 @@
+/* Drives the actual bundled UI in an isolated disposable database, using
+ * synthetic PNG files and DOM FileList events. NOT a native phone-picker test. */
+(async()=>{
+ const logEl=document.querySelector('pre'),frame=document.querySelector('iframe');
+ const log=s=>logEl.textContent+=s+'\n';
+ const ok=(x,n)=>{if(!x)throw Error(n);log('PASS '+n)};
+ const pause=ms=>new Promise(r=>setTimeout(r,ms));
+ const wait=async(fn,n)=>{const end=performance.now()+9000;while(performance.now()<end){if(fn())return;await pause(25);}throw Error('Timed out: '+n);};
+ const run=crypto.randomUUID?.()||String(Date.now()),name='wardrobe-v1-intake-qa-'+run;
+ const doc=()=>frame.contentDocument;
+ const button=(a,v='')=>[...doc().querySelectorAll('[data-act]')].find(x=>x.dataset.act===a&&x.dataset.val===v&&!x.closest('[hidden]'));
+ const click=(a,v='')=>{const b=button(a,v);if(!b||b.disabled)throw Error('Missing or disabled action '+a+' '+v);b.click();};
+ const busy=()=>doc().body.getAttribute('aria-busy')==='true';
+ const idle=()=>wait(()=>!busy(),'app idle');
+ const main=()=>doc().getElementById('main').textContent;
+ const sheet=()=>doc().getElementById('sheet').textContent;
+ const input=async(file,id='photo-input')=>{
+  const dt=new frame.contentWindow.DataTransfer();dt.items.add(new frame.contentWindow.File([file],file.name,{type:file.type}));
+  const x=doc().getElementById(id);if(!x)throw Error('Missing photo input '+id);
+  x.files=dt.files;x.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));await idle();
+ };
+ async function read(){const s=await LocalStore.open({name});try{return await s.load();}finally{s.close();}}
+ const find=(d,n)=>d.items.find(g=>g.name===n);
+ const png=async(hex)=>{const c=document.createElement('canvas');c.width=64;c.height=96;const ctx=c.getContext('2d');ctx.fillStyle='#f6f3ec';ctx.fillRect(0,0,64,96);ctx.fillStyle=hex;ctx.fillRect(10,10,44,76);const b=await new Promise(r=>c.toBlob(r,'image/png'));return new File([b],'synthetic-qa.png',{type:'image/png'});};
+ const fixture=await png('#3e526d'),replacement=await png('#8c523c');
+ const bytes=async f=>String(new Uint8Array(await f.arrayBuffer()));
+ const setName=n=>{click('editName');doc().getElementById('editname').value=n;click('applyName');};
+ const search=q=>{const x=doc().getElementById('search');x.value=q;x.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));};
+ const waitReady=()=>wait(()=>doc()?.getElementById('main')&&button('nav','Closet')&&!main().includes('Opening your closet')&&!main().includes('could not be opened'),'boot complete');
+ try{
+  frame.src='qa-app.html?run='+encodeURIComponent(run);
+  await waitReady();click('nav','Closet');click('add');
+  ok(button('savePiece').disabled,'new piece requires photo, category and color');
+  click('formRole','top');click('formColor','Cream');setName('QA cream tee');
+  await input(new File(['not an image'],'invalid.png',{type:'image/png'}));
+  ok(doc().getElementById('form-error').textContent.includes('could not be decoded')&&main().includes('QA cream tee')&&button('savePiece').disabled,'decode failure retains draft metadata and blocks empty photo save');
+  await input(fixture);
+  ok(!button('savePiece').disabled&&doc().querySelector('.photo-box img'),'valid PNG previews and enables save');
+  await input(new File([new Uint8Array(8*1024*1024+1)],'oversize.png',{type:'image/png'}));
+  ok(doc().getElementById('form-error').textContent.includes('8 MB')&&doc().querySelector('.photo-box img')&&!button('savePiece').disabled,'oversized replacement retains accepted original');
+  await input(new File(['fake'],'test.heic',{type:'image/heic'}));
+  ok(doc().getElementById('form-error').textContent.includes('HEIC')&&doc().querySelector('.photo-box img'),'unsupported HEIC is explained without losing accepted original');
+  doc().getElementById('optional-details').open=true;await pause(50);click('formFit','Boxy');click('formTag','Everyday');
+  click('savePiece','again');await wait(()=>!busy()&&main().includes('New garment'),'clean repeated intake form');
+  const batch=[['bottom','Charcoal','QA trousers'],['shoes','Cream','QA runners'],['layer','Olive','QA jacket'],['accessory','Black','QA cap'],['top','White','QA white tee'],['bottom','Denim','QA denim'],['shoes','Brown','QA loafers']];
+  for(let i=0;i<batch.length;i++){
+   const [r,c,n]=batch[i];await input(fixture);click('formRole',r);
+   if(!button('formColor',c)){click('moreColors');}click('formColor',c);setName(n);
+   click('savePiece',i===batch.length-1?'':'again');await idle();
+  }
+  let record=await read(),d=record.data;
+  ok(d.items.length===8&&d.items.every(g=>g.provenance==='owned'&&g.asset===null&&g.photo instanceof Blob),'eight synthetic garments saved, no inferred equivalents');
+  ok(await bytes(find(d,'QA cream tee').photo)===await bytes(fixture),'original photo bytes preserved');
+  ok(find(d,'QA cream tee').cut==='boxy'&&find(d,'QA cream tee').lanes.includes('everyday'),'optional fit and occasion retained');
+  frame.contentWindow.location.reload();await pause(350);await waitReady();click('nav','Closet');
+  ok(main().includes('8 active')&&doc().querySelectorAll('.tile').length===8,'same-origin reload repopulates eight real-mode cards');
+  click('filter','shoes');ok(doc().querySelectorAll('.tile').length===2,'category filter shows two shoes');
+  search('loafers');ok(doc().querySelectorAll('.tile').length===1&&main().includes('QA loafers'),'search combines with category');
+  search('notpresent');ok(main().includes('No pieces match'),'search no-results state');click('clearClosetFilters');
+  click('add');click('formRole','top');click('cancelAdd');ok(sheet().includes('unsaved'),'changed draft requires discard confirmation');click('close');ok(main().includes('Add a piece'),'keep editing returns to form');click('cancelAdd');click('discardAdd');
+  const top=find(d,'QA cream tee'),bottom=find(d,'QA trousers'),shoe=find(d,'QA runners');
+  // Anchor top and shoes, choose the bottom in the independent role tray.
+  click('item',top.id);click('styleItem',top.id);
+  click('piece','bottom');click('choose','bottom|'+bottom.id);
+  click('piece','shoes');click('choose','shoes|'+shoe.id);
+  click('piece','shoes');click('lock','shoes');click('close');
+  click('save');await idle();click('wear');await idle();
+  d=(await read()).data;
+  ok(d.looks.length===1&&d.worn.length===1,'saved and worn records are separate snapshots');
+  click('nav','Looks');click('lookTab','Worn');click('look',d.worn[0].id);await input(replacement,'worn-input');click('close');
+  click('nav','Closet');click('item',top.id);click('editPiece',top.id);ok(main().includes('QA cream tee'),'edit loads stored metadata and original photo');
+  click('cancelAdd');ok(main().includes('Closet')&&doc().getElementById('overlay').hidden,'unchanged edit cancels without confirmation');
+  click('item',top.id);click('editPiece',top.id);setName('QA revised tee');await input(replacement);click('savePiece');await idle();
+  d=(await read()).data;
+  ok(find(d,'QA revised tee').id===top.id&&d.items.length===8&&await bytes(find(d,'QA revised tee').photo)===await bytes(replacement),'edit updates same item with replacement photo');
+  ok(d.looks[0].items.find(g=>g.id===top.id).name==='QA cream tee'&&await bytes(d.looks[0].items.find(g=>g.id===top.id).photo)===await bytes(fixture)&&await bytes(d.worn[0].photo)===await bytes(replacement),'old snapshot photo/name and worn photo immutable');
+  click('nav','Style');ok(button('save').getAttribute('aria-pressed')==='false','changed outfit not mistaken for old saved snapshot');click('view','Worn');ok(main().includes('No worn photo yet'),'changed garment does not reuse obsolete worn photo');click('view','Layout');
+  click('nav','Closet');click('item',top.id);click('editPiece',top.id);click('formRole','layer');click('savePiece');await idle();
+  click('nav','Style');ok(button('piece','top').getAttribute('aria-label').includes('empty'),'category change clears invalid selected slot and lock');
+  click('nav','Closet');click('item',shoe.id);click('toggleAvailability',shoe.id);await idle();ok(main().includes('Unavailable'),'unavailable state visible in active closet');click('nav','Style');ok(button('piece','shoes').getAttribute('aria-label').includes('empty'),'unavailable piece removed from draft and lock');
+  click('nav','Closet');click('item',shoe.id);click('archivePiece',shoe.id);ok(sheet().includes('Saved and worn outfits remain unchanged'),'archive impact explicit');click('confirmArchive',shoe.id);await idle();
+  ok(main().includes('7 active')&&!button('item',shoe.id),'archive hides piece from active closet');
+  click('closetView','Archived');click('item',shoe.id);click('restorePiece',shoe.id);await idle();click('closetView','Active');click('item',shoe.id);
+  ok(sheet().includes('Unavailable')&&!button('styleItem',shoe.id),'restore retains previous unavailable status');
+  click('toggleAvailability',shoe.id);await idle();
+  d=(await read()).data;ok(d.items.find(g=>g.id===shoe.id).available&&!d.items.find(g=>g.id===shoe.id).archived,'piece restores and becomes available explicitly');
+  // Another connection commits while a new draft is open. Assert no silent
+  // overwrite and an explicit refresh recovers the unsaved photo.
+  click('add');await input(fixture);click('formRole','top');click('formColor','Black');setName('QA retry tee');
+  const other=await LocalStore.open({name});const newer=await other.load();newer.data.items[0].name='QA external update';await other.save(newer.revision,newer.data);other.close();
+  click('savePiece');await idle();
+  ok(doc().getElementById('form-error').textContent.includes('another tab')&&doc().querySelector('.photo-box img')&&main().includes('QA retry tee')&&button('refreshDraft'),'stale write visibly fails and draft survives');
+  ok((await read()).data.items.length===8,'failed save creates no record');
+  click('refreshDraft');await idle();ok(main().includes('QA retry tee')&&doc().querySelector('.photo-box img'),'explicit refresh keeps draft');
+  click('savePiece');await idle();
+  d=(await read()).data;ok(d.items.length===9&&find(d,'QA external update')&&find(d,'QA retry tee'),'retry retains concurrent edit and adds draft once');
+  // Sample studio remains a separate non-persistent workspace.
+  click('workspace');click('switch','sample');click('nav','Closet');
+  ok(doc().querySelectorAll('.tile').length===6&&main().includes('not owned'),'example closet remains separate');
+  click('workspace');click('switch','own');click('nav','Closet');
+  ok(doc().querySelectorAll('.tile').length===9,'owned closet remains separate after workspace switch');
+  ok(doc().documentElement.scrollWidth<=390,'390px viewport has no document-level horizontal overflow');
+  log('ALL INTAKE UI CHECKS PASSED');
+ }catch(e){log('FAIL '+e.stack);}
+ finally{
+  log(navigator.userAgent);
+  // Close isolated connections and delete only this generated test database
+  // when the tester clicks Clean up. Never use or delete the actual DB.
+  document.querySelector('#cleanup').onclick=()=>{frame.src='about:blank';setTimeout(()=>{indexedDB.deleteDatabase(name);log('Disposed synthetic QA workspace.');},300);};
+ }
+})();

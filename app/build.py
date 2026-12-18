@@ -38,3 +38,11 @@ print('Embedded',len(art),'images:',(dist/'index.html').stat().st_size,'bytes')
 qa='<!doctype html><html lang="en"><meta charset="utf-8"><title>Wardrobe foundation QA</title><h1>Wardrobe synthetic storage checks</h1><p><a href="index.html">Open actual application</a></p><pre style="white-space:pre-wrap"></pre><script>'
 qa+=core+'\n'+(p/'store.js').read_text()+'\n'+(p/'browser-qa.js').read_text()+'</script></html>'
 (dist/'qa.html').write_text(qa)
+# Separate test-only artifact. The database name cannot match the real app,
+# even if opened without the generated test run parameter.
+qa_app=tpl.replace("const NAME='wardrobe-v1-local'", "const NAME='wardrobe-v1-intake-qa-'+(new URLSearchParams(location.search).get('run')||'isolated')")
+assert qa_app!=tpl
+(dist/'qa-app.html').write_text(qa_app)
+intake='<!doctype html><html lang="en"><meta charset="utf-8"><title>Wardrobe intake UI QA</title><h1>Wardrobe synthetic intake UI checks</h1><p>Disposable synthetic records in a separate database. Native phone picker not exercised.</p><button id="cleanup">Clean up synthetic test</button><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start"><iframe title="Isolated wardrobe app" style="width:390px;height:844px;border:1px solid #ddd"></iframe><pre style="white-space:pre-wrap;max-width:640px"></pre></div><script>'
+intake+=core+'\n'+(p/'store.js').read_text()+'\n'+(p/'intake-qa.js').read_text()+'</script></html>'
+(dist/'intake-qa.html').write_text(intake)

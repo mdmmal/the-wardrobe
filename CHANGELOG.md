@@ -1,5 +1,10 @@
 # Change ledger — The Wardrobe
 
+## V1 closet intake (2026-12-18)
+- Photo-first batch intake, pending and recoverable errors, editing, availability, archive/restore and filtered collections.
+- Stable garment IDs and content identity preserve historical snapshots; invalid active selections cleared after edits.
+- 35 synthetic UI checks passed in live Chromium at 390px. Actual iPhone and real wardrobe acceptance open. See docs/25.
+
 ## V1 application foundation (2026-12-18)
 - Added independent `app/` shell from approved design, canonical local owned records with revision-protected storage, sample isolation, basic photo/manual styling/history, backup controls.
 - Existing regression tests and new Node tests passed; Linux Chrome synthetic IndexedDB QA passed. Real iPhone and full photo UI workflow unverified.

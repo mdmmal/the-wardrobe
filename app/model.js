@@ -12,8 +12,8 @@ const sample=[
 ];
 const blank=()=>Object.fromEntries(roles.map(r=>[r,null]));
 const initialSample={top:'tee',bottom:'denim',shoes:'runner',layer:'jacket',accessory:null};
-const createWork=(demo=false)=>({items:demo?sample.map(x=>({...x})):[],outfit:demo?{...initialSample}:blank(),locked:[],intent:'Everyday',view:demo?'Mannequin':'Layout',saved:[],worn:[],manual:false,requestMissing:false});
-const state={mode:'own',spaces:{sample:createWork(true),own:createWork()},tab:'Style',looks:'Saved',search:'',filter:'All',shopCat:'Footwear',shopExample:false,form:null,editId:null,viewLook:null,notice:null,modal:null};
+const createWork=(demo=false)=>({items:demo?sample.map(x=>({...x})):[],outfit:demo?{...initialSample}:blank(),locked:[],intent:'Everyday',view:demo?'Mannequin':'Layout',saved:[],worn:[],archived:[],manual:false,requestMissing:false});
+const state={mode:'own',spaces:{sample:createWork(true),own:createWork()},tab:'Style',looks:'Saved',search:'',filter:'All',closetView:'Active',shopCat:'Footwear',shopExample:false,form:null,editId:null,viewLook:null,notice:null,modal:null};
 const work=()=>state.spaces[state.mode];
 const getItem=(id,w=work())=>w.items.find(x=>x.id===id)||null;
 const complete=(o)=>!!(o.top&&o.bottom&&o.shoes);
@@ -34,5 +34,17 @@ function tryAnother(w,mode){const a=alternatives(w,mode);if(!a.length)return 'no
 function snapshot(w,mode){return {id:'look-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),key:keyOf(w.outfit),pieces:roles.map(r=>getItem(w.outfit[r],w)).filter(Boolean).map(x=>({...x})),outfit:{...w.outfit},intent:w.intent,art:imageKey(w.outfit,mode,w),source:mode,manual:w.manual,date:new Date().toISOString(),photo:null}}
 function saveLook(w,mode){if(!complete(w.outfit))return null;let existing=w.saved.find(x=>x.key===keyOf(w.outfit));if(existing){w.saved=w.saved.filter(x=>x.id!==existing.id);return {removed:existing}}let s=snapshot(w,mode);w.saved.unshift(s);return {added:s}}
 function wearLook(w,mode){if(!complete(w.outfit))return null;let s=snapshot(w,mode);w.worn.unshift(s);return s}
-function canSaveForm(f){return !!(f&&f.photo&&f.role&&f.color)}
+function canSaveForm(f){return !!(f&&(f.photo||f.original?.photo===null)&&f.role&&f.color)}
 function formName(f){return (f.name||'').trim()||[f.color,f.fit,roleName[f.role]].filter(Boolean).join(' ')}
+
+// Form metadata is user-entered; absence is not inferred from a photograph.
+function blankForm(){return {photo:null,role:'',color:'',fit:'',tags:[],name:'',original:null,error:'',pending:'',optionalOpen:false}}
+function formFromItem(g){const f=blankForm();Object.assign(f,{photo:g.photo,role:uiRole(g.role),color:titleCase(g.color),fit:g.cut==='unknown'?'':titleCase(g.cut),tags:g.lanes.map(l=>intentByLane[l]),name:g.name,optionalOpen:g.cut!=='unknown'||g.lanes.length>0});f.original=g;return f;}
+function formDirty(f){
+ if(!f)return false;
+ const old=f.original;
+ if(!old)return !!(f.photo||f.role||f.color||f.name||f.fit||f.tags.length);
+ const initial=formFromItem(old);
+ return ['photo','role','color','fit','name'].some(k=>f[k]!==initial[k])||JSON.stringify([...f.tags].sort())!==JSON.stringify([...initial.tags].sort());
+}
+function closetItems(w,view,category,search){const q=search.trim().toLowerCase();return (view==='Archived'?w.archived:w.items).filter(g=>(category==='All'||g.role===category)&&[g.name,g.color,g.fit,roleName[g.role],...g.tags||[]].join(' ').toLowerCase().includes(q));}

@@ -1,4 +1,4 @@
-# Wardrobe V1 — foundation build
+# Wardrobe V1 — closet-intake build
 This is the new application source, not the historical Design 03 mockup or v0.10.1 pilot. The approved four-tab design is reused without changing existing artwork. The app starts in My closet.
 
 ## Run privately
@@ -14,11 +14,13 @@ Open http://127.0.0.1:8765/ in a normal browser on that computer. The generated 
 
 ## What works in this increment
 - Real closet/exemplars separate; real data initializes and persists in its own IndexedDB database, `wardrobe-v1-local` v1. Never auto-import the pilot's database.
-- Basic photo/category/color intake, optional cut and occasions and editable name. Actual image blob, not a temporary URL, is saved. Use JPEG, PNG or WebP up to 8 MiB and 36 MP. HEIC is not supported.
+- Photo/category/color intake, optional cut and occasions and editable name; repeated capture, edit, availability, reversible archive, search and filtering. Failed writes preserve drafts; explicit stale-new-item refresh supports retry. Actual image blob, not a temporary URL, is saved. Use JPEG, PNG or WebP up to 8 MiB and 36 MP. HEIC is not supported.
 - Manually assemble and lock pieces; sample combinations are separate session fixtures. Existing explicitly mapped pre-renders only. No new rendering or real recommendation integration here.
 - Basic save, mark worn, optional actual worn photo and remove/undo handlers use canonical local snapshots. Current draft and selected workspace reset on reload.
 - Settings: export/import the existing schema-1 JSON backup (100 MB maximum). Restore validates then requires explicit whole-closet replacement. Errors do not initialize an existing damaged store as empty; stale writes are rejected.
 - Example target only; no owned shopping recommendation yet.
+
+Browser intake regression: run the generated `app/dist/intake-qa.html` locally to exercise the actual UI using an isolated QA-only database and synthetic PNG files. Clean up after the test. See [intake checkpoint](../docs/25-v1-closet-intake.md).
 
 ## Architecture
 - `build.py`: generates a standalone bundle from approved visual template, fonts and reference art, plus unchanged pilot core and photo/backup utilities.
