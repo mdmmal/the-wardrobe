@@ -1,0 +1,6 @@
+PASS node --check browser-qa.cjs
+PASS node --check of extracted preview.html inline script
+BLOCKED actual Chromium smoke: Playwright attempted /usr/bin/chromium.
+Observed: /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found.
+No rendered browser screenshots, browser compatibility pass, or iPhone validation are claimed.
+Reproduce: install Playwright + Chromium, set CHROME_PATH to valid executable or use installed Playwright browser, and run node prototype/mannequin-integration/browser-qa.cjs.

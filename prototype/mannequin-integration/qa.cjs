@@ -14,6 +14,7 @@ async function main(){
  assert.equal(m.pose.sha256,'1d3609601e89b09620f080538a7c23d2313c6a709f577f74f49078a5033659e9');
  const pack=await openPack(),ev=path.join(root,'evidence');fs.mkdirSync(ev,{recursive:true});
  assert.equal(Object.keys(m.coverage).length,84);
+ const catalog=require('./reference-catalog.json');assert.deepEqual(Object.keys(m.coverage).sort(),Object.keys(catalog).sort());for(const [id,v] of Object.entries(catalog)){assert.equal(m.coverage[id].label,v.label);assert(fs.existsSync(path.resolve(root,v.sourceManifest)),id+' source manifest');assert(fs.existsSync(path.resolve(root,v.sourceBoard)),id+' source board')}
  const checkSource=src=>{assert.equal(sha(fs.readFileSync(path.join(root,src.path))),src.sha256,src.path)};
  for(const [id,a] of Object.entries(m.assets)){
  assert.equal(a.slug,id);assert.equal(a.version,1);checkSource(a.source);
@@ -42,6 +43,9 @@ async function main(){
  // Explicit diagnostic: reproduce the original tuck leak without the S07 mask.
  const leak=JSON.parse(JSON.stringify(m.cases['s07-tucked-legacy-loafer']));for(const op of leak.ops)if(op.masks)op.masks=op.masks.filter(x=>x!=='s07-waist-base-mask-v1');
  fs.writeFileSync(path.join(ev,'diagnostic-s07-waist-leak.png'),backdrop(composeCase(pack,leak),bg).toBuffer('image/png'));
+ for(const [caseId,maskId,out] of [['s02-shirt-f09-black-penny','s02-upper-contact-mask-v1','diagnostic-s02-shoulder-leak'],['t01-s12-wide-fleece-f05-af1-white','t01-shoulder-contact-v1','diagnostic-t01-shoulder-leak']]){
+ const before=JSON.parse(JSON.stringify(m.cases[caseId]));for(const op of before.ops)if(op.masks)op.masks=op.masks.filter(x=>x!==maskId);
+ fs.writeFileSync(path.join(ev,out+'.png'),backdrop(composeCase(pack,before),bg).toBuffer('image/png'));}
  const old=path.resolve(root,'../outfit-v09'),cfg=require(old+'/manifest.json'),{makeRenderer}=require(old+'/render.js'),im={};
  for(const [k,v] of Object.entries({master:cfg.master,tee:cfg.tee.asset,denim:cfg.denim.asset,runner:cfg.shoes.runner.asset,loafer:cfg.shoes.loafer.asset,contactSource:cfg.contactSource})){const p=old+'/assets/'+v.file;assert.equal(sha(fs.readFileSync(p)),v.sha256);im[k]=await loadImage(p)}
  const reference=makeRenderer({canvas:createCanvas,Path2D,images:im,config:cfg});
@@ -55,6 +59,15 @@ async function main(){
  swap('s07-tucked-legacy-loafer','s07-untucked-legacy-loafer',[320,460,670,830],'tuck');
  swap('f09-black-penny-s07-tucked','s07-belt-f09-black-penny',[360,630,640,700],'belt');
  swap('s07-belt-f09-black-penny','s07-belt-overshirt-f09-black-penny',[208,230,780,832],'outer');
+ swap('s02-shirt-f09-black-penny','s02-tie-f09-black-penny',[465,278,535,660],'tie');
+ swap('s02-vneck-f09-black-penny','s02-tie-vneck-f09-black-penny',[465,278,535,460],'tie under knit');
+ swap('s02-shirt-f09-black-penny','s02-vneck-f09-black-penny',[215,235,775,830],'V-neck');
+ swap('s02-vneck-f09-black-penny','s02-cardigan-f09-black-penny',[215,230,775,835],'knit silhouette');
+ swap('s01-s09-f09-black-penny','s02-s09-f09-black-penny',[215,235,775,835],'linen/poplin');
+ swap('s01-s07-f09-black-penny','s01-s09-f09-black-penny',[285,630,705,1515],'cuffed/side-adjuster trousers');
+ swap('t01-legacy-denim-f05-af1-white','t01-s12-wide-fleece-f05-af1-white',[270,855,710,1525],'denim/fleece');
+ swap('t01-s12-wide-fleece-f05-af1-white','s12-legacy-tee-f05-af1-white',[200,240,785,890],'oversized/relaxed tee');
+ swap('s12-tucked-tee-f05-af1-white','s12-legacy-tee-f05-af1-white',[300,460,690,840],'elastic waist reveal');
  console.log('PASS source hashes, immutable pose, RGBA/dimensions/origins, asset/mask ownership, 84-cell coverage, case determinism');
  console.log('Totals',Object.keys(m.assets).length,'assets;',Object.keys(m.parts).length,'parts;',Object.keys(m.cases).length,'cases; reviewed/candidate only, no release claim');
 }

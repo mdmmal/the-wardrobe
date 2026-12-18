@@ -5,7 +5,15 @@
     "s10-track": "Reviewed straight stripe and open hem beneath untucked tee. Unseen waistband not supported with tuck.",
     "f09-black-penny": "Reviewed independent left/right native shape under listed hems; bare ankle not reviewed.",
     "f05-af1-white": "Reviewed illustrated target shape and panels beneath listed hems; not exact retail product/edition or bare ankle support.",
-    "s13-brown-belt": "Reviewed real loop occlusion with S07; not a universal belt placement."
+    "s13-brown-belt": "Reviewed real loop occlusion with S07; not a universal belt placement.",
+    "s02-dress-shirt": "Structured collar, poplin drape and cuff contact with S07 and S09 high rises; specific under-knit presentation only.",
+    "s15-black-tie": "Separate knot and blade with S02, tested on top and beneath two knitted V openings; no universal collar support.",
+    "s05-forest-vneck": "Separate V opening and sleeve/waist rib; original S02 collar/cuffs from specific under-knit crop.",
+    "s06-burgundy-cardigan": "Separate closed cardigan and registered S02 collar/cuff presentation; no open-cardigan variant.",
+    "s01-linen-shirt": "Full-tuck natural linen, high buttoned neckline and cuff contact with S07 and S09; untucked not supplied.",
+    "s09-side-adjuster": "Beltless high-rise waist with side adjusters, double pleats and independent straight wide hems; two registered tucked shirts.",
+    "t01-oversized-tee": "Distinct dropped shoulder and longer hem; corrected master shoulder contact and rear sleeve rims; untucked only.",
+    "s12-wide-fleece": "Wide fleece folds and drawstring waistband, separate long open hems; tested with legacy tucked and untucked tee and T01."
   },
   "cases": {
     "s07-tucked-legacy-runner": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
@@ -26,6 +34,22 @@
     "s07-belt-f09-black-penny": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
     "s07-belt-f05-af1-white": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
     "s07-belt-overshirt-legacy-loafer": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
-    "s07-belt-overshirt-f09-black-penny": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    "s07-belt-overshirt-f09-black-penny": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "s02-shirt-f09-black-penny": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
+    "s02-tie-f09-black-penny": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
+    "s02-vneck-f09-black-penny": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
+    "s02-tie-vneck-f09-black-penny": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
+    "s02-cardigan-f09-black-penny": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
+    "s02-tie-cardigan-f09-black-penny": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
+    "s01-s09-f09-black-penny": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
+    "s02-s09-f09-black-penny": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
+    "s01-s07-f09-black-penny": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
+    "t01-legacy-denim-f05-af1-white": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
+    "t01-s12-wide-fleece-f05-af1-white": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
+    "t01-s12-wide-fleece-legacy-runner": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
+    "t01-s10-track-f05-af1-white": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
+    "s12-legacy-tee-f05-af1-white": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
+    "s12-tucked-tee-f05-af1-white": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval.",
+    "s12-tucked-tee-legacy-runner": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
   }
 }

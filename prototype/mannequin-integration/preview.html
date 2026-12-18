@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wardrobe · Native Art QA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:#ece8df;color:#252623}header{padding:18px 18px 12px;border-bottom:1px solid #c9c3b5}h1{margin:0;font:600 22px Georgia,serif}small{color:#68665d}main{max-width:1180px;margin:auto;padding:14px}label{display:grid;gap:5px;font-weight:600}select,button{font:inherit;border:1px solid #a5a093;background:#fffdf7;padding:10px;border-radius:7px;width:100%}.controls{display:grid;gap:12px;grid-template-columns:2fr 1fr}.controls label:first-child{grid-column:1/-1}.stage{margin-top:14px;background:#e8e3d8;border:1px solid #c9c3b5;display:flex;justify-content:center;overflow:auto}canvas{display:block;width:min(100%,660px);height:auto;object-fit:contain;flex:none}.stage.native{justify-content:flex-start}.stage.native canvas{width:992px;height:1585px;max-width:none}.meta{font:13px/1.5 system-ui;overflow-wrap:anywhere;padding:12px 0}.error{color:#9e2d29}details{margin-top:8px}summary{cursor:pointer}pre{white-space:pre-wrap;font-size:12px}button:focus-visible,select:focus-visible{outline:2px solid #44594b;outline-offset:2px}
+</style>
+<header><h1>Native art review</h1><small>Independent versioned PNG layers · candidate cases only · not the active app</small></header>
+<main>
+ <div class="controls">
+  <label>Composition <select id="case"></select></label>
+  <label>Backdrop <select id="backdrop"><option value="#e8e3d8">Light</option><option value="#25282a">Dark</option></select></label>
+  <label>Inspection <button id="zoom" type="button" aria-pressed="false">Native 1:1</button></label>
+ </div>
+ <div class="meta" id="status" role="status">Loading manifest…</div>
+ <div id="stage" class="stage"><canvas width="992" height="1585" id="out" aria-label="Composed mannequin"></canvas></div>
+ <details><summary>Exact case and ordered parts</summary><pre id="info"></pre></details>
+</main>
+<script>
+(async()=>{
+const $=id=>document.getElementById(id),m=await fetch('manifest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Manifest unavailable');return r.json()});
+const [W,H]=m.pose.canvas,cache=new Map();
+async function decode(meta){
+ if(cache.has(meta.path))return cache.get(meta.path);
+ const bytes=await fetch(meta.path).then(r=>{if(!r.ok)throw Error(meta.path);return r.arrayBuffer()});
+ const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+ if(sha!==meta.sha256)throw Error('Hash mismatch '+meta.path);
+ const bmp=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
+ if(bmp.width!==(meta.width||W)||bmp.height!==(meta.height||H))throw Error('Dimension mismatch '+meta.path);
+ cache.set(meta.path,bmp);return bmp;
+}
+const canvas=()=>Object.assign(document.createElement('canvas'),{width:W,height:H}),master=await decode(m.pose);
+let renderToken=0;
+async function render(){
+ const token=++renderToken,id=$('case').value,record=m.cases[id];$('status').textContent='Composing…';delete $('out').dataset.case;
+ try{
+  const native=canvas(),k=native.getContext('2d'),body=canvas(),b=body.getContext('2d');
+  async function draw(target,id,op){const p=m.parts[id],im=await decode(p);target.globalCompositeOperation=op;target.drawImage(im,p.x,p.y);target.globalCompositeOperation='source-over'}
+  for(const op of record.ops){
+   if(op.op==='master'||op.op==='masterMasked'){b.clearRect(0,0,W,H);b.drawImage(master,0,0);for(const id of op.masks||(op.mask?[op.mask]:[]))await draw(b,id,'destination-out');k.drawImage(body,0,0)}
+   else await draw(k,op.part,op.op)
+  }
+  if(token!==renderToken)return;
+  const out=$('out'),ctx=out.getContext('2d');ctx.clearRect(0,0,W,H);ctx.fillStyle=$('backdrop').value;ctx.fillRect(0,0,W,H);ctx.drawImage(native,0,0);
+  $('status').textContent=record.status+' · '+record.assets.length+' selected assets · '+record.ops.length+' native operations';
+  $('status').className='meta';$('info').textContent=JSON.stringify(record,null,2);out.dataset.case=id;
+ }catch(e){if(token===renderToken){$('status').textContent=e.message;$('status').className='meta error'}}
+}
+for(const id of Object.keys(m.cases)){const o=document.createElement('option');o.value=id;o.textContent=id.replaceAll('-',' ');$('case').append(o)}
+$('case').value=m.cases['s07-belt-overshirt-f09-black-penny']?'s07-belt-overshirt-f09-black-penny':Object.keys(m.cases)[0];
+$('case').addEventListener('change',render);$('backdrop').addEventListener('change',render);
+$('zoom').addEventListener('click',()=>{const state=$('stage').classList.toggle('native');$('zoom').setAttribute('aria-pressed',String(state));$('zoom').textContent=state?'Fit to screen':'Native 1:1'});
+await render();
+})().catch(e=>{document.getElementById('status').textContent=e.message;document.getElementById('status').className='meta error'});
+</script>
+</html>

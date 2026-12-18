@@ -1,5 +1,5 @@
 {
-  "exportVersion": "art-pack-0.1.0",
+  "exportVersion": "art-pack-0.2.0",
   "pose": {
     "id": "pilot-front-a-v3",
     "canvas": [
@@ -311,6 +311,216 @@
       },
       "status": "reviewed",
       "reason": "Reviewed real loop occlusion with S07; not a universal belt placement."
+    },
+    "s02-dress-shirt": {
+      "slug": "s02-dress-shirt",
+      "referenceCell": "S02",
+      "version": 1,
+      "category": "top",
+      "role": "base",
+      "subtype": "structured white dress shirt",
+      "cut": "regular long sleeve, S07 full-tuck",
+      "material": "poplin appearance",
+      "basePalette": [
+        "white"
+      ],
+      "parts": [
+        "s02-shirt-front-v1",
+        "s02-under-vneck-v1",
+        "s02-upper-contact-mask-v1",
+        "s02-under-cardigan-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s02-dress-shirt-worn-v1.png",
+        "sha256": "109c25a94df613951107fbfd02438910e49b9be895f68f051e4e6a79df410b95",
+        "referenceCell": "S02",
+        "prompt": "S07 worn derivative + sheet 05 S02; only replace tee with structured white buttoned long-sleeve poplin dress shirt, full tuck at S07 rise; collar and cuffs follow exact master."
+      },
+      "status": "reviewed",
+      "reason": "Structured collar, poplin drape and cuff contact with S07 and S09 high rises; specific under-knit presentation only."
+    },
+    "s15-black-tie": {
+      "slug": "s15-black-tie",
+      "referenceCell": "S15",
+      "version": 1,
+      "category": "accessory",
+      "role": "neckwear",
+      "subtype": "plain black tie",
+      "cut": "S02 collar-specific",
+      "material": "silk appearance",
+      "basePalette": [
+        "black"
+      ],
+      "parts": [
+        "s15-tie-front-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s15-tie-worn-v1.png",
+        "sha256": "893dfcdfcc28ea95a23561ffb0f72c8e941e387ca2eb98459b7179e03458a72c",
+        "referenceCell": "S15",
+        "prompt": "S02 worn derivative + sheet 05 S15; add only matte black silk tie with four-in-hand knot, blade ending at waistband."
+      },
+      "status": "reviewed",
+      "reason": "Separate knot and blade with S02, tested on top and beneath two knitted V openings; no universal collar support."
+    },
+    "s05-forest-vneck": {
+      "slug": "s05-forest-vneck",
+      "referenceCell": "S05",
+      "version": 1,
+      "category": "knitwear",
+      "role": "intermediate",
+      "subtype": "V-neck sweater",
+      "cut": "relaxed regular",
+      "material": "fine wool knit appearance",
+      "basePalette": [
+        "forest"
+      ],
+      "parts": [
+        "s05-vneck-front-v1",
+        "s05-upper-contact-mask-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s05-vneck-worn-v1.png",
+        "sha256": "46f8378fe0b6eaec6c5dbe994f125237e47b7aaa43643b82269f52404ba5b823",
+        "referenceCell": "S05",
+        "prompt": "S02 worn derivative + sheet 05 S05; add only forest V-neck fine knit retaining shirt collar and cuffs; no tie."
+      },
+      "status": "reviewed",
+      "reason": "Separate V opening and sleeve/waist rib; original S02 collar/cuffs from specific under-knit crop."
+    },
+    "s01-linen-shirt": {
+      "slug": "s01-linen-shirt",
+      "referenceCell": "S01",
+      "version": 1,
+      "category": "top",
+      "role": "base",
+      "subtype": "natural linen shirt",
+      "cut": "regular full tuck",
+      "material": "linen appearance",
+      "basePalette": [
+        "natural"
+      ],
+      "parts": [
+        "s01-linen-front-v1",
+        "s01-upper-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s01-s09-worn-v1.png",
+        "sha256": "2d5ec80d4550814ac7a4865d4923abf8df98aee5df130c5966073ae0c73a6864",
+        "referenceCell": "S01",
+        "prompt": "Exact mannequin; natural linen long sleeve shirt with high buttoned neckline, tucked into taupe high-rise pleated side-adjuster trousers; no belt."
+      },
+      "status": "reviewed",
+      "reason": "Full-tuck natural linen, high buttoned neckline and cuff contact with S07 and S09; untucked not supplied."
+    },
+    "s09-side-adjuster": {
+      "slug": "s09-side-adjuster",
+      "referenceCell": "S09",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "double pleated side adjuster",
+      "cut": "high-rise wide straight",
+      "material": "wool appearance",
+      "basePalette": [
+        "taupe"
+      ],
+      "parts": [
+        "s09-side-adjuster-front-v1",
+        "s09-waist-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s01-s09-worn-v1.png",
+        "sha256": "2d5ec80d4550814ac7a4865d4923abf8df98aee5df130c5966073ae0c73a6864",
+        "referenceCell": "S09",
+        "prompt": "Exact mannequin; natural linen long sleeve shirt with high buttoned neckline, tucked into taupe high-rise pleated side-adjuster trousers; no belt."
+      },
+      "status": "reviewed",
+      "reason": "Beltless high-rise waist with side adjusters, double pleats and independent straight wide hems; two registered tucked shirts."
+    },
+    "s06-burgundy-cardigan": {
+      "slug": "s06-burgundy-cardigan",
+      "referenceCell": "S06",
+      "version": 1,
+      "category": "knitwear",
+      "role": "intermediate",
+      "subtype": "closed V-neck cardigan",
+      "cut": "regular relaxed",
+      "material": "rib knit appearance",
+      "basePalette": [
+        "burgundy"
+      ],
+      "parts": [
+        "s06-cardigan-front-v1",
+        "s06-upper-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s06-cardigan-worn-v1.png",
+        "sha256": "63e56feefa846550348b9d08082861355fb8c61d24b6df29a238720d25c8b657",
+        "referenceCell": "S06",
+        "prompt": "Exact S02 shirt and S07 trousers; closed deep burgundy rib knit cardigan, buttons and pockets, exposed existing shirt collar and cuffs."
+      },
+      "status": "reviewed",
+      "reason": "Separate closed cardigan and registered S02 collar/cuff presentation; no open-cardigan variant."
+    },
+    "t01-oversized-tee": {
+      "slug": "t01-oversized-tee",
+      "referenceCell": "T01",
+      "version": 1,
+      "category": "top",
+      "role": "base",
+      "subtype": "oversized crewneck tee",
+      "cut": "low hem and dropped shoulders",
+      "material": "washed cotton appearance",
+      "basePalette": [
+        "washed black"
+      ],
+      "parts": [
+        "t01-rear-sleeves-v1",
+        "t01-front-v1",
+        "t01-shoulder-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/t01-oversized-worn-v1.png",
+        "sha256": "507030807611bbe41be79d257654b230f64708cd1271dc37da09aa37b27e89d7",
+        "referenceCell": "T01",
+        "prompt": "Exact mannequin; washed black oversized cotton tee with dropped shoulders, wide long short-sleeves and untucked low hem; grey sweats as worn context only."
+      },
+      "status": "reviewed",
+      "reason": "Distinct dropped shoulder and longer hem; corrected master shoulder contact and rear sleeve rims; untucked only."
+    },
+    "s12-wide-fleece": {
+      "slug": "s12-wide-fleece",
+      "referenceCell": "S12",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "elastic drawstring sweatpants",
+      "cut": "wide open hem",
+      "material": "heather fleece appearance",
+      "basePalette": [
+        "grey"
+      ],
+      "parts": [
+        "s12-fleece-front-v1",
+        "s12-waist-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s12-fleece-worn-v1.png",
+        "sha256": "82274b257c9dd0c311ed12b22c18357fab4449e4e8820b8eedd1ef2a8a0e78cf",
+        "referenceCell": "S12",
+        "prompt": "Exact mannequin, original upper body and bare feet; grey wide open-hem fleece trousers with visible elastic waistband and two independent drawstring ends."
+      },
+      "status": "reviewed",
+      "reason": "Wide fleece folds and drawstring waistband, separate long open hems; tested with legacy tucked and untucked tee and T01."
     }
   },
   "parts": {
@@ -468,16 +678,17 @@
     },
     "tee-full-tuck-s07-v1": {
       "path": "assets/tee-full-tuck-s07-v1.png",
-      "sha256": "76a06075a90c9808f1e9aeaa0c228136146c2ed4ecd65ab7c2b9bff410f5d051",
+      "sha256": "934ed1b06f2c05b419bd71d6845899b5ebdddcfc51cca782c4359c3c9c6300fc",
       "x": 201,
       "y": 126,
       "width": 771,
-      "height": 526,
+      "height": 532,
       "owner": "legacy-tee",
       "purpose": "natural full tuck torso, independently layered behind S07 waist",
       "operation": "source-over",
       "applicability": [
-        "s07-cuffed-trousers"
+        "s07-cuffed-trousers",
+        "s12-wide-fleece"
       ]
     },
     "s10-track-v1": {
@@ -503,7 +714,9 @@
       "operation": "destination-out",
       "applicability": [
         "legacy-tee:full_tuck_s07",
-        "s07-cuffed-trousers"
+        "s07-cuffed-trousers",
+        "s02-dress-shirt:full_tuck_s07",
+        "s01-linen-shirt:full_tuck_s07"
       ]
     },
     "f09-black-penny-screen-left-v1": {
@@ -596,17 +809,249 @@
     },
     "tee-tucked-under-jacket-s07-v1": {
       "path": "assets/tee-tucked-under-jacket-s07-v1.png",
-      "sha256": "6740a7437ceb3635eb260c1efae41ed6f20f96a19a11609a33e385381681222c",
+      "sha256": "8815e6b5915bb761cbc4567743ea91c8c4e82f8a51017d8aa2bd48bbfb2afe23",
       "x": 201,
       "y": 126,
       "width": 771,
-      "height": 526,
+      "height": 532,
       "owner": "legacy-tee",
       "purpose": "S07 tucked tee with legacy jacket-specific front contact",
       "operation": "source-over",
       "applicability": [
         "legacy-overshirt",
         "s07-cuffed-trousers"
+      ]
+    },
+    "s02-shirt-front-v1": {
+      "path": "assets/s02-shirt-front-v1.png",
+      "sha256": "9be0e13d3194c93f397d6187f5a2ea099e98731b5f5aff05ec6043b2644a4981",
+      "x": 232,
+      "y": 240,
+      "width": 523,
+      "height": 584,
+      "owner": "s02-dress-shirt",
+      "purpose": "native white shirt fabric, full tuck at S07 rise",
+      "operation": "source-over"
+    },
+    "s15-tie-front-v1": {
+      "path": "assets/s15-tie-front-v1.png",
+      "sha256": "449986e545cd5a27908379839d95880f3044ed24ce3bc1edfa103febed632be7",
+      "x": 472,
+      "y": 286,
+      "width": 54,
+      "height": 369,
+      "owner": "s15-black-tie",
+      "purpose": "knot and full blade, shirt-specific collar contact",
+      "operation": "source-over",
+      "applicability": [
+        "s02-dress-shirt"
+      ]
+    },
+    "s02-under-vneck-v1": {
+      "path": "assets/s02-under-vneck-v1.png",
+      "sha256": "b75882440c81f9efef8827b8b10bd4de730f2c5290eafe01ce3d6918224936e1",
+      "x": 250,
+      "y": 240,
+      "width": 488,
+      "height": 584,
+      "owner": "s02-dress-shirt",
+      "purpose": "V-neck-specific shirt collar/placket and cuff contact",
+      "operation": "source-over",
+      "applicability": [
+        "s05-forest-vneck"
+      ]
+    },
+    "s05-vneck-front-v1": {
+      "path": "assets/s05-vneck-front-v1.png",
+      "sha256": "9d5c657a11467168cd1b12b69feb66a2c9a7924129305c3089c10b787fd7d4d2",
+      "x": 232,
+      "y": 268,
+      "width": 522,
+      "height": 549,
+      "owner": "s05-forest-vneck",
+      "purpose": "visible forest knit, V opening, wrist rib and waist hem",
+      "operation": "source-over"
+    },
+    "s02-upper-contact-mask-v1": {
+      "path": "assets/s02-upper-contact-mask-v1.png",
+      "sha256": "8c3b01f04eec11dbe24f0232887c7833e979466c98f18986dc7b9fd745eecc90",
+      "x": 249,
+      "y": 257,
+      "width": 498,
+      "height": 427,
+      "owner": "s02-dress-shirt",
+      "purpose": "master-only covered shoulder and interior sleeve contact",
+      "operation": "destination-out",
+      "applicability": [
+        "s02-dress-shirt:full_tuck_s07"
+      ]
+    },
+    "s05-upper-contact-mask-v1": {
+      "path": "assets/s05-upper-contact-mask-v1.png",
+      "sha256": "826940ccc3d061f2bb171b5a33814e17fc4e2137a440cdc9bb84295b88eca7fe",
+      "x": 249,
+      "y": 257,
+      "width": 498,
+      "height": 498,
+      "owner": "s05-forest-vneck",
+      "purpose": "master-only covered shoulder and interior sleeve contact in knit layer",
+      "operation": "destination-out",
+      "applicability": [
+        "s02-dress-shirt",
+        "s05-forest-vneck"
+      ]
+    },
+    "s01-linen-front-v1": {
+      "path": "assets/s01-linen-front-v1.png",
+      "sha256": "4ac80cc6311398330d3ca7f1002afbb699b9bd8f9c1f596e7b07d26246c5b647",
+      "x": 233,
+      "y": 241,
+      "width": 524,
+      "height": 586,
+      "owner": "s01-linen-shirt",
+      "purpose": "natural fabric, collar, long cuffs and full tuck",
+      "operation": "source-over"
+    },
+    "s01-upper-contact-v1": {
+      "path": "assets/s01-upper-contact-v1.png",
+      "sha256": "f6e84bd2591f7d53924a57ce8eb41b1eae28437416b2b702ead7e8681dafd7f0",
+      "x": 249,
+      "y": 255,
+      "width": 498,
+      "height": 491,
+      "owner": "s01-linen-shirt",
+      "purpose": "master-only contact at covered shoulder/body edges",
+      "operation": "destination-out",
+      "applicability": [
+        "s01-linen-shirt:full_tuck"
+      ]
+    },
+    "s09-side-adjuster-front-v1": {
+      "path": "assets/s09-side-adjuster-front-v1.png",
+      "sha256": "7714e1741f34ff3f83bfc0b02316df7de2d21ca5063aa826adba2a805020cc03",
+      "x": 301,
+      "y": 640,
+      "width": 391,
+      "height": 848,
+      "owner": "s09-side-adjuster",
+      "purpose": "wide straight drape, independent side adjusters and full waistband",
+      "operation": "source-over"
+    },
+    "s09-waist-contact-v1": {
+      "path": "assets/s09-waist-contact-v1.png",
+      "sha256": "e29fd000c66c391f88821e7ecfe7c81284a7311f336c3000637af3e2b8bf4239",
+      "x": 331,
+      "y": 634,
+      "width": 327,
+      "height": 208,
+      "owner": "s09-side-adjuster",
+      "purpose": "master-only contact at covered shoulder/body edges",
+      "operation": "destination-out",
+      "applicability": [
+        "s09-side-adjuster:full_tuck"
+      ]
+    },
+    "s06-cardigan-front-v1": {
+      "path": "assets/s06-cardigan-front-v1.png",
+      "sha256": "94d4bdbe6f6e05b932636be6c4960d7ebb8bc91e9657b74bc5fcb7d159ea422f",
+      "x": 233,
+      "y": 251,
+      "width": 521,
+      "height": 563,
+      "owner": "s06-burgundy-cardigan",
+      "purpose": "closed rib knit, separate front pockets, buttons, open collar and wrist contact",
+      "operation": "source-over"
+    },
+    "s02-under-cardigan-v1": {
+      "path": "assets/s02-under-cardigan-v1.png",
+      "sha256": "ac0b253729261ffde8f1a652a7effd929b76593b8a781257273016332d8536d2",
+      "x": 250,
+      "y": 240,
+      "width": 487,
+      "height": 584,
+      "owner": "s02-dress-shirt",
+      "purpose": "cardigan-specific original shirt collar and cuffs",
+      "operation": "source-over",
+      "applicability": [
+        "s06-burgundy-cardigan"
+      ]
+    },
+    "s06-upper-contact-v1": {
+      "path": "assets/s06-upper-contact-v1.png",
+      "sha256": "b20f38e46f287c0513827ff014402256105f41530b8e54b0c1f2af7d7655b873",
+      "x": 249,
+      "y": 257,
+      "width": 498,
+      "height": 513,
+      "owner": "s06-burgundy-cardigan",
+      "purpose": "master-only contact at covered shoulder/body edges",
+      "operation": "destination-out",
+      "applicability": [
+        "s02-dress-shirt",
+        "s06-burgundy-cardigan"
+      ]
+    },
+    "t01-rear-sleeves-v1": {
+      "path": "assets/t01-rear-sleeves-v1.png",
+      "sha256": "8be6b561660343ff2a1b21433406f4e1808fb82ec83b407b4ed9478b6bbc2466",
+      "x": 214,
+      "y": 571,
+      "width": 556,
+      "height": 52,
+      "owner": "t01-oversized-tee",
+      "purpose": "rear sleeve hem contact behind original arms",
+      "operation": "source-over"
+    },
+    "t01-front-v1": {
+      "path": "assets/t01-front-v1.png",
+      "sha256": "08ea459c307f8eb016e3d4cc0aa2667392e5ef33bf8995a9d94a110991a02792",
+      "x": 213,
+      "y": 253,
+      "width": 559,
+      "height": 632,
+      "owner": "t01-oversized-tee",
+      "purpose": "oversized washed cotton cloth and dropped shoulder",
+      "operation": "source-over"
+    },
+    "t01-shoulder-contact-v1": {
+      "path": "assets/t01-shoulder-contact-v1.png",
+      "sha256": "56a21ffb575b1391f8c14d786f84438f98d59f4d1a0d749d9d81b6231f2364ef",
+      "x": 249,
+      "y": 257,
+      "width": 498,
+      "height": 174,
+      "owner": "t01-oversized-tee",
+      "purpose": "master-only contact at covered shoulder/body edges",
+      "operation": "destination-out",
+      "applicability": [
+        "t01-oversized-tee"
+      ]
+    },
+    "s12-fleece-front-v1": {
+      "path": "assets/s12-fleece-front-v1.png",
+      "sha256": "25544ccf582e04f3f5ec202692da5fc327fc00b3812b43bb9c65ccaa0fdf80f3",
+      "x": 281,
+      "y": 641,
+      "width": 423,
+      "height": 869,
+      "owner": "s12-wide-fleece",
+      "purpose": "open hem fleece with real waistband and both hanging drawstring ends",
+      "operation": "source-over"
+    },
+    "s12-waist-contact-v1": {
+      "path": "assets/s12-waist-contact-v1.png",
+      "sha256": "91b29fdccb496fa689350866650d5abd47a92f195d2ca80b9fb54ee086389ece",
+      "x": 330,
+      "y": 634,
+      "width": 328,
+      "height": 206,
+      "owner": "s12-wide-fleece",
+      "purpose": "master-only contact at covered shoulder/body edges",
+      "operation": "destination-out",
+      "applicability": [
+        "s12-wide-fleece:untucked",
+        "s12-wide-fleece:waistband_visible",
+        "legacy-tee:full_tuck"
       ]
     }
   },
@@ -2046,347 +2491,2211 @@
       ],
       "status": "reviewed",
       "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "s02-shirt-f09-black-penny": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s07-waist-base-mask-v1",
+            "s02-upper-contact-mask-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
+    },
+    "s02-tie-f09-black-penny": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        },
+        {
+          "id": "s15-black-tie",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s07-waist-base-mask-v1",
+            "s02-upper-contact-mask-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s15-tie-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
+    },
+    "s02-vneck-f09-black-penny": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        },
+        {
+          "id": "s05-forest-vneck",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s07-waist-base-mask-v1",
+            "s05-upper-contact-mask-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-under-vneck-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s05-vneck-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
+    },
+    "s02-tie-vneck-f09-black-penny": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        },
+        {
+          "id": "s15-black-tie",
+          "version": 1
+        },
+        {
+          "id": "s05-forest-vneck",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s07-waist-base-mask-v1",
+            "s05-upper-contact-mask-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-under-vneck-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s15-tie-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s05-vneck-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
+    },
+    "s02-shirt-legacy-loafer": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s07-waist-base-mask-v1",
+            "s02-upper-contact-mask-v1"
+          ]
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Native buttoned shirt, high-rise trousers"
+    },
+    "s02-tie-legacy-loafer": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        },
+        {
+          "id": "s15-black-tie",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s07-waist-base-mask-v1",
+            "s02-upper-contact-mask-v1"
+          ]
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s15-tie-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent tie over dress shirt, S07 waist"
+    },
+    "s02-vneck-legacy-loafer": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        },
+        {
+          "id": "s05-forest-vneck",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s07-waist-base-mask-v1",
+            "s05-upper-contact-mask-v1"
+          ]
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-under-vneck-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s05-vneck-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent V-neck over dress shirt; shirt remains selected"
+    },
+    "s02-tie-vneck-legacy-loafer": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        },
+        {
+          "id": "s15-black-tie",
+          "version": 1
+        },
+        {
+          "id": "s05-forest-vneck",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s07-waist-base-mask-v1",
+            "s05-upper-contact-mask-v1"
+          ]
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-under-vneck-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s15-tie-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s05-vneck-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent tie knot and blade under V opening; sleeve/waist knit occlusion"
+    },
+    "s01-s09-legacy-loafer": {
+      "assets": [
+        {
+          "id": "s01-linen-shirt",
+          "version": 1
+        },
+        {
+          "id": "s09-side-adjuster",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s01-upper-contact-v1",
+            "s09-waist-contact-v1"
+          ]
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s01-linen-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s09-side-adjuster-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent linen shirt and side-adjuster trousers, full tuck"
+    },
+    "s02-s09-legacy-loafer": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s09-side-adjuster",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s02-upper-contact-mask-v1",
+            "s09-waist-contact-v1"
+          ]
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s09-side-adjuster-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Swap shirt with same independent taupe trousers"
+    },
+    "s01-s07-legacy-loafer": {
+      "assets": [
+        {
+          "id": "s01-linen-shirt",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s01-upper-contact-v1",
+            "s07-waist-base-mask-v1"
+          ]
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s01-linen-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Swap trousers while retaining linen shirt"
+    },
+    "s02-cardigan-legacy-loafer": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        },
+        {
+          "id": "s06-burgundy-cardigan",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s07-waist-base-mask-v1",
+            "s06-upper-contact-v1"
+          ]
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-under-cardigan-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s06-cardigan-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cardigan over shirt"
+    },
+    "s02-tie-cardigan-legacy-loafer": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        },
+        {
+          "id": "s06-burgundy-cardigan",
+          "version": 1
+        },
+        {
+          "id": "s15-black-tie",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s07-waist-base-mask-v1",
+            "s06-upper-contact-v1"
+          ]
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-under-cardigan-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s15-tie-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s06-cardigan-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cardigan over shirt and tie"
+    },
+    "s01-s09-f09-black-penny": {
+      "assets": [
+        {
+          "id": "s01-linen-shirt",
+          "version": 1
+        },
+        {
+          "id": "s09-side-adjuster",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s01-upper-contact-v1",
+            "s09-waist-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s01-linen-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s09-side-adjuster-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
+    },
+    "s02-s09-f09-black-penny": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s09-side-adjuster",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s02-upper-contact-mask-v1",
+            "s09-waist-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s09-side-adjuster-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
+    },
+    "s01-s07-f09-black-penny": {
+      "assets": [
+        {
+          "id": "s01-linen-shirt",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s01-upper-contact-v1",
+            "s07-waist-base-mask-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s01-linen-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
+    },
+    "s02-cardigan-f09-black-penny": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        },
+        {
+          "id": "s06-burgundy-cardigan",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s07-waist-base-mask-v1",
+            "s06-upper-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-under-cardigan-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s06-cardigan-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
+    },
+    "s02-tie-cardigan-f09-black-penny": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        },
+        {
+          "id": "s06-burgundy-cardigan",
+          "version": 1
+        },
+        {
+          "id": "s15-black-tie",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s07-waist-base-mask-v1",
+            "s06-upper-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-under-cardigan-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s15-tie-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s06-cardigan-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
+    },
+    "t01-legacy-denim-legacy-runner": {
+      "assets": [
+        {
+          "id": "t01-oversized-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "t01-rear-sleeves-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t01-shoulder-contact-v1"
+          ]
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t01-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Oversized untucked tee with independent legacy-denim"
+    },
+    "t01-s12-wide-fleece-legacy-runner": {
+      "assets": [
+        {
+          "id": "t01-oversized-tee",
+          "version": 1
+        },
+        {
+          "id": "s12-wide-fleece",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "t01-rear-sleeves-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t01-shoulder-contact-v1",
+            "s12-waist-contact-v1"
+          ]
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s12-fleece-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t01-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
+    },
+    "t01-s10-track-legacy-runner": {
+      "assets": [
+        {
+          "id": "t01-oversized-tee",
+          "version": 1
+        },
+        {
+          "id": "s10-track",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "t01-rear-sleeves-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t01-shoulder-contact-v1"
+          ]
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s10-track-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t01-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Oversized untucked tee with independent s10-track"
+    },
+    "s12-tucked-tee-legacy-runner": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s12-wide-fleece",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "s12-waist-contact-v1"
+          ]
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-full-tuck-s07-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s12-fleece-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
+    },
+    "s12-legacy-tee-legacy-runner": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s12-wide-fleece",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "s12-waist-contact-v1"
+          ]
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s12-fleece-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Same sweatpants with shorter relaxed tee"
+    },
+    "t01-legacy-denim-f05-af1-white": {
+      "assets": [
+        {
+          "id": "t01-oversized-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "t01-rear-sleeves-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t01-shoulder-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t01-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
+    },
+    "t01-s12-wide-fleece-f05-af1-white": {
+      "assets": [
+        {
+          "id": "t01-oversized-tee",
+          "version": 1
+        },
+        {
+          "id": "s12-wide-fleece",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "t01-rear-sleeves-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t01-shoulder-contact-v1",
+            "s12-waist-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s12-fleece-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t01-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
+    },
+    "t01-s10-track-f05-af1-white": {
+      "assets": [
+        {
+          "id": "t01-oversized-tee",
+          "version": 1
+        },
+        {
+          "id": "s10-track",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "t01-rear-sleeves-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t01-shoulder-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s10-track-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t01-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
+    },
+    "s12-tucked-tee-f05-af1-white": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s12-wide-fleece",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "s12-waist-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-full-tuck-s07-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s12-fleece-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
+    },
+    "s12-legacy-tee-f05-af1-white": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s12-wide-fleece",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "s12-waist-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s12-fleece-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal desktop visual review of this exact independent composition at phone-equivalent size and native contacts. No owner/device approval."
     }
   },
   "coverage": {
     "T01": {
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "label": "washed black oversized tee, long loose sleeves",
+      "sourceBoard": "../../docs/asset-sheets/art/01-tops.webp",
+      "sourceManifest": "../../docs/asset-sheets/01-tops.md",
+      "row": 1,
+      "column": 1,
+      "status": "reviewed",
+      "asset": "t01-oversized-tee",
+      "reason": "Distinct dropped shoulder and longer hem; corrected master shoulder contact and rear sleeve rims; untucked only."
     },
     "T02": {
+      "label": "white regular crewneck tee",
+      "sourceBoard": "../../docs/asset-sheets/art/01-tops.webp",
+      "sourceManifest": "../../docs/asset-sheets/01-tops.md",
+      "row": 1,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "T03": {
+      "label": "charcoal cropped boxy tee",
+      "sourceBoard": "../../docs/asset-sheets/art/01-tops.webp",
+      "sourceManifest": "../../docs/asset-sheets/01-tops.md",
+      "row": 1,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "T04": {
+      "label": "espresso ribbed tank",
+      "sourceBoard": "../../docs/asset-sheets/art/01-tops.webp",
+      "sourceManifest": "../../docs/asset-sheets/01-tops.md",
+      "row": 1,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "T05": {
+      "label": "ecru long-sleeve heavyweight tee",
+      "sourceBoard": "../../docs/asset-sheets/art/01-tops.webp",
+      "sourceManifest": "../../docs/asset-sheets/01-tops.md",
+      "row": 2,
+      "column": 1,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "T06": {
+      "label": "muted burgundy original graphic tee, abstract print without words",
+      "sourceBoard": "../../docs/asset-sheets/art/01-tops.webp",
+      "sourceManifest": "../../docs/asset-sheets/01-tops.md",
+      "row": 2,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "T07": {
+      "label": "navy striped Breton tee",
+      "sourceBoard": "../../docs/asset-sheets/art/01-tops.webp",
+      "sourceManifest": "../../docs/asset-sheets/01-tops.md",
+      "row": 2,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "T08": {
+      "label": "olive thermal henley",
+      "sourceBoard": "../../docs/asset-sheets/art/01-tops.webp",
+      "sourceManifest": "../../docs/asset-sheets/01-tops.md",
+      "row": 2,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "T09": {
+      "label": "cream short-sleeve knit polo",
+      "sourceBoard": "../../docs/asset-sheets/art/01-tops.webp",
+      "sourceManifest": "../../docs/asset-sheets/01-tops.md",
+      "row": 3,
+      "column": 1,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "T10": {
+      "label": "black pique polo",
+      "sourceBoard": "../../docs/asset-sheets/art/01-tops.webp",
+      "sourceManifest": "../../docs/asset-sheets/01-tops.md",
+      "row": 3,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "T11": {
+      "label": "navy/cream striped rugby shirt",
+      "sourceBoard": "../../docs/asset-sheets/art/01-tops.webp",
+      "sourceManifest": "../../docs/asset-sheets/01-tops.md",
+      "row": 3,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "T12": {
+      "label": "sky-blue Oxford button-down",
+      "sourceBoard": "../../docs/asset-sheets/art/01-tops.webp",
+      "sourceManifest": "../../docs/asset-sheets/01-tops.md",
+      "row": 3,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "T13": {
+      "label": "crisp white relaxed poplin shirt",
+      "sourceBoard": "../../docs/asset-sheets/art/01-tops.webp",
+      "sourceManifest": "../../docs/asset-sheets/01-tops.md",
+      "row": 4,
+      "column": 1,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "T14": {
+      "label": "brown camp-collar short-sleeve shirt",
+      "sourceBoard": "../../docs/asset-sheets/art/01-tops.webp",
+      "sourceManifest": "../../docs/asset-sheets/01-tops.md",
+      "row": 4,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "T15": {
+      "label": "stone linen short-sleeve button shirt",
+      "sourceBoard": "../../docs/asset-sheets/art/01-tops.webp",
+      "sourceManifest": "../../docs/asset-sheets/01-tops.md",
+      "row": 4,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "T16": {
+      "label": "washed black denim button-up shirt",
+      "sourceBoard": "../../docs/asset-sheets/art/01-tops.webp",
+      "sourceManifest": "../../docs/asset-sheets/01-tops.md",
+      "row": 4,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "L01": {
+      "label": "navy regular crew sweatshirt",
+      "sourceBoard": "../../docs/asset-sheets/art/02-knitwear-and-outerwear.webp",
+      "sourceManifest": "../../docs/asset-sheets/02-knitwear-and-outerwear.md",
+      "row": 1,
+      "column": 1,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "L02": {
+      "label": "oatmeal cable-knit crew sweater",
+      "sourceBoard": "../../docs/asset-sheets/art/02-knitwear-and-outerwear.webp",
+      "sourceManifest": "../../docs/asset-sheets/02-knitwear-and-outerwear.md",
+      "row": 1,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "L03": {
+      "label": "charcoal oversized hoodie",
+      "sourceBoard": "../../docs/asset-sheets/art/02-knitwear-and-outerwear.webp",
+      "sourceManifest": "../../docs/asset-sheets/02-knitwear-and-outerwear.md",
+      "row": 1,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "L04": {
+      "label": "washed black zip hoodie, open",
+      "sourceBoard": "../../docs/asset-sheets/art/02-knitwear-and-outerwear.webp",
+      "sourceManifest": "../../docs/asset-sheets/02-knitwear-and-outerwear.md",
+      "row": 1,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "L05": {
+      "label": "brown waffle-knit crew",
+      "sourceBoard": "../../docs/asset-sheets/art/02-knitwear-and-outerwear.webp",
+      "sourceManifest": "../../docs/asset-sheets/02-knitwear-and-outerwear.md",
+      "row": 2,
+      "column": 1,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "L06": {
+      "label": "cream knit vest",
+      "sourceBoard": "../../docs/asset-sheets/art/02-knitwear-and-outerwear.webp",
+      "sourceManifest": "../../docs/asset-sheets/02-knitwear-and-outerwear.md",
+      "row": 2,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "L07": {
+      "label": "navy open knit cardigan",
+      "sourceBoard": "../../docs/asset-sheets/art/02-knitwear-and-outerwear.webp",
+      "sourceManifest": "../../docs/asset-sheets/02-knitwear-and-outerwear.md",
+      "row": 2,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "L08": {
+      "label": "forest quarter-zip knit",
+      "sourceBoard": "../../docs/asset-sheets/art/02-knitwear-and-outerwear.webp",
+      "sourceManifest": "../../docs/asset-sheets/02-knitwear-and-outerwear.md",
+      "row": 2,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "L09": {
+      "label": "washed black relaxed denim trucker, open",
+      "sourceBoard": "../../docs/asset-sheets/art/02-knitwear-and-outerwear.webp",
+      "sourceManifest": "../../docs/asset-sheets/02-knitwear-and-outerwear.md",
+      "row": 3,
+      "column": 1,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "L10": {
+      "label": "tobacco canvas work jacket, open",
+      "sourceBoard": "../../docs/asset-sheets/art/02-knitwear-and-outerwear.webp",
+      "sourceManifest": "../../docs/asset-sheets/02-knitwear-and-outerwear.md",
+      "row": 3,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "L11": {
+      "label": "navy bomber jacket, open",
+      "sourceBoard": "../../docs/asset-sheets/art/02-knitwear-and-outerwear.webp",
+      "sourceManifest": "../../docs/asset-sheets/02-knitwear-and-outerwear.md",
+      "row": 3,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "L12": {
+      "label": "brown suede jacket, open",
+      "sourceBoard": "../../docs/asset-sheets/art/02-knitwear-and-outerwear.webp",
+      "sourceManifest": "../../docs/asset-sheets/02-knitwear-and-outerwear.md",
+      "row": 3,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "L13": {
+      "label": "black leather racer jacket, open",
+      "sourceBoard": "../../docs/asset-sheets/art/02-knitwear-and-outerwear.webp",
+      "sourceManifest": "../../docs/asset-sheets/02-knitwear-and-outerwear.md",
+      "row": 4,
+      "column": 1,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "L14": {
+      "label": "olive field jacket, open",
+      "sourceBoard": "../../docs/asset-sheets/art/02-knitwear-and-outerwear.webp",
+      "sourceManifest": "../../docs/asset-sheets/02-knitwear-and-outerwear.md",
+      "row": 4,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "L15": {
+      "label": "stone lightweight cropped Harrington, open",
+      "sourceBoard": "../../docs/asset-sheets/art/02-knitwear-and-outerwear.webp",
+      "sourceManifest": "../../docs/asset-sheets/02-knitwear-and-outerwear.md",
+      "row": 4,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "L16": {
+      "label": "charcoal wool overcoat, open",
+      "sourceBoard": "../../docs/asset-sheets/art/02-knitwear-and-outerwear.webp",
+      "sourceManifest": "../../docs/asset-sheets/02-knitwear-and-outerwear.md",
+      "row": 4,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "B01": {
+      "label": "medium washed blue straight jeans",
+      "sourceBoard": "../../docs/asset-sheets/art/03-bottoms.webp",
+      "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
+      "row": 1,
+      "column": 1,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "B02": {
+      "label": "light washed blue wide jeans",
+      "sourceBoard": "../../docs/asset-sheets/art/03-bottoms.webp",
+      "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
+      "row": 1,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "B03": {
+      "label": "black clean relaxed jeans",
+      "sourceBoard": "../../docs/asset-sheets/art/03-bottoms.webp",
+      "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
+      "row": 1,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "B04": {
+      "label": "dark indigo slim straight jeans",
+      "sourceBoard": "../../docs/asset-sheets/art/03-bottoms.webp",
+      "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
+      "row": 1,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "B05": {
+      "label": "faded blue baggy jeans",
+      "sourceBoard": "../../docs/asset-sheets/art/03-bottoms.webp",
+      "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
+      "row": 2,
+      "column": 1,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "B06": {
+      "label": "espresso carpenter pants",
+      "sourceBoard": "../../docs/asset-sheets/art/03-bottoms.webp",
+      "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
+      "row": 2,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "B07": {
+      "label": "olive relaxed cargo trousers",
+      "sourceBoard": "../../docs/asset-sheets/art/03-bottoms.webp",
+      "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
+      "row": 2,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "B08": {
+      "label": "stone wide utility cargo",
+      "sourceBoard": "../../docs/asset-sheets/art/03-bottoms.webp",
+      "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
+      "row": 2,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "B09": {
+      "label": "charcoal pleated wide trousers",
+      "sourceBoard": "../../docs/asset-sheets/art/03-bottoms.webp",
+      "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
+      "row": 3,
+      "column": 1,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "B10": {
+      "label": "cream relaxed tailored trousers",
+      "sourceBoard": "../../docs/asset-sheets/art/03-bottoms.webp",
+      "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
+      "row": 3,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "B11": {
+      "label": "navy straight chino",
+      "sourceBoard": "../../docs/asset-sheets/art/03-bottoms.webp",
+      "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
+      "row": 3,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "B12": {
+      "label": "brown loose corduroy pants",
+      "sourceBoard": "../../docs/asset-sheets/art/03-bottoms.webp",
+      "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
+      "row": 3,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "B13": {
+      "label": "black straight sweatpants",
+      "sourceBoard": "../../docs/asset-sheets/art/03-bottoms.webp",
+      "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
+      "row": 4,
+      "column": 1,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "B14": {
+      "label": "heather grey relaxed cuffed joggers",
+      "sourceBoard": "../../docs/asset-sheets/art/03-bottoms.webp",
+      "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
+      "row": 4,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "B15": {
+      "label": "washed black loose denim shorts",
+      "sourceBoard": "../../docs/asset-sheets/art/03-bottoms.webp",
+      "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
+      "row": 4,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "B16": {
+      "label": "khaki tailored knee-length shorts",
+      "sourceBoard": "../../docs/asset-sheets/art/03-bottoms.webp",
+      "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
+      "row": 4,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "F01": {
+      "label": "Air Jordan 1 High",
+      "sourceBoard": "../../docs/asset-sheets/art/04-footwear-front-v2.webp",
+      "sourceManifest": "../../docs/asset-sheets/04-footwear-and-accessories.md",
+      "row": 1,
+      "column": 1,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "F02": {
+      "label": "Air Jordan 3",
+      "sourceBoard": "../../docs/asset-sheets/art/04-footwear-front-v2.webp",
+      "sourceManifest": "../../docs/asset-sheets/04-footwear-and-accessories.md",
+      "row": 1,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "F03": {
+      "label": "Air Jordan 4",
+      "sourceBoard": "../../docs/asset-sheets/art/04-footwear-front-v2.webp",
+      "sourceManifest": "../../docs/asset-sheets/04-footwear-and-accessories.md",
+      "row": 1,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "F04": {
+      "label": "Air Jordan 11",
+      "sourceBoard": "../../docs/asset-sheets/art/04-footwear-front-v2.webp",
+      "sourceManifest": "../../docs/asset-sheets/04-footwear-and-accessories.md",
+      "row": 1,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "F05": {
+      "label": "Nike Air Force 1 Low",
+      "sourceBoard": "../../docs/asset-sheets/art/04-footwear-front-v2.webp",
+      "sourceManifest": "../../docs/asset-sheets/04-footwear-and-accessories.md",
+      "row": 2,
+      "column": 1,
       "status": "reviewed",
       "asset": "f05-af1-white",
       "reason": "Reviewed illustrated target shape and panels beneath listed hems; not exact retail product/edition or bare ankle support."
     },
     "F06": {
+      "label": "Nike Dunk Low",
+      "sourceBoard": "../../docs/asset-sheets/art/04-footwear-front-v2.webp",
+      "sourceManifest": "../../docs/asset-sheets/04-footwear-and-accessories.md",
+      "row": 2,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "F07": {
+      "label": "New Balance 9060",
+      "sourceBoard": "../../docs/asset-sheets/art/04-footwear-front-v2.webp",
+      "sourceManifest": "../../docs/asset-sheets/04-footwear-and-accessories.md",
+      "row": 2,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "F08": {
+      "label": "adidas Samba",
+      "sourceBoard": "../../docs/asset-sheets/art/04-footwear-front-v2.webp",
+      "sourceManifest": "../../docs/asset-sheets/04-footwear-and-accessories.md",
+      "row": 2,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "F09": {
+      "label": "Black polished penny loafer",
+      "sourceBoard": "../../docs/asset-sheets/art/04-footwear-front-v2.webp",
+      "sourceManifest": "../../docs/asset-sheets/04-footwear-and-accessories.md",
+      "row": 3,
+      "column": 1,
       "status": "reviewed",
       "asset": "f09-black-penny",
       "reason": "Reviewed independent left/right native shape under listed hems; bare ankle not reviewed."
     },
     "F10": {
+      "label": "Espresso chunky penny loafer",
+      "sourceBoard": "../../docs/asset-sheets/art/04-footwear-front-v2.webp",
+      "sourceManifest": "../../docs/asset-sheets/04-footwear-and-accessories.md",
+      "row": 3,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "F11": {
+      "label": "Black lug-sole derby",
+      "sourceBoard": "../../docs/asset-sheets/art/04-footwear-front-v2.webp",
+      "sourceManifest": "../../docs/asset-sheets/04-footwear-and-accessories.md",
+      "row": 3,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "F12": {
+      "label": "Black cap-toe Oxford",
+      "sourceBoard": "../../docs/asset-sheets/art/04-footwear-front-v2.webp",
+      "sourceManifest": "../../docs/asset-sheets/04-footwear-and-accessories.md",
+      "row": 3,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "F13": {
+      "label": "Maple suede Clarks Wallabee-style",
+      "sourceBoard": "../../docs/asset-sheets/art/04-footwear-front-v2.webp",
+      "sourceManifest": "../../docs/asset-sheets/04-footwear-and-accessories.md",
+      "row": 4,
+      "column": 1,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "F14": {
+      "label": "Dark brown suede Chelsea boot",
+      "sourceBoard": "../../docs/asset-sheets/art/04-footwear-front-v2.webp",
+      "sourceManifest": "../../docs/asset-sheets/04-footwear-and-accessories.md",
+      "row": 4,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "F15": {
+      "label": "Wheat Timberland 6-inch boot",
+      "sourceBoard": "../../docs/asset-sheets/art/04-footwear-front-v2.webp",
+      "sourceManifest": "../../docs/asset-sheets/04-footwear-and-accessories.md",
+      "row": 4,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "F16": {
+      "label": "Taupe Boston-style suede clog",
+      "sourceBoard": "../../docs/asset-sheets/art/04-footwear-front-v2.webp",
+      "sourceManifest": "../../docs/asset-sheets/04-footwear-and-accessories.md",
+      "row": 4,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "S01": {
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "label": "long sleeve natural linen shirt",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 1,
+      "column": 1,
+      "status": "reviewed",
+      "asset": "s01-linen-shirt",
+      "reason": "Full-tuck natural linen, high buttoned neckline and cuff contact with S07 and S09; untucked not supplied."
     },
     "S02": {
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "label": "structured white dress shirt",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 1,
+      "column": 2,
+      "status": "reviewed",
+      "asset": "s02-dress-shirt",
+      "reason": "Structured collar, poplin drape and cuff contact with S07 and S09 high rises; specific under-knit presentation only."
     },
     "S03": {
+      "label": "espresso fine-knit long sleeve polo",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 1,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "S04": {
+      "label": "mustard fine-knit Henley",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 1,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "S05": {
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "label": "forest V-neck sweater",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 2,
+      "column": 1,
+      "status": "reviewed",
+      "asset": "s05-forest-vneck",
+      "reason": "Separate V opening and sleeve/waist rib; original S02 collar/cuffs from specific under-knit crop."
     },
     "S06": {
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "label": "burgundy closed V-neck cardigan",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 2,
+      "column": 2,
+      "status": "reviewed",
+      "asset": "s06-burgundy-cardigan",
+      "reason": "Separate closed cardigan and registered S02 collar/cuff presentation; no open-cardigan variant."
     },
     "S07": {
+      "label": "navy high-rise double-pleated cuffed trousers with loops",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 2,
+      "column": 3,
       "status": "reviewed",
       "asset": "s07-cuffed-trousers",
       "reason": "Reviewed cuff roll, pleat and waist with listed shoes and tee states; not arbitrary rise/tuck."
     },
     "S08": {
+      "label": "charcoal straight flat-front dress trousers with loops",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 2,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "S09": {
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "label": "taupe high-rise pleated side-adjuster trousers without loops",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 3,
+      "column": 1,
+      "status": "reviewed",
+      "asset": "s09-side-adjuster",
+      "reason": "Beltless high-rise waist with side adjusters, double pleats and independent straight wide hems; two registered tucked shirts."
     },
     "S10": {
+      "label": "black straight-leg striped tricot track pants, open hem",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 3,
+      "column": 2,
       "status": "reviewed",
       "asset": "s10-track",
       "reason": "Reviewed straight stripe and open hem beneath untucked tee. Unseen waistband not supported with tuck."
     },
     "S11": {
+      "label": "olive relaxed nylon track pants, adjustable ankle",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 3,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "S12": {
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "label": "grey wide open-hem fleece sweatpants, visible drawstring",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 3,
+      "column": 4,
+      "status": "reviewed",
+      "asset": "s12-wide-fleece",
+      "reason": "Wide fleece folds and drawstring waistband, separate long open hems; tested with legacy tucked and untucked tee and T01."
     },
     "S13": {
+      "label": "brown regular-width leather belt, brass buckle",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 4,
+      "column": 1,
       "status": "reviewed",
       "asset": "s13-brown-belt",
       "reason": "Reviewed real loop occlusion with S07; not a universal belt placement."
     },
     "S14": {
+      "label": "narrow black dress belt, silver buckle",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 4,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "S15": {
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "label": "black tie",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 4,
+      "column": 3,
+      "status": "reviewed",
+      "asset": "s15-black-tie",
+      "reason": "Separate knot and blade with S02, tested on top and beneath two knitted V openings; no universal collar support."
     },
     "S16": {
+      "label": "ivory ribbed crew socks",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 4,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "S17": {
+      "label": "tortoiseshell optical frame",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 5,
+      "column": 1,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "S18": {
+      "label": "black rectangular sunglasses",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 5,
+      "column": 2,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "S19": {
+      "label": "rectangular gold watch, brown strap",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 5,
+      "column": 3,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     },
     "S20": {
+      "label": "black leather shoulder tote",
+      "sourceBoard": "../../docs/asset-sheets/art/05-style-coverage.webp",
+      "sourceManifest": "../../docs/asset-sheets/05-style-coverage.md",
+      "row": 5,
+      "column": 4,
       "status": "reference-only",
       "reason": "Native worn derivative and contact validation not yet prepared"
     }

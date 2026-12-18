@@ -12,9 +12,12 @@ module.exports=async({m,save,asset,part,erase,master,images,blank,ctx,draw,clip,
  const tuck=blank(),orig=await loadImage(path.join(root,m.parts['tee-front-v1'].path)),o=m.parts['tee-front-v1'];draw(tuck,orig,o.x,o.y);
  ctx(tuck).clearRect(0,558,W,H);
  const lower=blank();
- const tuckPath='M 366 464 C 369 507 366 540 361 566 Q 351 591 357 609 Q 359 625 373 640 Q 494 662 617 641 Q 635 634 635 615 Q 639 596 628 568 L 627 465 Z';
+ const tuckPath='M 366 464 C 369 507 366 540 361 566 Q 351 591 357 609 Q 359 625 373 632 Q 494 659 617 633 Q 635 634 635 615 Q 639 596 628 568 L 627 465 Z';
  clip(lower,tailored.im,[tuckPath]);const lk=ctx(lower);lk.globalCompositeOperation='destination-in';const blend=lk.createLinearGradient(0,471,0,552);blend.addColorStop(0,'rgba(0,0,0,0)');blend.addColorStop(1,'rgba(0,0,0,1)');lk.fillStyle=blend;lk.fillRect(0,460,W,220);lk.globalCompositeOperation='source-over';
- draw(tuck,lower);save('tee-full-tuck-s07-v1',tuck,'legacy-tee','natural full tuck torso, independently layered behind S07 waist','source-over',{applicability:['s07-cuffed-trousers']});
+ // The old traced tuck retained a narrow navy trouser edge. Remove it with the clean cloth path
+ // and locally extend the last 45px of clean fabric below the registered waistband.
+ const tuckDrape=blank();draw(tuckDrape,lower,0,0,W,600,0,0,W,600);draw(tuckDrape,lower,0,600,W,52,0,600,W,65);
+ draw(tuck,tuckDrape);save('tee-full-tuck-s07-v1',tuck,'legacy-tee','natural full tuck torso, independently layered behind S07 waist','source-over',{applicability:['s07-cuffed-trousers']});
  m.assets['legacy-tee'].parts.push('tee-full-tuck-s07-v1');m.assets['legacy-tee'].presentationVariants={untucked:['tee-rear-v1','tee-front-v1'],full_tuck_s07:['tee-rear-v1','tee-full-tuck-s07-v1']};
  m.assets['legacy-tee'].presentationProvenance={full_tuck_s07:tailored.provenance};
  const athletic=blank();
@@ -45,4 +48,6 @@ module.exports=async({m,save,asset,part,erase,master,images,blank,ctx,draw,clip,
  if(m.assets['s13-brown-belt'])for(const shoe of ['legacy-loafer','f09-black-penny']){
  add('s07-belt-overshirt-'+shoe,['legacy-tee','legacy-overshirt','s07-cuffed-trousers',shoe,'s13-brown-belt'],'full_tuck',[{op:'masterMasked',masks:['tee-shoulder-mask-v1','s07-waist-base-mask-v1']},...shoeOps(shoe),part('tee-tucked-under-jacket-s07-v1'),part('s07-trousers-v1'),part('s13-leather-v1'),part('s07-loop-contact-v1'),erase('overshirt-contact-mask-v1'),part('overshirt-front-v1')],'Tucked shirt with belt occluded by open overshirt; exact legacy jacket contact only');
  }
+ const collar=path.join(root,'collar-knit.cjs');if(fs.existsSync(collar))await require(collar)({m,save,asset,part,erase,master,images,blank,ctx,draw,clip,mask,rectMask,sha,root,W,H,loadImage,Path2D,source,add,teeOps,tuckOps,shoeOps});
+ await require("./silhouettes.cjs")({m,save,asset,part,erase,master,images,blank,ctx,draw,clip,mask,rectMask,sha,root,W,H,loadImage,Path2D,source,add,teeOps,tuckOps,shoeOps});
 };
