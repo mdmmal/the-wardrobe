@@ -1,6 +1,6 @@
 from pathlib import Path
-import base64,json
-from PIL import Image
+import base64,json,hashlib,shutil
+from PIL import Image,ImageDraw,ImageFont
 from io import BytesIO
 p=Path(__file__).parent
 root=p.parent/'prototype'
@@ -25,7 +25,7 @@ for k,n in {'tee':'tee-ecru__worn-cutout.png','denim':'denim-worn-cutout.png','r
  im.thumbnail((700,700))
  out=BytesIO();im.save(out,format='PNG',optimize=True);art[k]=url(out.getvalue(),'image/png')
 font=ref/'fonts'
-tpl=(ref/'template.html').read_text().replace('Design 03','V1').replace('</head>','<style>:root{--muted:#60635b} [aria-busy=true]{cursor:progress} .storage-status{margin:12px 16px}.art-provenance{position:absolute;bottom:3px;left:3px;right:3px;background:var(--paper);color:var(--ink);padding:3px;font-size:10px;line-height:1.2;text-align:center}.image-error{padding:8px;text-align:center}.flatlay .art{position:relative} .shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}.shop-grid .art{height:100px;width:100%;aspect-ratio:auto;background:var(--stage);border-radius:10px;overflow:hidden}.shop-grid .label{overflow-wrap:anywhere;line-height:1.3}.shop-target{margin-bottom:18px}.shop-target .target-img{height:205px}.shop-target .shop-copy{padding-bottom:12px}.shop-tools{padding:0 16px 18px;display:grid;gap:8px}.shop-grid .target{outline:1px solid var(--blue);border-radius:10px;padding:3px}.shop-grid .owned-label{font-size:11px;color:var(--muted);line-height:1.25}.shop-target .shop-copy h2{overflow-wrap:anywhere}.photo-box .photo-pick{position:absolute;bottom:10px;right:10px;display:flex;align-items:center;gap:7px;background:var(--white);border-radius:12px;border:1px solid var(--line);padding:10px 13px;font-weight:700;min-height:44px}.photo-box .photo-pick svg{width:20px;height:20px}.look-detail-art{height:280px;min-height:0;aspect-ratio:auto;background:var(--stage)}.look-detail-art .flatlay{padding:8px;gap:4px}.look-tile .meta{overflow-wrap:anywhere}.sheet .row span{overflow-wrap:anywhere}.sheet .btn:focus-visible,.photo-pick:focus-visible{outline:3px solid var(--blue);outline-offset:2px}</style></head>')
+tpl=(ref/'template.html').read_text().replace('Design 03','V1').replace('</head>','<style>:root{--muted:#60635b} [aria-busy=true]{cursor:progress} .storage-status{margin:12px 16px}.art-provenance{position:absolute;bottom:3px;left:3px;right:3px;background:var(--paper);color:var(--ink);padding:3px;font-size:10px;line-height:1.2;text-align:center}.image-error{padding:8px;text-align:center}.flatlay .art{position:relative} .shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}.shop-grid .art{height:100px;width:100%;aspect-ratio:auto;background:var(--stage);border-radius:10px;overflow:hidden}.shop-grid .label{overflow-wrap:anywhere;line-height:1.3}.shop-target{margin-bottom:18px}.shop-target .target-img{height:205px}.shop-target .shop-copy{padding-bottom:12px}.shop-tools{padding:0 16px 18px;display:grid;gap:8px}.shop-grid .target{outline:1px solid var(--blue);border-radius:10px;padding:3px}.shop-grid .owned-label{font-size:11px;color:var(--muted);line-height:1.25}.shop-target .shop-copy h2{overflow-wrap:anywhere}.photo-box .photo-pick{position:absolute;bottom:10px;right:10px;display:flex;align-items:center;gap:7px;background:var(--white);border-radius:12px;border:1px solid var(--line);padding:10px 13px;font-weight:700;min-height:44px}.photo-box .photo-pick svg{width:20px;height:20px}.look-detail-art{height:280px;min-height:0;aspect-ratio:auto;background:var(--stage)}.look-detail-art .flatlay{padding:8px;gap:4px}.look-tile .meta{overflow-wrap:anywhere}.sheet .row span{overflow-wrap:anywhere}.sheet .btn:focus-visible,.photo-pick:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.textbtn,.workspace,.intent,.toast button{min-height:44px}</style></head>')
 for k,n in {'DM':'dm-sans/DMSans_400Regular.ttf','DMB':'dm-sans/DMSans_700Bold.ttf','FRAUNCES':'fraunces/Fraunces_400Regular.ttf'}.items():tpl=tpl.replace('@@'+k+'@@',url((font/n).read_bytes(),'font/ttf'))
 tpl=tpl.replace('</head>','<!-- Embedded font licenses:\n'+(font/'dm-sans/OFL.txt').read_text()+'\n'+(font/'fraunces/OFL.txt').read_text()+'\n--></head>')
 core=(folder/'core.js').read_text()+'\n'+(folder/'storage.js').read_text()
@@ -57,3 +57,43 @@ shop_qa+='<script>'+core+'\n'+(p/'store.js').read_text()+'\n'+(p/'shop-qa.js').r
 looks_qa=intake[:intake.index('<script>')].replace('intake UI','looks & backup UI')
 looks_qa+='<script>'+core+'\n'+(p/'store.js').read_text()+'\n'+(p/'backup.js').read_text()+'\n'+(p/'looks-qa.js').read_text()+'</script></html>'
 (dist/'looks-qa.html').write_text(looks_qa)
+
+# Release folders contain only static public-to-the-owner shell assets, never
+# QA harnesses, private data, user photos, backups or source-repository files.
+# The standalone legacy dev bundle above remains unchanged in path and DB.
+def app_icon(size):
+ im=Image.new('RGB',(size,size),'#2447c2')
+ draw=ImageDraw.Draw(im)
+ face=ImageFont.truetype(str(font/'fraunces/Fraunces_400Regular.ttf'),round(size*.50))
+ box=draw.textbbox((0,0),'W',font=face)
+ width,height=box[2]-box[0],box[3]-box[1]
+ draw.text(((size-width)/2-box[0],(size-height)/2-box[1]),'W',font=face,fill='#f8f6f1')
+ dot=round(size*.035)
+ draw.ellipse((round(size*.73)-dot,round(size*.69)-dot,round(size*.73)+dot,round(size*.69)+dot),fill='#f8f6f1')
+ out=BytesIO();im.save(out,format='PNG',optimize=True);return out.getvalue()
+def pwa_release(folder,html,qa=False):
+ # Recreate generated directory so obsolete assets cannot be deployed.
+ if folder.exists():shutil.rmtree(folder)
+ folder.mkdir()
+ manifest={'id':'./','name':'The Wardrobe'+(' QA' if qa else ''),'short_name':'Wardrobe'+(' QA' if qa else ''),'description':'Private personal closet and stylist','start_url':'./','scope':'./','display':'standalone','theme_color':'#f8f6f1','background_color':'#f8f6f1','icons':[{'src':f'icon-{size}.png','sizes':f'{size}x{size}','type':'image/png','purpose':'any'} for size in (192,512)]}
+ files={'manifest.webmanifest':(json.dumps(manifest,separators=(',',':'))+'\n').encode(),**{f'icon-{n}.png':app_icon(n) for n in (180,192,512)}}
+ worker=(p/'service-worker.js').read_text()
+ client=(p/'pwa.js').read_text()
+ version=hashlib.sha256(html.encode()+worker.encode()+client.encode()+b''.join(files.values())).hexdigest()[:20]
+ head='<meta name="wardrobe-release" content="'+version+'"><meta name="theme-color" content="#f8f6f1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">'
+ html=html.replace('</head>',head+'</head>',1).replace('</body>','<script>'+client+'</script></body>',1)
+ # Offline shell fetched as text to avoid host-injected HTML. Its digest
+ # validates exact bytes; navigation reconstructs the HTML response.
+ files['app-shell.txt']=html.encode()
+ digests={k:hashlib.sha256(v).hexdigest() for k,v in files.items()}
+ files['index.html']=files['app-shell.txt']
+ files['sw.js']=worker.replace('@@BUILD@@',version).replace('@@DIGESTS@@',json.dumps(digests,separators=(',',':'))).encode()
+ for k,v in files.items():(folder/k).write_bytes(v)
+ print('PWA',folder.name,version,len(files),'shell files')
+pwa_release(dist/'release',tpl)
+pwa_qa=tpl.replace("const NAME='wardrobe-v1-local'","const NAME='wardrobe-v1-pwa-qa'").replace('The Wardrobe · V1','The Wardrobe · PWA QA')
+assert pwa_qa!=tpl
+pwa_release(dist/'pwa-qa',pwa_qa,qa=True)
+qa_setup='<!doctype html><html lang="en"><meta charset="utf-8"><title>Wardrobe PWA QA controls</title><h1>Isolated PWA offline test</h1><p>Synthetic QA only; not part of the release.</p><button id="seed">Seed synthetic closet</button> <a href="pwa-qa/">Open PWA QA app</a> <button id="diagnose">Inspect QA shell transport</button> <button id="cleanup">Dispose QA cache and closet</button><pre style="white-space:pre-wrap"></pre><script>'
+qa_setup+=core+'\n'+(p/'store.js').read_text()+'\n'+(p/'pwa-qa.js').read_text()+'</script></html>'
+(dist/'pwa-qa.html').write_text(qa_setup)

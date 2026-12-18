@@ -8,9 +8,9 @@ python3 -m pip install -r requirements.txt
 npm install
 npm run build:app
 npm test
-python3 -m http.server 8765 --bind 127.0.0.1 --directory app/dist
+python3 -m http.server 8765 --bind 127.0.0.1 --directory app/dist/release
 ```
-Open http://127.0.0.1:8765/ in a normal browser on that computer. The generated `app/dist/index.html` bundles the fonts, artwork and scripts; it has no network runtime dependencies. Do not deploy these assets publicly. A phone needs a compatible private serving method; the Mac localhost URL isn't the phone's localhost. A native iOS HTML file preview may not execute the app. This isn't a service-worker/installable PWA yet.
+Open http://127.0.0.1:8765/ in a normal browser on that computer. The generated `app/dist/release/` is the installable PWA shell; the legacy single-file dev bundle remains at `app/dist/index.html`. The release bundles fonts, artwork and scripts without external runtime services. Do not deploy these assets publicly. The owner-only [live release](https://the-wardrobe-v1.leantrout6.chatgpt.site) was published successfully; sign-in gate observed, authenticated production and device runtime not yet verified. On iPhone, open in Safari, sign in, Add to Home Screen as a web app, launch it online, and check Settings → Offline access. See [phone trial](../docs/29-v1-private-pwa-release.md). Do not use HTML file preview or assume Mac localhost is reachable by phone.
 
 ## What works in this increment
 - Real closet/exemplars separate; real data initializes and persists in its own IndexedDB database, `wardrobe-v1-local` v1. Never auto-import the pilot's database.
@@ -22,6 +22,8 @@ Open http://127.0.0.1:8765/ in a normal browser on that computer. The generated 
 
 Browser intake regression: run the generated `app/dist/intake-qa.html` locally to exercise the actual UI using an isolated QA-only database and synthetic PNG files. Clean up after the test. See [intake checkpoint](../docs/25-v1-closet-intake.md). The generated `matcher-qa.html` uses an isolated synthetic closet to test the integrated matcher; see [styling checkpoint](../docs/26-v1-owned-styling.md). The generated `shop-qa.html` exercises actual shopping UI on a separately isolated synthetic closet; see [shopping checkpoint](../docs/27-v1-owned-shopping.md). The generated `looks-qa.html` exercises actual save/worn/reuse/backup/restore and restart against a synthetic isolated database; see [history and resilience checkpoint](../docs/28-v1-history-and-resilience.md).
 
+For isolated browser QA, separately serve `app/dist` rather than `app/dist/release` (e.g. port 8766). Use `pwa-qa.html` for synthetic offline preparation, diagnostics, and cleanup. Never deploy any of these QA controls.
+
 ## Architecture
 - `build.py`: generates a standalone bundle from approved visual template, fonts and reference art, plus unchanged pilot core and photo/backup utilities.
 - `store.js`: versioned envelope, atomic transaction, revision check, open/blocked/error handling. Unknown schema needs an explicit migration instead of silent reset.
@@ -31,6 +33,7 @@ Browser intake regression: run the generated `app/dist/intake-qa.html` locally t
 - `model.js`: separate example fixtures, UI state and draft interactions.
 - `domain.js`: canonical record mapping, snapshot projection, persistent command boundary, temporary photo URLs.
 - `ui.js`: approved visual shell adapted to real and sample workspaces. Owned writes commit before success feedback.
+- `service-worker.js`, `pwa.js`, `pwa-test.cjs`: integrity-checked scoped static cache, readiness and waiting-update feedback, release and worker regressions. No wardrobe data is cached by the worker.
 - `test.cjs`: Node tests; `browser-qa.js` generates `dist/qa.html` for synthetic, disposable browser storage tests. Browser QA never uses the owner's database.
 
 ## Before using real wardrobe data

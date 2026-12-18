@@ -12,7 +12,7 @@
     "test:pilot": "cd prototype/closet-v0101 && node test.cjs && node backup-test.cjs",
     "test": "npm run test:design && npm run test:pilot && npm run test:app",
     "build:app": "python3 app/build.py",
-    "test:app": "python3 app/build.py && node app/test.cjs"
+    "test:app": "python3 app/build.py && node app/test.cjs && node app/pwa-test.cjs"
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100"

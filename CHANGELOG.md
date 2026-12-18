@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## V1 private PWA release (2026-12-18)
+- Generated seven-file installable release with manifest, icons, integrity-checked offline shell, scoped service worker and visible readiness/update status. Kept owner data local and QA isolated.
+- Node regressions passed; Chromium QA cold-launched with preview server stopped, saved and logged an outfit offline, and both records survived a fresh tab. Production publication succeeded owner-only; authentication gate verified, authenticated production runtime and actual iPhone still unverified. See docs/29.
+
 ## V1 Looks and resilience (2026-12-18)
 - Safe historical look reuse, immutable snapshots, original-photo attribution and dated saved/worn details, keyboard file controls.
 - Bounded compatible backup adapter, fresh revision export, exact size budget, sequential photo validation, explicit cancel/restore and concurrent-write safety.
