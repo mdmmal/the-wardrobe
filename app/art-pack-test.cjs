@@ -1,0 +1,77 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const W=require('./wardrobe-core.js'),C=require('./catalog.js'),O=W.construction,A=W.artPack,I=require('./import-art-pack.cjs'),B=require('./backup.js');
+const bytes=fs.readFileSync(__dirname+'/fixtures/art-pack-0.3.0-manifest.json'),raw=JSON.parse(bytes);
+assert.equal(I.sha(bytes),'765023fc7a72771bd298948ebc119432868782a08401c813117cb44e4636ba87');
+const n=A.inspect(raw),counts=Object.values(n.cases).reduce((a,c)=>(a[c.status]=(a[c.status]||0)+1,a),{});
+assert.equal(Object.keys(n.assets).length,29);assert.equal(Object.keys(n.parts).length,61);assert.deepEqual(counts,{'legacy-candidate':8,reviewed:51,candidate:18});
+const ids=['s07-belt-f09-black-penny','s07-belt-f05-af1-white','s02-tie-vneck-f09-black-penny','s08-socks-black-belt-f09-black-penny'];
+for(const mutate of [
+ x=>x.pose.sha256='f'.repeat(64),
+ x=>Object.values(x.parts)[0].path='../secret.png',
+ x=>Object.values(x.parts)[0].x=992,
+ x=>Object.values(x.parts)[0].owner='f09-black-penny',
+ x=>x.cases[ids[0]].assets[0].version=999,
+ x=>x.cases[ids[0]].ops.push({op:'execute'}),
+ x=>x.cases[ids[0]].ops.push({op:'source-over',part:Object.values(x.assets['legacy-runner'].parts)[0]}),
+ x=>x.cases[ids[0]].assets.pop(),
+ x=>x.cases['duplicate']={...x.cases[ids[0]]},
+ x=>delete x.parts[Object.keys(x.parts)[0]],
+ x=>delete x.coverage.T01
+]){const copy=structuredClone(raw);mutate(copy);assert.throws(()=>A.inspect(copy),/Invalid art pack/);}
+assert.throws(()=>I.subset(n,[Object.keys(n.cases).find(k=>n.cases[k].status==='candidate')]),/reviewed/);
+const metadata={...I.subset(n,ids),format:'wardrobe-runtime-art-v1',sourceCommit:'4adbc9239e91950a48a3b65192751ed4d702a4fd',manifestSha256:I.sha(bytes),channel:'qa',approvalDigest:null,approvedCases:ids};
+metadata.packId=I.sha(I.stable(metadata));
+assert.throws(()=>A.registry([metadata]),/approval channel/);
+const index=A.registry([metadata],{qa:true});
+const photo=new Blob(['fixture'],{type:'image/png'});
+const owned=id=>{const asset=n.assets[id],r=C.find(asset.referenceCell);const g={id,role:r.role,name:r.name,color:r.basePalette[0],cut:'regular',lanes:[],asset:null,provenance:'owned',available:true,archived:false,photo,details:{subtype:r.subtype,...(r.modelTarget?{model:r.modelTarget}:{})},reference:{id:r.id,version:C.version}};return g;};
+const confirm=g=>{const links=A.candidates(index,g);assert.equal(links.length,1);return {...g,artLink:links[0]};};
+const tee={...W.demo().find(x=>x.asset==='tee'),id:'tee',provenance:'owned'};
+const bottom=owned('s07-cuffed-trousers'),penny=owned('f09-black-penny'),af1=owned('f05-af1-white'),belt=owned('s13-brown-belt');
+bottom.details.waistband='belt-loops';
+assert.equal(A.candidates(index,{...af1,color:'red'}).length,0);
+assert.equal(A.candidates(index,{...af1,details:{subtype:'sneaker',model:'Air Jordan 1'}}).length,0);
+assert.equal(A.candidates(index,{...af1,reference:{...af1.reference,version:'future'}}).length,0);
+const pieces=[tee,confirm(bottom),confirm(penny),confirm(belt)];
+const make=(p,tuck='full')=>O.make(O.infer(p).slots,tuck);
+assert.equal(A.resolve(index,pieces,make(pieces)).caseId,ids[0]);
+const swap=[tee,confirm(bottom),confirm(af1),confirm(belt)];
+assert.equal(A.resolve(index,swap,make(swap)).caseId,ids[1]);
+for(const p of [[tee,bottom,confirm(penny),confirm(belt)],[tee,confirm(bottom),confirm(penny)],[{...tee,provenance:'sample'},...pieces.slice(1)],[{...tee,color:'red'},...pieces.slice(1)],[...pieces.slice(0,3),{...pieces[3],artLink:{...pieces[3].artLink,assetVersion:88}}]])assert.equal(A.resolve(index,p,make(p)),null);
+assert.equal(A.resolve(index,pieces,make(pieces,'unspecified')),null);
+assert.equal(A.resolve(index,pieces,make(pieces,'untucked')),null);
+assert.equal(A.resolve(new Map(),pieces,make(pieces)),null);
+assert.equal(W.assetState(W.demo().slice(0,3)).shoe,'runner');
+W.validate({...W.empty(),items:pieces});
+const snapshot={...W.snapshot(pieces,'everyday','Synthetic'),construction:make(pieces)};
+const data={...W.empty(),items:pieces,looks:[snapshot]};
+assert.throws(()=>W.validate({...data,items:[{...pieces[1],artLink:{...pieces[1].artLink,color:'red'}}]}),/art link/);
+assert.throws(()=>W.migrate({...data,schema:2,looks:[]}),/older schema/);
+(async()=>{
+ const backup=await B.encode(data),restored=await B.decode(backup,{verify:async()=>{}});
+ assert.deepEqual(restored.items.map(g=>g.artLink),pieces.map(g=>g.artLink));assert.deepEqual(restored.looks[0].items[1].artLink,pieces[1].artLink);
+ assert.equal(await restored.items[1].photo.text(),'fixture');
+ // No registry is present in the default application: retain old IDs, but use Layout.
+ const code=['model.js','domain.js'].map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n');
+ vm.runInNewContext(code+`
+ const g=fixture.items[1],f=formFromItem(g);
+ assert.equal(formDirty(f),false);assert.equal(A.linkKey(formArtLink(f)),A.linkKey(g.artLink));
+ assert.equal(A.linkKey(formRecord(f,g).artLink),A.linkKey(g.artLink));
+ assert.equal(projectSnapshot(fixture.looks[0]).art,null);
+ assert.equal(chooseArtLink(f,A.linkKey(g.artLink)),false);
+ f.color='Black';assert.equal(formArtLink(f),null);
+ assert.equal(formRecord(f,g).artLink,undefined);
+ `,{Wardrobe:W,WardrobeCatalog:C,assert,fixture:restored,Blob,URL,structuredClone});
+ // Inject a QA registry only into this disposable VM; no owner-approved
+ // package is created and the real application's build still rejects it.
+ vm.runInNewContext(code+`
+ const f=formFromItem(fixture.items[1]);f.artLink=null;
+ assert.equal(formArtOptions(f).length,1);
+ assert(chooseArtLink(f,A.linkKey(formArtOptions(f)[0])));
+ const saved=formRecord(f,fixture.items[1]);assert.equal(saved.photo,fixture.items[1].photo);
+ assert.equal(ownedArt(fixture.items.map(projectItem),fixture.looks[0].construction).split(':')[2],'s07-belt-f09-black-penny');
+ assert.equal(projectSnapshot(fixture.looks[0]).art.split(':')[2],'s07-belt-f09-black-penny');
+ assert(chooseArtLink(f,''));assert.equal(formArtLink(f),null);assert(formDirty(f));
+ `,{Wardrobe:{...W,artPack:{...A,registry:()=>index}},WardrobeCatalog:C,assert,fixture:restored,Blob,URL,structuredClone});
+ console.log('PASS art metadata, malformed/foreign cases, QA approval quarantine, explicit model/color matching, exact owned swap/tuck resolution, unsupported fallback, historical backup and absent-pack preservation.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

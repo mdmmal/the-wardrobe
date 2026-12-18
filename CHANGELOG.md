@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## App art-pack adapter (2026-12-18; source only)
+- Pinned art-pack-0.3.0 metadata, exact owned mapping/version/tuck resolver, approved-only static importer, lazy verified native PNG composition, schema-3 links and historical backup preservation. Legacy eight states retained. No expanded pack activated.
+- Four selected art cases match independent native renderer RGBA exactly; 24 parts checked. All metadata and Node regressions tested. No new browser/device evidence, offline expanded art or owner acceptance; no publication. See docs/37.
+
 ## App outfit construction and schema 3 (2026-12-18; source only)
 - 13 independent look slots, optional full tuck/untucked, belt contact checks, two-layer composition state, manual accessories, locks and undo, expanded original-photo Layout, immutable look and worn construction snapshots. No additional pose-native art.
 - Schema-1/2 migration and schema-3 backup, legacy eight art cases retained. New Node regressions passed; actual Chromium migration/UI and iPhone remain pending; not published. See docs/36.

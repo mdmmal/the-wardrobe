@@ -1,5 +1,5 @@
 from pathlib import Path
-import base64,json,hashlib,shutil,subprocess,tempfile
+import base64,json,hashlib,shutil,subprocess,tempfile,os
 from PIL import Image,ImageDraw,ImageFont
 from io import BytesIO
 p=Path(__file__).parent
@@ -27,6 +27,7 @@ for k,n in {'tee':'tee-ecru__worn-cutout.png','denim':'denim-worn-cutout.png','r
 font=ref/'fonts'
 tpl=(ref/'template.html').read_text().replace('Design 03','V1').replace('</head>','<style>:root{--muted:#60635b} [aria-busy=true]{cursor:progress} .storage-status{margin:12px 16px}.art-provenance{position:absolute;bottom:3px;left:3px;right:3px;background:var(--paper);color:var(--ink);padding:3px;font-size:10px;line-height:1.2;text-align:center}.image-error{padding:8px;text-align:center}.flatlay .art{position:relative} .shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}.shop-grid .art{height:100px;width:100%;aspect-ratio:auto;background:var(--stage);border-radius:10px;overflow:hidden}.shop-grid .label{overflow-wrap:anywhere;line-height:1.3}.shop-target{margin-bottom:18px}.shop-target .target-img{height:205px}.shop-target .shop-copy{padding-bottom:12px}.shop-tools{padding:0 16px 18px;display:grid;gap:8px}.shop-grid .target{outline:1px solid var(--blue);border-radius:10px;padding:3px}.shop-grid .owned-label{font-size:11px;color:var(--muted);line-height:1.25}.shop-target .shop-copy h2{overflow-wrap:anywhere}.photo-box .photo-pick{position:absolute;bottom:10px;right:10px;display:flex;align-items:center;gap:7px;background:var(--white);border-radius:12px;border:1px solid var(--line);padding:10px 13px;font-weight:700;min-height:44px}.photo-box .photo-pick svg{width:20px;height:20px}.look-detail-art{height:280px;min-height:0;aspect-ratio:auto;background:var(--stage)}.look-detail-art .flatlay{padding:8px;gap:4px}.look-tile .meta{overflow-wrap:anywhere}.sheet .row span{overflow-wrap:anywhere}.sheet .btn:focus-visible,.photo-pick:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.textbtn,.workspace,.intent,.toast button{min-height:44px}.catalog-option{display:grid;gap:5px;font-size:13px;color:var(--muted)}.catalog-option select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:inherit;font-size:16px}.catalog-details{display:grid;gap:12px}.reference-summary{border:1px solid var(--line);border-radius:10px;padding:8px}.reference-summary .art{width:76px;height:76px;flex-shrink:0}</style></head>')
 tpl=tpl.replace('</head>','<style>.construction-controls{display:grid;gap:8px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.construction-controls .btn{width:auto;min-height:44px}.extra-pieces{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:12px}.construction-row{min-height:56px;padding:5px 0;border-bottom:1px solid var(--line);gap:12px}.construction-row .btn{width:auto;min-width:86px}.construction-row .stack{min-width:0;overflow-wrap:anywhere}.expanded-stage{height:auto;min-height:345px;grid-template-rows:auto auto}.expanded-stage .visual{overflow:visible;min-height:280px;display:block}.expanded-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:34px 12px 12px;width:100%;align-content:start}.layout-piece{display:grid;gap:3px;min-width:0;text-align:center}.layout-piece .art{height:92px;background:transparent;min-width:0}.layout-piece .art img{width:100%;height:100%;object-fit:contain}.look-detail-art.multi-look{height:auto;min-height:0;overflow:visible}.multi-look .expanded-layout{padding:8px;gap:4px}.multi-look .layout-piece .art{height:46px}.look-detail-art.multi-look .layout-piece .art{height:85px}.multi-look .layout-piece .caption{font-size:10px}.segment button{min-height:44px}.tuck-segment{grid-template-columns:repeat(3,minmax(0,1fr))}.look-tile .multi-look{aspect-ratio:auto}.look-tile .multi-look .layout-piece .art{aspect-ratio:auto;height:46px}</style></head>')
+tpl=tpl.replace('</head>','<style>.pack-figure{display:grid;place-items:center;width:100%;height:100%;min-height:120px;text-align:center;padding:12px;font-size:13px;color:var(--muted)}.pack-figure img{display:block;max-width:100%;height:100%;object-fit:contain}.visual .pack-figure{position:absolute;inset:0;padding:0;pointer-events:none}.look-tile .pack-figure{min-height:0;padding:4px}</style></head>')
 for k,n in {'DM':'dm-sans/DMSans_400Regular.ttf','DMB':'dm-sans/DMSans_700Bold.ttf','FRAUNCES':'fraunces/Fraunces_400Regular.ttf'}.items():tpl=tpl.replace('@@'+k+'@@',url((font/n).read_bytes(),'font/ttf'))
 tpl=tpl.replace('</head>','<!-- Embedded font licenses:\n'+(font/'dm-sans/OFL.txt').read_text()+'\n'+(font/'fraunces/OFL.txt').read_text()+'\n--></head>')
 # App registry uses board cells as small reference thumbnails, never as
@@ -42,16 +43,40 @@ for entry in catalog['entries']:
  crop=im.crop((round(col*im.width/4),round(row*im.height/entry['rows']),round((col+1)*im.width/4),round((row+1)*im.height/entry['rows'])))
  crop.thumbnail((180,180)); out=BytesIO();crop.save(out,format='WEBP',quality=82)
  art['reference-'+entry['id']]=url(out.getvalue(),'image/webp')
-core=(folder/'core.js').read_text()+'\n'+(folder/'storage.js').read_text()+'\n'+'globalThis.WardrobeReferenceData='+json.dumps(catalog,separators=(',',':'))+';\n'+(p/'catalog.js').read_text()+'\n'+(p/'construction.js').read_text()+'\n'+(p/'wardrobe-core.js').read_text()
+# Explicit opt-in to immutable, owner-approved static packages. Empty by default.
+pack_dirs={}
+runtime_packs=[]
+for source in filter(None,os.environ.get('WARDROBE_ART_PACKS','').split(os.pathsep)):
+ source=Path(source).resolve()
+ result=subprocess.run(['node',str(p/'import-art-pack.cjs'),'verify-compiled',str(source)],check=True,capture_output=True,text=True)
+ verified=json.loads(result.stdout)
+ pack_id=verified['packId']
+ if pack_id in pack_dirs or len(pack_dirs)>=3:raise ValueError('Duplicate pack or maximum three approved packages')
+ pack_dirs[pack_id]=source
+ runtime_packs.append(verified)
+def copy_packs(destination):
+ static=destination/'art-packs'
+ if static.exists():shutil.rmtree(static)
+ for pack in runtime_packs:
+  target=static/pack['packId'];target.mkdir(parents=True)
+  for name in ['manifest.json',pack['pose']['path']]+[part['path'] for part in pack['parts'].values()]:
+   dst=target/name;dst.parent.mkdir(exist_ok=True,parents=True)
+   shutil.copyfile(pack_dirs[pack['packId']]/name,dst)
+   if name!='manifest.json':
+    expected=pack['pose']['sha256'] if name==pack['pose']['path'] else next(part['sha256'] for part in pack['parts'].values() if part['path']==name)
+    if hashlib.sha256(dst.read_bytes()).hexdigest()!=expected:raise ValueError('Art pack changed while copying')
+   elif json.loads(dst.read_text())!=pack:raise ValueError('Art manifest changed while copying')
+core=(folder/'core.js').read_text()+'\n'+(folder/'storage.js').read_text()+'\n'+'globalThis.WardrobeReferenceData='+json.dumps(catalog,separators=(',',':'))+';\n'+(p/'catalog.js').read_text()+'\n'+(p/'construction.js').read_text()+'\n'+(p/'art-pack.js').read_text()+'\n'+(p/'wardrobe-core.js').read_text()+'\n'+'globalThis.WardrobeApprovedArtPacks='+json.dumps(runtime_packs,separators=(',',':'))+';'
 # Prepare reusable native-coordinate alpha layers once, not on the phone.
 with tempfile.TemporaryDirectory() as tmp:
  pack_path=Path(tmp)/'layers.json'
  subprocess.run(['node',str(p/'prepare-mannequin.cjs'),str(pack_path)],check=True)
  pack=pack_path.read_text()
 model='\n'.join((p/f).read_text() for f in ['store.js','backup.js','matcher.js','shop.js','model.js','domain.js'])
-tpl=tpl.replace('@@ART@@',json.dumps(art,separators=(',',':'))).replace('@@MODEL@@',core+'\n'+model+'\n'+(p/'mannequin.js').read_text()+'\nconst MANNEQUIN_PACK='+pack+';\nconst mannequinClient=WardrobeMannequin.browserClient(MANNEQUIN_PACK);\n').replace('@@VIEW@@',(p/'ui.js').read_text())
+tpl=tpl.replace('@@ART@@',json.dumps(art,separators=(',',':'))).replace('@@MODEL@@',core+'\n'+model+'\n'+(p/'mannequin.js').read_text()+'\nconst MANNEQUIN_PACK='+pack+';\nconst mannequinClient=WardrobeMannequin.browserClient(MANNEQUIN_PACK);\n'+(p/'art-pack-client.js').read_text()+'\nconst artPackClient=WardrobeArtPackClient.browserClient(approvedArtRegistry);\n').replace('@@VIEW@@',(p/'ui.js').read_text())
 dist=p/'dist'
 dist.mkdir(exist_ok=True)
+copy_packs(dist)
 (dist/'index.html').write_text(tpl)
 print('Embedded',len(art),'images:',(dist/'index.html').stat().st_size,'bytes')
 qa='<!doctype html><html lang="en"><meta charset="utf-8"><title>Wardrobe foundation QA</title><h1>Wardrobe synthetic storage checks</h1><p><a href="index.html">Open actual application</a></p><pre style="white-space:pre-wrap"></pre><script>'
@@ -119,6 +144,7 @@ def pwa_release(folder,html,qa=False):
  files['index.html']=files['app-shell.txt']
  files['sw.js']=worker.replace('@@BUILD@@',version).replace('@@DIGESTS@@',json.dumps(digests,separators=(',',':'))).encode()
  for k,v in files.items():(folder/k).write_bytes(v)
+ copy_packs(folder)
  print('PWA',folder.name,version,len(files),'shell files')
 pwa_release(dist/'release',tpl)
 pwa_qa=tpl.replace("const NAME='wardrobe-v1-local'","const NAME='wardrobe-v1-pwa-qa'").replace('The Wardrobe · V1','The Wardrobe · PWA QA')

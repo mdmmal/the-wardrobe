@@ -1,5 +1,6 @@
 // Session-only example fixtures and presentation state. Canonical owned records live in domain.js.
-const C=WardrobeCatalog,O=Wardrobe.construction;
+const C=WardrobeCatalog,O=Wardrobe.construction,A=Wardrobe.artPack;
+const approvedArtRegistry=A.registry(globalThis.WardrobeApprovedArtPacks||[]);
 const roles=['top','bottom','shoes','layer','accessory'];
 const roleName={top:'Top',bottom:'Bottom',shoes:'Shoes',layer:'Layer',accessory:'Accessory'};
 const slots=O.slots.map(r=>r==='shoe'?'shoes':r),extraSlots=slots.filter(r=>!roles.includes(r));
@@ -76,14 +77,14 @@ function canSaveForm(f){return !!(f&&(f.photo||f.original?.photo===null)&&f.role
 function formName(f){return (f.name||'').trim()||[f.color,f.fit,f.details?.subtype?C.label(f.details.subtype):roleName[f.role]].filter(Boolean).join(' ')}
 
 // Form metadata is user-entered; absence is not inferred from a photograph.
-function blankForm(){return {photo:null,role:'',color:'',fit:'',tags:[],name:'',details:{},reference:null,referencePhoto:null,referenceBasis:null,asset:null,assetPhoto:null,original:null,error:'',pending:'',optionalOpen:false}}
-function formFromItem(g){const f=blankForm();Object.assign(f,{photo:g.photo,role:uiRole(g.role),color:titleCase(g.color),fit:g.cut==='unknown'?'':titleCase(g.cut),tags:g.lanes.map(l=>intentByLane[l]),name:g.name,optionalOpen:g.cut!=='unknown'||g.lanes.length>0});f.original=g;f.asset=g.asset;f.assetPhoto=g.photo;f.details={...g.details};f.reference=g.reference?{...g.reference}:null;f.referencePhoto=g.photo;f.referenceBasis=referenceBasis(f);f.optionalOpen=f.optionalOpen||Object.keys(f.details).length>0;return f;}
+function blankForm(){return {photo:null,role:'',color:'',fit:'',tags:[],name:'',details:{},reference:null,referencePhoto:null,referenceBasis:null,artLink:null,asset:null,assetPhoto:null,original:null,error:'',pending:'',optionalOpen:false}}
+function formFromItem(g){const f=blankForm();Object.assign(f,{photo:g.photo,role:uiRole(g.role),color:titleCase(g.color),fit:g.cut==='unknown'?'':titleCase(g.cut),tags:g.lanes.map(l=>intentByLane[l]),name:g.name,optionalOpen:g.cut!=='unknown'||g.lanes.length>0});f.original=g;f.asset=g.asset;f.assetPhoto=g.photo;f.details={...g.details};f.reference=g.reference?{...g.reference}:null;f.artLink=g.artLink?{...g.artLink}:null;f.referencePhoto=g.photo;f.referenceBasis=referenceBasis(f);f.optionalOpen=f.optionalOpen||Object.keys(f.details).length>0;return f;}
 function formDirty(f){
  if(!f)return false;
  const old=f.original;
  if(!old)return !!(f.photo||f.role||f.color||f.name||f.fit||f.tags.length||f.asset||f.reference||Object.keys(f.details||{}).length);
  const initial=formFromItem(old);
- return ['photo','role','color','fit','name'].some(k=>f[k]!==initial[k])||formAsset(f)!==old.asset||C.detailKey(f.details)!==C.detailKey(old.details)||C.referenceKey(formReference(f))!==C.referenceKey(old.reference)||JSON.stringify([...f.tags].sort())!==JSON.stringify([...initial.tags].sort());
+ return ['photo','role','color','fit','name'].some(k=>f[k]!==initial[k])||formAsset(f)!==old.asset||C.detailKey(f.details)!==C.detailKey(old.details)||C.referenceKey(formReference(f))!==C.referenceKey(old.reference)||A.linkKey(formArtLink(f))!==A.linkKey(old.artLink)||JSON.stringify([...f.tags].sort())!==JSON.stringify([...initial.tags].sort());
 }
 function closetItems(w,view,category,search){const q=search.trim().toLowerCase();return (view==='Archived'?w.archived:w.items).filter(g=>(category==='All'||g.role===category)&&[g.name,g.color,g.fit,roleName[g.role],...g.tags||[],...Object.values(g.canonical?.details||{}),C.find(g.canonical?.reference?.id)?.name].join(' ').toLowerCase().includes(q));}
 
@@ -95,7 +96,7 @@ function formSpecs(f){
 function formAsset(f){return f&&f.assetPhoto===f.photo&&formSpecs(f).some(s=>s.id===f.asset)?f.asset:null;}
 function clearFormAsset(f){f.asset=null;f.assetPhoto=null;}
 function referenceBasis(f){return JSON.stringify([f.role,f.color,f.fit,C.detailKey(f.details)]);}
-function clearFormReference(f){f.reference=null;f.referencePhoto=null;f.referenceBasis=null;}
+function clearFormReference(f){f.reference=null;f.referencePhoto=null;f.referenceBasis=null;f.artLink=null;}
 function clearFormMapping(f){clearFormAsset(f);clearFormReference(f);}
 function formReference(f){return f&&f.reference&&f.referencePhoto===f.photo&&f.referenceBasis===referenceBasis(f)&&C.validReference(dataRole(f.role),f.details,f.reference)?{...f.reference}:null;}
 function chooseFormReference(f,id){
@@ -103,7 +104,7 @@ function chooseFormReference(f,id){
  const entry=C.find(id);
  if(!entry||entry.role!==dataRole(f.role)||f.details?.subtype&&f.details.subtype!==entry.subtype)return false;
  f.details={...f.details,subtype:entry.subtype};
- clearFormAsset(f);f.reference={id:entry.id,version:C.version};f.referencePhoto=f.photo;f.referenceBasis=referenceBasis(f);
+ clearFormAsset(f);f.artLink=null;f.reference={id:entry.id,version:C.version};f.referencePhoto=f.photo;f.referenceBasis=referenceBasis(f);
  return true;
 }
 function setFormDetail(f,key,value){
@@ -114,3 +115,9 @@ function setFormDetail(f,key,value){
  f.details=details;return true;
 }
 function chooseFormAsset(f,id){if(!id){clearFormAsset(f);return true;}if(!formSpecs(f).some(s=>s.id===id))return false;f.asset=id;f.assetPhoto=f.photo;return true;}
+
+// An explicit, immutable equivalent is optional and independent of the photo.
+const formArtMetadata=f=>({role:dataRole(f.role),details:f.details,reference:formReference(f),color:f.color==='Ivory'?'cream':f.color.toLowerCase(),asset:null});
+function formArtLink(f){return f?.artLink&&formReference(f)&&A.validLink(formArtMetadata(f),f.artLink)?{...f.artLink}:null;}
+function formArtOptions(f){return f?.color&&f.role?A.candidates(approvedArtRegistry,formArtMetadata(f)):[];}
+function chooseArtLink(f,key){if(!key){f.artLink=null;return true;}const link=formArtOptions(f).find(x=>A.linkKey(x)===key);if(!link)return false;clearFormAsset(f);f.artLink={...link};return true;}

@@ -50,3 +50,7 @@ For isolated browser QA, separately serve `app/dist` rather than `app/dist/relea
 
 ## Before using real wardrobe data
 Export private backups regularly; local browser data is not durable storage and can be removed. Backup includes original images and possible metadata, is not encrypted, and must not be committed or shared. Limits remain the pilot's 150 items, 100 saved, 100 worn and whole-record storage. Backup budget includes repeated original photos in history; writes that increase an oversized collection are blocked. Large photo-heavy collections and quota behavior have not been validated. Keep originals independently. Read [foundation checkpoint](../docs/24-v1-foundation.md) for evidence and next work. First actual iPhone photo-intake and persistence trial remains required.
+
+## Expanded art-pack adapter (source only)
+
+See [Gate D checkpoint and reproduction](../docs/37-art-pack-import.md). The default build activates no new art. Only a verified, explicitly owner-approved compiled subset can be opted in via WARDROBE_ART_PACKS. Original photos remain primary; explicit mapping, exact supported cases and base-color matching are required. New art loads on demand online; pack offline readiness, actual browser and iPhone QA are pending.

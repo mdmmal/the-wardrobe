@@ -25,8 +25,10 @@ function projectItem(g){
  return {id:g.id,role:uiRole(g.role),name:g.name,color:titleCase(g.color),fit:g.cut==='unknown'?'':titleCase(g.cut),tags:g.lanes.map(l=>intentByLane[l]),art:g.asset,source:'own',photo:g.photo,available:W.usable(g),archived:g.archived,canonical:g};
 }
 function ownedArt(pieces,construction){
- const mapped=W.assetState(pieces.map(g=>g.canonical),construction);
- return mapped?mapped.shoe+'-'+Number(mapped.jacket)+'-'+Number(mapped.cap):null;
+ const items=pieces.map(g=>g.canonical),mapped=W.assetState(items,construction);
+ if(mapped)return mapped.shoe+'-'+Number(mapped.jacket)+'-'+Number(mapped.cap);
+ if(items.some(i=>i.asset!==null&&!W.specs.some(s=>s.id===i.asset&&W.matchesSpec(i,s))))return null;
+ return A.resolve(approvedArtRegistry,items,construction)?.key||null;
 }
 function projectSnapshot(s){
  const pieces=s.items.map(projectItem),c=s.construction||O.infer(s.items),outfit=Object.fromEntries(O.slots.map(r=>[uiRole(r),c.slots[r]]));
@@ -36,7 +38,7 @@ function projectSnapshot(s){
 function ownedLookKey(pieces,construction=O.infer(pieces.map(p=>p.canonical))){
  return JSON.stringify([construction.tuck,...O.slots.map(r=>{
   const g=pieces.find(p=>p.id===construction.slots[r])?.canonical;
-  return g?[g.id,typeof g.contentVersion==='string'?g.contentVersion:null,g.role,g.name,g.color,g.cut,g.asset,[...g.lanes].sort(),g.photo?.type||null,g.photo?.size||0,C.detailKey(g.details),C.referenceKey(g.reference)]:null;
+  return g?[g.id,typeof g.contentVersion==='string'?g.contentVersion:null,g.role,g.name,g.color,g.cut,g.asset,[...g.lanes].sort(),g.photo?.type||null,g.photo?.size||0,C.detailKey(g.details),C.referenceKey(g.reference),A.linkKey(g.artLink)]:null;
  })]);
 }
 function currentLookKey(w){return state.mode==='own'?ownedLookKey(selectedPieces(w),constructionOf(w)):keyOf(w.outfit);}
@@ -45,9 +47,10 @@ function formRecord(f,existing=null){
  const g={id:existing?.id||W.uid(),role:dataRole(f.role),name:formName(f),color:f.color==='Ivory'?'cream':f.color.toLowerCase(),cut:!f.fit||f.fit==='Other'?'unknown':f.fit.toLowerCase(),lanes:f.tags.map(v=>lanesByIntent[v]),asset:formAsset(f),provenance:'owned',available:existing?.available??true,archived:existing?.archived??false,photo:f.photo};
  const details=C.normalizeDetails(f.details);if(Object.keys(details).length)g.details=details;
  const reference=formReference(f);if(reference)g.reference=reference;
+ const artLink=formArtLink(f);if(artLink)g.artLink=artLink;
  // Only an explicit still-valid visual declaration survives the form.
  // Original photos and source provenance remain independent.
- const changed=!existing||['role','name','color','cut','asset','photo'].some(k=>g[k]!==existing[k])||C.detailKey(g.details)!==C.detailKey(existing.details)||C.referenceKey(g.reference)!==C.referenceKey(existing.reference)||JSON.stringify([...g.lanes].sort())!==JSON.stringify([...existing.lanes].sort());
+ const changed=!existing||['role','name','color','cut','asset','photo'].some(k=>g[k]!==existing[k])||C.detailKey(g.details)!==C.detailKey(existing.details)||C.referenceKey(g.reference)!==C.referenceKey(existing.reference)||A.linkKey(g.artLink)!==A.linkKey(existing.artLink)||JSON.stringify([...g.lanes].sort())!==JSON.stringify([...existing.lanes].sort());
  if(changed)g.contentVersion=W.uid();
  else if(existing.contentVersion)g.contentVersion=existing.contentVersion;
  W.validate({...W.empty(),items:[g]});return g;

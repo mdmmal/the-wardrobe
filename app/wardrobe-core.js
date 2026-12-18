@@ -5,12 +5,14 @@
 const P=typeof module!=='undefined'?require('../prototype/closet-v0101/core.js'):root.Wardrobe;
 const C=typeof module!=='undefined'?require('./catalog.js'):root.WardrobeCatalog;
 const O=typeof module!=='undefined'?require('./construction.js'):root.WardrobeConstruction;
+const A=typeof module!=='undefined'?require('./art-pack.js'):root.WardrobeArtPack;
 const palette={...P.palette,gray:'#89898c',mustard:'#be9741',tan:'#bb9571',lightblue:'#abc6df',red:'#b64d45',pink:'#cf8ca3',purple:'#75618a',green:'#506b48'};
 const cuts=[...P.cuts.filter(x=>x!=='unknown'),'straight','tapered','baggy','oversized','unknown'];
 const empty=()=>({...P.empty(),schema:3});
 const assertItem=i=>{
  if(!i||!cuts.includes(i.cut)||!Object.hasOwn(palette,i.color)||!C.validDetails(i.role,i.details)||!C.validReference(i.role,i.details,i.reference))throw Error('Invalid garment record.');
  if(i.asset!==null&&!P.specs.some(s=>s.id===i.asset&&C.matchesLegacy(i,s)))throw Error('Invalid garment record: incompatible illustrated equivalent.');
+ if(!A.validLink(i))throw Error('Invalid garment record: art link.');
  if(i.contentVersion!==undefined&&(typeof i.contentVersion!=='string'||!i.contentVersion||i.contentVersion.length>120))throw Error('Invalid garment revision.');
  // The old validator is reused with an intentionally conservative projection
  // for metadata it did not understand. Extended cuts/colors never inherit art.
@@ -18,9 +20,10 @@ const assertItem=i=>{
 };
 function validateVersion(d,version){
  if(!d||d.schema!==version||!Array.isArray(d.items)||!Array.isArray(d.looks)||!Array.isArray(d.worn))throw Error('Unsupported backup schema.');
+ const check=i=>{if(version!==3&&i?.artLink!==undefined)throw Error('Unsupported art link in older schema.');return assertItem(i);};
  const look=r=>{
   if(!r||!Array.isArray(r.items)||r.items.length>O.slots.length)throw Error('Invalid outfit record.');
-  const checked=r.items.map(assertItem);
+  const checked=r.items.map(check);
   if(r.construction===undefined)return {...r,items:checked};
   if(version!==3)throw Error('Unsupported outfit construction in older schema.');
   O.validate(r.items,r.construction);
@@ -30,7 +33,7 @@ function validateVersion(d,version){
   P.validate({...P.empty(),items:checked});
   return {...r,items:checked.filter(i=>O.core.includes(i.role))};
  };
- P.validate({...d,schema:1,items:d.items.map(assertItem),looks:d.looks.map(look),worn:d.worn.map(look)});
+ P.validate({...d,schema:1,items:d.items.map(check),looks:d.looks.map(look),worn:d.worn.map(look)});
  return d;
 }
 const validate=d=>validateVersion(d,3);
@@ -50,6 +53,6 @@ function assetState(items,construction){
 }
 const assessable=i=>P.cuts.includes(i.cut)&&i.cut!=='unknown'&&['cream','white','black','charcoal','navy','denim','olive','brown','stone','burgundy','forest'].includes(i.color);
 function combinations(items,lane,anchorId=null,options={}){return P.combinations(items.filter(assessable),lane,anchorId,options);}
-const api={...P,palette,cuts,empty,validate,migrate,evaluate,assetState,assessable,combinations,matchesSpec:C.matchesLegacy,construction:O,schema:3};
+const api={...P,palette,cuts,empty,validate,migrate,evaluate,assetState,assessable,combinations,matchesSpec:C.matchesLegacy,construction:O,artPack:A,schema:3};
 if(typeof module!=='undefined')module.exports=api;else root.Wardrobe=api;
 })(globalThis);
