@@ -1,5 +1,8 @@
 # Change ledger — The Wardrobe
 
+## V1.1 footwear requirement refinement (2026-12-18)
+- Sheet 04 now prioritizes 16 identifiable real shoe models for private reference, with per-model regional colorway masks and verified preset vs custom distinction. Remaining three sheets retain 48 generic clothing designs; eight accessories deferred. No new art or colorway editor shipped. See docs/31.
+
 ## V1.1 mannequin restoration (2026-12-18)
 - Restored explicit photo-to-archetype mapping for all six prior candidate templates. Reuse native contact geometry in build-prepared independently selectable layers; lazy runtime Canvas 2D composition, static fallback and historical illustration view.
 - Eight layer tuples reproduce original renderer to within two RGB levels; 22 integrated mannequin UI checks plus 70 prior intake/Looks checks passed. Device, owner contact approval, new asset families and recoloring still open.
