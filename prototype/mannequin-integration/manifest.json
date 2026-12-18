@@ -1,0 +1,2395 @@
+{
+  "exportVersion": "art-pack-0.1.0",
+  "pose": {
+    "id": "pilot-front-a-v3",
+    "canvas": [
+      992,
+      1585
+    ],
+    "path": "../outfit-v09/assets/pilot-front-a-v3__master.png",
+    "sha256": "1d3609601e89b09620f080538a7c23d2313c6a709f577f74f49078a5033659e9"
+  },
+  "assets": {
+    "legacy-tee": {
+      "slug": "legacy-tee",
+      "referenceCell": null,
+      "version": 1,
+      "category": "top",
+      "role": "base",
+      "subtype": "crewneck tee",
+      "cut": "relaxed",
+      "material": "cotton appearance",
+      "basePalette": [
+        "ecru"
+      ],
+      "parts": [
+        "tee-rear-v1",
+        "tee-front-v1",
+        "tee-under-jacket-v1",
+        "tee-shoulder-mask-v1",
+        "tee-full-tuck-s07-v1",
+        "tee-tucked-under-jacket-s07-v1"
+      ],
+      "source": {
+        "type": "archived-v09",
+        "path": "../outfit-v09/assets/tee-ecru__worn-cutout.png",
+        "sha256": "65c81e6cd5bb28f4e9b7a254ad077a7581fb7f54228d6241c00624b9cde5452c"
+      },
+      "status": "candidate",
+      "reason": "Legacy visual candidate; owner acceptance pending",
+      "presentationVariants": {
+        "untucked": [
+          "tee-rear-v1",
+          "tee-front-v1"
+        ],
+        "full_tuck_s07": [
+          "tee-rear-v1",
+          "tee-full-tuck-s07-v1"
+        ]
+      },
+      "presentationProvenance": {
+        "full_tuck_s07": {
+          "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+          "path": "sources/s07-tuck-worn-v1.png",
+          "sha256": "80589ed0c68c7cf5dae56f72e562acf8a01403756fbe28ecc5f75649f7bdc2e2",
+          "referenceCell": "S07",
+          "prompt": "Exact baseline-loafer-0-0 + sheet 05; ecru tee full tuck, high-rise navy double-pleated wool trousers with loops and turn-up cuffs, no belt; lock anatomy and pose."
+        }
+      }
+    },
+    "legacy-denim": {
+      "slug": "legacy-denim",
+      "referenceCell": null,
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "straight denim",
+      "cut": "relaxed straight",
+      "material": "denim",
+      "basePalette": [
+        "washed charcoal"
+      ],
+      "parts": [
+        "denim-v1"
+      ],
+      "source": {
+        "type": "archived-v09",
+        "path": "../outfit-v09/assets/denim-worn-cutout.png",
+        "sha256": "76339cb119f72759a13f1a751a0e4e30bd3da91d668a22e2796568538b015756"
+      },
+      "status": "candidate",
+      "reason": "Legacy visual candidate; owner acceptance pending"
+    },
+    "legacy-runner": {
+      "slug": "legacy-runner",
+      "referenceCell": null,
+      "version": 1,
+      "category": "shoe",
+      "role": "footwear",
+      "subtype": "runner",
+      "cut": "unknown",
+      "material": "mixed mesh/suede appearance",
+      "basePalette": [
+        "cream",
+        "grey"
+      ],
+      "parts": [
+        "runner-screen-left-v1",
+        "runner-screen-right-v1"
+      ],
+      "source": {
+        "type": "archived-v09",
+        "path": "../outfit-v09/assets/sneaker-worn-cutout.png",
+        "sha256": "464b0690353ee3638face6c091a2f3a652587ebb1880b4234903bd3586c29d55"
+      },
+      "status": "candidate",
+      "reason": "Legacy visual candidate; owner acceptance pending"
+    },
+    "legacy-loafer": {
+      "slug": "legacy-loafer",
+      "referenceCell": null,
+      "version": 1,
+      "category": "shoe",
+      "role": "footwear",
+      "subtype": "loafer",
+      "cut": "unknown",
+      "material": "leather appearance",
+      "basePalette": [
+        "espresso"
+      ],
+      "parts": [
+        "loafer-screen-left-v1",
+        "loafer-screen-right-v1"
+      ],
+      "source": {
+        "type": "archived-v09",
+        "path": "../outfit-v09/assets/loafer-worn-cutout.png",
+        "sha256": "c51ebe81b59d4b7411143fe15a0e3d316537091a4e5956a928d8a8ee3f578f7f"
+      },
+      "status": "candidate",
+      "reason": "Legacy visual candidate; owner acceptance pending"
+    },
+    "legacy-overshirt": {
+      "slug": "legacy-overshirt",
+      "referenceCell": null,
+      "version": 1,
+      "category": "outerwear",
+      "role": "outer",
+      "subtype": "open overshirt",
+      "cut": "regular",
+      "material": "woven olive fabric appearance",
+      "basePalette": [
+        "olive"
+      ],
+      "parts": [
+        "overshirt-front-v1",
+        "overshirt-contact-mask-v1"
+      ],
+      "source": {
+        "type": "archived-v09",
+        "path": "../outfit-v09/assets/corrected-dressed-source.png",
+        "sha256": "18b6057fd0dcfa627812fec4cff276c250deb634666c7a2333be8d3d88f20727"
+      },
+      "status": "candidate",
+      "reason": "Legacy visual candidate; owner acceptance pending"
+    },
+    "legacy-cap": {
+      "slug": "legacy-cap",
+      "referenceCell": null,
+      "version": 1,
+      "category": "accessory",
+      "role": "headwear",
+      "subtype": "baseball cap",
+      "cut": "unknown",
+      "material": "washed textile appearance",
+      "basePalette": [
+        "black"
+      ],
+      "parts": [
+        "cap-front-shadow-v1"
+      ],
+      "source": {
+        "type": "archived-v09",
+        "path": "../outfit-v09/assets/corrected-dressed-source.png",
+        "sha256": "18b6057fd0dcfa627812fec4cff276c250deb634666c7a2333be8d3d88f20727"
+      },
+      "status": "candidate",
+      "reason": "Legacy visual candidate; owner acceptance pending"
+    },
+    "s07-cuffed-trousers": {
+      "slug": "s07-cuffed-trousers",
+      "referenceCell": "S07",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "double pleat turn-up trousers",
+      "cut": "high-rise relaxed wide",
+      "material": "wool tailoring appearance",
+      "basePalette": [
+        "navy"
+      ],
+      "parts": [
+        "s07-trousers-v1",
+        "s07-waist-base-mask-v1",
+        "s07-loop-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s07-tuck-worn-v1.png",
+        "sha256": "80589ed0c68c7cf5dae56f72e562acf8a01403756fbe28ecc5f75649f7bdc2e2",
+        "referenceCell": "S07",
+        "prompt": "Exact baseline-loafer-0-0 + sheet 05; ecru tee full tuck, high-rise navy double-pleated wool trousers with loops and turn-up cuffs, no belt; lock anatomy and pose."
+      },
+      "status": "reviewed",
+      "reason": "Reviewed cuff roll, pleat and waist with listed shoes and tee states; not arbitrary rise/tuck."
+    },
+    "s10-track": {
+      "slug": "s10-track",
+      "referenceCell": "S10",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "striped straight track pants",
+      "cut": "straight; open hem",
+      "material": "tricot appearance",
+      "basePalette": [
+        "black",
+        "ivory"
+      ],
+      "parts": [
+        "s10-track-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s10-track-worn-v1.png",
+        "sha256": "51e5756e1fc7d8fa793ab3b30ca3e8c845285750853473ffe081a9c337b68d6b",
+        "referenceCell": "S10",
+        "prompt": "Exact baseline-runner-0-0 + sheet 05; only replace jeans with straight open-hem striped black tricot pants; lock body and other garments."
+      },
+      "status": "reviewed",
+      "reason": "Reviewed straight stripe and open hem beneath untucked tee. Unseen waistband not supported with tuck."
+    },
+    "f09-black-penny": {
+      "slug": "f09-black-penny",
+      "referenceCell": "F09",
+      "version": 1,
+      "category": "shoe",
+      "role": "footwear",
+      "subtype": "polished penny loafer",
+      "cut": "unknown",
+      "material": "leather appearance",
+      "basePalette": [
+        "black"
+      ],
+      "parts": [
+        "f09-black-penny-screen-left-v1",
+        "f09-black-penny-screen-right-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/f09-loafer-worn-v1.png",
+        "sha256": "63c1b399681cc98513125e59c50d8a8e426658654cab259100f919b450d33d3b",
+        "referenceCell": "F09",
+        "prompt": "Exact master plus footwear board; classic black polished penny loafer with slim sole and natural independent foot contact, bare ankles."
+      },
+      "status": "reviewed",
+      "reason": "Reviewed independent left/right native shape under listed hems; bare ankle not reviewed."
+    },
+    "f05-af1-white": {
+      "slug": "f05-af1-white",
+      "referenceCell": "F05",
+      "version": 1,
+      "category": "shoe",
+      "role": "footwear",
+      "subtype": "Air Force 1 ’07 Low white/white (illustrated approximation)",
+      "cut": "unknown",
+      "material": "leather/cupsole appearance",
+      "basePalette": [
+        "white"
+      ],
+      "parts": [
+        "f05-af1-white-screen-left-v1",
+        "f05-af1-white-screen-right-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/f05-af1-worn-v1.png",
+        "sha256": "e8cd6e3f94faeaf70e4b6192104341ce275cc8a893e3abb73de4e6bb01582252",
+        "referenceCell": "F05",
+        "prompt": "Exact master plus footwear board; Air Force 1 '07 white/white target CW2288-111; toe perforations, leather panels, lace tag and padded collar. Approximate, not official product art.",
+        "modelReferences": [
+          "https://www.nike.com/t/air-force-1-07-mens-shoes-DZejrQoC/CW2288-111",
+          "https://eobuwie.com.pl/p/buty-nike-air-force-107-cw2288-111-white-white-0000303988241",
+          "https://www.ego-sport.pl/pl/products/obuwie-meskie/nike/nike-buty-meskie-air-force-1-07-cw2288-111-biale-14786"
+        ]
+      },
+      "status": "reviewed",
+      "reason": "Reviewed illustrated target shape and panels beneath listed hems; not exact retail product/edition or bare ankle support."
+    },
+    "s13-brown-belt": {
+      "slug": "s13-brown-belt",
+      "referenceCell": "S13",
+      "version": 1,
+      "category": "accessory",
+      "role": "belt",
+      "subtype": "regular-width leather belt",
+      "cut": "S07 waist-specific",
+      "material": "leather/brass appearance",
+      "basePalette": [
+        "brown",
+        "brass"
+      ],
+      "parts": [
+        "s13-leather-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; visible cloth manually traced",
+        "path": "sources/s13-belt-worn-v1.png",
+        "sha256": "9f94e42850625552517d4d44991668bd451b040e3a385f80d8d15297c32f71fc",
+        "referenceCell": "S13",
+        "prompt": "S07 worn derivative + S13 reference, brown leather belt and brass buckle threaded through real existing loops, all other art unchanged."
+      },
+      "status": "reviewed",
+      "reason": "Reviewed real loop occlusion with S07; not a universal belt placement."
+    }
+  },
+  "parts": {
+    "tee-rear-v1": {
+      "path": "assets/tee-rear-v1.png",
+      "sha256": "fb485d919f309113c21da2dfdc4805dba016cac97943d0ef278ff1d76f0c3688",
+      "x": 246,
+      "y": 524,
+      "width": 497,
+      "height": 36,
+      "owner": "legacy-tee",
+      "purpose": "rear sleeve rim",
+      "operation": "source-over"
+    },
+    "tee-front-v1": {
+      "path": "assets/tee-front-v1.png",
+      "sha256": "6e6c14c01dce649c7ba6bb3a706845e7805f070127a71bffc5e76c239bfce49c",
+      "x": 57,
+      "y": 126,
+      "width": 915,
+      "height": 1387,
+      "owner": "legacy-tee",
+      "purpose": "front fabric",
+      "operation": "source-over"
+    },
+    "tee-under-jacket-v1": {
+      "path": "assets/tee-under-jacket-v1.png",
+      "sha256": "d3f1bc422ddcbe89476a6475b94532ab6b17f68dd154759b054e5a5314229417",
+      "x": 57,
+      "y": 126,
+      "width": 915,
+      "height": 1387,
+      "owner": "legacy-tee",
+      "purpose": "contact-specific reduced front",
+      "operation": "source-over",
+      "applicability": [
+        "legacy-overshirt"
+      ]
+    },
+    "tee-shoulder-mask-v1": {
+      "path": "assets/tee-shoulder-mask-v1.png",
+      "sha256": "3b18bb3728ac7dc43266eda16e156ab12f3fb8e1309ab8e4f707a4a8ac169771",
+      "x": 0,
+      "y": 258,
+      "width": 992,
+      "height": 147,
+      "owner": "legacy-tee",
+      "purpose": "mask: master-only shoulder region",
+      "operation": "destination-out",
+      "applicability": [
+        "legacy-tee"
+      ]
+    },
+    "denim-v1": {
+      "path": "assets/denim-v1.png",
+      "sha256": "6a9e45976fb83c82e6ca9843b53f7c6d2ba05c56223281a8a1631a438da90069",
+      "x": 318,
+      "y": 703,
+      "width": 352,
+      "height": 794,
+      "owner": "legacy-denim",
+      "purpose": "front trouser cloth",
+      "operation": "source-over"
+    },
+    "runner-screen-left-v1": {
+      "path": "assets/runner-screen-left-v1.png",
+      "sha256": "ff20701bc55667bca5d222229dd21282ee1d0fb80f259a31c2e1381668dd38ad",
+      "x": 303,
+      "y": 1425,
+      "width": 141,
+      "height": 149,
+      "owner": "legacy-runner",
+      "purpose": "independent screen-left shoe",
+      "operation": "source-over"
+    },
+    "runner-screen-right-v1": {
+      "path": "assets/runner-screen-right-v1.png",
+      "sha256": "8a9042744d4ad52462351ccb2cc18ce6d3d1756897141c2948064c8e1cc8f275",
+      "x": 539,
+      "y": 1432,
+      "width": 147,
+      "height": 139,
+      "owner": "legacy-runner",
+      "purpose": "independent screen-right shoe",
+      "operation": "source-over"
+    },
+    "loafer-screen-left-v1": {
+      "path": "assets/loafer-screen-left-v1.png",
+      "sha256": "ed288364b09564de1abd93ea5bb7f080e0b41f18eb85d47cd0d31ec3ba203c8f",
+      "x": 300,
+      "y": 1438,
+      "width": 132,
+      "height": 130,
+      "owner": "legacy-loafer",
+      "purpose": "independent screen-left shoe",
+      "operation": "source-over"
+    },
+    "loafer-screen-right-v1": {
+      "path": "assets/loafer-screen-right-v1.png",
+      "sha256": "a8162b4c6b89fc1f09a1374dba16e0132688e757d808d1cb4f36b2e432b79be7",
+      "x": 543,
+      "y": 1441,
+      "width": 138,
+      "height": 129,
+      "owner": "legacy-loafer",
+      "purpose": "independent screen-right shoe",
+      "operation": "source-over"
+    },
+    "overshirt-front-v1": {
+      "path": "assets/overshirt-front-v1.png",
+      "sha256": "648f54f2bec20a166204135bd13df5dffa1b62bea5960ede80db48fb8b326f67",
+      "x": 229,
+      "y": 237,
+      "width": 525,
+      "height": 594,
+      "owner": "legacy-overshirt",
+      "purpose": "front jacket fabric",
+      "operation": "source-over"
+    },
+    "overshirt-contact-mask-v1": {
+      "path": "assets/overshirt-contact-mask-v1.png",
+      "sha256": "c0d0d032260a71af25398c0c575cdc8d5b948a91a8b080d3dbd37214dbef6948",
+      "x": 330,
+      "y": 586,
+      "width": 326,
+      "height": 89,
+      "owner": "legacy-overshirt",
+      "purpose": "two local underarm wedges",
+      "operation": "destination-out",
+      "applicability": [
+        "legacy-tee"
+      ]
+    },
+    "cap-front-shadow-v1": {
+      "path": "assets/cap-front-shadow-v1.png",
+      "sha256": "01bd71fa077fe5955a082da61fa7c2a31cf04b38819a54cf14852227c61c9a22",
+      "x": 417,
+      "y": 49,
+      "width": 147,
+      "height": 126,
+      "owner": "legacy-cap",
+      "purpose": "front cap and bounded contact shadow",
+      "operation": "source-over"
+    },
+    "s07-trousers-v1": {
+      "path": "assets/s07-trousers-v1.png",
+      "sha256": "8576f9a0914fd41582c7b8649b20f23b23230000b51c8ebf177d051768eed91f",
+      "x": 306,
+      "y": 637,
+      "width": 378,
+      "height": 843,
+      "owner": "s07-cuffed-trousers",
+      "purpose": "native visible trouser fabric with loops and cuff rolls",
+      "operation": "source-over"
+    },
+    "tee-full-tuck-s07-v1": {
+      "path": "assets/tee-full-tuck-s07-v1.png",
+      "sha256": "76a06075a90c9808f1e9aeaa0c228136146c2ed4ecd65ab7c2b9bff410f5d051",
+      "x": 201,
+      "y": 126,
+      "width": 771,
+      "height": 526,
+      "owner": "legacy-tee",
+      "purpose": "natural full tuck torso, independently layered behind S07 waist",
+      "operation": "source-over",
+      "applicability": [
+        "s07-cuffed-trousers"
+      ]
+    },
+    "s10-track-v1": {
+      "path": "assets/s10-track-v1.png",
+      "sha256": "e6d091e425e0304580bf2863a0fec2e6f0b64d38b8e1fd0cd59ed5e8f42f5b4d",
+      "x": 320,
+      "y": 766,
+      "width": 351,
+      "height": 730,
+      "owner": "s10-track",
+      "purpose": "straight open-hem track fabric, visible stripe/elastic",
+      "operation": "source-over"
+    },
+    "s07-waist-base-mask-v1": {
+      "path": "assets/s07-waist-base-mask-v1.png",
+      "sha256": "b731e751ce63b38fbc4829a0bd0d8d755ad8c215c88553d6fcdaa33339659a8c",
+      "x": 330,
+      "y": 630,
+      "width": 325,
+      "height": 200,
+      "owner": "s07-cuffed-trousers",
+      "purpose": "master-only baked tank/shorts edge at narrow high-rise waist",
+      "operation": "destination-out",
+      "applicability": [
+        "legacy-tee:full_tuck_s07",
+        "s07-cuffed-trousers"
+      ]
+    },
+    "f09-black-penny-screen-left-v1": {
+      "path": "assets/f09-black-penny-screen-left-v1.png",
+      "sha256": "a1320e5edaeadf6a6ee5018389ed065f141605918b69123f40c80c2a641a520f",
+      "x": 306,
+      "y": 1441,
+      "width": 122,
+      "height": 125,
+      "owner": "f09-black-penny",
+      "purpose": "independent screen-left shoe",
+      "operation": "source-over",
+      "nativeOffset": [
+        0,
+        0
+      ]
+    },
+    "f09-black-penny-screen-right-v1": {
+      "path": "assets/f09-black-penny-screen-right-v1.png",
+      "sha256": "11e18f4039685e0c1efe843e8b31bdd5bddcb255fa4ebf73b1b6f4b8c98cb1ea",
+      "x": 552,
+      "y": 1441,
+      "width": 125,
+      "height": 124,
+      "owner": "f09-black-penny",
+      "purpose": "independent screen-right shoe",
+      "operation": "source-over",
+      "nativeOffset": [
+        0,
+        0
+      ]
+    },
+    "f05-af1-white-screen-left-v1": {
+      "path": "assets/f05-af1-white-screen-left-v1.png",
+      "sha256": "251f2af29ff119ae7ff1978ac2b14f88cdc6abb6193d4f25ecf0230807b0c8a4",
+      "x": 308,
+      "y": 1414,
+      "width": 122,
+      "height": 149,
+      "owner": "f05-af1-white",
+      "purpose": "independent screen-left shoe",
+      "operation": "source-over",
+      "nativeOffset": [
+        0,
+        6
+      ]
+    },
+    "f05-af1-white-screen-right-v1": {
+      "path": "assets/f05-af1-white-screen-right-v1.png",
+      "sha256": "f31ce116b53626f09e73b168604684586613e5d681d357d744dda3eb7b701a5e",
+      "x": 549,
+      "y": 1414,
+      "width": 125,
+      "height": 149,
+      "owner": "f05-af1-white",
+      "purpose": "independent screen-right shoe",
+      "operation": "source-over",
+      "nativeOffset": [
+        0,
+        6
+      ]
+    },
+    "s13-leather-v1": {
+      "path": "assets/s13-leather-v1.png",
+      "sha256": "981283ae99c2f63ccf1004a0de4fdaf1efb36580f66291c4c56da894fc8e73e6",
+      "x": 371,
+      "y": 648,
+      "width": 255,
+      "height": 43,
+      "owner": "s13-brown-belt",
+      "purpose": "visible leather and buckle; blank at cloth loop contacts",
+      "operation": "source-over",
+      "applicability": [
+        "s07-cuffed-trousers"
+      ]
+    },
+    "s07-loop-contact-v1": {
+      "path": "assets/s07-loop-contact-v1.png",
+      "sha256": "a3fd14743f943f237f1fe15aec4db2203ff80b1548d1628af6c33e49e047654f",
+      "x": 426,
+      "y": 647,
+      "width": 146,
+      "height": 49,
+      "owner": "s07-cuffed-trousers",
+      "purpose": "actual unbelted cloth loop foreground; belt-active only",
+      "operation": "source-over",
+      "applicability": [
+        "s13-brown-belt"
+      ]
+    },
+    "tee-tucked-under-jacket-s07-v1": {
+      "path": "assets/tee-tucked-under-jacket-s07-v1.png",
+      "sha256": "6740a7437ceb3635eb260c1efae41ed6f20f96a19a11609a33e385381681222c",
+      "x": 201,
+      "y": 126,
+      "width": 771,
+      "height": 526,
+      "owner": "legacy-tee",
+      "purpose": "S07 tucked tee with legacy jacket-specific front contact",
+      "operation": "source-over",
+      "applicability": [
+        "legacy-overshirt",
+        "s07-cuffed-trousers"
+      ]
+    }
+  },
+  "cases": {
+    "legacy-runner-0-0": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "legacy-candidate",
+      "reason": "Historical visual candidate; owner/device approval outstanding"
+    },
+    "legacy-runner-0-1": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        },
+        {
+          "id": "legacy-cap",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "cap-front-shadow-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "legacy-candidate",
+      "reason": "Historical visual candidate; owner/device approval outstanding"
+    },
+    "legacy-runner-1-0": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        },
+        {
+          "id": "legacy-overshirt",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-under-jacket-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "overshirt-contact-mask-v1",
+          "op": "destination-out"
+        },
+        {
+          "part": "overshirt-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "legacy-candidate",
+      "reason": "Historical visual candidate; owner/device approval outstanding"
+    },
+    "legacy-runner-1-1": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        },
+        {
+          "id": "legacy-overshirt",
+          "version": 1
+        },
+        {
+          "id": "legacy-cap",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-under-jacket-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "overshirt-contact-mask-v1",
+          "op": "destination-out"
+        },
+        {
+          "part": "overshirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "cap-front-shadow-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "legacy-candidate",
+      "reason": "Historical visual candidate; owner/device approval outstanding"
+    },
+    "legacy-loafer-0-0": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "legacy-candidate",
+      "reason": "Historical visual candidate; owner/device approval outstanding"
+    },
+    "legacy-loafer-0-1": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        },
+        {
+          "id": "legacy-cap",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "cap-front-shadow-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "legacy-candidate",
+      "reason": "Historical visual candidate; owner/device approval outstanding"
+    },
+    "legacy-loafer-1-0": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        },
+        {
+          "id": "legacy-overshirt",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-under-jacket-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "overshirt-contact-mask-v1",
+          "op": "destination-out"
+        },
+        {
+          "part": "overshirt-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "legacy-candidate",
+      "reason": "Historical visual candidate; owner/device approval outstanding"
+    },
+    "legacy-loafer-1-1": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        },
+        {
+          "id": "legacy-overshirt",
+          "version": 1
+        },
+        {
+          "id": "legacy-cap",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-under-jacket-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "overshirt-contact-mask-v1",
+          "op": "destination-out"
+        },
+        {
+          "part": "overshirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "cap-front-shadow-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "legacy-candidate",
+      "reason": "Historical visual candidate; owner/device approval outstanding"
+    },
+    "s07-tucked-legacy-runner": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "s07-waist-base-mask-v1"
+          ]
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-full-tuck-s07-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "s07-untucked-legacy-runner": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "s10-untucked-legacy-runner": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s10-track",
+          "version": 1
+        },
+        {
+          "id": "legacy-runner",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "runner-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "runner-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s10-track-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "s07-tucked-legacy-loafer": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "s07-waist-base-mask-v1"
+          ]
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-full-tuck-s07-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "s07-untucked-legacy-loafer": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "s10-untucked-legacy-loafer": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s10-track",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s10-track-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "f09-black-penny-legacy-denim-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "f09-black-penny-s07-cuffed-trousers-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "f09-black-penny-s07-tucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "s07-waist-base-mask-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-full-tuck-s07-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "f09-black-penny-s10-track-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s10-track",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s10-track-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "f05-af1-white-legacy-denim-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-denim",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "denim-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "f05-af1-white-s07-cuffed-trousers-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "f05-af1-white-s07-tucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "s07-waist-base-mask-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-full-tuck-s07-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "f05-af1-white-s10-track-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s10-track",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "mask": "tee-shoulder-mask-v1"
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s10-track-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "s07-belt-legacy-loafer": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        },
+        {
+          "id": "s13-brown-belt",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "s07-waist-base-mask-v1"
+          ]
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-full-tuck-s07-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s13-leather-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-loop-contact-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "s07-belt-f09-black-penny": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        },
+        {
+          "id": "s13-brown-belt",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "s07-waist-base-mask-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-full-tuck-s07-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s13-leather-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-loop-contact-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "s07-belt-f05-af1-white": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        },
+        {
+          "id": "s13-brown-belt",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "s07-waist-base-mask-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-full-tuck-s07-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s13-leather-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-loop-contact-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "s07-belt-overshirt-legacy-loafer": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-overshirt",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "legacy-loafer",
+          "version": 1
+        },
+        {
+          "id": "s13-brown-belt",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "s07-waist-base-mask-v1"
+          ]
+        },
+        {
+          "part": "loafer-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "loafer-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-tucked-under-jacket-s07-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s13-leather-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-loop-contact-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "overshirt-contact-mask-v1",
+          "op": "destination-out"
+        },
+        {
+          "part": "overshirt-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    },
+    "s07-belt-overshirt-f09-black-penny": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "legacy-overshirt",
+          "version": 1
+        },
+        {
+          "id": "s07-cuffed-trousers",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        },
+        {
+          "id": "s13-brown-belt",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "s07-waist-base-mask-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-tucked-under-jacket-s07-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-trousers-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s13-leather-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s07-loop-contact-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "overshirt-contact-mask-v1",
+          "op": "destination-out"
+        },
+        {
+          "part": "overshirt-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+    }
+  },
+  "coverage": {
+    "T01": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "T02": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "T03": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "T04": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "T05": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "T06": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "T07": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "T08": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "T09": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "T10": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "T11": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "T12": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "T13": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "T14": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "T15": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "T16": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "L01": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "L02": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "L03": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "L04": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "L05": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "L06": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "L07": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "L08": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "L09": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "L10": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "L11": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "L12": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "L13": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "L14": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "L15": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "L16": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "B01": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "B02": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "B03": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "B04": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "B05": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "B06": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "B07": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "B08": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "B09": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "B10": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "B11": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "B12": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "B13": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "B14": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "B15": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "B16": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "F01": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "F02": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "F03": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "F04": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "F05": {
+      "status": "reviewed",
+      "asset": "f05-af1-white",
+      "reason": "Reviewed illustrated target shape and panels beneath listed hems; not exact retail product/edition or bare ankle support."
+    },
+    "F06": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "F07": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "F08": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "F09": {
+      "status": "reviewed",
+      "asset": "f09-black-penny",
+      "reason": "Reviewed independent left/right native shape under listed hems; bare ankle not reviewed."
+    },
+    "F10": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "F11": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "F12": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "F13": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "F14": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "F15": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "F16": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "S01": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "S02": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "S03": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "S04": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "S05": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "S06": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "S07": {
+      "status": "reviewed",
+      "asset": "s07-cuffed-trousers",
+      "reason": "Reviewed cuff roll, pleat and waist with listed shoes and tee states; not arbitrary rise/tuck."
+    },
+    "S08": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "S09": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "S10": {
+      "status": "reviewed",
+      "asset": "s10-track",
+      "reason": "Reviewed straight stripe and open hem beneath untucked tee. Unseen waistband not supported with tuck."
+    },
+    "S11": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "S12": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "S13": {
+      "status": "reviewed",
+      "asset": "s13-brown-belt",
+      "reason": "Reviewed real loop occlusion with S07; not a universal belt placement."
+    },
+    "S14": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "S15": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "S16": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "S17": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "S18": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "S19": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    },
+    "S20": {
+      "status": "reference-only",
+      "reason": "Native worn derivative and contact validation not yet prepared"
+    }
+  },
+  "reviewScope": "Internal desktop art review of exact rendered cases, not owner approval or iPhone test. Only explicitly listed cases are reviewed; omitted cases remain candidates."
+}

@@ -1,0 +1,31 @@
+{
+  "scope": "Internal desktop art review of exact rendered cases, not owner approval or iPhone test. Only explicitly listed cases are reviewed; omitted cases remain candidates.",
+  "assets": {
+    "s07-cuffed-trousers": "Reviewed cuff roll, pleat and waist with listed shoes and tee states; not arbitrary rise/tuck.",
+    "s10-track": "Reviewed straight stripe and open hem beneath untucked tee. Unseen waistband not supported with tuck.",
+    "f09-black-penny": "Reviewed independent left/right native shape under listed hems; bare ankle not reviewed.",
+    "f05-af1-white": "Reviewed illustrated target shape and panels beneath listed hems; not exact retail product/edition or bare ankle support.",
+    "s13-brown-belt": "Reviewed real loop occlusion with S07; not a universal belt placement."
+  },
+  "cases": {
+    "s07-tucked-legacy-runner": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "s07-untucked-legacy-runner": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "s10-untucked-legacy-runner": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "s07-tucked-legacy-loafer": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "s07-untucked-legacy-loafer": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "s10-untucked-legacy-loafer": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "f09-black-penny-legacy-denim-untucked": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "f09-black-penny-s07-cuffed-trousers-untucked": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "f09-black-penny-s07-tucked": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "f09-black-penny-s10-track-untucked": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "f05-af1-white-legacy-denim-untucked": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "f05-af1-white-s07-cuffed-trousers-untucked": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "f05-af1-white-s07-tucked": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "f05-af1-white-s10-track-untucked": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "s07-belt-legacy-loafer": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "s07-belt-f09-black-penny": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "s07-belt-f05-af1-white": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "s07-belt-overshirt-legacy-loafer": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
+    "s07-belt-overshirt-f09-black-penny": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending."
+  }
+}
