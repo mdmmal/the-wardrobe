@@ -12,7 +12,7 @@
 | Row 3 | Black polished penny loafer | Espresso chunky penny loafer | Black lug-sole derby | Black cap-toe Oxford |
 | Row 4 | Maple suede Clarks Wallabee-style | Dark brown suede Chelsea boot | Wheat Timberland 6-inch boot | Taupe Boston-style suede clog |
 
-Model names are intended targets; generic styles are not asserted to be specific manufacturer editions. Espresso loafer is a style continuity reference, not a replacement for the already working generic loafer. The original 16-model board remains useful for model recognition and future additions, including Air Max 90/95, New Balance 550/2002R, ASICS GEL-KAYANO 14, adidas Campus 00s and Converse Chuck 70. Do not discard those models or count their alternate view as a second inventory item. Owner's actual wardrobe can reprioritize candidates.
+Model names are intended targets; generic styles are not asserted to be specific manufacturer editions. Espresso loafer is a style continuity reference, not a replacement for the already working generic loafer. The [original 16-model product-view board](art/04-footwear-product-v1.webp) remains useful for model recognition and future additions, including Air Max 90/95, New Balance 550/2002R, ASICS GEL-KAYANO 14, adidas Campus 00s and Converse Chuck 70. Do not discard those models or count their alternate view as a second inventory item. Owner's actual wardrobe can reprioritize candidates.
 
 ## Preparation standard
 - Source art is a front camera pair: separate left and right shoes, no overlap, corresponding sole baseline, modest natural outward toe angles, no body, no floor shadows. Generated board is reference-only; do not stretch an entire cell onto the feet.

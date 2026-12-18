@@ -1,4 +1,9 @@
 # Sheet 02 — knitwear, sweatshirts and outer layers (16 new references)
+
+![Original generated reference sheet](art/02-knitwear-and-outerwear.webp)
+
+Reference only — see Sheet 05 for latest coverage supplement and docs/32 for worn construction.
+
 Use shared art direction and approved Sheet 01 as style anchor. Four rows of four.
 
 | | Column 1 | Column 2 | Column 3 | Column 4 |

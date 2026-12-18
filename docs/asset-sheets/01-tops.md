@@ -1,4 +1,9 @@
 # Sheet 01 — tees, shirts, polos (16 distinct new references)
+
+![Original generated reference sheet](art/01-tops.webp)
+
+Reference only — see Sheet 05 for latest coverage supplement and docs/32 for worn construction.
+
 Apply the shared visual lock. Four rows of four, left to right. No captions in generated artwork; manifest supplies IDs.
 
 | | Column 1 | Column 2 | Column 3 | Column 4 |

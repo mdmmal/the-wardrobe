@@ -1,4 +1,9 @@
 # Sheet 03 — denim, trousers, cargos and shorts (16 new references)
+
+![Original generated reference sheet](art/03-bottoms.webp)
+
+Reference only — see Sheet 05 for latest coverage supplement and docs/32 for worn construction.
+
 Use approved Sheet 01 and existing charcoal denim style. Four rows of four.
 
 | | Column 1 | Column 2 | Column 3 | Column 4 |

@@ -124,3 +124,11 @@ D34 replaces the old proposed geometry/art choices D08/D09/D31. D33 remains open
 | D43 | AGREED | Prior footwear board over-indexed on sneakers and used overlapping product angles incompatible with mannequin placement. Keep the clothing boards and previous sneaker references, but revise primary Sheet 04 to 8 named sneaker targets + 8 smart-casual/dress/relaxed/rugged footwear designs. |
 | D44 | AGREED | Use a stance-oriented frontal pair as a reference with individually separable left/right shoes. Register actual production layers per foot on the immutable master, then review contacts and owned mapping. Sheet 04 v2 art generated; no new production coverage claimed. |
 | D45 | PROPOSED | Specific non-sneaker mix: two loafer shapes, derby, Oxford, Wallabee-style suede shoe, Chelsea boot, work boot, suede clog. Owner may reprioritize based on real owned shoes; generic style shapes remain explicitly generic. |
+
+## Tailoring, athletic bottoms and outfit construction (2026-12-18)
+| ID | Status | Decision / update |
+|---|---|---|
+| D46 | AGREED | Preserve original reference sheets; add missing tailoring/dress-layer/athletic-bottom and belt/accessory coverage requested by owner. |
+| D47 | PROPOSED | One focused 20-cell supplement adds 6 tops/knits, 6 bottom constructions and 8 accessories. Actual reference art generated and archived. Main collection is 84 reference cells, not 84 approved runtime assets. |
+| D48 | PROPOSED | Model tuck, visible waistband, collar/closure and layering as outfit-level choices distinct from owned inventory; support full tuck first with per-waist native artwork and belt-loop depth. Add other states only when verified. |
+| D49 | PROPOSED | Validate eight real style and state-change scenarios in docs/32 using registered base artwork and explicit owner mappings, before region recoloring. Retain unsupported Layout fallback. No claims of newly shipped styling functionality. |
