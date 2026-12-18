@@ -22,7 +22,7 @@
   old.worn=[Wardrobe.snapshot(old.items.slice(0,3),'everyday','Old worn look',png)];
   const s=await LocalStore.open({name});s.close();
   await new Promise((resolve,reject)=>{const req=indexedDB.open(name,1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,tx=db.transaction('state','readwrite');tx.objectStore('state').put({version:1,revision:7,data:old},'wardrobe');tx.oncomplete=()=>{db.close();resolve()};tx.onabort=()=>{db.close();reject(tx.error)}}});
-  const migrated=await read();ok(migrated.revision===7&&migrated.data.schema===2&&migrated.data.items.length===6&&migrated.data.looks.length===1&&migrated.data.worn.length===1,'existing on-disk schema-1 record loads without rewriting IDs or revision');
+  const migrated=await read();ok(migrated.revision===7&&migrated.data.schema===3&&migrated.data.items.length===6&&migrated.data.looks.length===1&&migrated.data.worn.length===1,'existing on-disk schema-1 record loads without rewriting IDs or revision');
   frame.src='qa-app.html?run='+encodeURIComponent(run);await ready();click('nav','Closet');
   ok(doc().querySelectorAll('.tile').length===6,'old real-mode closet appears');
   click('add');click('formRole','shoes');click('formColor','White');
@@ -34,7 +34,7 @@
   click('formReference','F05');ok(main().includes('Reference only · not on-body artwork')&&doc().querySelector('.reference-summary img'),'selected visual reference clearly separated from original photo');
   click('savePiece');await idle();
   let d=(await read()).data;const item=d.items.find(g=>g.reference?.id==='F05');
-  ok(d.schema===2&&d.items.length===7&&item?.asset===null&&item.details.model==='Nike Air Force 1 Low'&&await bytes(item.photo)===await bytes(png),'explicit reference saves original photo and model; no art mapping inferred');
+  ok(d.schema===3&&d.items.length===7&&item?.asset===null&&item.details.model==='Nike Air Force 1 Low'&&await bytes(item.photo)===await bytes(png),'explicit reference saves original photo and model; no art mapping inferred');
   ok(d.looks[0].items.every(g=>g.id.startsWith('old-')&&g.asset)&&await bytes(d.worn[0].photo)===await bytes(png),'legacy historical equivalence and worn photo survive first write');
   frame.contentWindow.location.reload();await pause(350);await ready();click('nav','Closet');
   const search=doc().getElementById('search');search.value='Air Force';search.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));

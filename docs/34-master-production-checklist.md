@@ -33,16 +33,17 @@ Source checkpoint: [catalog and schema 2](35-catalog-and-schema-v2.md). Full Nod
 
 **Gate B:** owner can quickly catalog and map or skip arbitrary real garments; no fake mapping. Unsupported artwork never blocks a garment from the closet.
 
-## 3. P0 — canonical outfit model and styling controls (application session)
+## 3. P0 — canonical outfit model and styling controls (application session; source implemented, browser gate pending)
+Source checkpoint: [outfit construction and schema 3](36-outfit-construction-schema-v3.md). Node/build tests pass; actual UI/IndexedDB and phone verification pending. No deployment.
 - [x] Existing five-role complete outfit, manual selection, multiple locks, stable alternatives, one Layout/Mannequin/Worn look and actual worn photo.
-- [ ] Move from five fixed slots to small explicit roles: base top, bottom, shoes, mid-layer, outerwear, optional belt, tie, socks, eyewear, watch, bag, headwear. Preserve old slot semantics with migration; keep top/bottom/shoes as required core. Not all slots need UI visibility unless relevant.
-- [ ] Provide contextual garment presentation state: untucked/full tuck first; optional partial tuck, closure/collar, sleeves and hem presentation only when specified and useful. No duplicate inventory record per presentation. Use explicit intentional state with unsupported render fallback.
-- [ ] Add optional accessory controls; add/remove independently and respect waistband/collar/occlusion metadata. Belt on loop-equipped waistband; optional on actual look. Drawstring or side-adjuster-only trousers do not imply belt. Avoid categorical fashion bans except actual incompatibility/owner constraints.
-- [ ] Swap one piece while preserving all locked pieces and other intentional state when still compatible; if a presentation becomes invalid, explain and ask or revert explicitly. Undo/clear and manual assembly always work.
-- [ ] Outfit snapshot persists exact owned versions, asset-pack/model versions, intentional presentation, accessory selections and actual worn photo; stable saved/worn identity distinguishes changed styling. Use these pieces again resolves current items explicitly and never rewrites old history.
-- [ ] Include original photos in Layout; alternate Views share same actual outfit. If mannequin unavailable, Layout doesn't lose a piece, pretend fit or show an unrelated whole look. Warn why, allow manual styling.
+- [x] Move from five fixed slots to small explicit roles: base top, bottom, shoes, mid-layer, outerwear, optional belt, tie, socks, eyewear, watch, bag, headwear. Preserve old slot semantics with migration; keep top/bottom/shoes as required core. Not all slots need UI visibility unless relevant.
+- [ ] **Implemented:** unspecified/untucked/full tuck; optional other presentation states deferred. Provide contextual garment presentation state: untucked/full tuck first; optional partial tuck, closure/collar, sleeves and hem presentation only when specified and useful. No duplicate inventory record per presentation. Use explicit intentional state with unsupported render fallback.
+- [x] Add optional accessory controls; add/remove independently and respect waistband/collar/occlusion metadata. Belt on loop-equipped waistband; optional on actual look. Drawstring or side-adjuster-only trousers do not imply belt. Avoid categorical fashion bans except actual incompatibility/owner constraints.
+- [x] Swap one piece while preserving all locked pieces and other intentional state when still compatible; if a presentation becomes invalid, explain and ask or revert explicitly. Undo/clear and manual assembly always work.
+- [ ] **Partial:** exact selections and presentation, distinct history identity, reuse and schema 3 backup implemented; future art-pack/geometry version fields deferred to Gate D. Outfit snapshot persists exact owned versions, asset-pack/model versions, intentional presentation, accessory selections and actual worn photo; stable saved/worn identity distinguishes changed styling. Use these pieces again resolves current items explicitly and never rewrites old history.
+- [x] Include original photos in Layout; alternate Views share same actual outfit. If mannequin unavailable, Layout doesn't lose a piece, pretend fit or show an unrelated whole look. Warn why, allow manual styling.
 
-**Gate C:** full real-look assembly + independent piece and style-state swaps + save/restore work even with no expanded art pack; legacy eight states intact.
+**Gate C (not yet passed):** full real-look assembly + independent piece and style-state swaps + save/restore work even with no expanded art pack; legacy eight states intact.
 
 ## 4. P0 — truthful expanded art import (art lead + app lead)
 Art lead owns its detailed 84-cell checklist and contact geometry; see art branch. App lead owns importing reviewed outputs safely, selecting supported cases and device execution.

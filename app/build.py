@@ -26,6 +26,7 @@ for k,n in {'tee':'tee-ecru__worn-cutout.png','denim':'denim-worn-cutout.png','r
  out=BytesIO();im.save(out,format='PNG',optimize=True);art[k]=url(out.getvalue(),'image/png')
 font=ref/'fonts'
 tpl=(ref/'template.html').read_text().replace('Design 03','V1').replace('</head>','<style>:root{--muted:#60635b} [aria-busy=true]{cursor:progress} .storage-status{margin:12px 16px}.art-provenance{position:absolute;bottom:3px;left:3px;right:3px;background:var(--paper);color:var(--ink);padding:3px;font-size:10px;line-height:1.2;text-align:center}.image-error{padding:8px;text-align:center}.flatlay .art{position:relative} .shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}.shop-grid .art{height:100px;width:100%;aspect-ratio:auto;background:var(--stage);border-radius:10px;overflow:hidden}.shop-grid .label{overflow-wrap:anywhere;line-height:1.3}.shop-target{margin-bottom:18px}.shop-target .target-img{height:205px}.shop-target .shop-copy{padding-bottom:12px}.shop-tools{padding:0 16px 18px;display:grid;gap:8px}.shop-grid .target{outline:1px solid var(--blue);border-radius:10px;padding:3px}.shop-grid .owned-label{font-size:11px;color:var(--muted);line-height:1.25}.shop-target .shop-copy h2{overflow-wrap:anywhere}.photo-box .photo-pick{position:absolute;bottom:10px;right:10px;display:flex;align-items:center;gap:7px;background:var(--white);border-radius:12px;border:1px solid var(--line);padding:10px 13px;font-weight:700;min-height:44px}.photo-box .photo-pick svg{width:20px;height:20px}.look-detail-art{height:280px;min-height:0;aspect-ratio:auto;background:var(--stage)}.look-detail-art .flatlay{padding:8px;gap:4px}.look-tile .meta{overflow-wrap:anywhere}.sheet .row span{overflow-wrap:anywhere}.sheet .btn:focus-visible,.photo-pick:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.textbtn,.workspace,.intent,.toast button{min-height:44px}.catalog-option{display:grid;gap:5px;font-size:13px;color:var(--muted)}.catalog-option select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:inherit;font-size:16px}.catalog-details{display:grid;gap:12px}.reference-summary{border:1px solid var(--line);border-radius:10px;padding:8px}.reference-summary .art{width:76px;height:76px;flex-shrink:0}</style></head>')
+tpl=tpl.replace('</head>','<style>.construction-controls{display:grid;gap:8px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.construction-controls .btn{width:auto;min-height:44px}.extra-pieces{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:12px}.construction-row{min-height:56px;padding:5px 0;border-bottom:1px solid var(--line);gap:12px}.construction-row .btn{width:auto;min-width:86px}.construction-row .stack{min-width:0;overflow-wrap:anywhere}.expanded-stage{height:auto;min-height:345px;grid-template-rows:auto auto}.expanded-stage .visual{overflow:visible;min-height:280px;display:block}.expanded-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:34px 12px 12px;width:100%;align-content:start}.layout-piece{display:grid;gap:3px;min-width:0;text-align:center}.layout-piece .art{height:92px;background:transparent;min-width:0}.layout-piece .art img{width:100%;height:100%;object-fit:contain}.look-detail-art.multi-look{height:auto;min-height:0;overflow:visible}.multi-look .expanded-layout{padding:8px;gap:4px}.multi-look .layout-piece .art{height:46px}.look-detail-art.multi-look .layout-piece .art{height:85px}.multi-look .layout-piece .caption{font-size:10px}.segment button{min-height:44px}.tuck-segment{grid-template-columns:repeat(3,minmax(0,1fr))}.look-tile .multi-look{aspect-ratio:auto}.look-tile .multi-look .layout-piece .art{aspect-ratio:auto;height:46px}</style></head>')
 for k,n in {'DM':'dm-sans/DMSans_400Regular.ttf','DMB':'dm-sans/DMSans_700Bold.ttf','FRAUNCES':'fraunces/Fraunces_400Regular.ttf'}.items():tpl=tpl.replace('@@'+k+'@@',url((font/n).read_bytes(),'font/ttf'))
 tpl=tpl.replace('</head>','<!-- Embedded font licenses:\n'+(font/'dm-sans/OFL.txt').read_text()+'\n'+(font/'fraunces/OFL.txt').read_text()+'\n--></head>')
 # App registry uses board cells as small reference thumbnails, never as
@@ -41,7 +42,7 @@ for entry in catalog['entries']:
  crop=im.crop((round(col*im.width/4),round(row*im.height/entry['rows']),round((col+1)*im.width/4),round((row+1)*im.height/entry['rows'])))
  crop.thumbnail((180,180)); out=BytesIO();crop.save(out,format='WEBP',quality=82)
  art['reference-'+entry['id']]=url(out.getvalue(),'image/webp')
-core=(folder/'core.js').read_text()+'\n'+(folder/'storage.js').read_text()+'\n'+'globalThis.WardrobeReferenceData='+json.dumps(catalog,separators=(',',':'))+';\n'+(p/'catalog.js').read_text()+'\n'+(p/'wardrobe-core.js').read_text()
+core=(folder/'core.js').read_text()+'\n'+(folder/'storage.js').read_text()+'\n'+'globalThis.WardrobeReferenceData='+json.dumps(catalog,separators=(',',':'))+';\n'+(p/'catalog.js').read_text()+'\n'+(p/'construction.js').read_text()+'\n'+(p/'wardrobe-core.js').read_text()
 # Prepare reusable native-coordinate alpha layers once, not on the phone.
 with tempfile.TemporaryDirectory() as tmp:
  pack_path=Path(tmp)/'layers.json'
@@ -54,7 +55,7 @@ dist.mkdir(exist_ok=True)
 (dist/'index.html').write_text(tpl)
 print('Embedded',len(art),'images:',(dist/'index.html').stat().st_size,'bytes')
 qa='<!doctype html><html lang="en"><meta charset="utf-8"><title>Wardrobe foundation QA</title><h1>Wardrobe synthetic storage checks</h1><p><a href="index.html">Open actual application</a></p><pre style="white-space:pre-wrap"></pre><script>'
-qa+=core+'\n'+(p/'store.js').read_text()+'\n'+(p/'browser-qa.js').read_text()+'</script></html>'
+qa+=core+'\n'+(p/'store.js').read_text()+'\n'+(p/'backup.js').read_text()+'\n'+(p/'browser-qa.js').read_text()+'</script></html>'
 (dist/'qa.html').write_text(qa)
 # Separate test-only artifact. The database name cannot match the real app,
 # even if opened without the generated test run parameter.
@@ -83,6 +84,9 @@ mannequin_qa+='<script>'+core+'\n'+(p/'store.js').read_text()+'\n'+(p/'mannequin
 catalog_qa=intake[:intake.index('<script>')].replace('intake UI','catalog UI')
 catalog_qa+='<script>'+core+'\n'+(p/'store.js').read_text()+'\n'+(p/'catalog-qa.js').read_text()+'</script></html>'
 (dist/'catalog-qa.html').write_text(catalog_qa)
+construction_qa=intake[:intake.index('<script>')].replace('intake UI','construction UI')
+construction_qa+='<script>'+core+'\n'+(p/'store.js').read_text()+'\n'+(p/'construction-qa.js').read_text()+'</script></html>'
+(dist/'construction-qa.html').write_text(construction_qa)
 
 # Release folders contain only static public-to-the-owner shell assets, never
 # QA harnesses, private data, user photos, backups or source-repository files.

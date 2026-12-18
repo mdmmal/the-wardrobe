@@ -1,7 +1,11 @@
 // Session-only example fixtures and presentation state. Canonical owned records live in domain.js.
-const C=WardrobeCatalog;
+const C=WardrobeCatalog,O=Wardrobe.construction;
 const roles=['top','bottom','shoes','layer','accessory'];
 const roleName={top:'Top',bottom:'Bottom',shoes:'Shoes',layer:'Layer',accessory:'Accessory'};
+const slots=O.slots.map(r=>r==='shoe'?'shoes':r),extraSlots=slots.filter(r=>!roles.includes(r));
+const slotName={...roleName,layer:'Outer layer',midlayer:'Mid-layer',belt:'Belt',tie:'Tie',socks:'Socks',eyewear:'Eyewear',watch:'Watch',bag:'Bag',headwear:'Headwear'};
+const itemSlot=g=>g?.canonical?(O.slotFor(g.canonical)==='shoe'?'shoes':O.slotFor(g.canonical)):g?.role;
+const tuckLabel={unspecified:'Not specified',untucked:'Untucked',full:'Fully tucked'};
 const colors=Object.fromEntries(Object.entries(Wardrobe.palette).map(([key,value])=>[key[0].toUpperCase()+key.slice(1),value])); colors.Ivory=colors.Cream;
 const sample=[
  {id:'tee',role:'top',name:'Ivory boxy tee',color:'Ivory',fit:'Boxy',art:'tee',source:'sample'},
@@ -11,16 +15,49 @@ const sample=[
  {id:'jacket',role:'layer',name:'Olive overshirt',color:'Olive',fit:'Relaxed',art:'jacket',source:'sample'},
  {id:'cap',role:'accessory',name:'Washed black cap',color:'Black',fit:'Regular',art:'cap',source:'sample'}
 ];
-const blank=()=>Object.fromEntries(roles.map(r=>[r,null]));
+const blank=()=>Object.fromEntries(slots.map(r=>[r,null]));
 const initialSample={top:'tee',bottom:'denim',shoes:'runner',layer:'jacket',accessory:null};
-const createWork=(demo=false)=>({items:demo?sample.map(x=>({...x})):[],outfit:demo?{...initialSample}:blank(),locked:[],intent:'Everyday',view:demo?'Mannequin':'Layout',saved:[],worn:[],archived:[],manual:false,match:null,requestMissing:false});
+const createWork=(demo=false)=>({items:demo?sample.map(x=>({...x})):[],outfit:demo?{...initialSample}:blank(),locked:[],tuck:'unspecified',constructionNotice:'',intent:'Everyday',view:demo?'Mannequin':'Layout',saved:[],worn:[],archived:[],manual:false,match:null,requestMissing:false});
 const state={mode:'own',spaces:{sample:createWork(true),own:createWork()},tab:'Style',looks:'Saved',search:'',filter:'All',closetView:'Active',shopCat:'Footwear',shopIntent:'Everyday',shopExample:false,form:null,editId:null,viewLook:null,notice:null,modal:null};
 const work=()=>state.spaces[state.mode];
 const getItem=(id,w=work())=>w.items.find(x=>x.id===id)||null;
 const complete=(o)=>!!(o.top&&o.bottom&&o.shoes);
 const keyOf=(o)=>roles.map(r=>o[r]||'-').join('|');
-function imageKey(o,mode,w){if(mode==='own')return ownedArt(roles.map(r=>getItem(o[r],w)).filter(Boolean));if(o.top!=='tee'||o.bottom!=='denim'||!['runner','loafer'].includes(o.shoes)||![null,'jacket'].includes(o.layer)||![null,'cap'].includes(o.accessory))return null;return o.shoes+'-'+(o.layer?1:0)+'-'+(o.accessory?1:0)}
-function changePiece(w,r,id,{anchor=false}={}){if(!roles.includes(r)||id!==null&&!w.items.some(x=>x.id===id&&x.role===r&&x.available!==false))return false;if(w.locked.includes(r)&&w.outfit[r]!==id)return false;w.outfit={...w.outfit,[r]:id};if(anchor&&id&&!w.locked.includes(r))w.locked.push(r);if(id===null)w.locked=w.locked.filter(x=>x!==r);w.requestMissing=false;if(w.items.some(x=>x.source==='own')){w.manual=true;w.match=null;}return true}
+const selectedPieces=(w,o=w.outfit)=>slots.map(r=>getItem(o[r],w)).filter(Boolean);
+const constructionOf=(w,o=w.outfit,tuck=w.tuck||'unspecified')=>O.make(Object.fromEntries(slots.map(r=>[r==='shoes'?'shoe':r,o[r]||null])),tuck);
+const draftIssues=(w,o=w.outfit,tuck=w.tuck||'unspecified')=>O.issues(selectedPieces(w,o).map(g=>g.canonical).filter(Boolean),constructionOf(w,o,tuck));
+function imageKey(o,mode,w){if(mode==='own')return ownedArt(selectedPieces(w,o),constructionOf(w,o));if(o.top!=='tee'||o.bottom!=='denim'||!['runner','loafer'].includes(o.shoes)||![null,'jacket'].includes(o.layer)||![null,'cap'].includes(o.accessory))return null;return o.shoes+'-'+(o.layer?1:0)+'-'+(o.accessory?1:0)}
+function markManual(w){
+ w.requestMissing=false;w.manual=true;w.match=null;
+ if(w.view==='Worn'||w.view==='Mannequin'&&!imageKey(w.outfit,'own',w))w.view='Layout';
+}
+function changePiece(w,r,id,{anchor=false}={}){
+ const own=w===state.spaces.own;
+ if(!(own?slots:roles).includes(r)||id!==null&&!w.items.some(x=>x.id===id&&itemSlot(x)===r&&x.available!==false))return false;
+ if(w.locked.includes(r)&&w.outfit[r]!==id)return false;
+ const next={...w.outfit,[r]:id},tuck=r==='top'&&!id?'unspecified':w.tuck;
+ if(own){
+  const old=draftIssues(w).hard,problem=draftIssues(w,next,tuck).hard.find(x=>!old.includes(x));
+  if(problem){w.constructionNotice=problem;return false;}
+  w.constructionNotice=tuck!==w.tuck?'Tuck reset because the top was removed.':'';
+ }
+ w.outfit=next;w.tuck=tuck;
+ if(anchor&&id&&!w.locked.includes(r))w.locked.push(r);
+ if(id===null)w.locked=w.locked.filter(x=>x!==r);
+ w.requestMissing=false;if(own)markManual(w);return true;
+}
+function setTuck(w,value){
+ if(!O.tuckValues.includes(value)||w!==state.spaces.own)return false;
+ const problem=draftIssues(w,w.outfit,value).hard.find(x=>!draftIssues(w).hard.includes(x));
+ if(problem){w.constructionNotice=problem;return false;}
+ w.tuck=value;w.constructionNotice='';markManual(w);return true;
+}
+function draftCheckpoint(w){return {outfit:{...w.outfit},locked:[...w.locked],tuck:w.tuck,view:w.view,manual:w.manual,match:w.match,requestMissing:w.requestMissing,constructionNotice:w.constructionNotice};}
+function restoreDraft(w,previous){
+ if(slots.some(r=>previous.outfit[r]&&!w.items.some(g=>g.id===previous.outfit[r]&&itemSlot(g)===r&&g.available!==false)))return false;
+ Object.assign(w,previous,{outfit:{...previous.outfit},locked:[...previous.locked]});return true;
+}
+function clearDraft(w){w.outfit=blank();w.locked=[];w.tuck='unspecified';w.constructionNotice='';w.view='Layout';w.manual=true;w.match=null;w.requestMissing=false;}
 function toggleLock(w,r){if(!w.outfit[r])return false;w.locked=w.locked.includes(r)?w.locked.filter(x=>x!==r):[...w.locked,r];return true}
 const fixtures=[
  {top:'tee',bottom:'denim',shoes:'runner',layer:'jacket',accessory:null},

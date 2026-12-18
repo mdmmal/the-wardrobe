@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## App outfit construction and schema 3 (2026-12-18; source only)
+- 13 independent look slots, optional full tuck/untucked, belt contact checks, two-layer composition state, manual accessories, locks and undo, expanded original-photo Layout, immutable look and worn construction snapshots. No additional pose-native art.
+- Schema-1/2 migration and schema-3 backup, legacy eight art cases retained. New Node regressions passed; actual Chromium migration/UI and iPhone remain pending; not published. See docs/36.
+
 ## App catalog and schema 2 (2026-12-18; source only)
 - Integrated 84 reference-only cells, separate legacy six-equivalent adapter, optional construction and shoe identity fields, reference picker, search, migration and schema-2 backups. No new supported mannequin art or recommendations.
 - Full npm test passed; eight legacy images max channel difference 2. Actual Chromium/UI migration test blocked by missing executable; not published. See docs/35.

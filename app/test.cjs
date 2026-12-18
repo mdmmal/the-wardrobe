@@ -213,7 +213,7 @@ const B=require('./backup.js');
  await assert.rejects(()=>B.decode(new Blob(['not JSON'])),/valid JSON/);
  const legacy=structuredClone(parsed);legacy.state.schema=1;delete legacy.state.items[0].contentVersion;delete legacy.state.worn[0].method;legacy.state.items[0].privateExtra='ignored';
  const legacyDecoded=await B.decode(input(legacy),{verify:async()=>{}});
- assert.equal(legacyDecoded.schema,2);assert.equal(legacyDecoded.items[0].contentVersion,undefined);assert.equal(legacyDecoded.worn[0].method,undefined);assert.equal(legacyDecoded.items[0].privateExtra,undefined);
+ assert.equal(legacyDecoded.schema,3);assert.equal(legacyDecoded.items[0].contentVersion,undefined);assert.equal(legacyDecoded.worn[0].method,undefined);assert.equal(legacyDecoded.items[0].privateExtra,undefined);
  console.log('PASS: compatible canonical backup, exact UTF-8/base64 budget, sequential photo verification, oversize guard, malformed/schema/sample rejection and legacy normalization.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
 vm.runInNewContext(files.join('\n')+`

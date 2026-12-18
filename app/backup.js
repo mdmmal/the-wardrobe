@@ -10,13 +10,13 @@ const garmentFields=['id','role','name','color','cut','lanes','asset','provenanc
 const lookFields=['id','name','lane','created','photo'];
 const select=(v,keys)=>{if(!v||typeof v!=='object'||Array.isArray(v))throw Error('Invalid backup record.');return Object.fromEntries(keys.map(k=>[k,v[k]]));};
 function canonical(d){
- if(!d||![1,2].includes(d.schema)||!Array.isArray(d.items)||!Array.isArray(d.looks)||!Array.isArray(d.worn))throw Error('Unsupported backup schema.');
+ if(!d||![1,2,3].includes(d.schema)||!Array.isArray(d.items)||!Array.isArray(d.looks)||!Array.isArray(d.worn))throw Error('Unsupported backup schema.');
  if(d.items.length>150||d.looks.length>100||d.worn.length>100)throw Error('Pilot record limit exceeded.');
  const garment=g=>{
   const fields=select(g,garmentFields);
   // Keep only canonical extension fields. Reject malformed schema-2 details,
   // not a silent reset or coercion. Schema-1 had no catalog fields.
-  if(d.schema===2){
+  if(d.schema>=2){
    if(!C.validDetails(g.role,g.details)||!C.validReference(g.role,g.details,g.reference))throw Error('Invalid garment catalog details.');
    if(g.details!==undefined)fields.details=C.normalizeDetails(g.details);
    if(g.reference!==undefined)fields.reference=g.reference===null?null:{...g.reference};
@@ -26,8 +26,11 @@ function canonical(d){
  };
  const look=s=>{
   const fields=select(s,lookFields);
-  if(!Array.isArray(s.items)||s.items.length<3||s.items.length>5)throw Error('Invalid outfit record.');
-  return {...fields,items:s.items.map(garment),...(['rules','manual'].includes(s.method)?{method:s.method}:{})};
+  if(!Array.isArray(s.items)||s.items.length<3||s.items.length>(d.schema===3?W.construction.slots.length:5))throw Error('Invalid outfit record.');
+  if(s.construction!==undefined&&d.schema!==3)throw Error('Unsupported outfit construction in older schema.');
+  const items=s.items.map(garment);
+  if(s.construction!==undefined)W.construction.validate(items,s.construction);
+  return {...fields,items,...(s.construction!==undefined?{construction:W.construction.make(s.construction.slots,s.construction.tuck)}:{}),...(['rules','manual'].includes(s.method)?{method:s.method}:{})};
  };
  return {schema:d.schema,items:d.items.map(garment),looks:d.looks.map(look),worn:d.worn.map(look)};
 }

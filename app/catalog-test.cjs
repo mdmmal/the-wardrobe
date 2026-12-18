@@ -6,7 +6,7 @@ old.items=P.demo().map(g=>({...g,id:'own-'+g.asset,provenance:'owned',photo:imag
 old.looks=[P.snapshot(old.items.slice(0,3),'everyday','Historical')];
 old.worn=[P.snapshot(old.items.slice(0,3),'everyday','Historical worn',image)];
 const migrated=W.migrate(old);
-assert.equal(old.schema,1);assert.equal(migrated.schema,2);
+assert.equal(old.schema,1);assert.equal(migrated.schema,3);
 assert.deepEqual(migrated.items,old.items);assert.deepEqual(migrated.looks,old.looks);assert.deepEqual(migrated.worn,old.worn);
 assert.equal(S.check({version:1,revision:9,data:old}).revision,9);
 assert.deepEqual(S.check({version:1,revision:9,data:old}).data,migrated);
@@ -66,7 +66,7 @@ vm.runInNewContext(files.join('\n')+`
  assert.equal(restored.worn[0].items[2].contentVersion,old.worn[0].items[2].contentVersion);
  const legacy=JSON.parse(await (await B.encode(migrated)).text());legacy.state.schema=1;
  const restoredOld=await B.decode(new Blob([JSON.stringify(legacy)]),{verify:async()=>{}});
- assert.equal(restoredOld.schema,2);assert.equal(restoredOld.items[0].asset,'tee');
+ assert.equal(restoredOld.schema,3);assert.equal(restoredOld.items[0].asset,'tee');
  const bad=JSON.parse(await b.text());bad.state.items[2].reference.id='S13';
  await assert.rejects(()=>B.decode(new Blob([JSON.stringify(bad)]),{verify:async()=>{throw Error('photo must not decode before metadata validation');}}),/Invalid garment catalog/);
  console.log('PASS: versioned catalog details and explicit reference backup roundtrip, migration, original bytes, historic mappings and invalid input rejection.');

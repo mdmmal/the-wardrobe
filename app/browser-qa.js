@@ -24,11 +24,11 @@
   await rejects(async()=>a.save(2,{...d,items:W.demo()}),'sample data rejected before write');
   const after=await a.load();
   ok(after.revision===2&&after.data.items[0].name==='Revised'&&after.data.looks[0].items[0].name!=='Revised','failed writes preserve state and history');
-  const encoded=await WardrobeStorage.encode(after.data);
-  const decoded=await WardrobeStorage.decode(encoded);
+  const encoded=await WardrobeBackup.encode(after.data);
+  const decoded=await WardrobeBackup.decode(encoded);
   ok(decoded.worn[0].photo instanceof Blob&&decoded.items.length===3,'backup decodes including actual blob records');
-  const malformed=JSON.parse(encoded);malformed.state.schema=999;
-  await rejects(()=>WardrobeStorage.decode(JSON.stringify(malformed)),'unknown backup schema rejected');
+  const malformed=JSON.parse(await encoded.text());malformed.state.schema=999;
+  await rejects(()=>WardrobeBackup.decode(new Blob([JSON.stringify(malformed)],{type:'application/json'})),'unknown backup schema rejected');
   await a.save(2,decoded);
   ok((await a.load()).revision===3,'validated restore commits');
   // Simulate missing record in an established store, not a fresh database.

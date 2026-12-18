@@ -139,3 +139,10 @@ D34 replaces the old proposed geometry/art choices D08/D09/D31. D33 remains open
 | D50 | IMPLEMENTED, Node tested | Versioned 84-reference registry, required photo/category/color and optional contextual detail. Manual reference selection is not a production mannequin mapping; no metadata inferred. Preserve six legacy equivalents separately. |
 | D51 | IMPLEMENTED, browser gate pending | Schema 2 canonical records under same IndexedDB envelope, stable IDs, unchanged original blobs and snapshots; schema-1 backup migration. New schema must not be deployed without migration/rollback verification. |
 | D52 | PROPOSED | Keep unassessed new cuts/colors usable manually; extend recommendation rules later rather than falsely inheriting generic suggestions. |
+
+## Outfit construction (2026-12-18)
+| ID | Status | Decision / update |
+|---|---|---|
+| D53 | IMPLEMENTED, Node tested | Keep broad closet categories; assign selected garments to 13 distinct look slots using explicit subtype. Three core pieces required, all other slots optional. Preserve legacy untyped mapping and historical looks. |
+| D54 | IMPLEMENTED, Node tested | Tuck choice belongs to look, not garment. Full tuck unsupported by original illustration; show Layout. Reject definite belt/waist and cropped-top/full-tuck conflicts; flag unknown belt loops/collar and two-layer fit in plain language. Allow independent swaps, locks and clear/Undo. |
+| D55 | IMPLEMENTED, browser gate pending | Schema 3 construction version 1 saves immutable items, slot IDs, tuck and historical identity; schema 1/2 migration and backup. Legacy rules abstain from expanded states. Art import and versioned geometry remain Gate D, not implied by this work. |

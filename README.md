@@ -4,7 +4,7 @@ A free, private, local-first personal stylist and closet organizer. Help the own
 
 **Status: V1 MVP visual design approved; application foundation, closet intake, owned styling and conservative wardrobe-based shopping implemented. Looks, backup and storage safeguards are integrated. Owner-only offline-first web app release deployed; browser offline cold launch and persistence passed. V1.1 restores six explicit visual equivalents and native layer recomposition, with actual iPhone and owner validation pending.** This repository consolidates the original engineering pilot and design history so the next build starts from real evidence rather than a new visual concept.
 
-**Current source milestone:** 84-reference browsing and schema-2 garment metadata integrated; Node/build regressions pass. Browser migration pending; this increment is not deployed and does not expand mannequin coverage. [Catalog and migration evidence](docs/35-catalog-and-schema-v2.md).
+**Current source milestone:** 84-reference catalog, schema-3 outfit construction, independent layers/accessories and tuck state integrated. Node/build regressions pass. Browser migration pending; this increment is not deployed and does not expand mannequin coverage. [Catalog checkpoint](docs/35-catalog-and-schema-v2.md) · [Outfit construction checkpoint](docs/36-outfit-construction-schema-v3.md).
 
 ## Start here
 - **[Master production checklist](docs/34-master-production-checklist.md)** — application and art scope, release gates, next work, and status against actual evidence. [Parallel mannequin integration handoff](docs/33-mannequin-integration-handoff.md).
