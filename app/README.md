@@ -12,6 +12,11 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory app/dist/release
 ```
 Open http://127.0.0.1:8765/ in a normal browser on that computer. The generated `app/dist/release/` is the installable PWA shell; the legacy single-file dev bundle remains at `app/dist/index.html`. The release bundles fonts, artwork and scripts without external runtime services. Do not deploy these assets publicly. The owner-only [live release](https://the-wardrobe-v1.leantrout6.chatgpt.site) was published successfully; sign-in gate observed, authenticated production and device runtime not yet verified. On iPhone, open in Safari, sign in, Add to Home Screen as a web app, launch it online, and check Settings → Offline access. See [phone trial](../docs/29-v1-private-pwa-release.md). Do not use HTML file preview or assume Mac localhost is reachable by phone.
 
+## V1.1 mannequin restoration
+- Explicit optional equivalent picker after category/color/fit. Original photo remains in Layout. Six exact templates only; confirm actual similarity rather than treating metadata as recognition. Changed photo/match metadata invalidates mapping.
+- Runtime composition of prepared reusable v0.9 components using Canvas 2D; eight bounded supported tuples and pre-render fallback. Saved illustration view uses immutable snapshot equivalence. See [checkpoint](../docs/30-v11-mannequin-restoration.md).
+- Local QA: serve `app/dist` and open `mannequin-qa.html`. Browser tests are synthetic and disposable; iPhone and production authenticated runtime not verified.
+
 ## What works in this increment
 - Real closet/exemplars separate; real data initializes and persists in its own IndexedDB database, `wardrobe-v1-local` v1. Never auto-import the pilot's database.
 - Photo/category/color intake, optional cut and occasions and editable name; repeated capture, edit, availability, reversible archive, search and filtering. Failed writes preserve drafts; explicit stale-new-item refresh supports retry. Actual image blob, not a temporary URL, is saved. Use JPEG, PNG or WebP up to 8 MiB and 36 MP. HEIC is not supported.

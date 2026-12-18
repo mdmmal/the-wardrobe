@@ -68,6 +68,15 @@ assert.equal(getItem(shoe.id).available,false);
 setGarmentStatus(data,shoe.id,'toggleAvailability');syncOwned(data);
 assert.equal(getItem(shoe.id).available,true);
 assert.equal(work().saved[0].pieces.find(x=>x.id===shoe.id).available,true);
+// New photo-backed garment may explicitly confirm a matching candidate.
+const explicit=blankForm();Object.assign(explicit,{photo:img,role:'top',color:'Cream',fit:'Boxy'});
+assert.equal(formAsset(explicit),null);assert.equal(formSpecs(explicit)[0].id,'tee');
+assert.equal(chooseFormAsset(explicit,'denim'),false);assert.equal(chooseFormAsset(explicit,'tee'),true);
+assert.equal(formRecord(explicit).asset,'tee');assert.equal(formRecord(explicit).photo,img);
+explicit.color='Black';assert.equal(formRecord(explicit).asset,null);explicit.color='Cream';
+explicit.photo=new Blob(['other'],{type:'image/png'});assert.equal(formRecord(explicit).asset,null);
+assert.equal(chooseFormAsset(explicit,'tee'),true);assert.equal(formRecord(explicit).asset,'tee');
+clearFormAsset(explicit);assert.equal(formRecord(explicit).asset,null);
 console.log('PASS: editable fields, content identity, historical looks, explicit art invalidation, role-change/availability lock cleanup, archive/restore and filtering.');
 
 `,ctx);

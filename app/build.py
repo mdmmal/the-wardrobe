@@ -1,5 +1,5 @@
 from pathlib import Path
-import base64,json,hashlib,shutil
+import base64,json,hashlib,shutil,subprocess,tempfile
 from PIL import Image,ImageDraw,ImageFont
 from io import BytesIO
 p=Path(__file__).parent
@@ -29,8 +29,13 @@ tpl=(ref/'template.html').read_text().replace('Design 03','V1').replace('</head>
 for k,n in {'DM':'dm-sans/DMSans_400Regular.ttf','DMB':'dm-sans/DMSans_700Bold.ttf','FRAUNCES':'fraunces/Fraunces_400Regular.ttf'}.items():tpl=tpl.replace('@@'+k+'@@',url((font/n).read_bytes(),'font/ttf'))
 tpl=tpl.replace('</head>','<!-- Embedded font licenses:\n'+(font/'dm-sans/OFL.txt').read_text()+'\n'+(font/'fraunces/OFL.txt').read_text()+'\n--></head>')
 core=(folder/'core.js').read_text()+'\n'+(folder/'storage.js').read_text()
+# Prepare reusable native-coordinate alpha layers once, not on the phone.
+with tempfile.TemporaryDirectory() as tmp:
+ pack_path=Path(tmp)/'layers.json'
+ subprocess.run(['node',str(p/'prepare-mannequin.cjs'),str(pack_path)],check=True)
+ pack=pack_path.read_text()
 model='\n'.join((p/f).read_text() for f in ['store.js','backup.js','matcher.js','shop.js','model.js','domain.js'])
-tpl=tpl.replace('@@ART@@',json.dumps(art,separators=(',',':'))).replace('@@MODEL@@',core+'\n'+model).replace('@@VIEW@@',(p/'ui.js').read_text())
+tpl=tpl.replace('@@ART@@',json.dumps(art,separators=(',',':'))).replace('@@MODEL@@',core+'\n'+model+'\n'+(p/'mannequin.js').read_text()+'\nconst MANNEQUIN_PACK='+pack+';\nconst mannequinClient=WardrobeMannequin.browserClient(MANNEQUIN_PACK);\n').replace('@@VIEW@@',(p/'ui.js').read_text())
 dist=p/'dist'
 dist.mkdir(exist_ok=True)
 (dist/'index.html').write_text(tpl)
@@ -57,6 +62,10 @@ shop_qa+='<script>'+core+'\n'+(p/'store.js').read_text()+'\n'+(p/'shop-qa.js').r
 looks_qa=intake[:intake.index('<script>')].replace('intake UI','looks & backup UI')
 looks_qa+='<script>'+core+'\n'+(p/'store.js').read_text()+'\n'+(p/'backup.js').read_text()+'\n'+(p/'looks-qa.js').read_text()+'</script></html>'
 (dist/'looks-qa.html').write_text(looks_qa)
+
+mannequin_qa=intake[:intake.index('<script>')].replace('intake UI','mannequin UI')
+mannequin_qa+='<script>'+core+'\n'+(p/'store.js').read_text()+'\n'+(p/'mannequin-qa.js').read_text()+'</script></html>'
+(dist/'mannequin-qa.html').write_text(mannequin_qa)
 
 # Release folders contain only static public-to-the-owner shell assets, never
 # QA harnesses, private data, user photos, backups or source-repository files.

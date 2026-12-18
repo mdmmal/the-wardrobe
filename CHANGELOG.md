@@ -1,5 +1,10 @@
 # Change ledger — The Wardrobe
 
+## V1.1 mannequin restoration (2026-12-18)
+- Restored explicit photo-to-archetype mapping for all six prior candidate templates. Reuse native contact geometry in build-prepared independently selectable layers; lazy runtime Canvas 2D composition, static fallback and historical illustration view.
+- Eight layer tuples reproduce original renderer to within two RGB levels; 22 integrated mannequin UI checks plus 70 prior intake/Looks checks passed. Device, owner contact approval, new asset families and recoloring still open.
+- Documented 64 additional designs as four separate asset-sheet briefs, not generated or render-ready artwork. See docs/30 and docs/asset-sheets.
+
 ## V1 private PWA release (2026-12-18)
 - Generated seven-file installable release with manifest, icons, integrity-checked offline shell, scoped service worker and visible readiness/update status. Kept owner data local and QA isolated.
 - Node regressions passed; Chromium QA cold-launched with preview server stopped, saved and logged an outfit offline, and both records survived a fresh tab. Production publication succeeded owner-only; authentication gate verified, authenticated production runtime and actual iPhone still unverified. See docs/29.

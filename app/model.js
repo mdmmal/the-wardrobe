@@ -38,13 +38,22 @@ function canSaveForm(f){return !!(f&&(f.photo||f.original?.photo===null)&&f.role
 function formName(f){return (f.name||'').trim()||[f.color,f.fit,roleName[f.role]].filter(Boolean).join(' ')}
 
 // Form metadata is user-entered; absence is not inferred from a photograph.
-function blankForm(){return {photo:null,role:'',color:'',fit:'',tags:[],name:'',original:null,error:'',pending:'',optionalOpen:false}}
-function formFromItem(g){const f=blankForm();Object.assign(f,{photo:g.photo,role:uiRole(g.role),color:titleCase(g.color),fit:g.cut==='unknown'?'':titleCase(g.cut),tags:g.lanes.map(l=>intentByLane[l]),name:g.name,optionalOpen:g.cut!=='unknown'||g.lanes.length>0});f.original=g;return f;}
+function blankForm(){return {photo:null,role:'',color:'',fit:'',tags:[],name:'',asset:null,assetPhoto:null,original:null,error:'',pending:'',optionalOpen:false}}
+function formFromItem(g){const f=blankForm();Object.assign(f,{photo:g.photo,role:uiRole(g.role),color:titleCase(g.color),fit:g.cut==='unknown'?'':titleCase(g.cut),tags:g.lanes.map(l=>intentByLane[l]),name:g.name,optionalOpen:g.cut!=='unknown'||g.lanes.length>0});f.original=g;f.asset=g.asset;f.assetPhoto=g.photo;return f;}
 function formDirty(f){
  if(!f)return false;
  const old=f.original;
- if(!old)return !!(f.photo||f.role||f.color||f.name||f.fit||f.tags.length);
+ if(!old)return !!(f.photo||f.role||f.color||f.name||f.fit||f.tags.length||f.asset);
  const initial=formFromItem(old);
- return ['photo','role','color','fit','name'].some(k=>f[k]!==initial[k])||JSON.stringify([...f.tags].sort())!==JSON.stringify([...initial.tags].sort());
+ return ['photo','role','color','fit','name'].some(k=>f[k]!==initial[k])||formAsset(f)!==old.asset||JSON.stringify([...f.tags].sort())!==JSON.stringify([...initial.tags].sort());
 }
 function closetItems(w,view,category,search){const q=search.trim().toLowerCase();return (view==='Archived'?w.archived:w.items).filter(g=>(category==='All'||g.role===category)&&[g.name,g.color,g.fit,roleName[g.role],...g.tags||[]].join(' ').toLowerCase().includes(q));}
+
+function formSpecs(f){
+ if(!f)return [];
+ const metadata={role:dataRole(f.role),color:f.color==='Ivory'?'cream':f.color.toLowerCase(),cut:!f.fit||f.fit==='Other'?'unknown':f.fit.toLowerCase()};
+ return Wardrobe.specs.filter(s=>Wardrobe.matchesSpec(metadata,s));
+}
+function formAsset(f){return f&&f.assetPhoto===f.photo&&formSpecs(f).some(s=>s.id===f.asset)?f.asset:null;}
+function clearFormAsset(f){f.asset=null;f.assetPhoto=null;}
+function chooseFormAsset(f,id){if(!id){clearFormAsset(f);return true;}if(!formSpecs(f).some(s=>s.id===id))return false;f.asset=id;f.assetPhoto=f.photo;return true;}
