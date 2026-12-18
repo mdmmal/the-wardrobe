@@ -1,0 +1,48 @@
+# The Wardrobe
+
+A free, private, local-first personal stylist and closet organizer. Help the owner decide what to wear from their actual wardrobe, remember useful combinations, and shop confidently for gaps — not run a marketplace or subscription SaaS.
+
+**Status: V1 MVP visual design approved by the owner. Engineering integration and iPhone validation remain open.** This repository consolidates the original engineering pilot and design history so the next build starts from real evidence rather than a new visual concept.
+
+## Start here
+1. [V1 implementation plan](docs/22-v1-implementation-plan.md) — current scope, sequence, and acceptance criteria.
+2. [Approved Design 03 handoff](docs/21-design-handoff-03.md) — information architecture, visual system, interaction rules, states, and tested versus untested behavior.
+3. [Design 03 interactive preview (offline HTML)](design/approved-v1/Wardrobe-Design-03.html) — session-only design prototype, not a real closet. [Owner-only hosted preview](https://wardrobe-design-03.leantrout6.chatgpt.site).
+4. [Engineering pilot v0.10.1](prototype/closet-v0101/Wardrobe-Personal-Studio-v0.10.1.html) — existing matcher, storage, UI and static mannequin candidate. Mobile behavior and long-term storage unverified. [Mobile checkpoint](docs/17-mobile-preview-v0101.md).
+5. [AGENTS.md](AGENTS.md) — development instructions; read before changing code. [Change ledger](CHANGELOG.md).
+
+## Repository navigation
+
+| Path | Purpose |
+|---|---|
+| `docs/` | Original product, technical and research documents; approved design, V1 plan and validation evidence. |
+| `design/approved-v1/` | Approved design implementation reference: editable HTML template, model/view JS, bundled fonts, build script and tests. |
+| `design/concept-02/`, `design/concept-01/` | Prior visual explorations; historical, not authority over Design 03. |
+| `prototype/closet-v0101/` | Latest engineering pilot source, exact pre-rendered eight examples, thumbnail assets, tests and build script. |
+| `prototype/outfit-v09/` | Native renderer, precise manifest, existing candidate art and tests. Previous versions preserved for reference/regression. |
+| `spec/` | Existing geometry, asset manifests, seed recipes and proposed schemas. |
+| `README-v0.10.1.md` | Original engineering checkpoint README (historical status; some generated historical files remain in the original archive). |
+
+## Run the existing references
+Install Node.js 22+ and Python 3 with Pillow. From the repository root:
+
+```sh
+npm install
+python3 -m pip install -r requirements.txt
+npm run build:refs
+npm test
+```
+
+Open the Design 03 or engineering pilot HTML in a regular browser (or use an owner-local static server). Do not put actual wardrobe photos into the ephemeral design prototype. The HTML file preview on iPhone may not execute JavaScript. The hosted design preview is a review artifact only.
+
+## Product boundaries
+- Four primary destinations: Style, Closet, Shop, Looks. Backup/settings are secondary.
+- Original user garment photos first; one outfit, alternate Layout / illustrated Mannequin / actual Worn views.
+- Owned and available items only for owned recommendations, with a clear manual/abstain path. Shopping is 0–3 justified hypothetical targets, not real-time listings, prices or stock.
+- No paid API, login system, backend wardrobe storage, live retailer scraping, or automatic AI fashion/fit prediction for V1.
+- Keep local records, personal photos, inspiration files, measurements and backups outside source control and public deployment. Generated personalized art is included only in this private repository; do not change repository visibility or deploy these assets publicly without owner approval.
+
+## Archival policy
+The original v0.10.1 ZIP stays intact in the owner's Library. This repo includes the useful source, documentation, raw generated renderer inputs, current runnable bundles, design assets and test evidence. Private Pinterest references, redundant large generated historical viewers and most historical QA raster outputs stay in the archive. Their original docs may reference those files. They are not release content.
+
+V1 is not complete. Do not infer actual personal styling quality, durable data, or Safari compatibility from the approved design or passing mechanical tests.
