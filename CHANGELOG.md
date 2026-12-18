@@ -1,5 +1,10 @@
 # Change ledger — The Wardrobe
 
+## V1 Looks and resilience (2026-12-18)
+- Safe historical look reuse, immutable snapshots, original-photo attribution and dated saved/worn details, keyboard file controls.
+- Bounded compatible backup adapter, fresh revision export, exact size budget, sequential photo validation, explicit cancel/restore and concurrent-write safety.
+- 35 new Looks/backup UI checks and 82 existing UI/storage browser checks passed in Chromium; Node regressions passed. Actual native iPhone picker/Files, offline cold launch, quota and owner utility still open. See docs/28.
+
 ## V1 owned shopping (2026-12-18)
 - Real category-first hypothetical targets with wardrobe evidence, conservative duplicate/metadata restraint, explicit optional additions, owned photo comparisons and manual/copy search phrases. Sample remains separate; no retailer network or new art.
 - 18 synthetic shopping browser checks passed at 390px, including corrected comparison grid; Node regressions passed. Actual in-store value, owner wardrobe, phone, and resilience remain unverified. See docs/27.

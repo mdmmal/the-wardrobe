@@ -1,4 +1,4 @@
-# Wardrobe V1 — owned-styling and shopping build
+# Wardrobe V1 — integrated MVP candidate
 This is the new application source, not the historical Design 03 mockup or v0.10.1 pilot. The approved four-tab design is reused without changing existing artwork. The app starts in My closet.
 
 ## Run privately
@@ -16,15 +16,16 @@ Open http://127.0.0.1:8765/ in a normal browser on that computer. The generated 
 - Real closet/exemplars separate; real data initializes and persists in its own IndexedDB database, `wardrobe-v1-local` v1. Never auto-import the pilot's database.
 - Photo/category/color intake, optional cut and occasions and editable name; repeated capture, edit, availability, reversible archive, search and filtering. Failed writes preserve drafts; explicit stale-new-item refresh supports retry. Actual image blob, not a temporary URL, is saved. Use JPEG, PNG or WebP up to 8 MiB and 36 MP. HEIC is not supported.
 - Rule-checked suggestions based only on owned available garments with explicit cut and occasion tags, limited conservative rules, multiple locks, honest abstention and manual slot swap. Sample combinations are separate session fixtures; original photo Layout and explicitly mapped pre-renders only. No runtime generation or fit prediction.
-- Basic save, mark worn, optional actual worn photo and remove/undo handlers use canonical local snapshots. Current draft and selected workspace reset on reload.
-- Settings: export/import the existing schema-1 JSON backup (100 MB maximum). Restore validates then requires explicit whole-closet replacement. Errors do not initialize an existing damaged store as empty; stale writes are rejected.
+- Save, worn history, optional actual worn photo and remove/undo handlers use canonical local snapshots. Reuse explicitly resolves current available pieces without changing history. Current draft and selected workspace reset on reload.
+- Settings: schema-1 compatible JSON backup (100 MiB maximum), fresh committed export, sequential photo verification, size budget, explicit whole-closet restore, repeated import/cancel and stale-write protection. Errors do not initialize an existing damaged store as empty. Backups are private and unencrypted; the app is not the sole copy of originals.
 - Category-first shopping: limited hypothetical references only when the actual owned wardrobe supports a potential occasion gap or optional addition; conservative abstention, duplicate restraint, original-photo complements, comparison, manual search phrase and copy. No retailer scanning, live price/stock or inferred fit.
 
-Browser intake regression: run the generated `app/dist/intake-qa.html` locally to exercise the actual UI using an isolated QA-only database and synthetic PNG files. Clean up after the test. See [intake checkpoint](../docs/25-v1-closet-intake.md). The generated `matcher-qa.html` uses an isolated synthetic closet to test the integrated matcher; see [styling checkpoint](../docs/26-v1-owned-styling.md). The generated `shop-qa.html` exercises actual shopping UI on a separately isolated synthetic closet; see [shopping checkpoint](../docs/27-v1-owned-shopping.md).
+Browser intake regression: run the generated `app/dist/intake-qa.html` locally to exercise the actual UI using an isolated QA-only database and synthetic PNG files. Clean up after the test. See [intake checkpoint](../docs/25-v1-closet-intake.md). The generated `matcher-qa.html` uses an isolated synthetic closet to test the integrated matcher; see [styling checkpoint](../docs/26-v1-owned-styling.md). The generated `shop-qa.html` exercises actual shopping UI on a separately isolated synthetic closet; see [shopping checkpoint](../docs/27-v1-owned-shopping.md). The generated `looks-qa.html` exercises actual save/worn/reuse/backup/restore and restart against a synthetic isolated database; see [history and resilience checkpoint](../docs/28-v1-history-and-resilience.md).
 
 ## Architecture
 - `build.py`: generates a standalone bundle from approved visual template, fonts and reference art, plus unchanged pilot core and photo/backup utilities.
 - `store.js`: versioned envelope, atomic transaction, revision check, open/blocked/error handling. Unknown schema needs an explicit migration instead of silent reset.
+- `backup.js`: bounded schema-1 JSON codec, canonical records, exact export-size estimate, sequential media validation and capacity guard.
 - `matcher.js`: isolated owned-only bounded search and hard multi-slot locks; unchanged pilot rule evaluator.
 - `shop.js`: read-only conservative shopping adapter around the pilot evaluator, with fixed owned complement evidence.
 - `model.js`: separate example fixtures, UI state and draft interactions.
@@ -33,4 +34,4 @@ Browser intake regression: run the generated `app/dist/intake-qa.html` locally t
 - `test.cjs`: Node tests; `browser-qa.js` generates `dist/qa.html` for synthetic, disposable browser storage tests. Browser QA never uses the owner's database.
 
 ## Before using real wardrobe data
-Export private backups regularly; local browser data is not durable storage and can be removed. Backup includes original images and possible metadata, is not encrypted, and must not be committed or shared. Limits remain the pilot's 150 items, 100 saved, 100 worn and whole-record storage. Large photo-heavy collections and quota behavior have not been validated. Keep originals independently. Read [foundation checkpoint](../docs/24-v1-foundation.md) for evidence and next work. First actual iPhone photo-intake and persistence trial remains required.
+Export private backups regularly; local browser data is not durable storage and can be removed. Backup includes original images and possible metadata, is not encrypted, and must not be committed or shared. Limits remain the pilot's 150 items, 100 saved, 100 worn and whole-record storage. Backup budget includes repeated original photos in history; writes that increase an oversized collection are blocked. Large photo-heavy collections and quota behavior have not been validated. Keep originals independently. Read [foundation checkpoint](../docs/24-v1-foundation.md) for evidence and next work. First actual iPhone photo-intake and persistence trial remains required.

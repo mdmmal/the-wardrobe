@@ -1,0 +1,87 @@
+/* V1 bounded private backup, compatible with the pilot's schema-1 JSON.
+ * Canonical records only; sequential photo processing limits decode concurrency.
+ * No network activity. The backup is not encrypted. */
+(function(root){
+'use strict';
+const W=root.Wardrobe||(typeof require==='function'?require('../prototype/closet-v0101/core.js'):null);
+const CAP=100*1024*1024,PHOTO_CAP=8*1024*1024;
+const garmentFields=['id','role','name','color','cut','lanes','asset','provenance','available','archived','photo'];
+const lookFields=['id','name','lane','created','photo'];
+const select=(v,keys)=>{if(!v||typeof v!=='object'||Array.isArray(v))throw Error('Invalid backup record.');return Object.fromEntries(keys.map(k=>[k,v[k]]));};
+function canonical(d){
+ if(!d||d.schema!==1||!Array.isArray(d.items)||!Array.isArray(d.looks)||!Array.isArray(d.worn))throw Error('Unsupported backup schema.');
+ if(d.items.length>150||d.looks.length>100||d.worn.length>100)throw Error('Pilot record limit exceeded.');
+ const garment=g=>({...select(g,garmentFields),...(typeof g.contentVersion==='string'&&g.contentVersion.length>0&&g.contentVersion.length<=120?{contentVersion:g.contentVersion}:{})});
+ const look=s=>{
+  const fields=select(s,lookFields);
+  if(!Array.isArray(s.items)||s.items.length<3||s.items.length>5)throw Error('Invalid outfit record.');
+  return {...fields,items:s.items.map(garment),...(['rules','manual'].includes(s.method)?{method:s.method}:{})};
+ };
+ return {schema:1,items:d.items.map(garment),looks:d.looks.map(look),worn:d.worn.map(look)};
+}
+const wrapper=(state,exported=new Date().toISOString())=>({format:'wardrobe-local-backup',exported,state});
+function estimate(d){
+ const data=canonical(W.validate(d));let imageBytes=0;
+ const skeleton=JSON.stringify(wrapper(data),(_k,v)=>{
+  if(v instanceof Blob){imageBytes+=4*Math.ceil(v.size/3);return {__photo:true,mime:v.type,data:''};}
+  return v;
+ });
+ return new TextEncoder().encode(skeleton).length+imageBytes;
+}
+// Never make a normal V1 collection impossible to back up within the supported
+// size. A legacy oversized collection can still make non-increasing changes.
+function checkWrite(previous,next,cap=CAP){
+ const size=estimate(next);
+ if(size>cap&&size>estimate(previous))throw Error('This change would exceed the 100 MB backup limit. Export your closet and use smaller photos or remove unneeded look entries first.');
+ return size;
+}
+async function encode(d,{cap=CAP}={}){
+ if(estimate(d)>cap)throw Error('Backup exceeds the 100 MB limit. Keep originals and reduce the collection size before exporting.');
+ const data=canonical(W.validate(d));
+ const walk=async v=>{
+  if(v instanceof Blob){
+   if(!v.size)throw Error('A stored photo is empty; backup not prepared.');
+   const bytes=new Uint8Array(await v.arrayBuffer());let raw='';
+   for(let i=0;i<bytes.length;i+=16384)raw+=String.fromCharCode(...bytes.subarray(i,i+16384));
+   return {__photo:true,mime:v.type,data:btoa(raw)};
+  }
+  if(Array.isArray(v)){const out=[];for(const x of v)out.push(await walk(x));return out;}
+  if(v&&typeof v==='object'){const out={};for(const [k,x] of Object.entries(v))out[k]=await walk(x);return out;}
+  return v;
+ };
+ const file=new Blob([JSON.stringify(wrapper(await walk(data)))],{type:'application/json'});
+ if(file.size>cap)throw Error('Backup exceeds the 100 MB limit.');
+ return file;
+}
+async function decode(file,{verify=root.WardrobeStorage?.verifyPhoto,cap=CAP}={}){
+ if(!file||!file.size||file.size>cap)throw Error('Choose a non-empty Wardrobe JSON backup up to 100 MB.');
+ let parsed;
+ try{parsed=JSON.parse(await file.text());}catch{throw Error('Backup is not valid JSON.');}
+ if(parsed?.format!=='wardrobe-local-backup')throw Error('Not a Wardrobe backup.');
+ const data=canonical(parsed.state);
+ // Validate the record structure before any image decode. Each photo wrapper
+ // is checked at its canonical position; unknown fields are not imported.
+ const photos=[];
+ const inspect=g=>{
+  if(g.photo===null)return;
+  const p=g.photo;
+  if(!p||p.__photo!==true||!['image/png','image/jpeg','image/webp'].includes(p.mime)||typeof p.data!=='string'||!p.data.length||p.data.length>4*Math.ceil(PHOTO_CAP/3))throw Error('Invalid backup photo.');
+  photos.push([g,p]);g.photo=null;
+ };
+ data.items.forEach(inspect);
+ for(const s of [...data.looks,...data.worn]){inspect(s);s.items.forEach(inspect);}
+ W.validate(data);
+ if(photos.length&&typeof verify!=='function')throw Error('Photo validation is unavailable.');
+ for(const [g,p] of photos){
+  let binary;try{binary=atob(p.data);}catch{throw Error('Invalid backup photo encoding.');}
+  if(!binary.length||binary.length>PHOTO_CAP)throw Error('Invalid backup photo size.');
+  const blob=new Blob([Uint8Array.from(binary,c=>c.charCodeAt(0))],{type:p.mime});
+  await verify(blob);g.photo=blob;
+ }
+ W.validate(data);
+ if(estimate(data)>cap)throw Error('Restored data exceeds the backup limit.');
+ return data;
+}
+const api={CAP,canonical,estimate,checkWrite,encode,decode};
+if(typeof module!=='undefined')module.exports=api;else root.WardrobeBackup=api;
+})(globalThis);

@@ -100,13 +100,18 @@ async function persist(change,{reset=false}={}){
  busy=true;document.body.setAttribute('aria-busy','true');
  try{
   const data=W.clone(record.data);
-  change(data);W.validate(data);
+  change(data);W.validate(data);WardrobeBackup.checkWrite(record.data,data);
   const committed=await store.save(record.revision,data);
   record=committed;syncOwned(record.data,{reset});
   return true;
  }finally{busy=false;document.body.removeAttribute('aria-busy');}
 }
-function saveFailure(e){toast('Not saved: '+(e?.message||'Local storage error.'));}
+function saveFailure(e){
+ const message='Not saved: '+(e?.message||'Local storage error.');
+ if(!el('overlay').hidden){
+  let note=el('sheet-error');if(!note){note=document.createElement('p');note.id='sheet-error';note.className='error';note.setAttribute('role','alert');el('sheet').append(note);}note.textContent=message;note.scrollIntoView({block:'nearest'});
+ }else toast(message);
+}
 // Suggestions use canonical owned records and the existing evaluation rules.
 function draftCanonical(w){return roles.map(r=>getItem(w.outfit[r],w)).filter(Boolean).map(g=>g.canonical);}
 function canonicalIds(o){return Object.fromEntries(roles.map(r=>[dataRole(r),o[r]||null]));}
@@ -139,4 +144,15 @@ function captureOwned(w,data,name){
  const s=W.snapshot(selectedOwned(w,data),lanesByIntent[w.intent],name);
  s.method=w.match?.status==='suggested'&&w.match.lookKey===ownedLookKey(roles.map(r=>getItem(w.outfit[r],w)).filter(Boolean))&&w.match.lane===lanesByIntent[w.intent]?'rules':'manual';
  return s;
+}
+
+function resolveSavedLook(w,s){
+ const missing=[],changed=[],outfit=blank();
+ for(const p of s.pieces){
+  const g=getItem(p.id,w);
+  if(!g||!g.available||g.role!==p.role){missing.push(p.name);continue;}
+  outfit[p.role]=g.id;
+  if(ownedLookKey([g])!==ownedLookKey([p])||g.photo&&!g.canonical.contentVersion)changed.push(g.name);
+ }
+ return {outfit,missing,changed};
 }

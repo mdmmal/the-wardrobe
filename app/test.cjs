@@ -168,3 +168,52 @@ assert.equal(Shop.find(overBound,'refined','shoe').targets.length,0);
 const collision=Shop.find(core.map(g=>g.role==='top'?{...g,id:'target-loafer'}:g),'refined','shoe').targets[0];
 assert.notEqual(collision.target.id,'target-loafer');
 console.log('PASS: read-only shopping gap/optional evidence, fixed-complement comparisons, duplicate and uncertain-metadata restraint, no samples, no invented purchases, bounded search.');
+
+// Schema-1 compatible, bounded backup with canonical data and real payload bytes.
+const B=require('./backup.js');
+(async()=>{
+ const photo=new Blob([new Uint8Array([1,2,3,4,5])],{type:'image/png'});
+ const d=W.empty();
+ d.items=owned.slice(0,3).map(g=>({...g,photo,asset:null,contentVersion:'test-v1'}));
+ d.looks=[{...W.snapshot(d.items,'everyday','Saved'),method:'rules'}];
+ d.worn=[{...W.snapshot(d.items,'everyday','Worn',photo),method:'manual'}];
+ const name='Écru 🧥';d.items[0].name=name;
+ const b=await B.encode(d),parsed=JSON.parse(await b.text());
+ assert.equal(B.estimate(d),b.size);
+ assert.equal(parsed.format,'wardrobe-local-backup');assert.equal(parsed.state.items[0].name,name);
+ assert.equal(parsed.state.items[0].photo.__photo,true);
+ assert.equal(parsed.state.items[0].terms,undefined);
+ assert.equal(parsed.state.items[0].contentVersion,'test-v1');
+ let simultaneous=0,verified=0;
+ const got=await B.decode(b,{verify:async blob=>{assert.equal(++simultaneous,1);assert.deepEqual([...new Uint8Array(await blob.arrayBuffer())],[1,2,3,4,5]);verified++;simultaneous--;}});
+ assert.equal(verified,10);assert.equal(got.looks[0].method,'rules');assert.equal(got.worn[0].method,'manual');
+ assert.equal(got.items[0].name,name);assert.equal(got.worn[0].photo.type,'image/png');
+ await assert.rejects(()=>B.encode(d,{cap:b.size-1}));
+ await assert.rejects(()=>B.decode(b,{cap:b.size-1}));
+ assert.throws(()=>B.checkWrite(W.empty(),d,b.size-1));
+ assert.equal(B.checkWrite(d,d,b.size-1),b.size); // legacy oversized but non-increasing
+ assert(B.checkWrite(d,W.empty(),b.size-1)<b.size);
+ const input=x=>new Blob([JSON.stringify(x)],{type:'application/json'});
+ const bad=structuredClone(parsed);bad.state.items[0].photo.data='!!!!';
+ await assert.rejects(()=>B.decode(input(bad),{verify:async()=>{}}),/encoding/);
+ const sample=structuredClone(parsed);sample.state.items[0].provenance='sample';
+ await assert.rejects(()=>B.decode(input(sample),{verify:async()=>{throw Error('should not decode image before validating structure');}}),/Invalid garment/);
+ const unknown=structuredClone(parsed);unknown.state.schema=2;
+ await assert.rejects(()=>B.decode(input(unknown),{verify:async()=>{}}),/schema/);
+ await assert.rejects(()=>B.decode(new Blob(['not JSON'])),/valid JSON/);
+ const legacy=structuredClone(parsed);delete legacy.state.items[0].contentVersion;delete legacy.state.worn[0].method;legacy.state.items[0].privateExtra='ignored';
+ const legacyDecoded=await B.decode(input(legacy),{verify:async()=>{}});
+ assert.equal(legacyDecoded.items[0].contentVersion,undefined);assert.equal(legacyDecoded.worn[0].method,undefined);assert.equal(legacyDecoded.items[0].privateExtra,undefined);
+ console.log('PASS: compatible canonical backup, exact UTF-8/base64 budget, sequential photo verification, oversize guard, malformed/schema/sample rejection and legacy normalization.');
+})().catch(e=>{console.error(e);process.exitCode=1;});
+vm.runInNewContext(files.join('\n')+`
+ const d=W.empty();d.items=owned.filter(g=>['tee','denim','runner'].includes(g.asset)).map(g=>({...g,contentVersion:'old'}));
+ const saved=W.snapshot(d.items,'everyday','Historical');d.looks=[saved];syncOwned(d);
+ const w=work(),s=w.saved[0];assert.equal(resolveSavedLook(w,s).missing.length,0);assert.equal(resolveSavedLook(w,s).changed.length,0);
+ d.items[0]={...d.items[0],name:'New name',contentVersion:'new'};syncOwned(d);
+ assert.equal(resolveSavedLook(w,w.saved[0]).changed.length,1);
+ assert.notEqual(w.saved[0].pieces[0].name,'New name');
+ d.items[0]={...d.items[0],available:false};syncOwned(d);
+ assert.equal(resolveSavedLook(w,w.saved[0]).missing.length,1);
+ console.log('PASS: reuse resolves only live current garment records and flags unavailable or edited pieces.');
+`,{Wardrobe:W,WardrobeMatcher:M,Blob,URL,console,assert,structuredClone,owned});

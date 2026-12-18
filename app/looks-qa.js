@@ -1,0 +1,120 @@
+/* Synthetic integration QA: actual app UI + actual isolated IndexedDB.
+ * FileList events simulate files; an export click is intercepted in this
+ * disposable iframe so the generated download Blob can be checked directly. */
+(async()=>{
+ const logEl=document.querySelector('pre'),frame=document.querySelector('iframe'),log=s=>logEl.textContent+=s+'\n';
+ const ok=(x,n)=>{if(!x)throw Error(n);log('PASS '+n);};
+ const pause=ms=>new Promise(r=>setTimeout(r,ms));
+ const wait=async(fn,n)=>{const end=performance.now()+12000;while(performance.now()<end){if(fn())return;await pause(25);}throw Error('Timed out: '+n);};
+ const run=crypto.randomUUID?.()||String(Date.now()),name='wardrobe-v1-intake-qa-'+run;
+ const doc=()=>frame.contentDocument;
+ const b=(a,v='')=>[...doc().querySelectorAll('[data-act]')].find(x=>x.dataset.act===a&&x.dataset.val===v&&!x.closest('[hidden]'));
+ const click=(a,v='')=>{const x=b(a,v);if(!x||x.disabled)throw Error('Missing or disabled action '+a+' '+v);x.click();};
+ const main=()=>doc().getElementById('main').textContent,sheet=()=>doc().getElementById('sheet').textContent,toast=()=>doc().getElementById('toast').textContent;
+ const overlay=()=>doc().getElementById('overlay');
+ const busy=()=>doc().body.getAttribute('aria-busy')==='true',idle=()=>wait(()=>!busy(),'idle');
+ const png=async(hex)=>{const c=document.createElement('canvas');c.width=64;c.height=96;const ctx=c.getContext('2d');ctx.fillStyle='#f6f3ec';ctx.fillRect(0,0,64,96);ctx.fillStyle=hex;ctx.fillRect(10,10,44,76);return await new Promise(r=>c.toBlob(r,'image/png'));};
+ const bytes=async f=>String(new Uint8Array(await f.arrayBuffer()));
+ const file=async(blob,id,filename='fixture.png')=>{
+  const dt=new frame.contentWindow.DataTransfer();dt.items.add(new frame.contentWindow.File([blob],filename,{type:blob.type}));
+  const x=doc().getElementById(id);if(!x)throw Error('Missing file input '+id);
+  x.files=dt.files;x.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));await idle();
+ };
+ const read=async()=>{const s=await LocalStore.open({name});try{return await s.load();}finally{s.close();}};
+ const mutate=async(fn)=>{const s=await LocalStore.open({name});try{const r=await s.load();fn(r.data);await s.save(r.revision,r.data);}finally{s.close();}};
+ const open=async()=>{frame.src='about:blank';await pause(100);frame.src='qa-app.html?run='+encodeURIComponent(run)+'&refresh='+Date.now();await wait(()=>doc()?.getElementById('main')&&b('nav','Looks')&&!main().includes('Opening your closet'),'boot');};
+ const lookTab=v=>{click('nav','Looks');click('lookTab',v);};
+ const settings=()=>click('settings');
+ const escKey=()=>doc().dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+ const json=x=>new Blob([JSON.stringify(x)],{type:'application/json'});
+ try{
+  const img=await png('#52694d'),wornImg=await png('#5a365b'),replacement=await png('#293a54');
+  const d=Wardrobe.empty();d.items=Wardrobe.demo().filter(g=>['tee','denim','runner'].includes(g.asset)).map(g=>({...g,id:'qa-'+g.asset,name:'QA '+g.name,asset:null,provenance:'owned',photo:img,contentVersion:'fixture-'+g.asset}));
+  await mutate(r=>Object.assign(r,d));await open();
+  ok(main().includes('Rule-checked suggestion'),'boot yields owned suggestion on existing data');
+  click('save');await idle();let now=await read();
+  ok(now.data.looks.length===1&&now.data.worn.length===0,'save distinct from worn');
+  const sid=now.data.looks[0].id,oldName=now.data.looks[0].items.find(g=>g.role==='top').name;
+  click('wear');await idle();ok((await read()).data.worn.length===1&&b('undo'),'wear persisted and undo reachable');
+  click('undo');await idle();ok((await read()).data.worn.length===0&&(await read()).data.looks.length===1,'undo wear leaves saved look');
+  click('wear');await idle();const wid=(await read()).data.worn[0].id;
+  lookTab('Worn');click('look',wid);
+  ok(sheet().includes('Historical pieces stay unchanged')&&b('chooseFile','worn-input')&&doc().getElementById('worn-input').tabIndex===-1,'worn photo has visible keyboard button, historical context');
+  await file(new Blob(['invalid png'],{type:'image/png'}),'worn-input');
+  ok(doc().getElementById('worn-error').textContent.includes('Photo not accepted')&&!(await read()).data.worn[0].photo,'invalid worn photo does not mutate snapshot');
+  await file(wornImg,'worn-input');now=await read();
+  ok(doc().getElementById('worn-status').textContent.includes('saved')&&await bytes(now.data.worn[0].photo)===await bytes(wornImg),'actual worn original photo saved byte-for-byte');
+  ok(sheet().includes('Actual photo')&&doc().querySelector('#sheet img').alt==='Actual outfit photo','worn photo explicitly displayed');
+  await file(new Blob(['bad again'],{type:'image/png'}),'worn-input');
+  ok(await bytes((await read()).data.worn[0].photo)===await bytes(wornImg),'failed replacement retains actual photo');
+  click('close');click('nav','Style');click('view','Worn');
+  ok(main().includes('Actual worn photo')&&doc().querySelector('.worn-photo')?.src.startsWith('blob:'),'matching garment revision displays actual worn photo in Style');
+  click('nav','Closet');click('item','qa-tee');click('editPiece','qa-tee');
+  click('editName');doc().getElementById('editname').value='QA revised top';click('applyName');await file(replacement,'photo-input');click('savePiece');await idle();
+  now=await read();
+  ok(now.data.items.find(g=>g.id==='qa-tee').name==='QA revised top'&&now.data.looks[0].items.find(g=>g.role==='top').name===oldName&&now.data.worn[0].items.find(g=>g.role==='top').name===oldName,'editing live item leaves saved and worn names immutable');
+  ok(await bytes(now.data.looks[0].items.find(g=>g.role==='top').photo)===await bytes(img)&&await bytes(now.data.items.find(g=>g.id==='qa-tee').photo)===await bytes(replacement),'photo replacement preserves original historical garment bytes');
+  click('nav','Style');click('view','Worn');ok(main().includes('No worn photo yet')&&!doc().querySelector('.worn-photo'),'edited outfit cannot display stale worn photo');
+  lookTab('Saved');click('look',sid);click('reuseLook',sid);
+  ok(sheet().includes('Updated since this snapshot: QA revised top')&&sheet().includes('clears its locks'),'reuse warns about changed current versions and clearing draft locks');
+  click('confirmReuse',sid);
+  ok(main().includes('Manually assembled')&&b('piece','top').getAttribute('aria-label').includes('QA revised top'),'reuse loads actual current garment manually, not historical copy');
+  lookTab('Saved');click('look',sid);click('removeLook',sid);await idle();
+  ok((await read()).data.looks.length===0&&main().includes('Nothing saved')&&b('undo'),'remove saved entry with undo');
+  click('undo');await idle();ok((await read()).data.looks[0].id===sid,'undo restores exact saved snapshot ID');
+  click('nav','Closet');click('item','qa-tee');click('toggleAvailability','qa-tee');await idle();
+  lookTab('Saved');click('look',sid);
+  ok(!b('reuseLook',sid)&&sheet().includes('Unavailable or changed category'),'unavailable historical piece blocks full reuse');
+  click('close');click('nav','Closet');click('item','qa-tee');click('toggleAvailability','qa-tee');await idle();
+  await open();lookTab('Worn');click('look',wid);
+  ok(sheet().includes('Actual photo')&&await bytes((await read()).data.worn[0].photo)===await bytes(wornImg),'worn photo persists across application restart');
+  click('close');settings();
+  ok(sheet().includes('Estimated backup size')&&sheet().includes('not encrypted')&&b('chooseFile','backup-input'),'settings shows backup budget/privacy and keyboard-accessible restore');
+  // A concurrent write must be included in the export, even though the
+  // current view is stale. Capture only the synthetic download artifact.
+  await mutate(data=>{data.items.find(g=>g.id==='qa-denim').name='QA latest other-tab denim';});
+  let downloaded=null,downloadName='';
+  const capture=e=>{const a=e.target.closest?.('a[download]');if(!a)return;e.preventDefault();downloadName=a.download;downloaded=fetch(a.href).then(r=>r.blob());};
+  doc().addEventListener('click',capture,true);
+  click('exportBackup');await idle();await wait(()=>downloaded,'download initiated');let backup=await downloaded;
+  doc().removeEventListener('click',capture,true);
+  const decoded=await WardrobeBackup.decode(backup);
+  ok(downloadName.endsWith('.wardrobe-backup.json')&&sheet().includes('Private backup prepared')&&decoded.items.find(g=>g.id==='qa-denim').name==='QA latest other-tab denim','export initiates valid file with latest committed revision');
+  ok(decoded.looks[0].id===sid&&decoded.worn[0].id===wid&&await bytes(decoded.worn[0].photo)===await bytes(wornImg),'actual exported file includes saved/worn history and exact photo bytes');
+  await open();settings();
+  let revision=(await read()).revision;
+  await file(new Blob(['not json'],{type:'application/json'}),'backup-input','invalid.json');
+  ok(sheet().includes('Backup rejected. No changes made')&&(await read()).revision===revision,'invalid file rejected before confirmation and mutation');
+  const bad=JSON.parse(await backup.text());bad.state.worn[0].photo.data=btoa('not an image');
+  await file(json(bad),'backup-input','bad-photo.json');
+  ok(sheet().includes('Backup rejected. No changes made')&&(await read()).revision===revision,'valid JSON with corrupt photo rejected before write');
+  await file(backup,'backup-input','valid.json');ok(sheet().includes('Replace your local closet?')&&sheet().includes('3 garments')&&(await read()).revision===revision,'valid backup previews counts without write');
+  escKey();ok(overlay().hidden&&(await read()).revision===revision,'Escape cancels restore without write');
+  settings();await file(backup,'backup-input','valid.json');click('close');
+  ok(overlay().hidden&&(await read()).revision===revision,'close cancels confirmation and retains current records');
+  settings();await file(backup,'backup-input','valid.json');
+  await mutate(data=>{data.items[0].name='QA concurrent edit';});
+  click('confirmRestore');await idle();now=await read();
+  ok(sheet().includes('Restore failed. No changes made')&&now.data.items[0].name==='QA concurrent edit','stale restore cannot overwrite newer local data');
+  click('close');await open();settings();
+  await file(backup,'backup-input','valid.json');click('confirmRestore');await idle();
+  now=await read();ok(main().includes('Closet')&&toast().includes('Backup restored')&&now.data.items[0].name===decoded.items[0].name,'explicit validated replacement commits successfully');
+  await open();lookTab('Worn');click('look',wid);now=await read();
+  ok(now.data.looks[0].id===sid&&now.data.worn[0].id===wid&&await bytes(now.data.worn[0].photo)===await bytes(wornImg)&&sheet().includes('Actual photo'),'export/restore/restart preserves exact worn bytes and original snapshot IDs');
+  ok(now.data.items.find(g=>g.id==='qa-denim').name==='QA latest other-tab denim','latest exported metadata restored');
+  // A modal with a real visible file action uses tab navigation, without
+  // focusing the deliberately clipped native input.
+  doc().getElementById('sheet').focus();doc().dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown',{key:'Tab',bubbles:true,cancelable:true}));
+  ok(doc().activeElement?.dataset.act==='close','modal tab starts on visible close button');
+  // Schema-1 allows equal IDs across the separate collections. Never select
+  // or delete the other collection's record merely because IDs coincide.
+  click('close');await mutate(data=>{data.looks[0].id=wid;});await open();lookTab('Worn');click('look',wid);
+  ok(sheet().includes('Actual photo')&&b('chooseFile','worn-input'),'shared legacy ID still resolves worn entry, not saved entry');
+  click('removeLook',wid);await idle();now=await read();
+  ok(now.data.looks.length===1&&now.data.worn.length===0,'shared ID removal only affects selected collection');
+  click('undo');await idle();ok((await read()).data.worn[0].id===wid,'shared ID undo restores worn entry');
+  lookTab('Worn');click('look',wid);
+  log('ALL LOOKS & BACKUP UI CHECKS PASSED');
+ }catch(e){log('FAIL '+e.stack);}
+ finally{log(navigator.userAgent);document.querySelector('#cleanup').onclick=()=>{frame.src='about:blank';setTimeout(()=>{indexedDB.deleteDatabase(name);log('Disposed synthetic QA workspace.');},300);};}
+})();

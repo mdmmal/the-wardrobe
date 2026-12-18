@@ -8,7 +8,13 @@ function btn(label,act,args='',cls='btn',icon='',extra=''){return '<button type=
 function art(g,extra=''){if(!g)return '<div class="art '+extra+'">'+ico('plus')+'</div>';let src=photoUrl(g.photo)||ART[g.art];return '<div class="art '+extra+'">'+(src?'<img class="'+(g.photo?'photo':'')+'" src="'+attr(src)+'" alt="'+attr(g.name)+'" decoding="async">':'<span class="swatch-placeholder" style="background:'+ (colors[g.color]||colors.Other)+'"></span>')+'</div>'}
 function inSnapshot(s,id){return s.pieces.find(x=>x.id===id)}
 function layout(o, lookup){return '<div class="flatlay'+(!o.layer?' no-layer':'')+'">'+roles.map(r=>{const g=lookup(o[r]);let html=art(g,r+(o[r]?'':' none'));if(g?.source==='own'&&!g.photo)html=html.replace('</div>','<span class="art-provenance">'+(g.art?'Illustrated equivalent':'Photo missing')+'</span></div>');return html;}).join('')+'</div>'}
-function getWornPhoto(w){return w.worn.find(x=>x.key===currentLookKey(w)&&x.photo)?.photo||null}
+function getWornPhoto(w){
+ // Legacy photo-bearing records without content stamps cannot prove that a
+ // historical mirror photo still matches today's exact garment revision.
+ const exact=pieces=>pieces.every(g=>!g.photo||!!g.canonical?.contentVersion);
+ if(state.mode==='own'&&!exact(roles.map(r=>getItem(w.outfit[r],w)).filter(Boolean)))return null;
+ return w.worn.find(x=>x.key===currentLookKey(w)&&x.photo&&(state.mode!=='own'||exact(x.pieces)))?.photo||null;
+}
 function labelMode(){return state.mode==='sample'?'Example studio':'My closet'}
 function header(){if(state.form)return '<div class="brand">The Wardrobe<span>.</span></div><span class="workspace">My closet</span>';return '<div class="brand">The Wardrobe<span>.</span></div><div class="row">'+btn(labelMode(),'workspace','','workspace','down','aria-label="Change workspace"')+btn('','settings','','iconbtn','more','aria-label="Settings and backup"')+'</div>'}
 function nav(){return ['Style','Closet','Shop','Looks'].map((t,i)=>btn(t,'nav',t,'', ['spark','shirt','bag','bookmark'][i],state.tab===t?'aria-current="page"':'')).join('')}
@@ -71,12 +77,14 @@ function manualShop(){
 }
 function sampleShopPage(){const example=state.mode==='sample'||state.shopExample;return '<section class="page"><div class="page-head"><div class="row between"><h1 class="serif">Shop</h1>'+btn(state.shopCat,'shopCat','','chip','down')+'</div><p class="sub">'+(example?'Illustrative shopping scenario · not a recommendation':'Shopping targets')+'</p></div>'+ (!example?'<div class="empty-page">'+ico('bag')+'<h2>No justified targets yet.</h2><p class="sub">A useful target needs evidence from your own closet. Personal shopping matching is not connected yet.</p>'+btn('Explore a sample target','shopExample','','btn','arrow')+'</div>':state.shopCat!=='Footwear'?'<div class="empty-page">'+ico('bag')+'<h2>No example in this category</h2><p class="sub">The small example set demonstrates footwear only. No filler targets.</p>'+btn('See footwear example','setShopCat','Footwear','btn','arrow')+(state.mode==='own'?btn('Back to my targets','shopExampleOff','','textbtn','back'):'')+'</div>':'<div class="target-img"><span class="source-tag">Hypothetical · not owned</span><img src="'+ART.loafer+'" alt="Illustrated espresso brown penny loafers"></div><div class="shop-copy"><div class="stack" style="gap:5px"><h2>Espresso loafers</h2><p class="strong">A dressier option for relaxed denim.</p><p class="sub">Scenario: ivory tee, charcoal jeans and casual runners, but no dressier shoe. Not your actual closet.</p></div>'+btn('Copy search phrase','copy','','btn primary','copy')+'<div class="rule"></div><div class="stack" style="gap:4px"><h3>Look for</h3><p>Penny loafer · substantial sole<br>Rounded toe · dark leather</p></div><div class="stack" style="gap:6px"><h3>Color alternatives</h3><div class="row wrap"><span class="color-key"><span class="dot" style="background:#503523"></span>Espresso</span><span class="color-key"><span class="dot" style="background:#262623"></span>Black</span></div></div><div class="rule"></div><div class="row between"><h3>Example outfit</h3><span class="caption">Not your closet</span></div><div class="paired">'+['tee','denim','loafer'].map((id,i)=>'<div class="'+(i===2?'target':'')+'">'+art(sample.find(x=>x.id===id))+'<div class="label '+(i===2?'blue strong':'')+'">'+['Sample top','Sample bottom','Target'][i]+'</div></div>').join('')+'</div>'+btn('Compare with runners','compare','','btn','arrow')+'<p class="caption">No price, listing, retailer availability or fit claim.</p>'+(state.mode==='own'?btn('Back to my targets','shopExampleOff','','textbtn','back'):'')+'</div>')+'</section>'}
 function lookTitle(x){return x.pieces.filter(g=>['top','bottom','shoes'].includes(g.role)).map(g=>g.color).slice(0,2).join(' & ')||'My look'}
-function lookArt(s){if(s.photo)return '<div class="art"><img class="photo" src="'+attr(photoUrl(s.photo))+'" alt="Actual worn outfit photo"></div>';if(s.art)return '<div class="art"><img src="'+ART[s.art]+'" alt="Illustrated outfit approximation"></div>';return '<div class="art">'+layout(s.outfit,id=>inSnapshot(s,id))+'</div>'}
-function looksPage(){const w=work(),list=state.looks==='Saved'?w.saved:w.worn;return '<section class="page"><div class="page-head"><h1 class="serif">Looks</h1><p class="sub">'+ (state.mode==='sample'?'Example history · session only':'Your saved and worn outfits')+'</p></div><div class="pad"><div class="segment" role="group" aria-label="Look collection">'+['Saved','Worn'].map(x=>btn(x,'lookTab',x,'','', 'aria-pressed="'+(state.looks===x)+'"')).join('')+'</div></div>'+(!list.length?'<div class="empty-page">'+ico(state.looks==='Worn'?'photo':'bookmark')+'<h2>Nothing '+state.looks.toLowerCase()+' yet.</h2><p class="sub">'+(state.looks==='Worn'?'Mark a look as worn. A real mirror photo is optional.':'Bookmark a look in Style to keep it here.')+'</p>'+btn('Build a look','nav','Style','btn primary','arrow')+'</div>':'<div class="pad grid">'+list.map(s=>'<button class="tile look-tile" data-act="look" data-val="'+attr(s.id)+'">'+lookArt(s)+'<span class="name">'+esc(lookTitle(s))+'</span><span class="meta">'+esc(s.intent)+' · '+(s.photo?'actual photo':s.source==='sample'?'example':s.manual?'manual':'rule-checked')+'</span></button>').join('')+'</div>')+'</section>'}
+function lookDate(s){return new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',year:'numeric'}).format(new Date(s.date))}
+function lookRepresentation(s){return s.photo?'Actual photo':s.art&&(s.source==='sample'||!s.pieces.some(g=>g.photo))?'Illustrated approximation':'Garment layout'}
+function lookArt(s){if(s.photo)return '<div class="art"><img class="photo" src="'+attr(photoUrl(s.photo))+'" alt="Actual outfit photo"></div>';if(s.art&&lookRepresentation(s)==='Illustrated approximation')return '<div class="art"><img src="'+ART[s.art]+'" alt="Illustrated outfit approximation"></div>';return '<div class="art">'+layout(s.outfit,id=>inSnapshot(s,id))+'</div>'}
+function looksPage(){const w=work(),list=state.looks==='Saved'?w.saved:w.worn;return '<section class="page"><div class="page-head"><h1 class="serif">Looks</h1><p class="sub">'+ (state.mode==='sample'?'Example history · session only':'Your saved and worn outfits')+'</p></div><div class="pad"><div class="segment" role="group" aria-label="Look collection">'+['Saved','Worn'].map(x=>btn(x,'lookTab',x,'','', 'aria-pressed="'+(state.looks===x)+'"')).join('')+'</div></div>'+(!list.length?'<div class="empty-page">'+ico(state.looks==='Worn'?'photo':'bookmark')+'<h2>Nothing '+state.looks.toLowerCase()+' yet.</h2><p class="sub">'+(state.looks==='Worn'?'Mark a look as worn. A real mirror photo is optional.':'Bookmark a look in Style to keep it here.')+'</p>'+btn('Build a look','nav','Style','btn primary','arrow')+'</div>':'<div class="pad grid">'+list.map(s=>'<button class="tile look-tile" data-act="look" data-val="'+attr(s.id)+'">'+lookArt(s)+'<span class="name">'+esc(lookTitle(s))+'</span><span class="meta">'+esc(s.intent)+' · '+esc(lookDate(s))+'</span><span class="meta">'+(s.source==='sample'?'Example · ':'')+lookRepresentation(s)+'</span></button>').join('')+'</div>')+'</section>'}
 function addPage(){
  const f=state.form,editing=!!f.original,disabled=busy?' disabled':'',saveDisabled=canSaveForm(f)&&!busy&&storageStatus==='ready'?'':'disabled';
  return '<section class="form-page"><div class="row between"><h1 class="serif">'+(editing?'Edit piece':'Add a piece')+'</h1>'+btn('','cancelAdd','','iconbtn','close','aria-label="Cancel '+(editing?'editing':'add garment')+'"'+disabled)+'</div><p class="caption">'+(editing?'Update your details. Saved and worn looks stay unchanged.':'Photo, category and color required. Everything else is optional.')+'</p>'+
- '<div class="photo-box">'+(f.photo?'<img src="'+attr(photoUrl(f.photo))+'" alt="Selected original garment photo">':ico('photo'))+'<label for="photo-input">'+ico('camera')+(f.photo?'Change photo':'Choose photo')+'</label><input type="file" class="file-input" id="photo-input" accept="image/jpeg,image/png,image/webp" aria-label="Choose an original garment photo"'+disabled+'></div>'+
+ '<div class="photo-box">'+(f.photo?'<img src="'+attr(photoUrl(f.photo))+'" alt="Selected original garment photo">':ico('photo'))+btn(f.photo?'Change photo':'Choose photo','chooseFile','photo-input','photo-pick','camera',disabled)+'<input type="file" class="file-input" tabindex="-1" aria-hidden="true" id="photo-input" accept="image/jpeg,image/png,image/webp" aria-label="Choose an original garment photo"'+disabled+'></div>'+
  '<p class="caption">JPEG, PNG or WebP · up to 8 MB. iPhone HEIC needs a compatible copy.</p>'+
  '<div id="form-progress" role="status" class="caption"'+(f.pending?'':' hidden')+'>'+esc(f.pending)+'</div><div id="form-error" class="error" role="alert"'+(f.error?'':' hidden')+'>'+esc(f.error)+'</div>'+(!editing&&f.error.includes('Closet changed in another tab')?btn('Refresh closet & keep draft','refreshDraft','','btn','rotate',disabled):'')+(storageStatus==='error'?'<p class="error" role="alert">'+esc(storageError)+'</p>':'')+
  '<div class="field"><div class="row between"><h2 class="serif">'+esc(formName(f)||'New garment')+'</h2>'+btn(f.name?'Edit name':'Name','editName','','textbtn','',disabled)+'</div><strong>Category</strong><div class="chips">'+roles.map(r=>btn(roleName[r],'formRole',r,'chip','', 'aria-pressed="'+(f.role===r)+'"'+disabled)).join('')+'</div></div>'+
@@ -85,9 +93,9 @@ function addPage(){
  '<div class="notice">Original photos stay in this browser. Export backups regularly.</div><div class="form-actions">'+(editing?btn('Save changes','savePiece','','btn primary','check',saveDisabled):btn('Save piece','savePiece','','btn','',saveDisabled)+btn('Save & add another','savePiece','again','btn primary','plus',saveDisabled))+'</div></section>';
 }
 function render({reset=false}={}){let y=el('main').scrollTop,active=document.activeElement,focusAct=active?.dataset?.act,focusVal=active?.dataset?.val;el('header').innerHTML=header();el('nav').innerHTML=nav();el('nav').hidden=!!state.form;el('nav').style.display=state.form?'none':'';el('main').innerHTML=state.mode==='own'&&storageStatus!=='ready'&&!state.form?'<section class="empty-page"><h2>'+ (storageStatus==='loading'?'Opening your closet…':'Your closet could not be opened')+'</h2><p role="status" class="sub">'+esc(storageStatus==='loading'?'Checking local browser storage.':storageError)+'</p>'+(storageStatus==='error'?btn('Reload','reload','','btn primary','rotate'):'')+btn('Explore example studio','switch','sample','btn','arrow')+'</section>':state.form?addPage():({Style:stylePage,Closet:closetPage,Shop:shopPage,Looks:looksPage}[state.tab])();releaseUnusedPhotos();el('main').scrollTop=reset?0:y;if(!reset&&el('overlay').hidden&&focusAct){let target=[...document.querySelectorAll('[data-act]')].find(b=>b.dataset.act===focusAct&&b.dataset.val===focusVal&&!b.disabled);if(target)target.focus({preventScroll:true})}}
-let prevFocus=null,modalTitle='';
+let prevFocus=null,modalTitle='',pendingRestore=null;
 function openSheet(title,body,sub=''){if(el('overlay').hidden)prevFocus=document.activeElement;modalTitle=title;el('sheet').setAttribute('aria-label',title);el('sheet').innerHTML='<div class="sheet-head"><div><h2>'+esc(title)+'</h2>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+'</div>'+btn('','close','','iconbtn','close','aria-label="Close dialog"')+'</div>'+body;el('overlay').hidden=false;for(let id of ['header','main','nav'])el(id).inert=true;el('sheet').focus()}
-function closeSheet(){el('overlay').hidden=true;for(let id of ['header','main','nav'])el(id).inert=false;if(prevFocus&&prevFocus.isConnected)prevFocus.focus();else el('main').focus();prevFocus=null}
+function closeSheet(){pendingRestore=null;el('overlay').hidden=true;for(let id of ['header','main','nav'])el(id).inert=false;if(prevFocus&&prevFocus.isConnected)prevFocus.focus();else el('main').focus();prevFocus=null}
 function pieceSheet(r){const w=work(),g=getItem(w.outfit[r],w),locked=w.locked.includes(r),items=w.items.filter(x=>x.role===r&&x.available!==false);state.modal={role:r};openSheet(roleName[r],(g?'<div class="context">'+ico(locked?'lock':'info')+'<span>'+(locked?'Locked · other changes keep this piece':'Change only this piece. The rest stays.')+'</span></div>'+btn(locked?'Unlock this piece':'Lock this piece','lock',r,'btn',locked?'unlock':'lock'):'')+items.map(x=>'<button class="choice '+(g?.id===x.id?'selected':'')+'" data-act="choose" data-val="'+attr(r+'|'+x.id)+'" '+(locked&&g?.id!==x.id?'disabled':'')+'>'+art(x)+'<span><strong>'+esc(x.name)+'</strong><span class="sub" style="display:block">'+esc(x.color+(x.fit?' · '+x.fit:''))+'</span>'+(state.mode==='own'?'<span class="caption" style="display:block">'+esc(assessSwap(w,r,x))+'</span>':'')+'</span>'+(g?.id===x.id?'<span class="check">'+ico('check')+'</span>':'<span>'+ico('arrow')+'</span>')+'</button>').join('')+(!items.length?'<p class="sub">No '+roleName[r].toLowerCase()+' in this workspace yet.</p>'+btn('Add a garment','add','','btn primary','plus'):'')+(g&&!locked?btn(r==='layer'||r==='accessory'?'Remove '+roleName[r].toLowerCase():'Clear this piece','choose',r+'|','btn','',''):'')+'','Choose a piece')
 }
 function anchorSheet(){const w=work(),available=w.items.filter(g=>g.available!==false);openSheet('Start with a piece',available.length?'<p class="sub">Choose something you want to wear. We’ll keep it locked until you unlock it.</p><div class="grid">'+available.map(g=>'<button class="tile" data-act="anchorChoose" data-val="'+attr(g.id)+'" '+(w.locked.includes(g.role)&&w.outfit[g.role]!==g.id?'disabled':'')+'>'+art(g)+'<span class="name">'+esc(g.name)+'</span><span class="caption">'+roleName[g.role]+(w.locked.includes(g.role)&&w.outfit[g.role]===g.id?' · locked':'')+'</span></button>').join('')+'</div>':'<p class="sub">No available garments. Add a piece or make an existing garment available.</p>'+btn('Open closet','nav','Closet','btn primary','arrow')+btn('Add a piece','add','','btn','plus'))}
@@ -100,12 +108,32 @@ function whySheet(){
  openSheet('Why this look?',body);
 }
 function settings(){
- openSheet('Settings & backup','<p class="sub">Wardrobe V1 foundation · local browser storage. No accounts or uploads.</p>'+btn('Switch workspace','workspace','','btn','arrow')+
- (storageStatus==='ready'?btn('Export private backup','exportBackup','','btn','arrow')+'<label class="btn" for="backup-input">Restore backup</label><input type="file" accept=".json,application/json" class="file-input" id="backup-input" aria-label="Choose Wardrobe backup"><p class="caption">Restoring replaces your entire local closet after validation and confirmation. Backups include original photos; keep them private.</p>':'<p class="error" role="alert">'+esc(storageError||'Local storage is loading.')+'</p>')+
- '<p class="caption">Examples reset on reload. Saved owner records are browser-specific and can be cleared by the browser. No live retailer data or fit prediction.</p>');
+ const size=storageStatus==='ready'?WardrobeBackup.estimate(record.data):0;
+ openSheet('Settings & backup','<p class="sub">Your closet stays in this browser. No accounts or uploads.</p>'+btn('Switch workspace','workspace','','btn','arrow')+
+ (storageStatus==='ready'?'<p class="caption">Estimated backup size: '+(size/1024/1024).toFixed(1)+' MB of 100 MB'+(size>WardrobeBackup.CAP?' · collection too large to export':'')+'. Export regularly; the browser can erase local records.</p>'+btn('Export private backup','exportBackup','','btn primary','arrow')+btn('Restore backup','chooseFile','backup-input','btn','rotate')+'<input type="file" accept=".json,application/json" class="file-input" tabindex="-1" aria-hidden="true" id="backup-input" aria-label="Choose Wardrobe backup"><p class="caption">Restoring replaces your whole current closet after validation and confirmation. Backup files include original photos and are not encrypted.</p>':'<p class="error" role="alert">'+esc(storageError||'Local storage is loading.')+'</p>')+
+ '<div id="backup-status" role="status" aria-live="polite" class="caption"></div><p class="caption">Examples reset on reload. No live retailer data or fit prediction.</p>');
 }
 function workspaceSheet(){openSheet('Choose workspace',btn('Example studio','switch','sample','btn'+(state.mode==='sample'?' primary':''),'shirt')+'<p class="sub">Six fictional garments and eight existing illustrated combinations. Safe to explore.</p>'+btn('My closet','switch','own','btn'+(state.mode==='own'?' primary':''),'photo')+'<p class="sub">Your actual photos, saved outfits and worn history stay in this browser. Examples never enter your wardrobe.</p>')}
-function lookSheet(id){const w=work(),s=[...w.saved,...w.worn].find(x=>x.id===id);if(!s)return;state.viewLook=s.id;openSheet(lookTitle(s),lookArt(s).replace('class="art"','class="art" style="height:280px;min-height:0"')+'<p class="sub">'+esc(s.intent)+' · '+(s.photo?'Actual worn photo':s.source==='sample'?'Example snapshot':s.manual?'Manual outfit snapshot':'Rule-checked when saved')+'</p>'+s.pieces.map(g=>'<div class="row between"><span>'+esc(g.name)+'</span><span class="caption">'+roleName[g.role]+'</span></div>').join('')+(w.worn.some(x=>x.id===id)&&state.mode==='own'?'<label class="btn primary" for="worn-input">'+ico('camera')+(s.photo?'Change worn photo':'Attach worn photo')+'</label><input class="file-input" type="file" accept="image/jpeg,image/png,image/webp" id="worn-input" aria-label="Attach an actual worn photo"><div id="worn-error" class="error" role="alert"></div>':'')+btn(w.worn.some(x=>x.id===id)?'Remove worn entry':'Remove saved look','removeLook',id,'btn danger'))}
+function getLook(id){return (state.looks==='Worn'?work().worn:work().saved).find(x=>x.id===id);}
+function lookSheet(id){
+ const w=work(),s=getLook(id);if(!s)return;
+ const worn=state.looks==='Worn',own=state.mode==='own',reuse=own?resolveSavedLook(w,s):null;state.viewLook=s.id;
+ openSheet(lookTitle(s),lookArt(s).replace('class="art"','class="art look-detail-art"')+'<p class="sub">'+esc(s.intent+' · '+lookDate(s))+' · '+lookRepresentation(s)+'</p><p class="caption">'+(s.source==='sample'?'Example snapshot':s.manual?'Manual outfit snapshot':'Rule-checked when saved')+' · Historical pieces stay unchanged.</p>'+s.pieces.map(g=>'<div class="row between"><span>'+esc(g.name)+'</span><span class="caption">'+roleName[g.role]+'</span></div>').join('')+
+ (own?(reuse.missing.length?'<p class="sub">Unavailable or changed category: '+esc(reuse.missing.join(', '))+'. Style with available pieces instead.</p>':btn('Use these pieces again','reuseLook',id,'btn primary','arrow')):'')+
+ (worn&&own?btn(s.photo?'Change worn photo':'Attach worn photo','chooseFile','worn-input','btn','camera')+'<input class="file-input" tabindex="-1" aria-hidden="true" type="file" accept="image/jpeg,image/png,image/webp" id="worn-input" aria-label="Attach an actual worn photo"><p class="caption">Optional · original image stays local.</p><div id="worn-error" class="error" role="alert" hidden></div><div id="worn-status" role="status" class="caption"></div>':'')+btn(worn?'Remove worn entry':'Remove saved look','removeLook',id,'btn danger'));
+}
+function reuseLook(id){
+ const s=getLook(id);if(!s||state.mode!=='own')return;
+ const r=resolveSavedLook(work(),s);
+ if(r.missing.length)return toast('Some historical pieces are no longer available.');
+ openSheet('Use this look again?','<p>Load the current versions of these pieces into Style. Your historical look stays unchanged.</p>'+(r.changed.length?'<p class="sub">Updated since this snapshot: '+esc(r.changed.join(', '))+'.</p>':'')+'<p class="sub">This replaces your current draft and clears its locks. The loaded look is a manual choice until checked again.</p>'+btn('Use current pieces','confirmReuse',id,'btn primary','arrow')+btn('Cancel','look',id,'btn'));
+}
+function confirmReuse(id){
+ const s=getLook(id);if(state.mode!=='own'||!s)return;
+ const w=work(),r=resolveSavedLook(w,s);if(r.missing.length)return lookSheet(id);
+ w.outfit={...r.outfit};w.locked=[];w.intent=s.intent;w.view='Layout';w.manual=true;w.match=null;w.requestMissing=false;
+ state.tab='Style';closeSheet();render({reset:true});toast('Loaded current pieces · historical look unchanged.');
+}
 let toastTimer;
 function toast(message,undo=null){clearTimeout(toastTimer);state.notice=undo;el('toast').innerHTML='<span>'+esc(message)+'</span>'+btn(undo?'Undo':'Dismiss',undo?'undo':'hideToast','','','', 'aria-label="'+(undo?'Undo last action':'Dismiss notification')+'"');el('toast').hidden=false;if(!undo)toastTimer=setTimeout(hideToast,4500)}
 function hideToast(){clearTimeout(toastTimer);el('toast').hidden=true;state.notice=null}
@@ -262,61 +290,61 @@ actions.wear=async()=>{
   toast('Marked worn · photo optional.',()=>removeOwned('worn',s.id));
  }catch(e){saveFailure(e);}
 };
-actions.removeLook=id=>state.mode==='sample'?sampleActions.removeLook(id):removeOwned(work().saved.some(s=>s.id===id)?'looks':'worn',id);
-const CAP=100*1024*1024;
+actions.removeLook=id=>state.mode==='sample'?sampleActions.removeLook(id):removeOwned(state.looks==='Worn'?'worn':'looks',id);
+function backupStatus(message,error=false){const x=el('backup-status');if(x){x.textContent=message;x.className=error?'error':'caption';}else toast(message);}
 actions.exportBackup=async()=>{
  if(busy||storageStatus!=='ready')return;
- busy=true;document.body.setAttribute('aria-busy','true');
+ busy=true;document.body.setAttribute('aria-busy','true');backupStatus('Preparing backup…');
  try{
-  const json=await WardrobeStorage.encode(record.data),blob=new Blob([json],{type:'application/json'});
-  if(blob.size>CAP)throw Error('Backup exceeds this build’s 100 MB limit.');
+  // Read the latest committed revision, not a potentially stale tab projection.
+  const latest=await store.load(),blob=await WardrobeBackup.encode(latest.data);
   const url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='wardrobe-'+new Date().toISOString().slice(0,10)+'.wardrobe-backup.json';
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
-  toast('Private backup prepared. Keep the file safe.');
- }catch(e){toast('Backup failed: '+e.message);}
+  backupStatus('Private backup prepared. Check your downloads and keep the file safe.');
+ }catch(e){backupStatus('Backup failed: '+e.message,true);}
  finally{busy=false;document.body.removeAttribute('aria-busy');}
 };
-let pendingRestore=null;
 async function prepareRestore(file){
  if(!file||busy||storageStatus!=='ready')return;
- busy=true;document.body.setAttribute('aria-busy','true');pendingRestore=null;
+ busy=true;document.body.setAttribute('aria-busy','true');pendingRestore=null;backupStatus('Validating backup and photos…');
  try{
-  if(file.size>CAP)throw Error('Backup exceeds 100 MB.');
-  pendingRestore=await WardrobeStorage.decode(await file.text());
+  pendingRestore=await WardrobeBackup.decode(file);
   const d=pendingRestore;
-  openSheet('Replace your local closet?','<p>This valid backup contains '+d.items.length+' garments, '+d.looks.length+' saved looks and '+d.worn.length+' worn entries.</p><p class="sub">Your current local data will be replaced. Export your existing closet first if needed.</p>'+btn('Cancel','close','','btn primary')+btn('Replace closet','confirmRestore','','btn danger'));
- }catch(e){toast('Backup rejected. No changes made: '+e.message);}
+  openSheet('Replace your local closet?','<p>This valid backup contains '+d.items.length+' garments, '+d.looks.length+' saved looks and '+d.worn.length+' worn entries.</p><p class="sub">Your current local data will be replaced. Export your existing closet first if needed.</p>'+btn('Cancel','close','','btn primary')+btn('Replace closet','confirmRestore','','btn danger')+'<div id="backup-status" role="status" class="caption"></div>');
+ }catch(e){backupStatus('Backup rejected. No changes made: '+e.message,true);}
  finally{busy=false;document.body.removeAttribute('aria-busy');}
 }
 actions.confirmRestore=async()=>{
  if(!pendingRestore||state.form)return;
- const d=pendingRestore;
+ const d=pendingRestore;backupStatus('Restoring closet…');
  try{
   await persist(next=>Object.assign(next,{schema:d.schema,items:W.clone(d.items),looks:W.clone(d.looks),worn:W.clone(d.worn)}),{reset:true});pendingRestore=null;
   state.mode='own';state.tab='Closet';state.closetView='Active';state.filter='All';state.search='';state.shopExample=false;
   closeSheet();render({reset:true});toast('Backup restored.');
- }catch(e){saveFailure(e);}
+ }catch(e){backupStatus('Restore failed. No changes made: '+e.message,true);}
 };
-const regularClose=actions.close;
-actions.close=()=>{pendingRestore=null;regularClose();};
+actions.reuseLook=reuseLook;actions.confirmReuse=confirmReuse;
+actions.chooseFile=id=>{if(['photo-input','worn-input','backup-input'].includes(id))el(id)?.click();};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||busy)return;const a=actions[b.dataset.act];if(a){const allowed=['reload','switch','workspace','settings','close','hideToast','cancelAdd','discardAdd'];if(state.mode==='own'&&storageStatus!=='ready'&&!allowed.includes(b.dataset.act))return;a(b.dataset.val||'')}});
 document.addEventListener('toggle',e=>{if(e.target.id==='optional-details'&&state.form&&e.target.isConnected)state.form.optionalOpen=e.target.open;},true);
 document.addEventListener('input',e=>{if(e.target.id==='search'&&!busy){const pos=e.target.selectionStart;state.search=e.target.value;render();const s=el('search');s.focus();try{s.setSelectionRange(pos,pos)}catch{}}});
 document.addEventListener('change',e=>{
  const file=e.target.files?.[0];
+ if(['backup-input','photo-input','worn-input'].includes(e.target.id))e.target.value='';
  if(e.target.id==='backup-input')prepareRestore(file);
  if(e.target.id==='photo-input'){
   intakePhoto(file);
  }
  if(e.target.id==='worn-input'&&state.mode==='own'){
   const id=state.viewLook;
+  if(!file)return;el('worn-error').hidden=true;el('worn-status').textContent='Checking photo…';
   requestPhoto(file,async photo=>{
    try{
     await persist(d=>{const s=d.worn.find(x=>x.id===id);if(!s)throw Error('Worn entry not found.');s.photo=photo;});
-    render();lookSheet(id);toast('Actual worn photo saved.');
-   }catch(e){errMsg('worn-error',e.message);saveFailure(e);}
-  },m=>errMsg('worn-error',m));
+    render();lookSheet(id);el('worn-status').textContent='Actual worn photo saved.';
+   }catch(e){el('worn-status').textContent='';errMsg('worn-error','Not saved: '+e.message);}
+  },m=>{el('worn-status').textContent='';errMsg('worn-error',m);});
  }
 });
 document.addEventListener('error',e=>{
@@ -324,6 +352,6 @@ document.addEventListener('error',e=>{
  if(im.classList.contains('figure')){const stage=im.parentElement;im.remove();stage.insertAdjacentHTML('beforeend','<div class="empty-visual"><h2>Illustration could not load</h2><p class="sub">Your outfit is unchanged.</p>'+btn('See layout','view','Layout','btn primary','arrow')+'</div>');}
  else{const note=document.createElement('span');note.className='caption image-error';note.textContent='Image unavailable';im.replaceWith(note);}
 },true);
-document.addEventListener('keydown',e=>{if(el('overlay').hidden||busy)return;if(e.key==='Escape'){e.preventDefault();closeSheet()}if(e.key==='Tab'){const a=[...el('sheet').querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex="0"]')].filter(x=>x.offsetWidth||x.offsetHeight);if(!a.length)return;const i=a.indexOf(document.activeElement);if(e.shiftKey&&(i<=0)){e.preventDefault();a[a.length-1].focus()}else if(!e.shiftKey&&(i<0||i===a.length-1)){e.preventDefault();a[0].focus()}}});
+document.addEventListener('keydown',e=>{if(el('overlay').hidden||busy)return;if(e.key==='Escape'){e.preventDefault();closeSheet()}if(e.key==='Tab'){const a=[...el('sheet').querySelectorAll('button:not([disabled]),input:not([disabled]):not([tabindex="-1"]),select:not([disabled]),[tabindex="0"]')].filter(x=>x.offsetWidth||x.offsetHeight);if(!a.length)return;const i=a.indexOf(document.activeElement);if(e.shiftKey&&(i<=0)){e.preventDefault();a[a.length-1].focus()}else if(!e.shiftKey&&(i<0||i===a.length-1)){e.preventDefault();a[0].focus()}}});
 el('overlay').addEventListener('click',e=>{if(e.target===el('overlay')&&!busy)closeSheet()});
 render({reset:true});boot();
