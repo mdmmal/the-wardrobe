@@ -1,8 +1,9 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const W=require('../prototype/closet-v0101/core.js');
 const S=require('./store.js');
+const M=require('./matcher.js');
 const files=['model.js','domain.js'].map(f=>fs.readFileSync(path.join(__dirname,f),'utf8'));
-const ctx={Wardrobe:W,Blob,URL,console,assert,structuredClone};
+const ctx={Wardrobe:W,WardrobeMatcher:M,Blob,URL,console,assert,structuredClone};
 vm.runInNewContext(files.join('\n')+`
 const img=new Blob(['fixture'],{type:'image/png'});
 assert.equal(state.mode,'own');
@@ -70,6 +71,45 @@ assert.equal(work().saved[0].pieces.find(x=>x.id===shoe.id).available,true);
 console.log('PASS: editable fields, content identity, historical looks, explicit art invalidation, role-change/availability lock cleanup, archive/restore and filtering.');
 
 `,ctx);
+// Independently exercise real matching constraints and the state adapter.
+const owned=W.demo().map(g=>({...g,id:'owned-'+g.asset,provenance:'owned'}));
+const alt={...owned.find(g=>g.role==='bottom'),id:'alt-bottom',name:'A different charcoal bottom',asset:null};
+const altTop={...owned.find(g=>g.role==='top'),id:'alt-top',name:'Another ecru top',asset:null};
+const all=[...owned,alt,altTop,...W.demo()];
+const runner=owned.find(g=>g.asset==='runner'),tee=owned.find(g=>g.asset==='tee'),layer=owned.find(g=>g.asset==='jacket'),cap=owned.find(g=>g.asset==='cap');
+const locks={top:tee.id,shoe:runner.id,layer:layer.id,accessory:cap.id};
+let got=M.find(all,'everyday',{locks});
+assert.equal(got.results.length,2);
+for(const result of got.results){for(const [role,id] of Object.entries(locks))assert.equal(result.ids[role],id);const selected=Object.values(result.ids).filter(Boolean).map(id=>all.find(i=>i.id===id));assert(selected.every(W.usable));assert(W.evaluate(selected,'everyday').ok);}
+assert.deepEqual(got,M.find(all,'everyday',{locks}));
+assert.equal(M.find(all,'refined',{locks}).results.length,0);
+assert.equal(M.find(W.demo(),'everyday').results.length,0);
+assert.equal(M.find(all,'everyday',{locks:{shoe:'demo-runner'}}).results.length,0);
+assert.equal(M.find(all.map(g=>g.id===runner.id?{...g,available:false}:g),'everyday',{locks}).results.length,0);
+assert.equal(M.find(all.map(g=>g.id===runner.id?{...g,archived:true}:g),'everyday',{locks}).results.length,0);
+assert.equal(M.find(all.map(g=>g.role==='bottom'?{...g,cut:'unknown'}:g),'everyday',{locks}).results.length,0);
+assert.equal(M.find(all,'everyday',{locks:{...locks,top:'missing'}}).results.length,0);
+assert.equal(M.find(all,'everyday',{locks:{shoe:runner.id,top:tee.id},current:{layer:layer.id,accessory:cap.id}}).results[0].ids.layer,layer.id);
+assert.equal(M.find(all,'everyday',{locks:{shoe:runner.id,top:tee.id},current:{layer:layer.id,accessory:cap.id}}).results[0].ids.accessory,cap.id);
+const vmctx={Wardrobe:W,WardrobeMatcher:M,Blob,URL,console,assert,structuredClone,owned:all.filter(W.usable),locks};
+vm.runInNewContext(files.join('\n')+`
+const d=W.empty();d.items=owned;syncOwned(d);
+const w=work();
+assert.equal(suggestOwned(w),'changed');assert.equal(w.match.status,'suggested');assert.equal(w.manual,false);
+const ids=Object.fromEntries(Object.entries(locks).map(([r,id])=>[uiRole(r),id]));
+for(const [r,id] of Object.entries(ids)){changePiece(w,r,id,{anchor:true});}
+assert.notEqual(suggestOwned(w),'none');const old=keyOf(w.outfit);
+assert.equal(suggestOwned(w,{another:true}),'changed');assert.notEqual(keyOf(w.outfit),old);
+for(const [r,id] of Object.entries(ids))assert.equal(w.outfit[r],id);
+const before=keyOf(w.outfit);w.intent='Elevated casual';
+assert.equal(suggestOwned(w),'none');assert.equal(w.requestMissing,true);assert.equal(keyOf(w.outfit),before);assert.equal(w.locked.length,4);
+w.intent='Everyday';suggestOwned(w);assert.equal(captureOwned(w,d,'rule').method,'rules');
+const swap=w.items.find(g=>g.role==='bottom'&&g.id!==w.outfit.bottom);
+assert(changePiece(w,'bottom',swap.id));assert.equal(w.match,null);assert.equal(w.manual,true);assert.equal(captureOwned(w,d,'manual').method,'manual');
+assert(!changePiece(w,'top','alt-top',{anchor:true}));assert.equal(w.outfit.top,ids.top);
+console.log('PASS: default rule suggestion, four hard locks, alternatives, no-match draft preservation, manual swap and snapshot provenance.');
+`,vmctx);
+console.log('PASS: bounded owned-only multi-lock matcher and deterministic results; no samples, unavailable pieces, incomplete metadata or incompatible occasions.');
 assert.equal(S.envelope().revision,0);
 assert.throws(()=>S.check(null));
 assert.throws(()=>S.check({version:2,revision:0,data:W.empty()}));

@@ -25,11 +25,11 @@ for k,n in {'tee':'tee-ecru__worn-cutout.png','denim':'denim-worn-cutout.png','r
  im.thumbnail((700,700))
  out=BytesIO();im.save(out,format='PNG',optimize=True);art[k]=url(out.getvalue(),'image/png')
 font=ref/'fonts'
-tpl=(ref/'template.html').read_text().replace('Design 03','V1').replace('</head>','<style>:root{--muted:#60635b} [aria-busy=true]{cursor:progress} .storage-status{margin:12px 16px}</style></head>')
+tpl=(ref/'template.html').read_text().replace('Design 03','V1').replace('</head>','<style>:root{--muted:#60635b} [aria-busy=true]{cursor:progress} .storage-status{margin:12px 16px}.art-provenance{position:absolute;bottom:3px;left:3px;right:3px;background:var(--paper);color:var(--ink);padding:3px;font-size:10px;line-height:1.2;text-align:center}.image-error{padding:8px;text-align:center}.flatlay .art{position:relative}</style></head>')
 for k,n in {'DM':'dm-sans/DMSans_400Regular.ttf','DMB':'dm-sans/DMSans_700Bold.ttf','FRAUNCES':'fraunces/Fraunces_400Regular.ttf'}.items():tpl=tpl.replace('@@'+k+'@@',url((font/n).read_bytes(),'font/ttf'))
 tpl=tpl.replace('</head>','<!-- Embedded font licenses:\n'+(font/'dm-sans/OFL.txt').read_text()+'\n'+(font/'fraunces/OFL.txt').read_text()+'\n--></head>')
 core=(folder/'core.js').read_text()+'\n'+(folder/'storage.js').read_text()
-model='\n'.join((p/f).read_text() for f in ['store.js','model.js','domain.js'])
+model='\n'.join((p/f).read_text() for f in ['store.js','matcher.js','model.js','domain.js'])
 tpl=tpl.replace('@@ART@@',json.dumps(art,separators=(',',':'))).replace('@@MODEL@@',core+'\n'+model).replace('@@VIEW@@',(p/'ui.js').read_text())
 dist=p/'dist'
 dist.mkdir(exist_ok=True)
@@ -46,3 +46,6 @@ assert qa_app!=tpl
 intake='<!doctype html><html lang="en"><meta charset="utf-8"><title>Wardrobe intake UI QA</title><h1>Wardrobe synthetic intake UI checks</h1><p>Disposable synthetic records in a separate database. Native phone picker not exercised.</p><button id="cleanup">Clean up synthetic test</button><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start"><iframe title="Isolated wardrobe app" style="width:390px;height:844px;border:1px solid #ddd"></iframe><pre style="white-space:pre-wrap;max-width:640px"></pre></div><script>'
 intake+=core+'\n'+(p/'store.js').read_text()+'\n'+(p/'intake-qa.js').read_text()+'</script></html>'
 (dist/'intake-qa.html').write_text(intake)
+match_qa=intake[:intake.index('<script>')].replace('intake UI','matcher UI')
+match_qa+='<script>'+core+'\n'+(p/'store.js').read_text()+'\n'+(p/'matcher-qa.js').read_text()+'</script></html>'
+(dist/'matcher-qa.html').write_text(match_qa)

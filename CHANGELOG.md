@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## V1 owned styling (2026-12-18)
+- Integrated deterministic owned-only matcher with multi-slot anchors, supported choices, reasons and no-match. Manual slot swaps and snapshot confidence kept separate; no new art.
+- 18 synthetic browser matcher checks plus 35 intake checks rerun and passed. Actual styling quality and iPhone usability remain unverified. See docs/26.
+
 ## V1 closet intake (2026-12-18)
 - Photo-first batch intake, pending and recoverable errors, editing, availability, archive/restore and filtered collections.
 - Stable garment IDs and content identity preserve historical snapshots; invalid active selections cleared after edits.

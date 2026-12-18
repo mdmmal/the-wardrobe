@@ -12,14 +12,14 @@ const sample=[
 ];
 const blank=()=>Object.fromEntries(roles.map(r=>[r,null]));
 const initialSample={top:'tee',bottom:'denim',shoes:'runner',layer:'jacket',accessory:null};
-const createWork=(demo=false)=>({items:demo?sample.map(x=>({...x})):[],outfit:demo?{...initialSample}:blank(),locked:[],intent:'Everyday',view:demo?'Mannequin':'Layout',saved:[],worn:[],archived:[],manual:false,requestMissing:false});
+const createWork=(demo=false)=>({items:demo?sample.map(x=>({...x})):[],outfit:demo?{...initialSample}:blank(),locked:[],intent:'Everyday',view:demo?'Mannequin':'Layout',saved:[],worn:[],archived:[],manual:false,match:null,requestMissing:false});
 const state={mode:'own',spaces:{sample:createWork(true),own:createWork()},tab:'Style',looks:'Saved',search:'',filter:'All',closetView:'Active',shopCat:'Footwear',shopExample:false,form:null,editId:null,viewLook:null,notice:null,modal:null};
 const work=()=>state.spaces[state.mode];
 const getItem=(id,w=work())=>w.items.find(x=>x.id===id)||null;
 const complete=(o)=>!!(o.top&&o.bottom&&o.shoes);
 const keyOf=(o)=>roles.map(r=>o[r]||'-').join('|');
 function imageKey(o,mode,w){if(mode==='own')return ownedArt(roles.map(r=>getItem(o[r],w)).filter(Boolean));if(o.top!=='tee'||o.bottom!=='denim'||!['runner','loafer'].includes(o.shoes)||![null,'jacket'].includes(o.layer)||![null,'cap'].includes(o.accessory))return null;return o.shoes+'-'+(o.layer?1:0)+'-'+(o.accessory?1:0)}
-function changePiece(w,r,id,{anchor=false}={}){if(!roles.includes(r)||id!==null&&!w.items.some(x=>x.id===id&&x.role===r&&x.available!==false))return false;if(w.locked.includes(r)&&w.outfit[r]!==id&&!anchor)return false;w.outfit={...w.outfit,[r]:id};if(anchor&&id&&!w.locked.includes(r))w.locked.push(r);if(id===null)w.locked=w.locked.filter(x=>x!==r);w.requestMissing=false;if(w.items.some(x=>x.source==='own'))w.manual=true;return true}
+function changePiece(w,r,id,{anchor=false}={}){if(!roles.includes(r)||id!==null&&!w.items.some(x=>x.id===id&&x.role===r&&x.available!==false))return false;if(w.locked.includes(r)&&w.outfit[r]!==id)return false;w.outfit={...w.outfit,[r]:id};if(anchor&&id&&!w.locked.includes(r))w.locked.push(r);if(id===null)w.locked=w.locked.filter(x=>x!==r);w.requestMissing=false;if(w.items.some(x=>x.source==='own')){w.manual=true;w.match=null;}return true}
 function toggleLock(w,r){if(!w.outfit[r])return false;w.locked=w.locked.includes(r)?w.locked.filter(x=>x!==r):[...w.locked,r];return true}
 const fixtures=[
  {top:'tee',bottom:'denim',shoes:'runner',layer:'jacket',accessory:null},
