@@ -27,7 +27,9 @@ assert.equal(W.validate(valid),valid);
 assert.equal(W.assetState(valid.items),null);
 assert.equal(W.evaluate(valid.items,'everyday').ok,false);
 assert.equal(W.combinations(valid.items,'everyday').length,0);
-assert.equal(M.find(valid.items,'everyday').results.length,0);
+// A recorded red sneaker can now be style-checked, independent of art/colorway support.
+assert.equal(M.find(valid.items,'everyday').results.length,1);
+assert.equal(M.find(valid.items,'everyday').results[0].ids.shoe,baseItem.id);
 assert.equal(Shop.find(valid.items,'everyday','shoe').targets.length,0);
 for(const patch of [{reference:{id:'S13',version:C.version}},{reference:{id:'F05',version:'future'}},{reference:{id:'UNKNOWN',version:C.version}},{details:{subtype:'loafers'}},{details:{subtype:'sneaker',waist:'high'}},{asset:'runner',color:'cream'},{details:{subtype:'sneaker',model:'x'.repeat(121)}}]){
  assert.throws(()=>W.validate({...valid,items:[{...baseItem,...patch}]}),/Invalid garment/);
@@ -36,7 +38,7 @@ const cuts={...old.items[1],asset:null,cut:'straight',details:{subtype:'track-pa
 assert.equal(W.validate({...migrated,items:[cuts]}).items[0].cut,'straight');
 assert.equal(W.evaluate([old.items[0],cuts,old.items[2]],'everyday').ok,false);
 assert.equal(W.combinations([old.items[0],cuts,old.items[2]],'everyday').length,0);
-console.log('PASS: exact 84 reference cells, six legacy IDs, typed detail validation, schema-1 migration preserves IDs, snapshots and original photo references; no false supported art or recommendations.');
+console.log('PASS: exact 84 reference cells, six legacy IDs, typed detail validation, schema-1 migration preserves IDs, snapshots and original photo references; new typed style recommendation is independent of legacy art and shopping coverage.');
 const files=['model.js','domain.js'].map(f=>fs.readFileSync(path.join(__dirname,f),'utf8'));
 vm.runInNewContext(files.join('\n')+`
  const f=blankForm();Object.assign(f,{photo:image,role:'shoes',color:'White',fit:'Regular',tags:['Everyday']});

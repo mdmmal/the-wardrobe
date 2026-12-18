@@ -149,3 +149,6 @@ D34 replaces the old proposed geometry/art choices D08/D09/D31. D33 remains open
 
 ### 2026-12-18 — versioned art adapter (implementation decision)
 The owner-directed art/app separation continues. The app uses exact versioned mappings and case operations from the art export, not a generic guess from category/color. Internal review is not approval; require documented owner acceptance of exact cases before activated builds. Original photos, saved/worn history, and legacy illustrations remain independent. Recoloring and expanded offline support follow working base mapping and browser/device QA. See [checkpoint](37-art-pack-import.md).
+
+### 2026-12-18 — deterministic typed styling (implementation decision)
+Use owner-inspired style recipe families with ordinal priorities, not measured style scores. Preserve explicit tuck, accessories and locks; typed unknowns or unsupported combinations abstain and manual selection remains available. Historical assessment is immutable and includes engine/recipe version when saved by new engine. No new owner preferences inferred from photos or worn history; new recommendation types do not imply new mannequin art or a justified purchase. Shop checks the Style baseline before suggesting a core item. See [checkpoint](38-style-recipe-engine.md).

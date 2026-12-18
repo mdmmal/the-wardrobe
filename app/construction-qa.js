@@ -43,6 +43,10 @@
   frame.contentWindow.location.reload();await pause(400);await ready();click('nav','Looks');click('look',s.id);
   ok(sheet().includes('Fully tucked')&&sheet().includes('Tie'),'historical look restores details after browser reload');click('reuseLook',s.id);click('confirmReuse',s.id);
   ok(main().includes('Fully tucked top')&&doc().querySelectorAll('.expanded-layout .layout-piece').length===9,'reuse loads all pieces and tuck');
+  click('intent');click('setIntent','Elevated casual');
+  ok(main().includes('Layered academic')&&main().includes('Fully tucked top')&&b('piece','belt').getAttribute('aria-label').includes('Belt')&&b('piece','tie').getAttribute('aria-label').includes('Tie'),'typed recipe keeps deliberate tuck, belt and tie');
+  click('why');ok(sheet().includes('Layered academic')&&sheet().includes('Not a fit prediction'),'recipe rationale and limitation visible');click('close');
+  click('wear');await idle();d=(await read()).data;ok(d.worn[0].styleAssessment?.recipe==='academic'&&d.worn[0].styleAssessment?.engine==='style-rules-1','actual versioned style provenance saved with worn outfit');
   ok(doc().documentElement.scrollWidth<=390,'390px viewport no document-level horizontal overflow');
   log('ALL CONSTRUCTION UI CHECKS PASSED');
  }catch(e){log('FAIL '+e.stack)}

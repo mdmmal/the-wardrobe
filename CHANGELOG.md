@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## App style recipe engine (2026-12-18; source only)
+- Typed deterministic owner-inspired styling, ranked complete combinations, exact locks/tuck/extra-slot preservation, honest manual abstention and versioned saved/worn assessment. Legacy untyped path retained, art independent.
+- Ten synthetic inspiration cases, rejection/lock/backup/renderer-fallback tests pass. Shop checks for existing owned style options and explicit hypothetical compatibility. Existing six shopping templates not expanded. Actual browser/iPhone and owner taste not tested; no deployment. See docs/38.
+
 ## App art-pack adapter (2026-12-18; source only)
 - Pinned art-pack-0.3.0 metadata, exact owned mapping/version/tuck resolver, approved-only static importer, lazy verified native PNG composition, schema-3 links and historical backup preservation. Legacy eight states retained. No expanded pack activated.
 - Four selected art cases match independent native renderer RGBA exactly; 24 parts checked. All metadata and Node regressions tested. No new browser/device evidence, offline expanded art or owner acceptance; no publication. See docs/37.

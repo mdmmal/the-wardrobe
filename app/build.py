@@ -72,7 +72,7 @@ with tempfile.TemporaryDirectory() as tmp:
  pack_path=Path(tmp)/'layers.json'
  subprocess.run(['node',str(p/'prepare-mannequin.cjs'),str(pack_path)],check=True)
  pack=pack_path.read_text()
-model='\n'.join((p/f).read_text() for f in ['store.js','backup.js','matcher.js','shop.js','model.js','domain.js'])
+model='\n'.join((p/f).read_text() for f in ['store.js','backup.js','style-rules.js','matcher.js','shop.js','model.js','domain.js'])
 tpl=tpl.replace('@@ART@@',json.dumps(art,separators=(',',':'))).replace('@@MODEL@@',core+'\n'+model+'\n'+(p/'mannequin.js').read_text()+'\nconst MANNEQUIN_PACK='+pack+';\nconst mannequinClient=WardrobeMannequin.browserClient(MANNEQUIN_PACK);\n'+(p/'art-pack-client.js').read_text()+'\nconst artPackClient=WardrobeArtPackClient.browserClient(approvedArtRegistry);\n').replace('@@VIEW@@',(p/'ui.js').read_text())
 dist=p/'dist'
 dist.mkdir(exist_ok=True)

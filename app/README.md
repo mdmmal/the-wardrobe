@@ -54,3 +54,7 @@ Export private backups regularly; local browser data is not durable storage and 
 ## Expanded art-pack adapter (source only)
 
 See [Gate D checkpoint and reproduction](../docs/37-art-pack-import.md). The default build activates no new art. Only a verified, explicitly owner-approved compiled subset can be opted in via WARDROBE_ART_PACKS. Original photos remain primary; explicit mapping, exact supported cases and base-color matching are required. New art loads on demand online; pack offline readiness, actual browser and iPhone QA are pending.
+
+## Typed style recipes (source only)
+
+[Style engine checkpoint](../docs/38-style-recipe-engine.md). Owned-only deterministic recipe and palette ranking supports typed athletic, utility, rugby, linen and tailoring looks; advanced explicit styling stays unchanged except core unlocked swaps checked against it. Unknown core details and unsupported recipes abstain. New assessment provenance stays with the history. Shop remains six-template limited with an existing-outfit guard. Run `node app/style-rules-test.cjs` and the browser matcher/construction QA. Actual browser, owner taste and iPhone pending.

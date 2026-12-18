@@ -52,6 +52,7 @@ vm.runInNewContext(files.join('\n')+`
  assert(changePiece(w,'bottom','trouser'));assert.equal(currentLookKey(w),first);
  assert(changePiece(w,'shoes','own-loafer'));assert.equal(w.outfit.belt,'belt');assert.equal(w.outfit.midlayer,'sweater');assert.equal(w.tuck,'full');
  const second=currentLookKey(w);assert.notEqual(second,first);
+ assert(changePiece(w,'shoes','own-loafer',{anchor:true})); // locked loafer is refined-only
  assert.equal(suggestOwned(w),'none');assert.equal(currentLookKey(w),second);assert.equal(w.requestMissing,true);
  const previous=draftCheckpoint(w);clearDraft(w);assert.equal(w.tuck,'unspecified');assert.equal(w.locked.length,0);assert(restoreDraft(w,previous));assert.equal(currentLookKey(w),second);
  const save=projectSnapshot(s);assert.equal(save.tuck,'full');assert.equal(save.art,null);assert.equal(save.outfit.tie,'tie');

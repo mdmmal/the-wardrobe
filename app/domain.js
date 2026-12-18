@@ -32,7 +32,7 @@ function ownedArt(pieces,construction){
 }
 function projectSnapshot(s){
  const pieces=s.items.map(projectItem),c=s.construction||O.infer(s.items),outfit=Object.fromEntries(O.slots.map(r=>[uiRole(r),c.slots[r]]));
- return {id:s.id,key:ownedLookKey(pieces,c),pieces,outfit,tuck:c.tuck,intent:intentByLane[s.lane],art:ownedArt(pieces,c),source:'own',manual:s.method!=='rules'||!W.evaluate(s.items,s.lane).ok||O.advanced(c),date:s.created,photo:s.photo};
+ return {id:s.id,key:ownedLookKey(pieces,c),pieces,outfit,tuck:c.tuck,intent:intentByLane[s.lane],art:ownedArt(pieces,c),source:'own',manual:s.method!=='rules',styleAssessment:s.styleAssessment?{...s.styleAssessment}:null,date:s.created,photo:s.photo};
 }
 // Historical identity includes slot and presentation, not availability/archive.
 function ownedLookKey(pieces,construction=O.infer(pieces.map(p=>p.canonical))){
@@ -118,14 +118,13 @@ function saveFailure(e){
   let note=el('sheet-error');if(!note){note=document.createElement('p');note.id='sheet-error';note.className='error';note.setAttribute('role','alert');el('sheet').append(note);}note.textContent=message;note.scrollIntoView({block:'nearest'});
  }else toast(message);
 }
-// Suggestions use canonical owned records and the existing evaluation rules.
+// Suggestions use canonical owned records and versioned style recipes.
 function draftCanonical(w){return selectedPieces(w).map(g=>g.canonical);}
-function canonicalIds(o){return Object.fromEntries(roles.map(r=>[dataRole(r),o[r]||null]));}
+function canonicalIds(o){return Object.fromEntries(slots.map(r=>[dataRole(r),o[r]||null]));}
 function suggestOwned(w,{another=false,quiet=false}={}){
- if(O.advanced(constructionOf(w))){if(!quiet){w.match={status:'none',reason:'The current rules do not assess extra layers, accessories or tuck choices. Your styling remains unchanged.'};w.requestMissing=true;}return 'none';}
  const lane=lanesByIntent[w.intent],current=canonicalIds(w.outfit);
  const locks=Object.fromEntries(w.locked.map(r=>[dataRole(r),w.outfit[r]]));
- const outcome=WardrobeMatcher.find(w.items.map(g=>g.canonical),lane,{locks,current});
+ const outcome=WardrobeMatcher.find(w.items.map(g=>g.canonical),lane,{locks,current,tuck:w.tuck});
  if(!outcome.results.length){
   if(!quiet){w.match={status:'none',reason:outcome.reason};w.requestMissing=true;}
   return 'none';
@@ -133,9 +132,11 @@ function suggestOwned(w,{another=false,quiet=false}={}){
  const i=outcome.results.findIndex(x=>WardrobeMatcher.key(x.ids)===WardrobeMatcher.key(current));
  const result=outcome.results[another&&i>=0?(i+1)%outcome.results.length:0];
  const same=WardrobeMatcher.key(result.ids)===WardrobeMatcher.key(current);
- w.outfit={...blank(),...Object.fromEntries(roles.map(r=>[r,result.ids[dataRole(r)]]))};
+ const removed=slots.filter(r=>current[dataRole(r)]&&!result.ids[dataRole(r)]).map(r=>getItem(w.outfit[r],w)?.name||slotName[r]);
+ w.constructionNotice=removed.length?'Left out unlocked '+removed.join(', ')+' to find a supported option. Add back manually if desired.':'';
+ w.outfit={...blank(),...Object.fromEntries(slots.map(r=>[r,result.ids[dataRole(r)]]))};
  w.manual=false;w.requestMissing=false;
- w.match={status:'suggested',lane,lookKey:ownedLookKey(selectedPieces(w),constructionOf(w)),reasons:result.reasons,notes:result.notes,bounded:outcome.bounded};
+ w.match={status:'suggested',lane,lookKey:ownedLookKey(selectedPieces(w),constructionOf(w)),reasons:result.reasons,notes:result.notes,recipe:result.recipe,recipeName:result.recipeName,bounded:outcome.bounded};
  // New outfits use original-photo Layout unless a supported mannequin
  // was already selected; actual worn photos belong to matching snapshots.
  if(w.view==='Worn'||w.view==='Mannequin'&&!imageKey(w.outfit,'own',w))w.view='Layout';
@@ -144,16 +145,16 @@ function suggestOwned(w,{another=false,quiet=false}={}){
 function assessSwap(w,r,g){
  const proposed={...w.outfit,[r]:g.id},c=constructionOf(w,proposed);
  const problem=draftIssues(w,proposed).hard[0];if(problem)return problem;
- if(O.advanced(c))return 'Manual styling choice · not rule-checked';
  const selected=slots.filter(x=>x!==r&&w.outfit[x]).map(x=>getItem(w.outfit[x],w)?.canonical).filter(Boolean);
  selected.push(g.canonical);
  if(!['top','bottom','shoe'].every(role=>selected.some(x=>x.role===role)))return 'Manual choice';
- return W.evaluate(selected,lanesByIntent[w.intent]).ok?'Rule-compatible with current pieces':'Manual choice · not supported by current rules';
+ return WardrobeMatcher.evaluate(selected,lanesByIntent[w.intent],c).ok?'Rule-compatible with current pieces':'Manual choice · not supported by current rules';
 }
 function captureOwned(w,data,name){
  const s=W.snapshot(selectedOwned(w,data),lanesByIntent[w.intent],name);
  s.construction=constructionOf(w);
  s.method=w.match?.status==='suggested'&&w.match.lookKey===ownedLookKey(selectedPieces(w),constructionOf(w))&&w.match.lane===lanesByIntent[w.intent]?'rules':'manual';
+ if(s.method==='rules')s.styleAssessment={engine:WardrobeMatcher.version,recipe:w.match.recipe};
  return s;
 }
 

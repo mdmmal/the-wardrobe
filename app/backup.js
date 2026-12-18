@@ -29,9 +29,10 @@ function canonical(d){
   const fields=select(s,lookFields);
   if(!Array.isArray(s.items)||s.items.length<3||s.items.length>(d.schema===3?W.construction.slots.length:5))throw Error('Invalid outfit record.');
   if(s.construction!==undefined&&d.schema!==3)throw Error('Unsupported outfit construction in older schema.');
+  if(!W.validAssessment(s,d.schema))throw Error('Invalid historical style assessment.');
   const items=s.items.map(garment);
   if(s.construction!==undefined)W.construction.validate(items,s.construction);
-  return {...fields,items,...(s.construction!==undefined?{construction:W.construction.make(s.construction.slots,s.construction.tuck)}:{}),...(['rules','manual'].includes(s.method)?{method:s.method}:{})};
+  return {...fields,items,...(s.construction!==undefined?{construction:W.construction.make(s.construction.slots,s.construction.tuck)}:{}),...(['rules','manual'].includes(s.method)?{method:s.method}:{}),...(s.styleAssessment!==undefined?{styleAssessment:{...s.styleAssessment}}:{})};
  };
  return {schema:d.schema,items:d.items.map(garment),looks:d.looks.map(look),worn:d.worn.map(look)};
 }
