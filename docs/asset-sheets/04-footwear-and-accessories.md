@@ -1,13 +1,25 @@
-# Sheet 04 — real named footwear models (16 new references)
-Owner clarified that sneaker identity and editable colorways are essential. For personal/private use, use recognizable real shoe models with accurate shape, panel seams, material boundaries, sole unit and model identifiers, based on verified reference photographs of the exact model/edition rather than generic lookalikes. Do not invent official colorway names or claim these illustrations are product photos. Logos/markings may appear where they are actual model features; preserve them as independent regions. Do not use this private collection to create commercial product listings, brand assets for sale or claims of endorsement.
+# Sheet 04 — balanced footwear, front-pair reference board (v2)
+**Owner correction, 2026-12-18:** the first footwear board was too sneaker-heavy and its overlapping three-quarter product views could not fit the mannequin. Preserve the three clothing sheets and the original named sneakers as useful parallel product references; rebalance the main footwear board around this wardrobe's streetwear, elevated everyday, smart casual, dressy and rugged options.
 
-Proposed 16-model starting sheet; verify each specific model and gather reliable reference views before generating. Confirm the owner's actual shoe inventory can replace lower-priority cells rather than assume ownership. Four rows of four, left to right. Same rendering style, same pair orientation, same neutral background, comparable scale. Base color scheme should make panel boundaries readable and preserve evidence from reference images. The reference sheet is for model selection/style consistency, not a pack of runtime recolorable layers.
+![Revised front-pair footwear reference sheet](art/04-footwear-front-v2.webp)
+
+**Status:** generated 16-cell stance-oriented reference board, visually reviewed for coverage and separability. No new runtime footwear models, approved on-body assets, or recoloring support. The board's ankle spacing, near-frontal toe angles, vertical heights and scale are not exactly registered to the immutable master; the production step must place each foot independently. No automatic inference of model identity, inventory, authenticity or measured fit. The reference art uses approximate model construction, not brand-authorized product photos or source-verified editions.
 
 | | Column 1 | Column 2 | Column 3 | Column 4 |
 |---|---|---|---|---|
-| Row 1 | F01 Air Jordan 1 High OG | F02 Air Jordan 3 Retro | F03 Air Jordan 4 Retro | F04 Air Jordan 11 Retro |
-| Row 2 | F05 Nike Air Force 1 '07 Low | F06 Nike Dunk Low | F07 Nike Air Max 90 | F08 Nike Air Max 95 |
-| Row 3 | F09 New Balance 550 | F10 New Balance 2002R | F11 New Balance 9060 | F12 ASICS GEL-KAYANO 14 |
-| Row 4 | F13 adidas Samba OG | F14 adidas Campus 00s | F15 Converse Chuck 70 High Top | F16 Timberland Premium 6-Inch Boot |
+| Row 1 | Air Jordan 1 High | Air Jordan 3 | Air Jordan 4 | Air Jordan 11 |
+| Row 2 | Nike Air Force 1 Low | Nike Dunk Low | New Balance 9060 | adidas Samba |
+| Row 3 | Black polished penny loafer | Espresso chunky penny loafer | Black lug-sole derby | Black cap-toe Oxford |
+| Row 4 | Maple suede Clarks Wallabee-style | Dark brown suede Chelsea boot | Wheat Timberland 6-inch boot | Taupe Boston-style suede clog |
 
-Each pair must be recognizable by construction; model artwork only counts as usable after separately verified product view, pose-specific front pair alignment, and successful owned-model mapping. Detailed color-region masks and editing come after these base assets fit and map properly; no separate Jordan-only proof gates Sheet 04 generation. No model shown as an owned item until the owner actually adds it. If no exact model exists, allow Layout plus an explicitly generic visual approximation only by consent. The original generic loafer and retro runner remain available, as does the original cap. Eight previously proposed new accessories are deferred beyond the four-sheet initial collection, not removed from the long-term roadmap. See docs/31-footwear-model-and-colorways.md.
+Model names are intended targets; generic styles are not asserted to be specific manufacturer editions. Espresso loafer is a style continuity reference, not a replacement for the already working generic loafer. The original 16-model board remains useful for model recognition and future additions, including Air Max 90/95, New Balance 550/2002R, ASICS GEL-KAYANO 14, adidas Campus 00s and Converse Chuck 70. Do not discard those models or count their alternate view as a second inventory item. Owner's actual wardrobe can reprioritize candidates.
+
+## Preparation standard
+- Source art is a front camera pair: separate left and right shoes, no overlap, corresponding sole baseline, modest natural outward toe angles, no body, no floor shadows. Generated board is reference-only; do not stretch an entire cell onto the feet.
+- For named models, verify silhouette, panels, materials and model identity against actual model reference images before promoting; product views are useful alongside frontal views. Keep generic formulations for non-model-specific footwear.
+- Generate worn derivatives against the exact immutable 992×1585 master; register separate left and right transparent visible-shoe layers to actual ankle/sole geometry. Inspect toe direction, uncovered skin, boot shafts, trouser hem overlap, ground contact, scale and material fidelity. Each model/variant gets its own approved geometry and contacts, not a generic sneaker mask.
+- Preserve original shoe photos in Closet/Layout and explicit owned-to-illustration mapping. Never treat a reference thumbnail as an owned item or approve a color-only mapping.
+- Prepare and verify base artwork first; implement region-specific colorways only after individual fit and mapping. No Jordan-only preliminary proof. Defer the remaining accessory designs, not their eventual inclusion.
+
+## Generation provenance
+Built-in ImageGen, 2026-12-18; references: the existing exact master `prototype/outfit-v09/assets/pilot-front-a-v3__master.png` and previous loafer outfit preview `prototype/closet-v0101/previews/loafer-0-0.jpg`. Prompt: square 4×4, sixteen specified shoe designs in row order above, separate bilateral front views following the master's natural stance, consistent warm editorial raster style, clean ivory background, no labels, generous spacing, recognizable footwear construction, no overlapping or dramatic product angles. The generated PNG is delivered separately to the owner; project copy is high-quality WebP at the original 1254×1254 resolution.

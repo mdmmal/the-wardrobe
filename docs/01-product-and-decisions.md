@@ -117,3 +117,10 @@ D34 replaces the old proposed geometry/art choices D08/D09/D31. D33 remains open
 | R24 | P0 visual slice | Asset pose and mask correctness: neck, arm, hem, hands, feet and base-layer contacts must render at validated component depths or fall back. |
 | R25 | P0 visual slice | Complete swappable outfit and neighboring-layer stress tests before catalog scaling; log actual time, provenance, failures and revisions. |
 | R26 | P0 visual slice | Original approved master and raw artwork preserved; active masks reversible and pose/variant-specific; unsupported visual combination does not imply outfit invalid. |
+
+## Footwear correction (2026-12-18, latest owner feedback)
+| ID | Status | Decision / update |
+|---|---|---|
+| D43 | AGREED | Prior footwear board over-indexed on sneakers and used overlapping product angles incompatible with mannequin placement. Keep the clothing boards and previous sneaker references, but revise primary Sheet 04 to 8 named sneaker targets + 8 smart-casual/dress/relaxed/rugged footwear designs. |
+| D44 | AGREED | Use a stance-oriented frontal pair as a reference with individually separable left/right shoes. Register actual production layers per foot on the immutable master, then review contacts and owned mapping. Sheet 04 v2 art generated; no new production coverage claimed. |
+| D45 | PROPOSED | Specific non-sneaker mix: two loafer shapes, derby, Oxford, Wallabee-style suede shoe, Chelsea boot, work boot, suede clog. Owner may reprioritize based on real owned shoes; generic style shapes remain explicitly generic. |
