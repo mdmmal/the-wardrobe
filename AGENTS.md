@@ -1,3 +1,7 @@
+# Latest owner sequencing decision (December 18, 2026)
+
+Read docs/30, docs/31 and docs/asset-sheets/00-shared-art-direction.md first for the next asset milestone. Owner approved generating all four separate consistent reference sheets (48 clothing archetypes + 16 real named footwear models) without a standalone Jordan generation/recoloring proof. Use actual model references, existing master and approved art style; do not substitute anonymous sneakers. Prepare, align, map and test the base assets before implementing separate colorway masks/editor. Do not interpret older proof-first language below as a requirement to pause reference-sheet generation or complete colorway proof before asset production. Individual renderer compatibility, honest mapping, immutable history, and actual iPhone release checks remain required before claiming supported production assets. No new backend, no public sharing, no runtime paid generation. See docs/31 for precise order and distinction between reference designs and accepted production art.
+
 # Current V1 authority (December 18, 2026)
 
 The owner approved Design 03 as the V1 MVP visual direction. Read README.md, docs/21-design-handoff-03.md, docs/22-v1-implementation-plan.md, and the latest engineering checkpoint docs/16 and 17 before implementation. The visual layout and navigation now take precedence over provisional pilot UI. This does **not** approve v0.9 garment contacts, styling accuracy, renderer coverage, iPhone compatibility, or storage durability.

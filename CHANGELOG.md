@@ -1,5 +1,8 @@
 # Change ledger — The Wardrobe
 
+## Owner-directed asset production sequence (2026-12-18)
+- Generate all four reference sheets first (48 clothing designs and 16 named shoes), then prepare/register, map and verify base assets. Removed standalone Jordan proof and recoloring prerequisites; colorway editing follows working base alignment and mapping. Updated AGENTS, decision ledger and sheet briefs. Documentation only; no fabricated generation or implementation claim.
+
 ## V1.1 footwear requirement refinement (2026-12-18)
 - Sheet 04 now prioritizes 16 identifiable real shoe models for private reference, with per-model regional colorway masks and verified preset vs custom distinction. Remaining three sheets retain 48 generic clothing designs; eight accessories deferred. No new art or colorway editor shipped. See docs/31.
 

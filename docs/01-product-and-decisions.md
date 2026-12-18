@@ -55,7 +55,7 @@ Status: AGREED = explicitly requested or endorsed in the conversation; PROPOSED 
 | D12 | PROPOSED | Vanilla HTML/CSS/JS, JSON rules, IndexedDB, manifest, service worker, HTTPS static hosting. No backend. |
 | D13 | PROPOSED | Deterministic recipe and compatibility logic; external ChatGPT manual workflow for complex visual interpretation. |
 | D14 | PROPOSED | Five nav destinations Today/Closet/Style/Shop/Learn; Style modes Build/Inspire/anchor piece/Worn through contextual controls, not necessarily five tabs. |
-| D15 | PROPOSED | Prioritize 15–20 visual assets and 3 benchmark looks; expand toward 63 base types only if use warrants. |
+| D15 | SUPERSEDED | Earlier proposal to prioritize 15–20 visual assets before expanding; owner now directs four separate reference sheets (see D23). |
 | D16 | PROPOSED | Keep photos, measurements and references off public deployment; user-controlled export/restore. |
 | D17 | DEFERRED | Photorealistic virtual try-on, cloth simulation, exact garment drape and body fit prediction. |
 | D18 | DEFERRED | Automatic marketplace crawling, comprehensive live bargain monitoring, arbitrary product URL scraping. |
@@ -63,6 +63,8 @@ Status: AGREED = explicitly requested or endorsed in the conversation; PROPOSED 
 | D20 | OPEN | Actual measurements, wardrobe inventory, personal color/fit preferences, budget and photo intake method. |
 | D21 | OPEN | Final artwork quality, acceptable approximation tolerance, local cutout speed and memory on iPhone. |
 | D22 | OPEN | Exact hosting/deployment choice, publishable asset rights and chosen library licenses. |
+| D23 | AGREED | Generate four coordinated sheets (48 clothing archetypes + 16 specific real footwear models) before base asset preparation, alignment and owned mapping. No standalone Jordan-specific generation/recoloring proof as a prerequisite. |
+| D24 | AGREED | Colorway editing is essential but follows base visual alignment and mapping. Test and preserve geometry, material detail, model identity and historical palettes; no false official colorway or fit claims. See docs/31. |
 
 ## Success, not vanity metrics
 The app is useful if it reliably helps the owner choose clothes they actually wear, reduces repeated shopping uncertainty, and improves their understanding of fit and color. Initial proposed acceptance target: owner would wear at least 8 of 10 top recommendations from real wardrobe tests, subject to occasion; collect reasons for rejections. This is a personal preference benchmark, not scientific validation or promised performance. Record actual time to assemble outfit and first ten shopping decisions; do not optimize number of generated combinations alone.
