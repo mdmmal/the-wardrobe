@@ -1,0 +1,440 @@
+{
+  "revision": "0.9",
+  "poseId": "pilot-front-a-v3",
+  "canvas": [
+    992,
+    1585
+  ],
+  "master": {
+    "file": "pilot-front-a-v3__master.png",
+    "sha256": "1d3609601e89b09620f080538a7c23d2313c6a709f577f74f49078a5033659e9",
+    "canvas": [
+      992,
+      1585
+    ],
+    "alphaBounds8": [
+      249,
+      52,
+      732,
+      1558
+    ],
+    "alphaBoundsNonzero": [
+      105,
+      49,
+      966,
+      1567
+    ]
+  },
+  "tee": {
+    "asset": {
+      "file": "tee-ecru__worn-cutout.png",
+      "sha256": "65c81e6cd5bb28f4e9b7a254ad077a7581fb7f54228d6241c00624b9cde5452c",
+      "canvas": [
+        992,
+        1585
+      ],
+      "alphaBounds8": [
+        249,
+        263,
+        744,
+        780
+      ],
+      "alphaBoundsNonzero": [
+        57,
+        126,
+        972,
+        1513
+      ]
+    },
+    "visibility": {
+      "applyOnlyWhenActive": true,
+      "hideBaseRects": [
+        [
+          0,
+          258,
+          432,
+          147
+        ],
+        [
+          559,
+          258,
+          433,
+          147
+        ]
+      ],
+      "rearSleevePaths": [
+        "M 245 524 C 272 530 298 537 320 543 C 334 546 345 550 355 553 L 361 560 L 244 560 Z",
+        "M 629 554 C 648 549 667 544 684 539 C 707 533 726 527 742 524 L 751 559 L 628 560 Z"
+      ],
+      "componentOrder": [
+        "rear-sleeve",
+        "base-body",
+        "front-tee"
+      ]
+    },
+    "status": "owner-approved isolated sleeve; new outfit review pending"
+  },
+  "denim": {
+    "asset": {
+      "file": "denim-worn-cutout.png",
+      "sha256": "76339cb119f72759a13f1a751a0e4e30bd3da91d668a22e2796568538b015756",
+      "canvas": [
+        1008,
+        1560
+      ],
+      "alphaBounds8": [
+        321,
+        706,
+        664,
+        1493
+      ],
+      "alphaBoundsNonzero": [
+        81,
+        132,
+        988,
+        1497
+      ]
+    },
+    "source": {
+      "file": "denim-dressed-source.png",
+      "sha256": "de32d6611d1ec7c321e267c95926a947ac061acb12a98c51fe31d65778a2bde7",
+      "canvas": [
+        1008,
+        1560
+      ],
+      "alphaBounds8": [
+        250,
+        49,
+        736,
+        1542
+      ],
+      "alphaBoundsNonzero": [
+        49,
+        47,
+        988,
+        1544
+      ]
+    },
+    "placement": [
+      0,
+      0
+    ],
+    "crop": [
+      309,
+      694,
+      676,
+      1505
+    ],
+    "status": "visually inspected in full outfit; owner review pending"
+  },
+  "shoes": {
+    "runner": {
+      "asset": {
+        "file": "sneaker-worn-cutout.png",
+        "sha256": "464b0690353ee3638face6c091a2f3a652587ebb1880b4234903bd3586c29d55",
+        "canvas": [
+          1008,
+          1560
+        ],
+        "alphaBounds8": [
+          307,
+          1412,
+          690,
+          1547
+        ],
+        "alphaBoundsNonzero": [
+          79,
+          199,
+          970,
+          1560
+        ]
+      },
+      "source": {
+        "file": "sneaker-dressed-source.png",
+        "sha256": "999bdcc18338519ca95c125e6d96be5c641efc9df532e026ab9da95ddf46413f",
+        "canvas": [
+          1008,
+          1560
+        ],
+        "alphaBounds8": [
+          249,
+          50,
+          739,
+          1547
+        ],
+        "alphaBoundsNonzero": [
+          77,
+          48,
+          988,
+          1548
+        ]
+      },
+      "splitX": 496,
+      "crop": [
+        295,
+        1400,
+        702,
+        1559
+      ],
+      "leftOffset": [
+        0,
+        15
+      ],
+      "rightOffset": [
+        -8,
+        22
+      ],
+      "status": "visually inspected with denim; owner review pending"
+    },
+    "loafer": {
+      "asset": {
+        "file": "loafer-worn-cutout.png",
+        "sha256": "c51ebe81b59d4b7411143fe15a0e3d316537091a4e5956a928d8a8ee3f578f7f",
+        "canvas": [
+          992,
+          1585
+        ],
+        "alphaBounds8": [
+          303,
+          1440,
+          685,
+          1566
+        ],
+        "alphaBoundsNonzero": [
+          300,
+          1142,
+          687,
+          1568
+        ]
+      },
+      "source": {
+        "file": "loafer-dressed-source.png",
+        "sha256": "0d65b668765ae5309b83d97fe78159d6219e23dcf3a246fc75d06a2dda31257f",
+        "canvas": [
+          992,
+          1586
+        ],
+        "alphaBounds8": [
+          247,
+          50,
+          735,
+          1569
+        ],
+        "alphaBoundsNonzero": [
+          193,
+          48,
+          924,
+          1570
+        ]
+      },
+      "splitX": 496,
+      "crop": [
+        291,
+        1428,
+        697,
+        1578
+      ],
+      "leftOffset": [
+        0,
+        0
+      ],
+      "rightOffset": [
+        -6,
+        3
+      ],
+      "status": "visually inspected with denim; owner review pending"
+    }
+  },
+  "order": [
+    "tee-back (hidden with jacket)",
+    "master-with-active-tee-mask",
+    "shoe-pair",
+    "denim",
+    "tee-front (central opening only with jacket)",
+    "jacket-local-underlayer-occlusion",
+    "source-clipped-jacket-front",
+    "active-cap-contact-shadow",
+    "source-clipped-cap-front +4px y"
+  ],
+  "compatibility": {
+    "reviewedComplete": [],
+    "otherStates": "all unapproved visual candidates; v0.8 hat, collar and cuffs explicitly owner-rejected; v0.9 correction pending review, especially headwear and contact boundaries",
+    "candidateComplete": [
+      {
+        "tee": true,
+        "denim": true,
+        "shoe": "runner",
+        "jacket": false,
+        "cap": false
+      },
+      {
+        "tee": true,
+        "denim": true,
+        "shoe": "runner",
+        "jacket": false,
+        "cap": true
+      },
+      {
+        "tee": true,
+        "denim": true,
+        "shoe": "runner",
+        "jacket": true,
+        "cap": false
+      },
+      {
+        "tee": true,
+        "denim": true,
+        "shoe": "runner",
+        "jacket": true,
+        "cap": true
+      },
+      {
+        "tee": true,
+        "denim": true,
+        "shoe": "loafer",
+        "jacket": false,
+        "cap": false
+      },
+      {
+        "tee": true,
+        "denim": true,
+        "shoe": "loafer",
+        "jacket": false,
+        "cap": true
+      },
+      {
+        "tee": true,
+        "denim": true,
+        "shoe": "loafer",
+        "jacket": true,
+        "cap": false
+      },
+      {
+        "tee": true,
+        "denim": true,
+        "shoe": "loafer",
+        "jacket": true,
+        "cap": true
+      }
+    ]
+  },
+  "gateA": "open; owner rejected v0.8 visual fit; v0.9 correction requires explicit owner approval and target device test",
+  "jacket": {
+    "source": {
+      "file": "corrected-dressed-source.png",
+      "sha256": "18b6057fd0dcfa627812fec4cff276c250deb634666c7a2333be8d3d88f20727",
+      "canvas": [
+        992,
+        1586
+      ],
+      "alphaBounds8": [
+        236,
+        48,
+        752,
+        1569
+      ],
+      "alphaBoundsNonzero": [
+        25,
+        45,
+        978,
+        1574
+      ]
+    },
+    "frontPaths": [
+      "M 443 239 L 443 250 Q 442 256 438 262 L 438 279 Q 438 295 445 316 C 453 339 465 366 467 400 C 470 440 465 509 464 557 C 462 632 452 727 445 785 Q 398 792 331 777 L 325 772 L 317 805 L 309 826 Q 290 819 271 824 L 249 831 L 219 830 L 208 650 L 210 350 L 305 267 L 414 231 Z",
+      "M 541 239 L 541 249 Q 542 255 547 261 L 552 277 Q 550 295 544 312 C 539 332 526 368 523 397 C 520 443 524 507 525 557 C 530 632 537 728 540 785 Q 600 790 660 778 L 663 771 L 671 805 L 676 825 Q 701 819 735 831 L 766 832 L 780 650 L 780 350 L 673 268 L 568 229 Z"
+    ],
+    "underlayerOcclusionPaths": [
+      "M 641 602 L 652 603 L 656 661 L 641 662 Z",
+      "M 340 586 L 347 586 L 345 613 L 339 656 L 333 675 L 330 675 L 336 638 Z"
+    ],
+    "status": "corrected v0.9 candidate; explicit owner approval required; v0.8 rejected",
+    "teeFrontOcclusionRects": [
+      [
+        230,
+        260,
+        160,
+        305
+      ],
+      [
+        600,
+        260,
+        160,
+        305
+      ]
+    ]
+  },
+  "cap": {
+    "source": {
+      "file": "corrected-dressed-source.png",
+      "sha256": "18b6057fd0dcfa627812fec4cff276c250deb634666c7a2333be8d3d88f20727",
+      "canvas": [
+        992,
+        1586
+      ],
+      "alphaBounds8": [
+        236,
+        48,
+        752,
+        1569
+      ],
+      "alphaBoundsNonzero": [
+        25,
+        45,
+        978,
+        1574
+      ]
+    },
+    "frontPaths": [
+      "M 410 35 L 573 35 L 573 133 L 561 143 L 554 143 Q 551 142 548 139 Q 517 113 492 114 Q 469 114 440 139 Q 436 144 430 143 L 421 140 L 410 133 Z"
+    ],
+    "placement": [
+      0,
+      4
+    ],
+    "shadowPath": "M 429 149 Q 458 109 492 113 Q 523 113 555 149 L 548 171 Q 491 179 434 169 Z",
+    "shadowGradient": {
+      "fromY": 113,
+      "toY": 171,
+      "stops": [
+        [
+          0,
+          "rgba(33,21,13,.63)"
+        ],
+        [
+          0.35,
+          "rgba(37,23,15,.40)"
+        ],
+        [
+          0.7,
+          "rgba(37,23,15,.12)"
+        ],
+        [
+          1,
+          "rgba(33,21,13,0)"
+        ]
+      ]
+    },
+    "status": "corrected v0.9 candidate; explicit owner approval required; v0.8 rejected"
+  },
+  "contactSource": {
+    "file": "corrected-dressed-source.png",
+    "sha256": "18b6057fd0dcfa627812fec4cff276c250deb634666c7a2333be8d3d88f20727",
+    "canvas": [
+      992,
+      1586
+    ],
+    "alphaBounds8": [
+      236,
+      48,
+      752,
+      1569
+    ],
+    "alphaBoundsNonzero": [
+      25,
+      45,
+      978,
+      1574
+    ]
+  }
+}

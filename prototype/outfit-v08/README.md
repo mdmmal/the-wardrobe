@@ -1,0 +1,3 @@
+# v0.8 independent layering proof
+Open Wardrobe-Layering-Pilot.html offline in a modern browser. Seven embedded independent PNGs; toggle olive open jacket, washed black cap, either shoe, inner tee and denim. Use contact zoom and contrast controls. Complete candidates retain tee/denim and one shoe; other states diagnostic. Browser/iPhone not verified. Read ../../docs/14-outerwear-and-headwear-v08.md for outcome, conditions and next steps.
+Node + @napi-rs/canvas: node test.cjs (requires archived ../outfit-v07 sibling), node evidence.cjs. Build standalone HTML using python3 build_viewer.py. The source cutouts, reference images and exact generation prompts are retained unmodified. Do not disclose personal body source photos or publicize project art without consent.

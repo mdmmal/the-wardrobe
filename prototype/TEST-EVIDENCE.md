@@ -1,0 +1,7 @@
+# Gate A smoke evidence — 2026-12-17
+
+Executed Chromium headless in a 393×852 desktop browser viewport, reduced motion enabled. Environment blocks file:// navigation, so tests loaded the exact self-contained HTML via Playwright set_content; no external requests or API credits. Does not establish actual iOS Safari behavior, installed-PWA behavior, frame rate, real body likeness or aesthetic acceptance.
+
+Passed: initial render; mode switching; four presets (elevated/rugged/vintage/everyday selection, vintage lock denial); shoe lock; missing-bottom abstention and availability recovery; remove/re-add accessory; missing required garment; recolor marks experimental; worn empty state. No JS errors. Reproducible `smoke_test.py`.
+
+Additional executed checks on synthetic image fixtures: flat upload accepted; wrong aligned dimensions rejected; 360×576 aligned layer accepted; 1000×1600 body accepted; actual-photo slot import and detach after changing top. No JS errors. These verify wiring, not garment alignment, alpha quality or photo accuracy. Browser screenshots `preview-layout.png` and `preview-mannequin.png` show the initial elevated preset with temporary SVG artwork; visually inspected during development. Still required: approved body and detailed artwork, alignment/masking on real assets, owner review, normal motion and iPhone Safari tests, persistent data and full engine. Gate A is not passed yet.

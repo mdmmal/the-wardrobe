@@ -1,0 +1,180 @@
+{
+  "status": "proposed seed; not validated or implemented",
+  "version": 1,
+  "recipes": [
+    {
+      "id": "utility",
+      "name": "Rugged utility",
+      "requiredSlots": {
+        "top_or_outer": [
+          "graphic_hoodie",
+          "zip_hoodie"
+        ],
+        "bottom": [
+          "utility_cargo",
+          "carpenter"
+        ],
+        "shoe": [
+          "work_boot",
+          "retro_runner"
+        ]
+      },
+      "optionalSlots": [
+        "base_tee",
+        "headwear",
+        "jewelry"
+      ],
+      "examplePalette": [
+        "brown",
+        "taupe",
+        "wheat"
+      ],
+      "rationale": "Heavy footwear balances large utility pockets and loose hems.",
+      "notes": "Example palette not a strict constraint; verify layers, occasion, measurements and owner preference."
+    },
+    {
+      "id": "workwear",
+      "name": "Washed workwear",
+      "requiredSlots": {
+        "top_or_outer": [
+          "canvas_jacket"
+        ],
+        "bottom": [
+          "wide_jeans",
+          "carpenter"
+        ],
+        "shoe": [
+          "work_boot"
+        ]
+      },
+      "optionalSlots": [
+        "base_tee",
+        "headwear",
+        "jewelry"
+      ],
+      "examplePalette": [
+        "charcoal",
+        "black",
+        "wheat"
+      ],
+      "rationale": "Tonal dark layers with contrasting boots.",
+      "notes": "Example palette not a strict constraint; verify layers, occasion, measurements and owner preference."
+    },
+    {
+      "id": "elevated",
+      "name": "Relaxed refinement",
+      "requiredSlots": {
+        "top_or_outer": [
+          "cardigan_open",
+          "cable_knit"
+        ],
+        "bottom": [
+          "cream_trouser",
+          "wide_jeans"
+        ],
+        "shoe": [
+          "chunky_loafer"
+        ]
+      },
+      "optionalSlots": [
+        "base_tee",
+        "headwear",
+        "jewelry"
+      ],
+      "examplePalette": [
+        "navy",
+        "cream",
+        "brown"
+      ],
+      "rationale": "Soft knit contrasted with clean trousers and substantial leather footwear.",
+      "notes": "Example palette not a strict constraint; verify layers, occasion, measurements and owner preference."
+    },
+    {
+      "id": "retro",
+      "name": "Vintage sportswear",
+      "requiredSlots": {
+        "top_or_outer": [
+          "raglan_sweatshirt",
+          "rugby"
+        ],
+        "bottom": [
+          "relaxed_jeans",
+          "cream_trouser"
+        ],
+        "shoe": [
+          "retro_runner"
+        ]
+      },
+      "optionalSlots": [
+        "base_tee",
+        "headwear",
+        "jewelry"
+      ],
+      "examplePalette": [
+        "navy",
+        "cream",
+        "light_denim"
+      ],
+      "rationale": "Repeating muted colors ties sportswear and denim together.",
+      "notes": "Example palette not a strict constraint; verify layers, occasion, measurements and owner preference."
+    },
+    {
+      "id": "knit",
+      "name": "Vintage knit polo",
+      "requiredSlots": {
+        "top_or_outer": [
+          "knit_polo"
+        ],
+        "bottom": [
+          "cream_trouser",
+          "pleated_trouser"
+        ],
+        "shoe": [
+          "leather_sneaker",
+          "chunky_loafer"
+        ]
+      },
+      "optionalSlots": [
+        "base_tee",
+        "headwear",
+        "jewelry"
+      ],
+      "examplePalette": [
+        "brown",
+        "cream",
+        "white"
+      ],
+      "rationale": "A patterned or textured top anchors neutral relaxed bottoms.",
+      "notes": "Example palette not a strict constraint; verify layers, occasion, measurements and owner preference."
+    },
+    {
+      "id": "earth",
+      "name": "Textured minimalism",
+      "requiredSlots": {
+        "top_or_outer": [
+          "cable_knit",
+          "crewneck"
+        ],
+        "bottom": [
+          "wide_jeans"
+        ],
+        "shoe": [
+          "chunky_loafer",
+          "retro_runner"
+        ]
+      },
+      "optionalSlots": [
+        "base_tee",
+        "headwear",
+        "jewelry"
+      ],
+      "examplePalette": [
+        "olive",
+        "black",
+        "white"
+      ],
+      "rationale": "Textured muted top with a darker lower half.",
+      "notes": "Example palette not a strict constraint; verify layers, occasion, measurements and owner preference."
+    }
+  ]
+}

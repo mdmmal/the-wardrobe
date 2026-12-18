@@ -1,0 +1,13 @@
+{
+  "version": "0.5",
+  "masterId": "pilot-front-a-v3",
+  "canvas": [992, 1585],
+  "assetId": "tee-ecru__worn-cutout-v2",
+  "placement": {"x":0, "y":0, "scale":1},
+  "hideBaseRects": [[0,258,432,147],[559,258,433,147]],
+  "rearSleevePaths": [
+    "M 245 524 C 272 530 298 537 320 543 C 334 546 345 550 355 553 L 361 560 L 244 560 Z",
+    "M 629 554 C 648 549 667 544 684 539 C 707 533 726 527 742 524 L 751 559 L 628 560 Z"
+  ],
+  "status": "manual mask candidate; depth compositor QA, owner approval pending"
+}

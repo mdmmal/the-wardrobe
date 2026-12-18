@@ -1,0 +1,16 @@
+PASS sample and personal collections are independent
+PASS single swap preserves other pieces
+PASS locked piece cannot be swapped silently
+PASS conflict abstains without losing anchor
+PASS other look keeps locked footwear
+PASS save and worn records independent
+PASS saved/worn snapshots stable after change
+PASS personal garment does not receive example mannequin
+PASS all eight existing illustration mappings are distinct
+PASS required intake fields enforced
+PASS minimal intake produces named personal session record only
+PASS personal draft cannot select sample asset IDs
+PASS incomplete drafts cannot be worn or saved
+PASS personal design prototype does not fabricate recommendations
+14 checks passed
+PASS packaged JavaScript parses, assets embedded

@@ -1,0 +1,52 @@
+{
+  "version": "0.4",
+  "master": {
+    "id": "pilot-front-a-v3",
+    "file": "assets/pilot-front-a-v3__master.png",
+    "canvas": [
+      992,
+      1585
+    ],
+    "sha256": "1d3609601e89b09620f080538a7c23d2313c6a709f577f74f49078a5033659e9"
+  },
+  "dressedReference": {
+    "file": "assets/tee-ecru__dressed-source.png",
+    "canvas": [
+      992,
+      1586
+    ],
+    "sha256": "07c7273b0519b0ebac56327e6b8a81f69167ee22b677485412549fdada633974",
+    "status": "generated reference; body pixels differ from master"
+  },
+  "asset": {
+    "id": "tee-ecru__worn-cutout-v2",
+    "file": "assets/tee-ecru__worn-cutout.png",
+    "canvas": [
+      992,
+      1585
+    ],
+    "sha256": "65c81e6cd5bb28f4e9b7a254ad077a7581fb7f54228d6241c00624b9cde5452c",
+    "status": "candidate: visually verified in isolated test; owner approval pending",
+    "source": "AI extraction from dressed reference; not mathematically exact pixel extraction",
+    "placement": {
+      "x": 0,
+      "y": 0,
+      "scale": 1
+    },
+    "hideBaseRects": [
+      [
+        0,
+        258,
+        432,
+        147
+      ],
+      [
+        559,
+        258,
+        433,
+        147
+      ]
+    ],
+    "maskPolicy": "Apply only to body buffer when this specific tee is active at its locked placement; never apply to other garment layers or without tee. Provisional and manually reviewed. No global changes to master."
+  }
+}

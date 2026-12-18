@@ -1,0 +1,2 @@
+const {createCanvas,loadImage}=require('@napi-rs/canvas'), fs=require('fs');
+(async()=>{let base=await loadImage(__dirname+'/qa/jacket-input.png'), jacket=await loadImage(__dirname+'/assets/jacket-worn-cutout.png');let c=createCanvas(992,1585),x=c.getContext('2d');x.fillStyle='#f5f2e9';x.fillRect(0,0,992,1585);x.drawImage(base,0,0);let [s,tx,ty]=process.argv.slice(2).map(Number);x.drawImage(jacket,tx,ty,jacket.width*s,jacket.height*s);fs.writeFileSync(__dirname+'/qa/jacket-trial.png',c.toBuffer('image/png'));})();

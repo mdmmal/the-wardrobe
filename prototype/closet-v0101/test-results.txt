@@ -1,0 +1,12 @@
+PASS: Empty closet / sample items never yield owned suggestions
+PASS: Owned complete outfit, exact shoe anchor, style filtering
+PASS: Missing, unavailable, archived, untagged and unsupported pieces abstain
+PASS: Color/proportion heuristics abstain instead of forcing combinations
+PASS: Category target requires real owned complements; never returns duplicates or marks target owned
+PASS: Visual mapping is explicit, falls back for unknown pieces or incomplete look
+PASS: Immutable snapshots, real photo blobs, no demo imports, schema and relationship checks
+PASS: Snapshot allows manual choice independent of heuristic
+PASS: all eight complete mapped wearable states reproduce v0.9 native reference pixels.
+PASS: standalone static fallback and all eight compressed JPEG states embed correctly; no runtime Canvas renderer.
+PASS: JSON backup serializes and decodes garment and worn image bytes exactly (Node image adapter).
+PASS: malformed photo and unknown schema rejected before a write.

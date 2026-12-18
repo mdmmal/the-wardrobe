@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "masterId": "pilot-front-a-v3",
+  "status": "owner-approved style and pose; approximate body geometry; alpha edge QA pending",
+  "source": "Sculpted minimalist brown fashion mannequin generated in chat; original bytes preserved",
+  "file": "pilot-front-a-v3__master.png",
+  "canvas": {
+    "width": 992,
+    "height": 1585,
+    "origin": "top-left",
+    "xDirection": "right",
+    "yDirection": "down",
+    "sideConvention": "screen-relative, not anatomical",
+    "nativeCanvas": true
+  },
+  "sha256": "1d3609601e89b09620f080538a7c23d2313c6a709f577f74f49078a5033659e9",
+  "alpha": {
+    "mode": "RGBA",
+    "visibleBoundingBoxAtAlpha8": [
+      249,
+      52,
+      732,
+      1558
+    ],
+    "nonzeroBoundingBox": [
+      105,
+      49,
+      966,
+      1567
+    ],
+    "fullyOpaquePixels": 112,
+    "partiallyTransparentPixels": 427955,
+    "edgeQa": "Inspect faint detached pixels on light/dark backgrounds; exact bytes retained."
+  },
+  "anchors": [
+    {
+      "id": "head_top",
+      "x": 494,
+      "y": 54,
+      "normalized": [
+        0.497984,
+        0.034069
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "neck_center",
+      "x": 496,
+      "y": 278,
+      "normalized": [
+        0.5,
+        0.175394
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "neckline_center",
+      "x": 496,
+      "y": 329,
+      "normalized": [
+        0.5,
+        0.207571
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "screen_left_shoulder",
+      "x": 328,
+      "y": 323,
+      "normalized": [
+        0.330645,
+        0.203785
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "screen_right_shoulder",
+      "x": 655,
+      "y": 323,
+      "normalized": [
+        0.660282,
+        0.203785
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "screen_left_elbow",
+      "x": 313,
+      "y": 567,
+      "normalized": [
+        0.315524,
+        0.357729
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "screen_right_elbow",
+      "x": 674,
+      "y": 567,
+      "normalized": [
+        0.679435,
+        0.357729
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "screen_left_wrist",
+      "x": 279,
+      "y": 806,
+      "normalized": [
+        0.28125,
+        0.508517
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "screen_right_wrist",
+      "x": 704,
+      "y": 806,
+      "normalized": [
+        0.709677,
+        0.508517
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "waist_center",
+      "x": 496,
+      "y": 693,
+      "normalized": [
+        0.5,
+        0.437224
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "screen_left_hip",
+      "x": 349,
+      "y": 748,
+      "normalized": [
+        0.351815,
+        0.471924
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "screen_right_hip",
+      "x": 644,
+      "y": 748,
+      "normalized": [
+        0.649194,
+        0.471924
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "crotch",
+      "x": 496,
+      "y": 858,
+      "normalized": [
+        0.5,
+        0.541325
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "screen_left_knee",
+      "x": 401,
+      "y": 1080,
+      "normalized": [
+        0.404234,
+        0.681388
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "screen_right_knee",
+      "x": 580,
+      "y": 1080,
+      "normalized": [
+        0.584677,
+        0.681388
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "screen_left_ankle",
+      "x": 365,
+      "y": 1435,
+      "normalized": [
+        0.367944,
+        0.905363
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "screen_right_ankle",
+      "x": 620,
+      "y": 1435,
+      "normalized": [
+        0.625,
+        0.905363
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "screen_left_sole",
+      "x": 359,
+      "y": 1557,
+      "normalized": [
+        0.361895,
+        0.982334
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "screen_right_sole",
+      "x": 622,
+      "y": 1557,
+      "normalized": [
+        0.627016,
+        0.982334
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "screen_left_ear",
+      "x": 428,
+      "y": 174,
+      "normalized": [
+        0.431452,
+        0.109779
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    },
+    {
+      "id": "screen_right_ear",
+      "x": 557,
+      "y": 174,
+      "normalized": [
+        0.561492,
+        0.109779
+      ],
+      "provenance": "manual visual estimate; registration guide only"
+    }
+  ],
+  "constraints": {
+    "pose": "Relaxed front A; faceless smooth brown head; fixed stance",
+    "bodyMeasurementsVerified": false,
+    "fitSimulation": false,
+    "recolor": "No automatic recolor for baked shading until validated",
+    "layering": [
+      "rear accessories/hood",
+      "base mannequin",
+      "shoes",
+      "trousers",
+      "base tee or tucked variant",
+      "top or midlayer",
+      "outerwear",
+      "front accessories / visible wrist accessories; masks as required"
+    ],
+    "primaryArt": "generated raster with alpha, no arbitrary retouch or stretch"
+  }
+}

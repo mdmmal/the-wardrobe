@@ -1,0 +1,37 @@
+{
+  "status": "synthetic example, no actual owner garments",
+  "schemaVersion": 1,
+  "outfitId": "demo-elevated",
+  "revisionId": "demo-elevated-r1",
+  "pieces": [
+    {
+      "id": "demo-top",
+      "role": "midlayer",
+      "ownership": "sample",
+      "archetype": "cardigan_open",
+      "variant": "boxy_waist_open",
+      "color": "navy",
+      "photoId": null
+    },
+    {
+      "id": "demo-bottom",
+      "role": "bottom",
+      "ownership": "sample",
+      "archetype": "cream_trouser",
+      "variant": "relaxed",
+      "color": "cream",
+      "photoId": null
+    },
+    {
+      "id": "demo-shoe",
+      "role": "shoe",
+      "ownership": "sample",
+      "archetype": "chunky_loafer",
+      "variant": "chunky",
+      "color": "brown",
+      "photoId": null
+    }
+  ],
+  "recipeId": "elevated",
+  "wornEntries": []
+}

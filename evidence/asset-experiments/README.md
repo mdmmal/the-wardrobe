@@ -1,0 +1,2 @@
+# Asset experiment archaeology (do not import into production)
+v0.3 first isolated tee and prompt are rejected; v0.4 corrected collar but sleeve occlusion remained defective. v0.5 owner approved the local sleeve correction. Current replay and evidence are under prototype/depth-v05; current master and accepted tee source under assets. Original metadata preserved for provenance, not authoritative. Some historical relative paths refer to the original individual kits; the relevant PNGs are included here or in current assets/replay. No raw owner body photographs are included.

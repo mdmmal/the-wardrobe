@@ -1,0 +1,6 @@
+PASS: SHA-256 and actual canvas dimensions match all eight recorded source/cutout files.
+PASS: all-off matches immutable source rendered RGBA exactly.
+PASS: all 12 toggle states distinct and deterministic after intervening loafer outfit.
+PASS: shoe swap changes 26825 pixels only within vertical shoe region y=1426..1573; entire upper body and denim outside contact unchanged.
+PASS: returning to original outfit restores identical pixels; clearing removes garment masks.
+Browser/device not exercised; local Chromium launcher missing binary. Tests use native Canvas bindings, not browser. Pixel checks are not automated fashion or visual acceptance.

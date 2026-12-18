@@ -1,0 +1,28 @@
+{
+  "status": "contract illustration only; paths and coordinates do not exist yet",
+  "id": "cardigan_open",
+  "version": 1,
+  "role": "midlayer",
+  "variant": "boxy_waist_open",
+  "bodyReference": "pilot_front_v1",
+  "coordinateSpace": [
+    1000,
+    1600
+  ],
+  "flatAsset": "PLACEHOLDER",
+  "wornAsset": "PLACEHOLDER",
+  "anchors": null,
+  "masks": null,
+  "recolor": {
+    "supported": false,
+    "reason": "requires approved mask and shading validation"
+  },
+  "provenance": {
+    "source": "uncreated",
+    "rightsCleared": false
+  },
+  "qa": {
+    "aligned": false,
+    "layerTested": false
+  }
+}

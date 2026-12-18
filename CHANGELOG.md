@@ -1,0 +1,61 @@
+# Change ledger — The Wardrobe
+
+## V1 design approval and repository bootstrap (2026-12-18)
+- Owner approved Design 03 for V1 MVP; freeze the visual design/IA pending actual usability defects.
+- Imported actual v0.10.1 pilot, previous technical source and verified assets, approved design, selected prior mockups, docs/specs and tests into private GitHub repository. Original full archive retained separately.
+- No production integration or new artwork in this checkpoint; iPhone, real data and matching quality remain unverified. See docs/21 and 22.
+
+## v0.9 (2026-12-17) — Owner-rejected contacts, correction candidate
+- Owner rejected v0.8 cap size/fit, collar gaps, cuff geometry. Preserve rejection as actual review, not a visual pass.
+- New worn reference with fitted cap, wrapped collar and button cuffs; manually clip actual visible fabric into independent runtime buffers rather than regenerate enlarged cutouts.
+- Bounded cap shadow, +4 px seating; active tee sleeve occlusion and two local underarm wedges; immutable base preserved.
+- 48 deterministic states, prior 12 exactly preserved, shoe swap locality unchanged. Corrected light/dark candidates and before/after contact crops; browser and owner approval pending.
+- No catalog expansion until corrected contact quality accepted. See docs/15.
+
+## v0.8 (2026-12-17) — Layering and headwear
+- Added open olive canvas overshirt and washed black cap, four new generation calls, exact prompts and raw sources preserved.
+- Jacket extraction required uniform 0.60 scale and registered translation; local active under-arm occlusion fixes 493 pixels. Rejected right-panel translation due to tee exposure. Cap uses identity crop.
+- Eight related complete candidates reviewed visually on both backdrops, 48 independent toggle states deterministic. Prior 12 states exactly match v0.7 and shoe swap locality unchanged.
+- Standalone HTML adds two controls, head/collar/cuff contact views. Browser/iPhone not tested; owner approval pending, Gate A open.
+- Next: actual target-device review, third meaningfully different benchmark, then local-first app vertical slice. See docs/14.
+
+## v0.7 (2026-12-17) — Swappable complete outfit proof
+- Reused original approved master and tee, generated three independent garment assets (washed charcoal relaxed-straight denim, cream retro runner pair, espresso loafer pair) with two generation calls each.
+- Preserved raw dressed references and cutouts; recorded native bounds, crop windows and per-foot registration offsets. Fixed exposed toes and detected stray alpha beyond shoe region; no body erasure for footwear.
+- Two full outfit candidates visually inspected, shared render core verified with 12 deterministic states and exact reset. Shoe swap changes only 26,825 pixels in y1426–1573.
+- Standalone offline viewer includes active garment toggles, shoe choice, contact zoom and background. Browser binary unavailable; device/browser and owner approval remain pending. Gate A open.
+- Next test: one open outer layer then one accessory, before any broad asset catalog. See docs/13.
+
+## v0.6 (2026-12-17) — Consolidated checkpoint
+- Recovered original v0.2 release; preserved all product/shopping/style requirements and old procedural pilot. Updated conflicting master geometry and image generation instructions across files.
+- Recorded owner's explicit acceptance of v0.5 sleeve appearance and uncertainty around generalizing to other assets. D34–D42, R24–R26.
+- Embedded exact approved master/tee and current native-space manifest; included reproducible visual proof and actual QA evidence. Retained failed generation evidence and exact revised prompts.
+- Defined per-contact layer components, sparse compatibility/test policy, reusable variant strategy, local-only runtime and graceful fallback, time-bounded production experiment.
+- Documented next swappable tee/denim/sneaker proof, outer/accessory contact and target iPhone/three-look gates. No new garments or production app built in checkpoint. No external Git push.
+ 
+## v0.5 — Sleeve depth
+- Rear cuff fabric placed behind original arm, front above. Manually authored cuff paths; source PNGs unchanged. 1,608 light / 1,607 dark changed pixels confined to cuffs.
+- Owner approved corrected visual: “yes this works”. Explicit scope: single tee only.
+
+## v0.4 — Worn-first approach
+- AI-generated tee on master then visible garment cutout; corrected rear neck error. Native geometry matched cutout. Shoulder base visibility mask added.
+- Continuous rear sleeve opening over arms rejected by owner. Raw asset still useful with depth split.
+
+## v0.3 — Master foundation
+- Approved personalized smooth-faced brown-skinned Pose A master and actual geometry 992×1585; first isolated tee required calibration and showed back collar. Rejected isolated-product technique; retained master.
+
+## v0.2 — Shopping & SVG pilot
+- Category 0–3 shopping targets; visual substitution/in-store missions; Pinterest inspiration, footwear-first, accessories, elevated everyday/comfort filtering and honesty.
+- Legacy procedural SVG prototype with mode/state controls, sample recipes, image import; not production, incompatible native artwork geometry.
+ 
+## v0.1 — Initial project
+Original product charter, visual direction, style intelligence, local architecture, build plan and research register.
+
+## v0.10 — local-first Personal Studio pilot (2026-12-17)
+- Integrated existing v0.9 candidate art, without changing native renderer/master. Added actual closet, explicit sample separation, honest matcher with anchors, category target examples, Layout/Mannequin, saved/worn snapshots and JSON backup.
+- 8/8 complete mapped states exact previous reference pixels; deterministic rule tests and backup round-trip checks passed in Node. Browser/IndexedDB/iPhone and owner styling/visual acceptance unverified.
+- No new artwork, runtime AI, automatic cutout, retailer integration or production release. See docs/16; v0.9 contact status and Gate A remain open.
+
+## v0.10.1 — mobile preview candidate
+- Eight pre-rendered, optimized JPEG states, static startup fallback, clear image errors, storage timeout; no runtime Canvas dependency for display. Previous native renderer and all data/ownership rules retained.
+- Device root cause unconfirmed; no actual browser/iPhone test. Added separate UI/UX session brief.

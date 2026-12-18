@@ -1,0 +1,14 @@
+PASS: SHA-256 and actual dimensions match all 12 recorded files.
+PASS: all 12 v0.7 states exactly match archived renderer with no jacket or cap.
+PASS: all-off matches immutable source rendered RGBA exactly.
+PASS: all 48 toggle states distinct and deterministic after intervening full outfit.
+PASS: runner jacket toggle changes 217259 pixels in x=219..772, y=238..842; cap changes 11738 in x=416..568, y=44..155. Layer order does not affect non-contact region.
+PASS: jacket contact mask changes 493 pixels, confined to reviewed inner-arm wedge.
+PASS: loafer jacket toggle changes 217259 pixels in x=219..772, y=238..842; cap changes 11738 in x=416..568, y=44..155. Layer order does not affect non-contact region.
+PASS: jacket contact mask changes 493 pixels, confined to reviewed inner-arm wedge.
+PASS: shoe swap with jacket=false, cap=false modifies only y=1426..1573 (26825 pixels).
+PASS: shoe swap with jacket=false, cap=true modifies only y=1426..1573 (26825 pixels).
+PASS: shoe swap with jacket=true, cap=false modifies only y=1426..1573 (26825 pixels).
+PASS: shoe swap with jacket=true, cap=true modifies only y=1426..1573 (26825 pixels).
+PASS: clear removes all active masks and returns the immutable base.
+Browser/device not exercised; local Chromium launcher missing binary. Tests use native Canvas bindings, not browser. Pixel checks are not automated fashion or visual acceptance.

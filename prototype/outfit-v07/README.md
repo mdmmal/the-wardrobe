@@ -1,0 +1,3 @@
+# v0.7 isolated outfit proof
+Open `Wardrobe-Outfit-Swap-Pilot.html` directly in a modern browser. It embeds art and uses no network. Current browser execution not actually verified. Only two complete example combinations visually reviewed by assistant; user approval pending. Other states are diagnostics.
+See ../../docs/13-outfit-composition-v07.md for actual outcome and next steps. For QA with Node + @napi-rs/canvas available, run `node test.cjs` then `node evidence.cjs`. To regenerate HTML after changes: `python3 build_viewer.py`. Raw asset PNGs unmodified. Do not include private raw body photos or publish personalized artwork publicly.

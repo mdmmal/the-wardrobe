@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "assetId": "tee-relaxed-ecru-worn-v1",
+  "masterId": "pilot-front-a-v3",
+  "file": "assets/tee-relaxed-ecru__worn-candidate.png",
+  "sha256": "7c8d60a31a7072b7ea54a3df4a674f089a4771066d148596d82fdf42803bf4f0",
+  "sourceCanvas": [992, 1586],
+  "masterCanvas": [992, 1585],
+  "sourceVisibleBoundsAlpha8": [248, 274, 743, 746],
+  "category": "base-top",
+  "silhouette": "boxy relaxed crewneck tee",
+  "color": "ecru",
+  "material": "heavyweight cotton illustration",
+  "view": "worn",
+  "placement": {"x": 0, "y": -38, "scale": 1.06, "opacity": 1, "pivot": [496, 0]},
+  "transform": "translate(496+x,y) scale(scale) draw source at (-496,0); clip to master canvas; no stretching",
+  "layerOrder": 40,
+  "compatibleWith": ["pilot-front-a-v3"],
+  "status": "provisional calibrated candidate",
+  "qa": {
+    "rawPlacement": "failed: exposed tank shoulder straps and shoulder skin above shirt",
+    "calibratedPlacement": "visually acceptable concept on light background; not a final production acceptance",
+    "alpha": "low-alpha edge specks remain; evaluate before production",
+    "fit": "illustrative only; not size or fabric simulation",
+    "requires": ["owner visual approval", "real browser interaction test", "cross-layer test with trousers and outerwear", "flat-view companion if needed"]
+  }
+}

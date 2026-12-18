@@ -1,0 +1,33 @@
+{
+  "status": "proposal only; not a created or tested asset",
+  "id": "cardigan-open-boxy-navy-v1",
+  "revision": 1,
+  "poseId": "pilot-front-a-v3",
+  "canvas": [
+    992,
+    1585
+  ],
+  "category": "midlayer",
+  "variant": {
+    "archetype": "cardigan",
+    "fit": "boxy waist-length",
+    "closure": "open",
+    "color": "navy"
+  },
+  "worn": null,
+  "flat": null,
+  "placement": null,
+  "visibility": {
+    "regions": "untraced",
+    "componentOrder": "unreviewed",
+    "hideBaseRects": []
+  },
+  "compatiblePairs": [],
+  "source": null,
+  "qa": {
+    "isolatedVisualApproved": false,
+    "crossGarmentTested": false,
+    "deviceTested": false,
+    "productionReady": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "the-wardrobe",
+  "version": "0.10.1",
+  "private": true,
+  "description": "Free private personal stylist — approved design and existing engineering pilot",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build:refs": "python3 prototype/closet-v0101/build.py && python3 design/approved-v1/build.py",
+    "test:design": "node design/approved-v1/test.cjs",
+    "test:pilot": "cd prototype/closet-v0101 && node test.cjs && node backup-test.cjs",
+    "test": "npm run test:design && npm run test:pilot"
+  },
+  "devDependencies": { "@napi-rs/canvas": "0.1.100" }
+}

@@ -1,0 +1,8 @@
+PASS: runner-0-0 660×1055 76991 bytes
+PASS: runner-0-1 660×1055 77274 bytes
+PASS: runner-1-0 660×1055 84093 bytes
+PASS: runner-1-1 660×1055 84374 bytes
+PASS: loafer-0-0 660×1055 76556 bytes
+PASS: loafer-0-1 660×1055 76832 bytes
+PASS: loafer-1-0 660×1055 83658 bytes
+PASS: loafer-1-1 660×1055 83960 bytes
