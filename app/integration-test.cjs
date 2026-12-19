@@ -114,6 +114,11 @@ const run=vm.runInNewContext(source+`
  assert.equal(orderResult().plan,null);assert(markup.includes('Recorded variant unavailable'));
  actions.orderInclude(first);assert.equal(orderResult().plan.offers[0].id,first);
  actions.orderRemove(first);assert.equal(orderResult().plan,null);
+ actions.orderAllowOther(target.target.role);assert(!orderDraft.sameStore[target.target.role]);
+ enterOffer('Initially unavailable offer','25','unavailable','confirmed');
+ assert.equal(orderDraft.sameStore[target.target.role],rid);
+ assert.equal(orderResult().plan,null);assert(markup.includes('stays at Synthetic retailer'));
+ assert(markup.includes('Replace at same store'));
  actions.orderClear();actions.orderClearConfirm();assert.equal(orderDraft.offers.length,0);assert.equal(orderDraft.retailers.length,0);
  actions.orderBack();assert(markup.includes('Check a found piece'));
  assert.equal(writes,beforeShop);assert.equal(record.data.items.length,5);

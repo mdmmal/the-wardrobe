@@ -1,5 +1,8 @@
 # Change ledger — The Wardrobe
 
+## Initially unavailable variant replacement guard (2026-12-19)
+- Initial unavailable/mismatched offers for unfilled needs retain the original retailer constraint, with explicit same-store replacement review; preserve previous request and selected offer. Added action regression.
+
 ## Contextual consolidated shopping (2026-12-19)
 - Shop order draft with manual offers and retailer terms, exact size/availability status, cost breakdown, strict retailer limits, lock/edit/remove/reconsider, same-store substitution and conditional plans. Session-only USD, no owned records, no checkout/provider.
 - Source regression passes (including production VM actions and legacy art/history); catalog/Shop real-browser scripts extended, current browser NOT RUN (missing executable). Actual device and owner acceptance deferred; no deployment. See docs/55.

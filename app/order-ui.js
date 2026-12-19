@@ -108,7 +108,7 @@ function orderOfferEditor(id='',targetId=''){
  orderSelect('offer-fit','Size / fit evidence',[['unknown','Unknown'],['confirmed','Confirmed expected size'],['mismatch','Not suitable'],['override','Explicit size override']],o?.fit||'unknown')+
  orderField('offer-fit-note','Fit notes / override explanation',o?.fitNote||'')+
  '<label class="order-check"><input type="checkbox" id="offer-checked"> I compared the offer to the selected target’s type, cut, color and construction; it matches that description.</label>'+
- '<p class="caption">Stock and size evidence apply only to your recorded variant. Saving records your observation now; it does not establish live stock or fit.</p>'+orderErrorMarkup+
+ '<p class="caption">Stock and size evidence apply only to your recorded variant. An unavailable or mismatched offer for an unfilled need keeps its replacement at that retailer until you explicitly allow other stores. Saving records your observation now; it does not establish live stock or fit.</p>'+orderErrorMarkup+
  btn('Save observed offer','saveOrderOffer',id,'btn primary','check'));
 }
 function orderTargetDetail(id){
@@ -143,6 +143,12 @@ function saveOrderOffer(id=''){
   if(existing&&selected&&(o.stock!=='available'||!['confirmed','override'].includes(o.fit)||!o.checkedTarget)){
    const oldTarget=orderTarget(existing.targetId);if(oldTarget)orderDraft.sameStore[oldTarget.target.role]=existing.retailerId;
   }
+  // The first unavailable/wrong-size offer for an unfilled need also
+  // establishes a retailer-specific replacement request. Do not override an
+  // existing request or a useful already-selected offer in that category.
+  const role=target.target.role;
+  const hasChosen=[...(current.plan?.offers||[]),...(current.conditional?.offers||[])].some(x=>orderTarget(x.targetId)?.target.role===role&&x.id!==id);
+  if((o.stock==='unavailable'||o.fit==='mismatch')&&!hasChosen&&!Object.hasOwn(orderDraft.sameStore,role))orderDraft.sameStore[role]=retailerId;
   orderDraft.offers=existing?orderDraft.offers.map(x=>x.id===id?o:x):[...orderDraft.offers,o];refreshAfterModal();
  }catch(e){orderErr(e.message);}
 }
@@ -177,7 +183,7 @@ function orderOfferCard(o,{chosen=false}={}){
  '<p class="caption">'+esc((o.stock==='available'?'Observed available':o.stock==='unavailable'?'Observed unavailable':'Stock unknown')+' · '+(o.fit==='override'?'Explicit size override: '+o.fitNote:o.fit==='confirmed'?'Expected size recorded':o.fit==='mismatch'?'Size mismatch':'Fit unconfirmed')+' · '+orderDate(o.observedAt))+'</p>'+
  (o.url?'<p class="caption order-wrap">'+esc(o.url)+'</p>'+btn('Copy listing URL','orderCopyUrl',o.id,'textbtn','copy'):'')+
  '<div class="row wrap order-actions">'+btn('Edit','orderOfferEditor',o.id,'btn')+(chosen||locked?btn(locked?'Unlock':'Lock','orderLock',o.id,'btn',locked?'unlock':'lock','aria-pressed="'+locked+'"'):'')+
- (chosen?btn('Replace at same store','orderReplace',o.id,'btn','',''+(locked?'disabled':'')):'')+
+ (chosen||t&&(o.stock==='unavailable'||o.fit==='mismatch')&&!orderDraft.excludedIds.includes(o.id)?btn('Replace at same store','orderReplace',o.id,'btn','',''+(locked?'disabled':'')):'')+
  (orderDraft.excludedIds.includes(o.id)?btn('Consider again','orderInclude',o.id,'btn'):'')+
  btn('Remove','orderRemove',o.id,'textbtn')+'</div></article>';
 }
