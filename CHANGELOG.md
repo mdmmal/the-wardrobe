@@ -1,3 +1,6 @@
+# Suggested crop checkpoint (December 19, 2026)
+- Optional full-original, rotated-axis crop suggestion with bounded retained margins/outward rounding, preview/undo, refusal and explicit acceptance; preserves current derivative until apply and original indefinitely. Twenty expected synthetic suggestions across four rotations, eight refusals and identical-pixels invisible-sleeve limitation; source/native Canvas tests pass, browser/iPhone/owner pending. No schema, art or release change. Docs/64 tracks evidence/next gate.
+
 # Cutout ambiguity and removal review (December 19, 2026)
 - Two specific synthetic false candidates now refused; added exact removed-pixel inspection separate from exported image, Apply blocked during inspection, previously accepted derivative reopens and applies unchanged without regeneration. No schema or UI redesign. Known-mask 7 exact/7 declines/2 incorrect review-only on initial 16; six extra cases include deliberate false refusal, four more shoe board cells declined. Source suite pass, current browser/device/owner pending. See docs/63. No deployment/art merge.
 

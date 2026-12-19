@@ -1,3 +1,6 @@
+# Current suggested framing checkpoint (December 19, 2026)
+Read docs/64-optional-suggested-framing.md: optional full-original crop proposal, margin/turn mapping, undo, refusal, explicit draft acceptance implemented/source-tested; 20 expected generated suggestions, 8 refusals, exact-invisible-sleeve negative counterexample. No guaranteed semantic cropping, phone/user trials deferred. Next review latest independent art checkpoint against pinned import contract QA-only/read-only and actual current native regression when available; avoid speculative features. Do not deploy, merge art or touch owner data.
+
 # Current photo quality and review checkpoint (December 19, 2026)
 Read docs/63-cutout-review-and-ambiguity.md: owner is not ready for garment/iPhone trial and wants continued development. Two known incorrect cutouts now decline, two ambiguous candidates remain, separate exact removed-pixel review and immutable re-open of previously accepted framing implemented/source-tested. Coverage tradeoff: four extra footwear board cells decline; no general recognition claim. Next bounded optional suggested framing with generous margin and explicit review; actual current browser still unavailable, continue independent work and preserve manual alternative. No deployment, artwork merge or owner photo access.
 

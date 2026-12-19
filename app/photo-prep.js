@@ -22,13 +22,17 @@ function trim(v,i,value){
  if(!validGeometry(v)||!Number.isInteger(i)||i<0||i>3||!Number.isFinite(value))throw Error('Invalid framing.');
  const next=plainGeometry(v);next.edges[i]=Math.max(0,Math.min(90-next.edges[(i+2)%4],Math.round(value)));return next;
 }
-function draw(canvas,image,v){
+function frameMapping(image,v){
  if(!validGeometry(v))throw Error('Invalid framing.');
  const w=image.naturalWidth||image.width,h=image.naturalHeight||image.height;
- if(!w||!h)throw Error('Photo not decoded.');
+ if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)throw Error('Photo not decoded.');
  const rw=v.turn%2?h:w,rh=v.turn%2?w:h,[l,t,r,b]=v.edges;
  const x=rw*l/100,y=rh*t/100,cw=rw*(100-l-r)/100,ch=rh*(100-t-b)/100;
  const scale=Math.min((WIDTH-2*PAD)/cw,(HEIGHT-2*PAD)/ch),dx=(WIDTH-cw*scale)/2,dy=(HEIGHT-ch*scale)/2;
+ return {w,h,rw,rh,x,y,cw,ch,scale,dx,dy};
+}
+function draw(canvas,image,v){
+ const {w,h,x,y,cw,ch,scale,dx,dy}=frameMapping(image,v);
  canvas.width=WIDTH;canvas.height=HEIGHT;
  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Photo framing unavailable.');
  ctx.save();ctx.beginPath();ctx.rect(dx,dy,cw*scale,ch*scale);ctx.clip();
@@ -126,6 +130,35 @@ function isolatePixels(src,w,h){
  for(let i=0;i<n;i++)if(mask[i]){const off=i*4;pixels[off]=pixels[off+1]=pixels[off+2]=pixels[off+3]=0;}
  return {ok:true,pixels,bounds:[left,top,fw,fh],removed:tail,foreground,background:bg,tolerance};
 }
+// Optional crop proposal, not segmentation or a change to the original.
+// Analyze the full rotated image, never the already-trimmed/cutout preview:
+// repeated suggestions cannot progressively eat into a photo. Keep the
+// entire candidate envelope including any retained clutter/shadow; no
+// pixels inside the proposed crop are removed. Use the same cautious
+// background analysis as cutout, then add generous independent margins.
+function suggestCrop(image,turn,scratch){
+ const v={...initial(),turn},m=frameMapping(image,v);
+ try{
+  draw(scratch,image,v);
+  const result=isolatePixels(scratch.getContext('2d').getImageData(0,0,WIDTH,HEIGHT).data,WIDTH,HEIGHT);
+  if(!result.ok)return {ok:false,reason:result.reason};
+  const [left,top,width,height]=result.bounds;
+  // Pixel bounds are in the padded Canvas coordinates; map back to the
+  // full rotated ORIGINAL axes. Include two analysis pixels of extra
+  // sampling/rounding slack and the larger of 8% image or 12% subject size.
+  // Floor each trim to integer percent (round outward), cap it at 28% per
+  // edge. Existing margins may be smaller if the source is already tight.
+  const lx=(left-m.dx-2)/m.scale,ty=(top-m.dy-2)/m.scale,
+   rx=(left+width-m.dx+2)/m.scale,by=(top+height-m.dy+2)/m.scale;
+  const marginX=Math.max(m.rw*.08,(rx-lx)*.12),marginY=Math.max(m.rh*.08,(by-ty)*.12);
+  const percent=(space,dimension)=>Math.max(0,Math.min(28,Math.floor(100*space/dimension)));
+  const edges=[percent(lx-marginX,m.rw),percent(ty-marginY,m.rh),percent(m.rw-rx-marginX,m.rw),percent(m.rh-by-marginY,m.rh)];
+  const view={...v,edges};
+  if(!validGeometry(view))return {ok:false,reason:'Could not suggest a safe crop.'};
+  if(!edges.some(n=>n>=3))return {ok:false,reason:'The photo is already closely framed. Keep the current crop or adjust the edges yourself.'};
+  return {ok:true,view};
+ }finally{scratch.width=scratch.height=1;}
+}
 // Only after a candidate is accepted for review do we project it into the
 // normalized frame. No Mask or third-party inference is required.
 function isolate(canvas,scratch,review=null){
@@ -153,6 +186,6 @@ async function verifyImage(blob){
  if(![137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82].every((n,i)=>b[i]===n)||d.getUint32(16)!==WIDTH||d.getUint32(20)!==HEIGHT)throw Error('Invalid prepared photo dimensions.');
  return blob;
 }
-const api={WIDTH,HEIGHT,CAP,BACKGROUND,initial,validGeometry,geometry,plainGeometry,validViewShape,validView,rotate,trim,draw,isolatePixels,isolate,verifyImage};
+const api={WIDTH,HEIGHT,CAP,BACKGROUND,initial,validGeometry,geometry,plainGeometry,validViewShape,validView,rotate,trim,draw,suggestCrop,isolatePixels,isolate,verifyImage};
 if(typeof module!=='undefined')module.exports=api;else root.WardrobePhotoPrep=api;
 })(globalThis);

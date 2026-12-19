@@ -107,7 +107,11 @@
   await input(new File(['fake'],'test.heic',{type:'image/heic'}));
   ok(doc().getElementById('form-error').textContent.includes('HEIC')&&doc().querySelector('.photo-box img'),'unsupported HEIC is explained without losing accepted original');
   click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-frame')?.width===512,'framing preview ready');
-  click('togglePhotoBackground');ok(button('togglePhotoBackground').getAttribute('aria-pressed')==='true'&&doc().getElementById('photo-background-status').textContent.includes('Cutout preview'),'plain contrasting background offers reviewed cutout');
+  const initialTrim=[...doc().querySelectorAll('[data-photo-trim]')].map(i=>Number(i.value));
+  click('suggestPhotoCrop');ok(button('suggestPhotoCrop').textContent==='Undo suggested crop'&&[...doc().querySelectorAll('[data-photo-trim]')].some(i=>Number(i.value)>0)&&doc().getElementById('photo-crop-status').textContent.includes('Suggested crop'),'suggested crop changes only preview edges');
+  click('suggestPhotoCrop');ok([...doc().querySelectorAll('[data-photo-trim]')].every((i,k)=>Number(i.value)===initialTrim[k])&&(await read()).data.items.length===0,'undo suggestion restores framing without database writes');
+
+  click('togglePhotoBackground');ok(button('togglePhotoBackground').getAttribute('aria-pressed')==='true'&&doc().getElementById('photo-background-status').textContent.includes('Cutout preview')&&button('suggestPhotoCrop').disabled,'plain contrasting background offers reviewed cutout; restore background to suggest crop');
   click('inspectPhotoRemoval');ok(!doc().getElementById('photo-removal-review').hidden&&doc().getElementById('photo-frame').hidden&&button('applyPhotoFrame').disabled,'inspection highlights removed pixels separately and blocks apply');
   click('inspectPhotoRemoval');ok(doc().getElementById('photo-removal-review').hidden&&!doc().getElementById('photo-frame').hidden&&!button('applyPhotoFrame').disabled,'return to cutout before applying');
   click('togglePhotoBackground');ok(button('togglePhotoBackground').getAttribute('aria-pressed')==='false','restoring the background does not change the original');
@@ -157,7 +161,7 @@
   click('nav','Closet');click('item',top.id);click('editPiece',top.id);ok(main().includes('QA cream tee'),'edit loads stored metadata and original photo');
   const acceptedSrc=doc().querySelector('.photo-box img').src;
   click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-background-status')?.textContent.includes('Previously accepted'),'previous derivative shown without rerunning cutout');
-  ok(button('togglePhotoBackground').getAttribute('aria-pressed')==='true'&&button('inspectPhotoRemoval').hidden,'old cutout has honest review state without regenerated mask');
+  ok(button('togglePhotoBackground').getAttribute('aria-pressed')==='true'&&!button('inspectPhotoRemoval')&&doc().getElementById('photo-removal-toggle').hidden,'old cutout has honest review state without regenerated mask');
   click('applyPhotoFrame');await wait(()=>doc().getElementById('overlay').hidden,'close unchanged framing');ok(doc().querySelector('.photo-box img').src===acceptedSrc,'unchanged framing retains existing derivative URL');
   click('cancelAdd');ok(main().includes('Closet')&&doc().getElementById('overlay').hidden,'unchanged edit cancels without confirmation');
   click('item',top.id);click('editPiece',top.id);setName('QA revised tee');await input(replacement);click('savePiece');await idle();

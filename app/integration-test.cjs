@@ -3,12 +3,13 @@
  * DOM rendering/decoding, IndexedDB, service workers and phone remain separate. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const W=require('./wardrobe-core'),C=require('./catalog'),M=require('./matcher'),Shop=require('./shop'),B=require('./backup');
+const {createCanvas}=require('@napi-rs/canvas'),preparedFixture=new Blob([createCanvas(512,640).toBuffer('image/png')],{type:'image/png'});
 const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR4nGNkSGn5z8DAwMDEAAUAHCQB65X6AkAAAAAASUVORK5CYII=','base64');
 const nodes=new Map(),listeners={};
 const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,inert:false,textContent:'',innerHTML:'',style:{},focusCount:0,focus(){this.focusCount++;},setAttribute(){},removeAttribute(){},isConnected:true});return nodes.get(id)};
 const document={body:node('body'),activeElement:node('main'),getElementById:node,addEventListener:(type,fn)=>listeners[type]=fn};
 const verify=async blob=>{assert.equal(blob.type,'image/png');assert(Buffer.from(await blob.arrayBuffer()).equals(png));return blob;};
-const context={Wardrobe:W,WardrobeFocus:require('./focus-policy'),WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeOrderPlanner:require('./order-planner'),WardrobeCapture:require('./capture-guide'),WardrobeBackup:B,WardrobeStorage:{verifyPhoto:verify},Blob,URL,AbortController,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),verify,Buffer};
+const context={Wardrobe:W,WardrobeFocus:require('./focus-policy'),WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeOrderPlanner:require('./order-planner'),WardrobeCapture:require('./capture-guide'),WardrobeBackup:B,WardrobeStorage:{verifyPhoto:verify},Blob,URL,AbortController,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),preparedFixture,verify,Buffer};
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 // Keep real UI action registration and rendering helpers; skip only live boot.
 const ui=read('ui.js').split("document.addEventListener('error'")[0];
@@ -90,6 +91,27 @@ const run=vm.runInNewContext(source+`
  actions.inspectPhotoRemoval();assert(photoEditor.inspecting);assert(frameNode.hidden);assert(!el('photo-removal-review').hidden);await actions.applyPhotoFrame();assert(photoEditor);assert.equal(state.form.photoView,savedView);
  actions.inspectPhotoRemoval();assert(!photoEditor.inspecting);assert(!frameNode.hidden);assert(el('photo-removal-review').hidden);actions.close();assert.equal(state.form.photoView,savedView);assert.equal(state.form.photo,image);assert.equal(writes,0);actions.discardAdd();
  console.log('PASS: actual editor controls keep prior accepted derivative bytes, inspection cannot persist, return/cancel retain original and draft, no writes.');
+ // Actual source action transitions; crop geometry and Canvas pixels are
+ // independently tested with the native raster fixtures in photo-crop-test.
+ actions.add();await intakePhoto(image);actions.formRole('top');actions.formColor('Cream');
+ const previousView={...W.photoPrep.initial(),edges:[4,7,2,3],image:preparedFixture};state.form.photoView=previousView;
+ const originalSuggest=W.photoPrep.suggestCrop,originalDraw=W.photoPrep.draw,proposed={...W.photoPrep.initial(),edges:[12,6,11,8]};let proposal={ok:true,view:proposed},throwDraw=false,cropCalls=0;
+ const openCrop=()=>{openSheet('Prepare photo','fixture');photoEditor={form:state.form,source:image,view:W.photoPrep.geometry(previousView),image:{width:300,height:400},preserved:previousView,savedImage:{},ready:true,reviewAvailable:false,inspecting:false,cropUndo:null,cropMessage:''};refreshPhotoFrame();};
+ try{
+  W.photoPrep.suggestCrop=(source,turn,scratch)=>{cropCalls++;assert.equal(source,photoEditor.image);assert.equal(turn,photoEditor.view.turn);return proposal;};
+  W.photoPrep.draw=(_canvas,_source,view)=>{if(throwDraw&&view.edges[0]===12)throw Error('fixture drawing failure');};
+  openCrop();actions.suggestPhotoCrop();assert.deepEqual(photoEditor.view,proposed);assert(photoEditor.cropUndo);assert.equal(photoEditor.preserved,null);assert.equal(state.form.photoView,previousView);assert.equal(writes,0);
+  assert(el('photo-crop-status').textContent.includes('Suggested crop'));assert.equal(el('photo-suggest-crop').textContent,'Undo suggested crop');
+  actions.suggestPhotoCrop();assert.equal(photoEditor.view.edges.join(','),previousView.edges.join(','));assert.equal(photoEditor.preserved,previousView);assert(!photoEditor.cropUndo);assert.equal(cropCalls,1);
+  proposal={ok:false,reason:'Synthetic ambiguity'};actions.suggestPhotoCrop();assert.equal(photoEditor.preserved,previousView);assert(el('photo-crop-status').textContent.includes('Current framing kept'));assert.equal(writes,0);
+  proposal={ok:true,view:proposed};throwDraw=true;actions.suggestPhotoCrop();assert.equal(photoEditor.preserved,previousView);assert(photoEditor.ready);assert(!photoEditor.cropUndo);assert(el('photo-crop-status').textContent.includes('Previous framing kept'));throwDraw=false;
+  actions.suggestPhotoCrop();actions.rotatePhoto('right');assert.equal(photoEditor.view.turn,1);assert(!photoEditor.cropUndo);actions.close();assert.equal(state.form.photoView,previousView);assert.equal(state.form.photo,image);
+  openCrop();actions.suggestPhotoCrop();frameNode.toBlob=cb=>cb(preparedFixture);await actions.applyPhotoFrame();assert(!photoEditor);assert.equal(state.form.photoView.edges.join(','),proposed.edges.join(','));assert.equal(state.form.photoView.image,preparedFixture);assert.equal(state.form.photo,image);assert.equal(writes,0);
+  openCrop();photoEditor.view={...photoEditor.view,background:W.photoPrep.BACKGROUND};updateCropStatus();assert(el('photo-suggest-crop').disabled);const count=cropCalls;actions.suggestPhotoCrop();assert.equal(cropCalls,count);actions.close();
+ }finally{W.photoPrep.suggestCrop=originalSuggest;W.photoPrep.draw=originalDraw;}
+ actions.discardAdd();
+ console.log('PASS: actual crop actions preview/undo, refusal, failed preview rollback, manual rotation, cancellation, explicit apply and cutout-first guard; original and prior draft untouched until apply, zero writes.');
+
 
 
  const top=await add('top','White','Regular','White shirt',{subtype:'dress-shirt',collar:'point',length:'regular',material:'cotton'});
