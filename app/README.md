@@ -93,3 +93,6 @@ In the photo preparation sheet, try plain background removal and inspect the cut
 
 ## Photo color assistance (source only)
 Sample a fabric patch in intake or review visible tones from a prepared cutout. Compare sampled swatch and nearby palette choices, confirm one or cancel. Only the existing primary color family is stored; no exact model, fabric or colorway prediction. See [docs/51](../docs/51-local-photo-color-assistance.md).
+
+### Isolated backup feasibility (not production)
+See [docs/61](../docs/61-compact-backup-feasibility.md) for the QA-only binary prototype, exact-photo/metadata tests and file-backed benchmark. `node app/qa/compact-backup-test.cjs` is part of the source suite; `node app/qa/compact-backup-review.cjs --isolated` optionally creates and removes temporary **synthetic only** fixtures. The current production JSON format and cap remain unchanged; never use the prototype on owner data or as a substitute for supported exports.
