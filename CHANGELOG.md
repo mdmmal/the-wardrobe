@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## Second browser run and feedback correction (2026-12-18)
+- Owner Mac focused catalog PASS; nine of ten scenarios have observed passes across two runs. PWA installed and reopened with synthetic closet, then failed a normal Wear click because persistent Save feedback blocked the action.
+- Moved app feedback into a reserved row, kept Undo, added actual pointer/geometry regression and loopback transport-outage proof. Full automated tests passed; new current browser run pending. No art or deployment changes. See docs/45.
+
 ## First desktop browser evidence and QA fixes (2026-12-18)
 - Owner Mac Chromium run: 8/10 complete scenarios passed. Catalog hidden-modal selector and PWA runner undefined build argument corrected; targeted reruns pending.
 - Added active-form and explicit-build argument regressions, optional focused run, PWA step diagnostics; full automated tests pass. No production app/asset or release changes. See docs/44.

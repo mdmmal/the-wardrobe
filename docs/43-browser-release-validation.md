@@ -64,3 +64,7 @@ This checkpoint is a readiness tool, not a pass of Gates A–H. It removes repet
 ## First owner desktop run (subsequent evidence)
 
 See [docs/44](44-first-browser-run-and-harness-corrections.md): 8/10 complete scenarios passed; catalog and PWA harness corrections committed. Apple Silicon architecture mismatch was worked around by using `arch -arm64 .venv/bin/python3 app/build.py` before launching Node directly. Use `node app/browser-runner.cjs --only=catalog,pwa` for focused validation (separate focused report), then run the full suite. Historical preflight statements above describe the original development environment only.
+
+## Second owner run and application correction
+
+[docs/45](45-feedback-layout-and-pwa-transport.md) supersedes the targeted-rerun instruction above: catalog passed, PWA exposed a genuine overlapping feedback defect after controlled restart. The corrected app and test preserve Undo while leaving Wear reachable. Simulated offline now combines context offline with a QA-only origin outage, explicit uncached network probes and worker-served cold navigation. Run only PWA first, then the entire suite on the same new build. Nine of ten scenarios passed across prior runs; current-build browser gate remains open.

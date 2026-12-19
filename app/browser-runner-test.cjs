@@ -43,6 +43,16 @@ const vm=require('node:vm');
   }
   assert((await fetch(server.base+'/pwa-qa/sw.js')).headers.get('content-type').includes('javascript'));
   assert.equal((await fetch(server.base+'/pwa-qa/')).headers.get('cache-control'),'no-store');
+  // A transport outage must prevent even the service worker from retrieving
+  // fresh shell bytes; previously an online hint alone could be misleading.
+  const served=server.requests.length;
+  server.setNetworkBlocked(true);
+  await assert.rejects(fetch(server.base+'/pwa-qa.html',{cache:'no-store'}));
+  await assert.rejects(fetch(server.base+'/pwa-qa/app-shell.txt',{cache:'no-store'}));
+  assert.equal(server.requests.length,served);
+  assert(server.blockedRequests.includes('/pwa-qa.html')&&server.blockedRequests.includes('/pwa-qa/app-shell.txt'));
+  server.setNetworkBlocked(false);
+  assert.equal((await fetch(server.base+'/pwa-qa.html',{cache:'no-store'})).status,200);
   server.advance();
   for(const name of Object.keys(next)){
    const res=await fetch(server.base+'/pwa-qa/'+name);assert.equal(sha(Buffer.from(await res.arrayBuffer())),sha(next[name]));
@@ -52,6 +62,12 @@ const vm=require('node:vm');
   for(const [route,bytes] of fixtures.staticFiles)if(route.endsWith('.png'))assert.equal(sha(Buffer.from(await (await fetch(server.base+route)).arrayBuffer())),sha(bytes));
   const production=fs.readFileSync(path.join(__dirname,'dist/release/index.html'),'utf8');
   assert(!production.includes('wardrobe-qa-update')&&production.includes("const NAME='wardrobe-v1-local'"));
-  console.log('PASS: browser-runner infrastructure — exact QA allowlist, manifest digests, staged QA update bytes, protected production paths, synthetic asset integrity and scenario completion markers. No browser executed.');
+  for(const html of [production,base['index.html'].toString()]){
+   assert(html.indexOf('<main id="main"')<html.indexOf('<div id="toast"'));
+   assert(html.indexOf('<div id="toast"')<html.indexOf('<nav id="nav"'));
+   assert(html.includes('<style id="app-feedback-layout">#toast{position:static;'));
+   assert(html.includes('#toast[hidden]{display:none}'));
+  }
+  console.log('PASS: browser-runner infrastructure — exact QA allowlist, manifest digests, staged QA update bytes, protected production paths, synthetic asset integrity, loopback transport outage, feedback layout and scenario completion markers. No browser executed.');
  }finally{await server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -10,7 +10,7 @@ A free, private, local-first personal stylist and closet organizer. Help the own
 
 **Browser validation:** [Consolidated browser runner](docs/43-browser-release-validation.md). One local command tests ten isolated QA scenarios, including offline restart/update with synthetic data. Runner infrastructure passed; both actual browser engines unavailable here. No new release deployed.
 
-**First desktop browser result:** [Owner Mac run and corrections](docs/44-first-browser-run-and-harness-corrections.md) — eight of ten full scenarios passed. Catalog/PWA test harness repairs implemented; targeted browser rerun, device and accepted art gates pending.
+**First desktop browser result:** [Owner Mac run and corrections](docs/44-first-browser-run-and-harness-corrections.md) — eight of ten full scenarios passed. Catalog rerun subsequently passed. [Feedback layout and offline transport correction](docs/45-feedback-layout-and-pwa-transport.md): nine of ten scenarios have observed passes across two owner runs; PWA reached controlled restart but uncovered a real Save-toast/Wear overlap. Source corrected and transport test hardened; current full browser run, device and accepted art gates pending.
 
 ## Start here
 - **[Master production checklist](docs/34-master-production-checklist.md)** — application and art scope, release gates, next work, and status against actual evidence. [Parallel mannequin integration handoff](docs/33-mannequin-integration-handoff.md).
