@@ -160,7 +160,14 @@ const run=vm.runInNewContext(source+`
  // the closed historical detail sheet still retains its reference markup.
  await actions.restorePiece(other);
  actions.editPiece(other);state.form.details.model='Nike Air Force 1 Low';
- actions.formReference('F05');assert(markup.includes('reference-summary'));
+ const beforeSuggest=writes,originalPhoto=state.form.photo,originalView=state.form.photoView;
+ actions.suggestReferences();assert(el('sheet').innerHTML.includes('Recorded model: Nike Air Force 1 Low'));
+ assert(el('sheet').innerHTML.includes('data-val="F05"'));
+ assert.equal(formReference(state.form),null);assert.equal(writes,beforeSuggest);
+ actions.close();assert.equal(state.form.photo,originalPhoto);assert.equal(state.form.photoView,originalView);
+ actions.suggestReferences();actions.formReference('F05');assert(markup.includes('reference-summary'));
+ assert.equal(formAsset(state.form),null);assert.equal(formArtLink(state.form),null);assert.equal(state.form.photo,originalPhoto);
+ assert.equal(writes,beforeSuggest);
  await actions.savePiece('');
  actions.item(other);assert(el('sheet').innerHTML.includes('reference-summary'));
  actions.editPiece(other);assert(markup.includes('reference-summary'));

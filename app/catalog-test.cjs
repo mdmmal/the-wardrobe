@@ -38,6 +38,26 @@ const cuts={...old.items[1],asset:null,cut:'straight',details:{subtype:'track-pa
 assert.equal(W.validate({...migrated,items:[cuts]}).items[0].cut,'straight');
 assert.equal(W.evaluate([old.items[0],cuts,old.items[2]],'everyday').ok,false);
 assert.equal(W.combinations([old.items[0],cuts,old.items[2]],'everyday').length,0);
+// Evidence is based on confirmed metadata, not a sampled color or photo.
+const suggest=x=>C.suggestReferences(x).suggestions;
+const ids=x=>suggest(x).map(r=>r.entry.id);
+assert.deepEqual(ids({role:'top',color:'black'}),[]);
+assert.deepEqual(ids({role:'top',details:{subtype:'tee'},color:'black'}),[]);
+assert.deepEqual(ids({role:'top',details:{subtype:'tee',sleeves:'short'},cut:'oversized',color:'black'}),['T01']);
+assert.equal(ids({role:'bottom',details:{subtype:'jeans',material:'denim'},cut:'wide',color:'black'})[0],'B02');
+assert.deepEqual(ids({role:'top',details:{subtype:'tee',sleeves:'sleeveless'},cut:'regular',color:'white'}),[]);
+assert.equal(ids({role:'bottom',details:{subtype:'trousers',waist:'high',waistband:'side-adjuster',front:'pleated'},color:'stone'})[0],'S09');
+assert.equal(ids({role:'top',details:{subtype:'button-shirt',material:'linen',sleeves:'long'},color:'stone'})[0],'S01');
+assert.deepEqual(ids({role:'shoe',details:{subtype:'sneaker',shoeHeight:'low'},color:'white'}),[]);
+assert.deepEqual(ids({role:'shoe',details:{subtype:'sneaker',model:'Nike Air Force 1'},color:'white'}),[]);
+assert.deepEqual(ids({role:'shoe',details:{subtype:'sneaker',model:'  NIKE   Air Force 1 Low ',colorway:'Custom red'},color:'red'}),['F05']);
+assert(suggest({role:'shoe',details:{subtype:'sneaker',model:'Nike Air Force 1 Low',colorway:'Custom red'},color:'red'})[0].unknown.includes('Colorway not verified'));
+assert.deepEqual(ids({role:'shoe',details:{subtype:'boot',material:'suede'},color:'tan'}),['F14']);
+const ambiguous={role:'layer',details:{subtype:'sweater',material:'knit'},color:'cream'};
+assert.equal(ids(ambiguous).length,3);assert.equal(ids(ambiguous)[0],'L02');assert.deepEqual(ids(ambiguous),ids(ambiguous));
+assert(suggest(ambiguous).every(r=>r.reasons.length>0&&r.entry.status==='reference-only'));
+assert.deepEqual(ids({role:'top',details:{subtype:'tee',waist:'high'}}),[]);
+console.log('PASS: assisted reference evidence, conflict/refusal, exact model gate, color-context-only, deterministic three-choice cap.');
 console.log('PASS: exact 84 reference cells, six legacy IDs, typed detail validation, schema-1 migration preserves IDs, snapshots and original photo references; new typed style recommendation is independent of legacy art and shopping coverage.');
 const files=['model.js','domain.js'].map(f=>fs.readFileSync(path.join(__dirname,f),'utf8'));
 vm.runInNewContext(files.join('\n')+`

@@ -60,6 +60,47 @@ function matchesLegacy(item,spec){
 const normalizeDetails=d=>Object.fromEntries(Object.entries(d||{}).filter(([,v])=>typeof v==='string'&&v.trim()).sort(([a],[b])=>a.localeCompare(b)));
 const detailKey=d=>JSON.stringify(normalizeDetails(d));
 const referenceKey=r=>r?JSON.stringify([r.id,r.version]):'';
-const api={version:data.version,refs,legacy,types,labels,values,fields,fieldLabels,label,find,list,validDetails,validReference,matchesLegacy,normalizeDetails,detailKey,referenceKey};
+// Suggestions are shape references only. The owner supplies metadata; no
+// pixel analysis, inferred shoe identity, or renderer eligibility is involved.
+const normalizeModel=v=>String(v||'').trim().toLowerCase().replace(/[–—-]/g,' ').replace(/\s+/g,' ');
+const materialFamily=v=>({'rib knit':'knit','thermal knit':'knit','cable knit':'knit','waffle knit':'knit'})[v]||v;
+function suggestReferences({role,details={},cut,color}={}){
+ const none=reason=>({suggestions:[],reason});
+ if(!validDetails(role,details)||!details.subtype||details.subtype==='other')return none('Choose a specific garment type first.');
+ const pool=list({role,subtype:details.subtype});
+ if(!pool.length)return none('No illustrated reference exists for this type.');
+ const results=[];
+ for(const entry of pool){
+  const reasons=[],unknown=[];
+  let conflict=false,shape=0,model=0;
+  const compare=(key,actual,expected,normalize=v=>v)=>{
+   if(!actual||actual==='unknown'||actual==='other')return;
+   if(!expected){unknown.push(label(key));return;}
+   if(normalize(actual)!==normalize(expected)){conflict=true;return;}
+   reasons.push(label(key)+': '+label(actual));shape++;
+  };
+  if(entry.modelTarget){
+   // Exact normalized name only; a color or similar model is not identity.
+   if(!details.model||normalizeModel(details.model)!==normalizeModel(entry.modelTarget))continue;
+   model=1;reasons.push('Recorded model: '+entry.modelTarget);
+  }
+  compare('cut',cut,entry.cut);
+  compare('material',details.material,entry.material,materialFamily);
+  for(const key of fields[role]){
+   if(['material','model','colorway'].includes(key))continue;
+   compare(key,details[key],entry.construction?.[key==='waist'?'rise':key]);
+  }
+  if(conflict||!model&&!shape)continue;
+  const palette=!!color&&color!=='other'&&entry.basePalette.includes(color);
+  if(palette)reasons.push('Similar primary color (not an exact colorway)');
+  else if(color&&color!=='other')unknown.push('Reference color differs');
+  if(details.model&&!entry.modelTarget)unknown.push('Exact model not represented');
+  if(details.colorway)unknown.push('Colorway not verified');
+  results.push({entry,reasons,unknown,shape,model,palette});
+ }
+ results.sort((a,b)=>b.model-a.model||b.shape-a.shape||Number(b.palette)-Number(a.palette)||a.unknown.length-b.unknown.length||a.entry.id.localeCompare(b.entry.id));
+ return results.length?{suggestions:results.slice(0,3),reason:''}:none(role==='shoe'&&details.subtype==='sneaker'?'Record the exact model to suggest a named sneaker. Color alone cannot identify one.':'No sufficiently supported reference. Add known fit, material or construction details, or browse manually.');
+}
+const api={version:data.version,refs,legacy,types,labels,values,fields,fieldLabels,label,find,list,validDetails,validReference,matchesLegacy,normalizeDetails,detailKey,referenceKey,suggestReferences};
 if(typeof module!=='undefined')module.exports=api;else root.WardrobeCatalog=api;
 })(globalThis);

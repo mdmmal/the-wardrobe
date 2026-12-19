@@ -31,7 +31,8 @@
   const input=doc().getElementById('photo-input');input.files=dt.files;input.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));await idle();
   select('subtype','sneaker');details();click('formFit','Regular');click('editCatalogText','model');
   doc().getElementById('catalog-text').value='Nike Air Force 1 Low';click('applyCatalogText','model');
-  click('referencePicker');ok(sheet().includes('not owned clothing')&&!!button('formReference','F05'),'role/type filtered image-first reference choices explicitly not owned');
+  click('suggestReferences');ok(sheet().includes('Recorded model: Nike Air Force 1 Low')&&!!button('formReference','F05')&&!button('formReference','F01')&&!formReferenceSummary(),'typed model suggestion is explicit and nonmutating');
+  click('close');click('referencePicker');ok(sheet().includes('not owned clothing')&&!!button('formReference','F05'),'role/type filtered image-first reference choices explicitly not owned');
   click('formReference','F05');ok(main().includes('Reference only · not on-body artwork')&&formReferenceSummary()?.querySelector('img'),'selected visual reference clearly separated from original photo');
   click('savePiece');await idle();
   let d=(await read()).data;const item=d.items.find(g=>g.reference?.id==='F05');

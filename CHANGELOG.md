@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## Assisted metadata reference matching (2026-12-19)
+- Optional explainable top-three matching from confirmed typed metadata, conservative conflicts/abstention, exact-recorded-model gate and manual browse/skip. No photo recognition or automatic art assignment; no schema or release change.
+- Full npm test passed; extended catalog actual-browser script NOT RUN (Chromium missing). See docs/53; next local order planner.
+
 ## Consolidated shopping and next application handoff (2026-12-19; documentation only)
 - Owner approved default shopping plans from at most two retailers, strict single-store mode, complete order-cost budgeting (shipping, discounts and thresholds), and size-aware same-store alternatives. Preserve zero-to-three justified targets, honest variant evidence and local-first privacy; no new shopper runtime features or retailer integrations.
 - Added docs/52 and Gate F production tasks, clarified application continuation after photo color assistance, and linked the fresh-chat handoff from README/AGENTS. Physical iPhone, real wardrobe utility and current-build browser evidence remain pending; no code/art change, deployment or new test claims.

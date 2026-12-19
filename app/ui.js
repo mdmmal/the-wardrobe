@@ -152,7 +152,7 @@ function referenceControl(f,disabled){
  const ref=formReference(f),entry=ref?C.find(ref.id):null;
  const selected=entry?'<div class="choice selected reference-summary">'+art({name:entry.name,art:'reference-'+entry.id})+'<span><strong>'+esc(entry.name)+'</strong><span class="caption" style="display:block">'+(formArtLink(f)?'Reference with explicit equivalent':'Reference only · not on-body artwork')+'</span></span></div>':'';
  return '<div class="field"><strong>Garment type · optional</strong>'+catalogDropdown(f,'subtype','Type',C.types[dataRole(f.role)],disabled)+
- '<strong>Visual reference · optional</strong>'+selected+btn(entry?'Change reference':'Browse matching reference designs','referencePicker','','btn','arrow',disabled)+(entry?btn('Remove reference','clearReference','','textbtn','',disabled):'')+'<p class="caption">Select a similar shape or known shoe model. Choosing a reference alone does not assign a mannequin asset or confirm a colorway.</p></div>';
+ '<strong>Visual reference · optional</strong>'+selected+btn('Suggest references','suggestReferences','','btn','',disabled)+btn(entry?'Change reference':'Browse matching reference designs','referencePicker','','btn','arrow',disabled)+(entry?btn('Remove reference','clearReference','','textbtn','',disabled):'')+'<p class="caption">Select a similar shape or known shoe model. Choosing a reference alone does not assign a mannequin asset or confirm a colorway.</p></div>';
 }
 // Use the same visible approximate palette on quick intake and the expanded
 // sheet. The display label is not a replacement for the canonical color key.
@@ -228,6 +228,14 @@ function catalogDetails(f,disabled){
  if(!f.role)return '';
  return '<div class="catalog-details">'+(C.fields[dataRole(f.role)]||[]).map(key=>C.values[key]?catalogDropdown(f,key,C.fieldLabels[key],C.values[key],disabled):
  '<div class="row between"><span>'+esc(C.fieldLabels[key])+': '+esc(f.details?.[key]||'Not specified')+'</span>'+btn('Edit','editCatalogText',key,'textbtn','',disabled)+'</div>').join('')+'</div>';
+}
+function suggestReferences(){
+ const f=state.form;if(!f?.role)return;
+ const result=C.suggestReferences({role:dataRole(f.role),details:f.details,cut:f.fit?.toLowerCase(),color:f.color==='Ivory'?'cream':f.color?.toLowerCase()});
+ const selected=formReference(f)?.id;
+ openSheet('Suggested visual references','<p class="sub">Based on your recorded details, not photo recognition. Compare with your actual garment; choosing a reference does not map mannequin artwork.</p>'+
+ (result.suggestions.length?result.suggestions.map(({entry,reasons,unknown})=>'<button class="choice '+(selected===entry.id?'selected':'')+'" data-act="formReference" data-val="'+attr(entry.id)+'" aria-pressed="'+(selected===entry.id)+'">'+art({name:entry.name,art:'reference-'+entry.id})+'<span><strong>'+esc(entry.name)+'</strong><span class="caption" style="display:block">'+esc(reasons.join(' · '))+'</span>'+(unknown.length?'<span class="caption" style="display:block">'+esc('Not verified: '+unknown.join(', '))+'</span>':'')+'</span>'+ico(selected===entry.id?'check':'plus')+'</button>').join(''):'<p class="caption" role="status">'+esc(result.reason)+'</p>')+
+ btn('Browse all matching references','referencePicker','','btn','arrow')+btn('Skip reference','close','','btn'));
 }
 function referencePicker(){
  const f=state.form;if(!f?.role)return;
@@ -474,7 +482,7 @@ const actions={
  add:startAdd,cancelAdd:()=>{if(formDirty(state.form)){openSheet('Discard this draft?', '<p class="sub">Your unsaved photo or details will be discarded. Previously saved records stay unchanged.</p>'+btn('Keep editing','close','','btn primary')+btn('Discard draft','discardAdd','','btn danger'));}else actions.discardAdd()},
  discardAdd:()=>{state.form=null;state.editId=null;closeSheet();render({reset:true})},
  formRole:v=>{if(state.form.role!==v){clearFormMapping(state.form);state.form.details={};}state.form.role=v;render()},formColor:v=>{if(state.form.color!==v)clearFormMapping(state.form);state.form.color=v;closeSheet();render()},formFit:v=>{state.form.optionalOpen=true;clearFormMapping(state.form);state.form.fit=state.form.fit===v?'':v;render()},formAsset:v=>{if(chooseFormAsset(state.form,v))render()},
- formArtLink:v=>{if(chooseArtLink(state.form,v))render()},referencePicker,formReference:v=>{if(chooseFormReference(state.form,v)){closeSheet();render()}},clearReference:()=>{clearFormReference(state.form);render()},
+ formArtLink:v=>{if(chooseArtLink(state.form,v))render()},referencePicker,suggestReferences,formReference:v=>{if(chooseFormReference(state.form,v)){closeSheet();render()}},clearReference:()=>{clearFormReference(state.form);render()},
  editCatalogText:key=>{if(!['model','colorway'].includes(key)||!C.fields[dataRole(state.form?.role)]?.includes(key))return;openSheet(C.fieldLabels[key],'<input class="search" id="catalog-text" maxlength="120" aria-label="'+attr(C.fieldLabels[key])+'" value="'+attr(state.form.details?.[key]||'')+'">'+btn('Done','applyCatalogText',key,'btn primary','check'));el('catalog-text').focus()},applyCatalogText:key=>{if(setFormDetail(state.form,key,(el('catalog-text')?.value||'').trim())){closeSheet();render()}},formTag:v=>{let f=state.form;f.optionalOpen=true;f.tags=f.tags.includes(v)?f.tags.filter(x=>x!==v):[...f.tags,v];render()},
  moreColors:allColorsSheet,openColorSampler,sampleColorPoint,choosePhotoTone,
  editName:()=>{openSheet('Name your garment','<input class="search" id="editname" maxlength="120" aria-label="Garment name" value="'+attr(state.form.name||formName(state.form))+'">'+btn('Done','applyName','','btn primary','check'));el('editname').focus();},
