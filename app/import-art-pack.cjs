@@ -34,6 +34,7 @@ function subset(normalized,caseIds){
  assert(Array.isArray(caseIds)&&caseIds.length>0&&new Set(caseIds).size===caseIds.length,'Select exact cases');
  const cases={},parts={},assets={};for(const k of caseIds){
   assert(Object.hasOwn(normalized.cases,k)&&normalized.cases[k].status==='reviewed','Only internally reviewed exact cases may be selected: '+k);
+  assert(normalized.cases[k].assets.every(a=>normalized.assets[a.id].referenceCell===null||normalized.assets[a.id].status==='reviewed'),'Case includes non-reviewed artwork: '+k);
   cases[k]=normalized.cases[k];for(const p of A.needed(cases[k]))parts[p]=normalized.parts[p];
   for(const a of cases[k].assets)assets[a.id]=normalized.assets[a.id];
  }

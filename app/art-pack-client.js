@@ -5,7 +5,7 @@
 const A=root.WardrobeArtPack;
 function browserClient(index,offline){
  const cache=new Map(),pending=new Map();let chain=Promise.resolve();
- const getCase=key=>{const m=/^pack:([a-f0-9]{64}):([a-z0-9-]+)$/.exec(key||''),pack=m&&index.get(m[1]);return pack&&Object.hasOwn(pack.cases,m[2])?{pack,id:m[2]}:null;};
+ const getCase=key=>A.lookupCase(index,key);
  async function decode(pack,p){
   const bytes=await offline.read(pack.packId,p.path);
   const uri=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));

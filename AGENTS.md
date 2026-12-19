@@ -1,3 +1,6 @@
+# Current Gate D art handoff checkpoint (December 19, 2026)
+Read docs/65-art-v06-handoff-readiness.md. Pinned v0.6 metadata additive, corrected exact full_tuck ID and diagnostic-only coverage contracts. 17/17 newly reviewed cases reproduce native RGBA and exact synthetic owned resolution; 30 hashes verified. Full source tests pass, current browser 0/10 NOT RUN. No owner-approved expanded package, no art merge/deploy. Next: current native regression when executable exists, concrete defects, review art-side versioned colorway proof only once supplied (0/90 reported); do not invent masks/editor before validation. Real owner garments/iPhone/acceptance remain deferred.
+
 # Current suggested framing checkpoint (December 19, 2026)
 Read docs/64-optional-suggested-framing.md: optional full-original crop proposal, margin/turn mapping, undo, refusal, explicit draft acceptance implemented/source-tested; 20 expected generated suggestions, 8 refusals, exact-invisible-sleeve negative counterexample. No guaranteed semantic cropping, phone/user trials deferred. Next review latest independent art checkpoint against pinned import contract QA-only/read-only and actual current native regression when available; avoid speculative features. Do not deploy, merge art or touch owner data.
 

@@ -10,6 +10,10 @@ const categorySlot={base:'top',bottom:'bottom',footwear:'shoe',outer:'outerwear'
 const legacy={tee:'legacy-tee',denim:'legacy-denim',runner:'legacy-runner',loafer:'legacy-loafer',jacket:'legacy-overshirt',cap:'legacy-cap'};
 const legacySlot={tee:'top',denim:'bottom',runner:'shoe',loafer:'shoe',jacket:'layer',cap:'headwear'};
 const slug=x=>typeof x==='string'&&/^[a-z0-9][a-z0-9-]{0,95}$/.test(x)&&!['constructor','prototype'].includes(x);
+// Case IDs are not filenames. v0.6 authors use a literal full_tuck
+// presentation suffix; preserve those exact IDs without broadening asset or
+// PNG path slugs or allowing arbitrary punctuation.
+const validCaseId=x=>slug(x)||typeof x==='string'&&x.length<=96&&x.endsWith('-full_tuck')&&slug(x.slice(0,-10));
 const hash=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
 const version=x=>Number.isInteger(x)&&x>0&&x<=100000;
 const exportVersion=x=>typeof x==='string'&&/^art-pack-\d+\.\d+\.\d+$/.test(x);
@@ -45,8 +49,8 @@ function inspect(raw,{partial=false}={}){
  }
  for(const a of Object.values(assets))assert(a.parts.every(id=>Object.hasOwn(parts,id)&&parts[id].owner===a.slug),'missing or foreign part '+a.slug);
  for(const [id,c] of Object.entries(raw.cases)){
-  assert(slug(id)&&record(c)&&['reviewed','candidate','legacy-candidate','rejected'].includes(c.status)&&Array.isArray(c.assets)&&c.assets.length>=3&&c.assets.length<=O.slots.length,'case '+id);
-  assert(keys(c.presentation,['tuck'])&&['untucked','full_tuck'].includes(c.presentation.tuck),'presentation '+id);
+  assert(validCaseId(id)&&record(c)&&['reviewed','candidate','legacy-candidate','rejected'].includes(c.status)&&Array.isArray(c.assets)&&c.assets.length>=3&&c.assets.length<=O.slots.length,'case '+id);
+  assert(keys(c.presentation,['tuck'])&&['untucked','full_tuck'].includes(c.presentation.tuck)&&(!id.endsWith('-full_tuck')||c.presentation.tuck==='full_tuck'),'presentation '+id);
   const chosen=new Set(),slots=new Set(),shown=new Set();
   const chosenAssets=c.assets.map(a=>{assert(keys(a,['id','version'])&&Object.hasOwn(assets,a.id)&&assets[a.id].version===a.version&&!chosen.has(a.id)&&!slots.has(assets[a.id].slot),'case asset '+id);chosen.add(a.id);slots.add(assets[a.id].slot);return {id:a.id,version:a.version};});
   assert(O.core.every(s=>slots.has(s)),'missing core '+id);
@@ -67,7 +71,7 @@ function inspect(raw,{partial=false}={}){
  if(!partial){
   assert(raw.pose.path==='../outfit-v09/assets/pilot-front-a-v3__master.png','master source path');
   assert(record(raw.coverage)&&Object.keys(raw.coverage).length===C.refs.length,'coverage');
-  for(const r of C.refs){const v=raw.coverage[r.id];assert(record(v)&&['reference-only','reviewed','candidate','rejected'].includes(v.status),'coverage '+r.id);if(v.asset)assert(Object.hasOwn(assets,v.asset)&&assets[v.asset].referenceCell===r.id,'coverage asset '+r.id);else assert(!cells.has(r.id),'missing coverage asset '+r.id);}
+  for(const r of C.refs){const v=raw.coverage[r.id];assert(record(v)&&['reference-only','reviewed','candidate','rejected','prepared-candidate'].includes(v.status),'coverage '+r.id);if(v.asset)assert(Object.hasOwn(assets,v.asset)&&assets[v.asset].referenceCell===r.id,'coverage asset '+r.id);else assert(!cells.has(r.id),'missing coverage asset '+r.id);if(v.status==='prepared-candidate')assert(v.asset&&assets[v.asset].status==='candidate','diagnostic coverage must remain candidate '+r.id);if(v.status==='reviewed')assert(v.asset&&assets[v.asset].status==='reviewed','reviewed coverage must have reviewed asset '+r.id);if(v.status==='reference-only')assert(!v.asset,'reference-only cannot have registered artwork '+r.id);}
  }
  return {exportVersion:raw.exportVersion,pose:{...POSE,path:'master.png'},assets,parts,cases};
 }
@@ -115,6 +119,13 @@ function resolve(index,items,construction){
  const hit=Object.entries(p.cases).find(([id,c])=>caseKey(c.assets,c.presentation.tuck==='full_tuck'?'full':'untucked')===signature);
  return hit?{packId:p.packId,caseId:hit[0],key:'pack:'+p.packId+':'+hit[0]}:null;
 }
+// Shared by resolver/browser loader; exact IDs only, never interpreted as
+// paths. Registry must already be validated (production excludes QA).
+function lookupCase(index,key){
+ const m=typeof key==='string'&&/^pack:([a-f0-9]{64}):([^:]+)$/.exec(key);
+ if(!m||!validCaseId(m[2]))return null;const pack=index.get(m[1]);
+ return pack&&Object.hasOwn(pack.cases,m[2])?{pack,id:m[2]}:null;
+}
 function compose(canvas,scratch,pack,caseId,master,images){
  const c=pack.cases[caseId];if(!c)throw Error('Unsupported art case');
  for(const cv of [canvas,scratch])if(cv.width!==POSE.canvas[0]||cv.height!==POSE.canvas[1])throw Error('Invalid native canvas');
@@ -124,6 +135,6 @@ function compose(canvas,scratch,pack,caseId,master,images){
  for(const o of c.ops){if(o.op==='master'||o.op==='masterMasked'){body.globalCompositeOperation='source-over';body.clearRect(0,0,scratch.width,scratch.height);body.drawImage(master,0,0);for(const mask of o.masks||[])draw(body,mask,'destination-out');ctx.drawImage(scratch,0,0);}else draw(ctx,o.part,o.op);}
  return canvas;
 }
-const api={POSE,legacy,inspect,needed,validatePack,registry,candidates,resolve,validLink,linkKey,compose,caseKey};
+const api={POSE,legacy,inspect,needed,validatePack,registry,candidates,resolve,validLink,linkKey,compose,caseKey,validCaseId,lookupCase};
 if(typeof module!=='undefined')module.exports=api;else root.WardrobeArtPack=api;
 })(globalThis);

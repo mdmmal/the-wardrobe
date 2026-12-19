@@ -1,3 +1,6 @@
+# Art v0.6 handoff compatibility (December 19, 2026)
+- Fix narrow exact full_tuck case ID validation and browser lookup; respect prepared-candidate diagnostics and reject non-reviewed assets at subset preflight. Prior v0.5 metadata retained; 30 verified parts, all 17 newly reviewed exact native comparisons and synthetic owned resolver/key tests passed. QA excluded from production, no art import or owner approval. Full source pass, native Chromium 0/10 NOT RUN. Docs/65. No design, storage, history or live release change.
+
 # Suggested crop checkpoint (December 19, 2026)
 - Optional full-original, rotated-axis crop suggestion with bounded retained margins/outward rounding, preview/undo, refusal and explicit acceptance; preserves current derivative until apply and original indefinitely. Twenty expected synthetic suggestions across four rotations, eight refusals and identical-pixels invisible-sleeve limitation; source/native Canvas tests pass, browser/iPhone/owner pending. No schema, art or release change. Docs/64 tracks evidence/next gate.
 

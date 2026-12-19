@@ -37,6 +37,29 @@ const metadata={...I.subset(n,ids),format:'wardrobe-runtime-art-v1',sourceCommit
 metadata.packId=I.sha(I.stable(metadata));
 assert.throws(()=>A.registry([metadata]),/approval channel/);
 const index=A.registry([metadata],{qa:true});
+// v0.6 uses literal full_tuck identifiers and prepared-candidate coverage.
+const alias=ids[0]+'-full_tuck',suffixSource=structuredClone(raw);
+suffixSource.cases[alias]=suffixSource.cases[ids[0]];delete suffixSource.cases[ids[0]];
+const suffixNorm=A.inspect(suffixSource);
+const suffixPack={...metadata,...I.subset(suffixNorm,[alias]),approvedCases:[alias]};
+delete suffixPack.packId;suffixPack.packId=I.sha(I.stable(suffixPack));
+const suffixIndex=A.registry([suffixPack],{qa:true}),suffixKey='pack:'+suffixPack.packId+':'+alias;
+assert.equal(A.lookupCase(suffixIndex,suffixKey).id,alias);
+assert.equal(A.lookupCase(suffixIndex,'pack:'+suffixPack.packId+':'+ids[0]),null);
+for(const bad of ['x_other','x-full_tuck-extra','../x-full_tuck','x:full_tuck','x'.repeat(97)+'-full_tuck','constructor-full_tuck']){
+ assert.equal(A.validCaseId(bad),false);assert.equal(A.lookupCase(suffixIndex,'pack:'+suffixPack.packId+':'+bad),null);
+ const x=structuredClone(raw);x.cases[bad]=x.cases[ids[0]];delete x.cases[ids[0]];assert.throws(()=>A.inspect(x),/Invalid art pack/);
+}
+const wrongTuck=structuredClone(suffixSource);wrongTuck.cases[alias].presentation.tuck='untucked';assert.throws(()=>A.inspect(wrongTuck),/presentation/);
+const diagnostic=structuredClone(raw),asset=diagnostic.coverage.T01.asset;
+diagnostic.coverage.T01.status='prepared-candidate';
+assert.throws(()=>A.inspect(diagnostic),/diagnostic coverage/);
+diagnostic.assets[asset].status='candidate';
+const diagnosticNorm=A.inspect(diagnostic),diagnosticCase=Object.keys(diagnosticNorm.cases).find(k=>diagnosticNorm.cases[k].status==='reviewed'&&diagnosticNorm.cases[k].assets.some(a=>a.id===asset));
+assert(diagnosticCase);assert.throws(()=>I.subset(diagnosticNorm,[diagnosticCase]),/non-reviewed artwork/);
+assert.throws(()=>A.registry([suffixPack]),/approval channel/);
+console.log('PASS: exact full_tuck case IDs, safe browser lookup, diagnostic-only coverage and preflight rejection.');
+
 const photo=new Blob(['fixture'],{type:'image/png'});
 const owned=id=>{const asset=n.assets[id],r=C.find(asset.referenceCell);const g={id,role:r.role,name:r.name,color:r.basePalette[0],cut:'regular',lanes:[],asset:null,provenance:'owned',available:true,archived:false,photo,details:{subtype:r.subtype,...(r.modelTarget?{model:r.modelTarget}:{})},reference:{id:r.id,version:C.version}};return g;};
 const confirm=g=>{const links=A.candidates(index,g);assert.equal(links.length,1);return {...g,artLink:links[0]};};
@@ -49,6 +72,8 @@ assert.equal(A.candidates(index,{...af1,reference:{...af1.reference,version:'fut
 const pieces=[tee,confirm(bottom),confirm(penny),confirm(belt)];
 const make=(p,tuck='full')=>O.make(O.infer(p).slots,tuck);
 assert.equal(A.resolve(index,pieces,make(pieces)).caseId,ids[0]);
+const aliasPieces=pieces.map(g=>g.artLink?{...g,artLink:{...g.artLink,packId:suffixPack.packId}}:g);
+assert.equal(A.resolve(suffixIndex,aliasPieces,make(aliasPieces)).key,suffixKey);
 const swap=[tee,confirm(bottom),confirm(af1),confirm(belt)];
 assert.equal(A.resolve(index,swap,make(swap)).caseId,ids[1]);
 for(const p of [[tee,bottom,confirm(penny),confirm(belt)],[tee,confirm(bottom),confirm(penny)],[{...tee,provenance:'sample'},...pieces.slice(1)],[{...tee,color:'red'},...pieces.slice(1)],[...pieces.slice(0,3),{...pieces[3],artLink:{...pieces[3].artLink,assetVersion:88}}]])assert.equal(A.resolve(index,p,make(p)),null);
@@ -62,6 +87,17 @@ const data={...W.empty(),items:pieces,looks:[snapshot]};
 assert.throws(()=>W.validate({...data,items:[{...pieces[1],artLink:{...pieces[1].artLink,color:'red'}}]}),/art link/);
 assert.throws(()=>W.migrate({...data,schema:2,looks:[]}),/older schema/);
 (async()=>{
+ // Exercise the real browser client's pre-decode branch with a failing
+ // offline mock: exact tuck reaches the integrity-controlled reader; unsafe
+ // and unknown keys fail without attempting to read any path.
+ const nodes=[suffixKey,'pack:'+suffixPack.packId+':x_other','pack:'+suffixPack.packId+':missing'].map(key=>({dataset:{artPackKey:key,renderMode:'idle'},isConnected:true}));
+ const reads=[];
+ const browser={WardrobeArtPack:A};
+ vm.runInNewContext(fs.readFileSync(__dirname+'/art-pack-client.js','utf8'),browser);
+ browser.WardrobeArtPackClient.browserClient(suffixIndex,{read:async(...args)=>{reads.push(args);throw Error('Intentional unavailable fixture');}}).hydrate({querySelectorAll:()=>nodes});
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.deepEqual(reads,[[suffixPack.packId,'master.png']]);
+ assert(nodes.every(n=>n.dataset.renderMode==='unavailable'));
  const backup=await B.encode(data),restored=await B.decode(backup,{verify:async()=>{}});
  assert.deepEqual(restored.items.map(g=>g.artLink),pieces.map(g=>g.artLink));assert.deepEqual(restored.looks[0].items[1].artLink,pieces[1].artLink);
  assert.equal(await restored.items[1].photo.text(),'fixture');
