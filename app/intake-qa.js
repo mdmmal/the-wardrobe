@@ -31,6 +31,22 @@
   frame.src='qa-app.html?run='+encodeURIComponent(run);
   await waitReady();click('nav','Closet');click('add');
   ok(button('savePiece').disabled,'new piece requires photo, category and color');
+  // Both the quick selector and the expanded picker must expose meaningful,
+  // visible swatches, labels and an accessible selected state.
+  const swatchVisible=b=>{
+   const sw=b?.querySelector('.palette-swatch');if(!sw)return false;
+   const style=frame.contentWindow.getComputedStyle(sw),rect=sw.getBoundingClientRect();
+   return rect.width>=23&&rect.height>=23&&style.backgroundColor!=='rgba(0, 0, 0, 0)'&&style.display!=='none';
+  };
+  ok([...doc().querySelectorAll('#main .palette-choice')].length===7&&[...doc().querySelectorAll('#main .palette-choice')].every(swatchVisible),'quick color choices display visible swatches');
+  click('moreColors');
+  const all=[...doc().querySelectorAll('#sheet .palette-choice')];
+  ok(all.length>=20&&all.every(swatchVisible)&&all.every(b=>b.textContent.trim()),'expanded colors are visual swatches with readable labels');
+  click('formColor','Burgundy');
+  ok(doc().querySelector('#main .palette-current')?.textContent.includes('Burgundy')&&swatchVisible(doc().querySelector('#main .palette-current')),'selected extended color remains visible in intake');
+  click('moreColors');
+  ok(doc().querySelector('#sheet [data-act="formColor"][data-val="Burgundy"]').getAttribute('aria-pressed')==='true','expanded palette shows selected color state');
+  click('close');
   click('formRole','top');click('formColor','Cream');setName('QA cream tee');
   await input(new File(['not an image'],'invalid.png',{type:'image/png'}));
   ok(doc().getElementById('form-error').textContent.includes('could not be decoded')&&main().includes('QA cream tee')&&button('savePiece').disabled,'decode failure retains draft metadata and blocks empty photo save');

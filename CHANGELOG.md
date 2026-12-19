@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## Visual intake palette and photo-preparation requirements (2026-12-19)
+- Replaced text-only expanded color list with shared visual swatches, labels and clear selected state. Current extended color preview persists in intake; existing canonical palette/mapping unchanged. Source and workflow tests passed; new actual browser/device check pending.
+- Documented reversible photo crop/normalization, optional local foreground isolation proof, sampled colors, metadata-first assisted matching and separate model/colorway scope. No new photos edited, runtime ML service, art changes or deployment. See docs/48.
+
 ## Owner-private release version 3 deployed (2026-12-19)
 - Owner confirmed empty real closet. Reconfirmed owner-only access, published preverified saved Site version 3 at unchanged origin; native deployment succeeded. No source or data migration/reset change. Previous version 2 retained; actual iPhone runtime and owner art/utility acceptance pending (docs/47).
 

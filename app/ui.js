@@ -154,6 +154,26 @@ function referenceControl(f,disabled){
  return '<div class="field"><strong>Garment type · optional</strong>'+catalogDropdown(f,'subtype','Type',C.types[dataRole(f.role)],disabled)+
  '<strong>Visual reference · optional</strong>'+selected+btn(entry?'Change reference':'Browse matching reference designs','referencePicker','','btn','arrow',disabled)+(entry?btn('Remove reference','clearReference','','textbtn','',disabled):'')+'<p class="caption">Select a similar shape or known shoe model. Choosing a reference alone does not assign a mannequin asset or confirm a colorway.</p></div>';
 }
+// Use the same visible approximate palette on quick intake and the expanded
+// sheet. The display label is not a replacement for the canonical color key.
+const colorLabel=c=>c==='Lightblue'?'Light blue':c;
+function colorSwatch(c){
+ const hex=colors[c];
+ if(!hex)return '';
+ return '<span class="palette-swatch'+(c==='Other'?' palette-other':'')+'" style="background-color:'+attr(hex)+'" aria-hidden="true"></span>';
+}
+function colorChoice(c,f,disabled=''){
+ const selected=f.color===c;
+ return '<button type="button" class="colorbutton palette-choice" data-act="formColor" data-val="'+attr(c)+'" aria-pressed="'+selected+'"'+disabled+'>'+colorSwatch(c)+'<span class="palette-name">'+esc(colorLabel(c))+'</span>'+(selected?'<span class="palette-check">'+ico('check')+'</span>':'')+'</button>';
+}
+function intakeColorControl(f,disabled){
+ const keys=Object.keys(colors).filter(c=>c!=='Ivory');
+ return '<div class="field"><div class="row between"><strong>Color</strong>'+(f.color?'<span class="palette-current">'+colorSwatch(f.color)+'<span>'+esc(colorLabel(f.color))+'</span></span>':'')+'</div><div class="palette-buttons palette-quick" role="group" aria-label="Common color families">'+keys.slice(0,7).map(c=>colorChoice(c,f,disabled)).join('')+btn('More colors','moreColors','','btn palette-more','down',disabled)+'</div></div>';
+}
+function allColorsSheet(){
+ const f=state.form;if(!f)return;
+ openSheet('Choose color','<p class="sub">Choose the closest color family. These swatches are approximate, not exact fabric colors or shoe colorways.</p><div class="palette-buttons palette-full" role="group" aria-label="All color families">'+Object.keys(colors).filter(c=>c!=='Ivory').map(c=>colorChoice(c,f,busy?' disabled':'')).join('')+'</div>');
+}
 function catalogDetails(f,disabled){
  if(!f.role)return '';
  return '<div class="catalog-details">'+(C.fields[dataRole(f.role)]||[]).map(key=>C.values[key]?catalogDropdown(f,key,C.fieldLabels[key],C.values[key],disabled):
@@ -172,7 +192,7 @@ function addPage(){
  '<p class="caption">JPEG, PNG or WebP · up to 8 MB. iPhone HEIC needs a compatible copy.</p>'+
  '<div id="form-progress" role="status" class="caption"'+(f.pending?'':' hidden')+'>'+esc(f.pending)+'</div><div id="form-error" class="error" role="alert"'+(f.error?'':' hidden')+'>'+esc(f.error)+'</div>'+(!editing&&f.error.includes('Closet changed in another tab')?btn('Refresh closet & keep draft','refreshDraft','','btn','rotate',disabled):'')+(storageStatus==='error'?'<p class="error" role="alert">'+esc(storageError)+'</p>':'')+
  '<div class="field"><div class="row between"><h2 class="serif">'+esc(formName(f)||'New garment')+'</h2>'+btn(f.name?'Edit name':'Name','editName','','textbtn','',disabled)+'</div><strong>Category</strong><div class="chips">'+roles.map(r=>btn(roleName[r],'formRole',r,'chip','', 'aria-pressed="'+(f.role===r)+'"'+disabled)).join('')+'</div></div>'+
- '<div class="field"><strong>Color'+(f.color?' · '+esc(f.color):'')+'</strong><div class="colors">'+Object.keys(colors).filter(c=>c!=='Ivory').slice(0,7).map(c=>'<button class="colorbutton" data-act="formColor" data-val="'+c+'" aria-pressed="'+(f.color===c)+'"'+disabled+'><span class="dot" style="background:'+colors[c]+'">'+(f.color===c?ico('check'):'')+'</span>'+c+'</button>').join('')+btn('More','moreColors','','chip','down',disabled)+'</div></div>'+
+ intakeColorControl(f,disabled)+
  referenceControl(f,disabled)+'<details id="optional-details" '+(f.optionalOpen?'open':'')+'><summary class="strong" style="min-height:44px;display:list-item;padding:11px 0">Optional fit and occasions</summary><div class="field"><strong>Cut / fit</strong><div class="chips">'+[...Wardrobe.cuts.filter(c=>c!=='unknown').map(titleCase),'Other'].map(c=>btn(c,'formFit',c,'chip','', 'aria-pressed="'+(f.fit===c)+'"'+disabled)).join('')+'</div><strong>Wear it for</strong><div class="chips">'+['Everyday','Streetwear','Elevated casual'].map(c=>btn(c,'formTag',c,'chip','', 'aria-pressed="'+f.tags.includes(c)+'"'+disabled)).join('')+'</div><p class="caption">Missing fit or occasions may prevent automated outfit matching.</p>'+catalogDetails(f,disabled)+'</div></details>'+
  equivalenceControl(f,disabled)+'<div class="notice">Original photos stay in this browser. Export backups regularly.</div><div class="form-actions">'+(editing?btn('Save changes','savePiece','','btn primary','check',saveDisabled):btn('Save piece','savePiece','','btn','',saveDisabled)+btn('Save & add another','savePiece','again','btn primary','plus',saveDisabled))+'</div></section>';
 }
@@ -349,7 +369,7 @@ const actions={
  formRole:v=>{if(state.form.role!==v){clearFormMapping(state.form);state.form.details={};}state.form.role=v;render()},formColor:v=>{if(state.form.color!==v)clearFormMapping(state.form);state.form.color=v;closeSheet();render()},formFit:v=>{state.form.optionalOpen=true;clearFormMapping(state.form);state.form.fit=state.form.fit===v?'':v;render()},formAsset:v=>{if(chooseFormAsset(state.form,v))render()},
  formArtLink:v=>{if(chooseArtLink(state.form,v))render()},referencePicker,formReference:v=>{if(chooseFormReference(state.form,v)){closeSheet();render()}},clearReference:()=>{clearFormReference(state.form);render()},
  editCatalogText:key=>{if(!['model','colorway'].includes(key)||!C.fields[dataRole(state.form?.role)]?.includes(key))return;openSheet(C.fieldLabels[key],'<input class="search" id="catalog-text" maxlength="120" aria-label="'+attr(C.fieldLabels[key])+'" value="'+attr(state.form.details?.[key]||'')+'">'+btn('Done','applyCatalogText',key,'btn primary','check'));el('catalog-text').focus()},applyCatalogText:key=>{if(setFormDetail(state.form,key,(el('catalog-text')?.value||'').trim())){closeSheet();render()}},formTag:v=>{let f=state.form;f.optionalOpen=true;f.tags=f.tags.includes(v)?f.tags.filter(x=>x!==v):[...f.tags,v];render()},
- moreColors:()=>openSheet('Color',Object.keys(colors).filter(c=>c!=='Ivory').map(c=>btn(c,'formColor',c,'btn'+(state.form.color===c?' primary':''))).join('')),
+ moreColors:allColorsSheet,
  editName:()=>{openSheet('Name your garment','<input class="search" id="editname" maxlength="120" aria-label="Garment name" value="'+attr(state.form.name||formName(state.form))+'">'+btn('Done','applyName','','btn primary','check'));el('editname').focus();},
  applyName:()=>{state.form.name=el('editname').value.trim();refreshAfterModal()},
  shopCat:()=>openSheet('Shop category',['Footwear','Tops','Bottoms','Layers','Accessories'].map(v=>btn(v,'setShopCat',v,'btn'+(state.shopCat===v?' primary':''))).join('')),

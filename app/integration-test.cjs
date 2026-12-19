@@ -122,6 +122,21 @@ const run=vm.runInNewContext(source+`
  await actions.confirmArchive(shoe);await actions.confirmArchive(other);
  actions.nav('Style');actions.another();assert.equal(w.match.status,'none');assert(w.requestMissing);
  assert.equal(record.data.looks.length,1);assert.equal(record.data.worn.length,1);
+ // Color picker on the actual add form and its expanded sheet: both have
+ // canonical swatches and accessible selection, not text-only buttons.
+ actions.add();
+ assert(markup.includes('palette-quick')&&markup.includes('background-color:#e9dfcc'));
+ actions.moreColors();
+ const palette=el('sheet').innerHTML;
+ assert(palette.includes('palette-full')&&palette.includes('background-color:#813d48'));
+ for(const c of Object.keys(colors).filter(c=>c!=='Ivory')){
+  assert(palette.includes('data-val="'+c+'"')&&palette.includes('background-color:'+colors[c]),'missing swatch: '+c);
+ }
+ actions.formColor('Burgundy');
+ assert(markup.includes('palette-current')&&markup.includes('background-color:#813d48')&&state.form.color==='Burgundy');
+ actions.moreColors();assert(el('sheet').innerHTML.includes('data-val="Burgundy" aria-pressed="true"'));actions.close();
+ actions.cancelAdd();actions.discardAdd();
+ console.log('PASS: quick and full color picker display swatches, labels and accessible selection without changing canonical color keys.');
  // Reproduce catalog QA's hidden-sheet situation using actual action paths:
  // reference is restored to the edit form, changing fit unlinks it even when
  // the closed historical detail sheet still retains its reference markup.
