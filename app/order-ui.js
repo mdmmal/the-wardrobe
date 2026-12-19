@@ -197,7 +197,8 @@ function orderBasket(plan,provisional=false){
  orderCostLine('Combined total',plan.total)+(plan.remaining!==null?orderCostLine(plan.status==='estimated'?'Estimated budget remaining':'Recorded budget remaining',plan.remaining):'<p class="caption">Budget cannot be confirmed while terms or costs are unknown.</p>')+'</div>';
 }
 function orderPlanPage(){
- const ts=orderTargets(),result=orderResult(),selected=new Set([...(result.plan?.offers||[]),...(result.conditional?.offers||[])].map(o=>o.id));
+ const ts=orderTargets(),result=orderResult(),chosen=[...(result.plan?.offers||[]),...(result.conditional?.offers||[])],selected=new Set(chosen.map(o=>o.id));
+ const reviewReason=o=>result.excluded.find(x=>x.id===o.id)?.reason||(chosen.some(x=>WardrobeOrderPlanner.sameProduct(x,o))?'Possible duplicate listing of a selected offer; one product cannot fill two needs.':'Not selected under current plan');
  return '<section class="page"><div class="page-head stack">'+btn('Back to shopping targets','orderBack','','textbtn','back')+'<h1 class="serif">Plan an order</h1><p class="sub">'+esc(state.shopIntent)+' · session draft, not saved or purchased</p></div>'+
  '<div class="pad stack order-page">'+btn((orderDraft.mode==='consolidated'?'Consolidated · up to two stores':'Single store · '+(orderStore(orderDraft.storeId)?.name||'choose retailer'))+' · '+orderMoney(orderDraft.budget),'orderSettings','','btn','down')+
  '<h2 class="serif">Retailers</h2>'+orderDraft.retailers.map(r=>'<div class="order-card stack"><div class="row between"><strong>'+esc(r.name)+'</strong>'+btn('Edit terms','orderRetailerEditor',r.id,'textbtn')+'</div><span class="caption">Manually observed '+esc(orderDate(r.observedAt))+'</span>'+(r.note?'<p class="caption">'+esc(r.note)+'</p>':'')+'</div>').join('')+btn('Add retailer','orderRetailerEditor','','btn','plus')+
@@ -209,7 +210,7 @@ function orderPlanPage(){
  (!result.error&&!result.plan&&!result.conditional?'<p class="notice">No suitable basket under these constraints. Add a checked offer or review size, availability, budget and store terms.</p>':'')+
  (result.unfilled.length?'<p class="caption">Unfilled needs: '+esc(result.unfilled.map(C.label).join(', '))+'. No store or size rule was relaxed.</p>':'')+
  '<h2 class="serif">Offers to review</h2>'+
- (orderDraft.offers.filter(o=>!selected.has(o.id)).map(o=>'<div class="stack"><span class="caption">'+esc(orderStore(o.retailerId)?.name||'Retailer')+' · '+esc(result.excluded.find(x=>x.id===o.id)?.reason||'Not selected under current plan')+'</span>'+orderOfferCard(o)+'</div>').join('')||'<p class="caption">No additional offers.</p>')+
+ (orderDraft.offers.filter(o=>!selected.has(o.id)).map(o=>'<div class="stack"><span class="caption">'+esc(orderStore(o.retailerId)?.name||'Retailer')+' · '+esc(reviewReason(o))+'</span>'+orderOfferCard(o)+'</div>').join('')||'<p class="caption">No additional offers.</p>')+
  (orderDraft.offers.length?btn('Add another observed offer','orderOfferEditor','','btn','plus'):'')+btn('Discard order draft','orderClear','','textbtn')+
  '<p class="caption">No live retailer data, no checkout and no ownership changes. All terms, prices, stock and fit are manually recorded; verify at the retailer.</p></div></section>';
 }

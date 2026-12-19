@@ -70,6 +70,11 @@
   click('orderLock',lock.dataset.val);click('orderReplace',lock.dataset.val);
   ok(main().includes('stays at Synthetic Store')&&main().includes('No suitable basket'),'same-store replacement abstains without another suitable variant');
   click('orderInclude',lock.dataset.val);ok(main().includes('Suggested order plan'),'explicit reconsider restores original offer');
+  click('orderRetailerEditor',rid);fill({'retailer-min':'50','retailer-min-basis':'unknown'});click('saveOrderRetailer',rid);
+  ok(main().includes('No suitable basket')&&!main().includes('Conditional plan · cost incomplete'),'provably unmet minimum rejects basket despite unknown before/after basis');
+  click('orderRetailerEditor',rid);fill({'retailer-min':'0','retailer-shipping-basis':'unknown'});click('saveOrderRetailer',rid);
+  ok(main().includes('Recorded budget remaining')&&main().includes('$53.00'),'shipping fee proven when both possible bases are below free-shipping threshold');
+
   ok(doc().documentElement.scrollWidth<=390,'order page at 390px has no document overflow');
   click('orderBack');ok(main().includes('Check a found piece'),'original category-first Shop remains accessible');
   click('orderOpen');

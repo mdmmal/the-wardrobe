@@ -1,3 +1,6 @@
+# Consolidated shopping independent audit (December 19, 2026)
+- Correct conservative order minimum/free-shipping outcomes for uncertain basis or missing prices, and prevent possible same-retailer/title duplicate purchases when optional URL absent. Independent 3,000 fully priced costs, 4,260 sampled partial completions, 601 drafts / 203,310 subsets passed; full source and actual UI-action VM regressions pass. Native browser 0/10 NOT RUN. Docs/68. No layout, schema, art or live release change.
+
 # Offline artwork interruption and version recovery (December 19, 2026)
 - Fix rejected-response body cleanup, nonblocking streaming byte-cap rejection and failed-network abort. Actual 31-file v0.6 and 7-file v0.5 QA subsets: missing-only resume, corrupt/evicted-file repair, quota-interrupted retry, 18/18 native offline pixel hashes match independent evidence, exact history/version isolation. Simulated storage/transport; full source tests pass; native browser 0/10 NOT RUN. Docs/67. No owner approval, art merge, schema or deployment change.
 

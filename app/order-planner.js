@@ -26,25 +26,39 @@ function orderCost(offers,terms){
  const knownPrices=offers.reduce((sum,o)=>sum+(o.price??0),0);
  const subtotal=offers.every(o=>money(o.price))?knownPrices:null;
  let discount=null,after=null,shipping=null,tax=null,minimumStatus='unknown';
- if(subtotal!==null&&terms.discount!==null){
-  if(terms.discount===0)discount=0;
-  else if(terms.discountMinimum!==null)discount=subtotal>=terms.discountMinimum?Math.min(terms.discount,subtotal):0;
-  if(discount!==null)after=subtotal-discount;
+ if(terms.discount===0)discount=0;
+ else if(terms.discount!==null&&terms.discountMinimum!==null){
+  if(subtotal!==null)discount=subtotal>=terms.discountMinimum?Math.min(terms.discount,subtotal):0;
+  // Missing item prices cannot undo confirmed eligibility when the
+  // known subtotal already covers the threshold and full discount.
+  else if(knownPrices>=Math.max(terms.discountMinimum,terms.discount))discount=terms.discount;
  }
- const qualification=basis=>basis==='before'?subtotal:basis==='after'?after:null;
- if(terms.minimum===0)minimumStatus='met';
- else if(terms.minimum!==null&&qualification(terms.minimumBasis)!==null)minimumStatus=qualification(terms.minimumBasis)>=terms.minimum?'met':'unmet';
+ if(subtotal!==null&&discount!==null)after=subtotal-discount;
+ // The qualifying amount may be unknown while the threshold outcome is
+ // certain. Bound before/after subtotals using nonnegative missing prices
+ // and a capped discount; null upper means unknown, never zero.
+ const afterFloor=after??Math.max(0,knownPrices-(discount??terms.discount??knownPrices));
+ const threshold=(value,basis)=>{
+  if(value===null)return 'unknown';
+  const lo=basis==='before'?knownPrices:afterFloor;
+  const hi=basis==='after'&&after!==null?after:subtotal;
+  if(lo>=value)return 'met';
+  if(hi!==null&&hi<value)return 'unmet';
+  return 'unknown';
+ };
+ minimumStatus=threshold(terms.minimum,terms.minimumBasis);
  if(terms.shippingMode==='flat')shipping=terms.shippingFee;
- if(terms.shippingMode==='threshold'&&terms.freeThreshold!==null&&qualification(terms.shippingBasis)!==null){
-  shipping=qualification(terms.shippingBasis)>=terms.freeThreshold?0:terms.shippingFee;
+ if(terms.shippingMode==='threshold'){
+  const status=threshold(terms.freeThreshold,terms.shippingBasis);
+  if(status==='met'||terms.shippingFee===0)shipping=0;
+  else if(status==='unmet')shipping=terms.shippingFee;
  }
  if(terms.taxMode==='exempt')tax=0;
  if(terms.taxMode==='estimate'&&after!==null&&(!terms.taxShipping||shipping!==null)){
   tax=Math.round((after+(terms.taxShipping?shipping:0))*terms.taxBps/10000);
  }
  const knownTotal=after!==null&&shipping!==null&&tax!==null?after+shipping+tax:null;
- const merchandiseMinimum=after??Math.max(0,knownPrices-(terms.discount??knownPrices));
- const knownMinimum=merchandiseMinimum+(shipping??0)+(tax??0);
+ const knownMinimum=afterFloor+(shipping??0)+(tax??0);
  const unknown=[];
  if(subtotal===null)unknown.push('item price');
  if(discount===null)unknown.push('discount or eligibility');
@@ -75,6 +89,12 @@ function offerIssue(o,targets,retailers,currency){
  return null;
 }
 const productKey=o=>o.retailerId+'|'+String(o.productKey||o.name).trim().toLowerCase().replace(/\s+/g,' ');
+// A missing optional URL must not turn the same retailer/title into a
+// second independently useful product. Two different explicit listing
+// keys may still be distinct; this is conservative, not retailer lookup.
+const titleKey=o=>String(o.name||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+const sameProduct=(a,b)=>a.retailerId===b.retailerId&&(productKey(a)===productKey(b)||(!a.url||!b.url)&&titleKey(a)===titleKey(b));
+
 function planOrders({targets=[],offers=[],retailers=[],mode='consolidated',storeId='',currency='USD',budget=null,locks=[],sameStore={},excludedIds=[]}={}){
  const fail=error=>({plan:null,conditional:null,error,excluded:[],unfilled:[]});
  if(!['consolidated','single'].includes(mode)||!money(budget)||!currencies(currency))return fail('Enter a valid total budget and shopping mode.');
@@ -118,22 +138,22 @@ function planOrders({targets=[],offers=[],retailers=[],mode='consolidated',store
   const previous=status==='unknown'?conditional:known;
   if(compare(candidate,previous)<0){if(status==='unknown')conditional=candidate;else known=candidate;}
  }
- function visit(start,selected,needs,products,stores){
+ function visit(start,selected,needs,stores){
   evaluate(selected);
   if(selected.length===3)return;
   for(let i=start;i<usable.length;i++){
-   const o=usable[i],n=need(ts.get(o.targetId)),p=productKey(o),nextStores=new Set([...stores,o.retailerId]);
-   if(needs.has(n)||products.has(p)||nextStores.size>(mode==='single'?1:2))continue;
-   visit(i+1,[...selected,o],new Set([...needs,n]),new Set([...products,p]),nextStores);
+   const o=usable[i],n=need(ts.get(o.targetId)),nextStores=new Set([...stores,o.retailerId]);
+   if(needs.has(n)||selected.some(x=>sameProduct(x,o))||nextStores.size>(mode==='single'?1:2))continue;
+   visit(i+1,[...selected,o],new Set([...needs,n]),nextStores);
   }
  }
- visit(0,[],new Set(),new Set(),new Set());
+ visit(0,[],new Set(),new Set());
  if(locked.size&&!feasibleLock)return {...fail('Locked picks conflict with each other, retailer limit, order minimum or budget. Unlock or revise the draft.'),excluded};
  const chosen=known||conditional,filled=new Set((chosen?.offers||[]).map(o=>need(ts.get(o.targetId))));
  const requested=new Set(offers.filter(o=>ts.has(o?.targetId)).map(o=>need(ts.get(o.targetId))));
  const unfilled=[...requested].filter(n=>!filled.has(n)).sort(cmp);
  return {plan:known,conditional,error:null,excluded,unfilled};
 }
-const api={planOrders,orderCost,retailerKey,sizeKey,validTerms,eligibleTarget};
+const api={planOrders,orderCost,retailerKey,sizeKey,validTerms,eligibleTarget,sameProduct};
 if(typeof module!=='undefined')module.exports=api;else root.WardrobeOrderPlanner=api;
 })(globalThis);

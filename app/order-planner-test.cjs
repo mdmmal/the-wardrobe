@@ -35,6 +35,14 @@ assert.equal(P.planOrders({...input,offers:[offer('t','top','A',4500)],targets:[
 assert.equal(P.planOrders({...input,offers:[offer('t','top','A',4500,{checkedTarget:false})]}).plan,null);
 assert.equal(P.planOrders({...input,offers:[offer('t','top','A',4500,{currency:'EUR'})]}).plan,null);
 assert.equal(P.planOrders({...input,offers:[offer('t','top','A',4500),offer('b','bottom','A',4000,{productKey:'t'})]}).plan.offers.length,1);
+// Optional listing URL cannot be used to count one probable product twice
+// across two roles when the same retailer/title is also entered without URL.
+const urlOffer=offer('url','top','A',4500,{name:'Shared product',url:'https://example.invalid/product/42',productKey:'example.invalid/product/42'});
+const manualOffer=offer('manual','layer','A',4000,{name:'  SHARED   PRODUCT  ',url:'',productKey:'Shared product'});
+const dupInput={...input,targets:[...targets,synthetic('layer','layer')],offers:[urlOffer,manualOffer]};
+assert.equal(P.planOrders(dupInput).plan.offers.length,1);
+assert(P.planOrders({...dupInput,locks:['url','manual']}).error);
+assert.equal(P.planOrders({...dupInput,offers:[urlOffer,{...manualOffer,url:'https://example.invalid/product/43',productKey:'example.invalid/product/43'}]}).plan.offers.length,2);
 const pair=[offer('t','top','A',4500),offer('b','bottom','A',4000)];
 const terms=store('A',{discount:1500,discountMinimum:0,shippingMode:'threshold',freeThreshold:7500});
 assert.equal(P.orderCost(pair,terms).total,7800);assert.equal(P.orderCost(pair,{...terms,shippingBasis:'before'}).total,7000);assert.equal(P.orderCost(pair,{...terms,shippingBasis:'unknown'}).status,'unknown');
@@ -58,6 +66,17 @@ const conditional=P.planOrders({...input,retailers:[{...a,taxMode:'unknown'}],of
 assert.equal(P.planOrders({...input,retailers:[terms],offers:pair,budget:7800}).plan.total,7800);
 assert.equal(P.planOrders({...input,retailers:[terms],offers:pair,budget:7799}).plan.offers.length,1);
 const separate=P.planOrders({...input,retailers:[store('A',{shippingMode:'threshold',freeThreshold:7500}),store('B',{shippingMode:'threshold',freeThreshold:7500})],offers:[pair[0],{...pair[1],retailerId:'B'}]});assert.equal(separate.plan.total,10100);
+// Even if the basis is unknown, a below-minimum order is provably
+// impossible when both possible qualifying subtotals are below the minimum.
+const below={...a,minimum:5000,minimumBasis:'unknown'};
+const cheap=offer('cheap','top','A',2000);
+assert.equal(P.orderCost([cheap],below).minimumStatus,'unmet');
+assert.equal(P.planOrders({...input,retailers:[below],offers:[cheap]}).conditional,null);
+const thresholdKnown={...a,shippingMode:'threshold',freeThreshold:5000,shippingBasis:'unknown'};
+assert.equal(P.orderCost([cheap],thresholdKnown).shipping,800);
+assert.equal(P.orderCost([offer('high','top','A',5000)],thresholdKnown).shipping,0);
+assert.equal(P.orderCost([{...cheap,price:null}],{...thresholdKnown,freeThreshold:0}).shipping,0);
+assert.equal(P.orderCost([offer('known','top','A',5000),offer('unknown-price','bottom','A',null)],{...a,minimum:5000,minimumBasis:'before'}).minimumStatus,'met');
 const before=JSON.stringify(input);P.planOrders(input);assert.equal(JSON.stringify(input),before);
 // Actual Shop targets are accepted, sample/owned fake targets cannot enter planner.
 const real=S.find(items,'refined','accessory').targets;assert(real.length);assert(real.every(P.eligibleTarget));

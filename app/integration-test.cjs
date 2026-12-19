@@ -190,9 +190,9 @@ const run=vm.runInNewContext(source+`
  actions.orderSettings();fill({'order-mode':'single','order-single':rid,'order-budget':'100'});actions.saveOrderSettings();
  assert.equal(orderDraft.mode,'single');assert.equal(orderDraft.budget,10000);
  const target=orderTargets().find(t=>t.target.role==='accessory');assert(target);
- function enterOffer(name,price,stock='available',fit='confirmed',id=''){
-  if(id)actions.orderOfferEditor(id);else actions.orderOfferTarget(target.id);
-  fill({'offer-target':target.id,'offer-retailer':rid,'offer-name':name,'offer-url':'','offer-variant':'Black','offer-price':price,'offer-desired-size':'34x34','offer-size':'34×34','offer-stock':stock,'offer-fit':fit,'offer-fit-note':''});
+ function enterOffer(name,price,stock='available',fit='confirmed',id='',chosenTarget=target,url=''){
+  if(id)actions.orderOfferEditor(id);else actions.orderOfferTarget(chosenTarget.id);
+  fill({'offer-target':chosenTarget.id,'offer-retailer':rid,'offer-name':name,'offer-url':url,'offer-variant':'Black','offer-price':price,'offer-desired-size':'34x34','offer-size':'34×34','offer-stock':stock,'offer-fit':fit,'offer-fit-note':''});
   el('offer-checked').checked=true;actions.saveOrderOffer(id);
  }
  enterOffer('Synthetic offer A','45');enterOffer('Synthetic offer B','50');
@@ -212,6 +212,24 @@ const run=vm.runInNewContext(source+`
  assert.equal(orderDraft.sameStore[target.target.role],rid);
  assert.equal(orderResult().plan,null);assert(markup.includes('stays at Synthetic retailer'));
  assert(markup.includes('Replace at same store'));
+ for(const o of [...orderDraft.offers])actions.orderRemove(o.id);
+ actions.orderAllowOther(target.target.role);
+ function reviseTerms(minimum){
+  actions.orderRetailerEditor(rid);
+  fill({'retailer-name':'Synthetic retailer','retailer-min':minimum,'retailer-min-basis':'unknown','retailer-discount':'0','retailer-discount-min':'0','retailer-shipping':'threshold','retailer-fee':'8','retailer-threshold':'75','retailer-shipping-basis':'unknown','retailer-tax':'exempt','retailer-tax-rate':'','retailer-tax-shipping':'','retailer-note':'Synthetic terms'});
+  actions.saveOrderRetailer(rid);
+ }
+ reviseTerms('50');enterOffer('Possible duplicate','25');
+ assert.equal(orderResult().plan,null);assert.equal(orderResult().conditional,null);
+ assert(markup.includes('No suitable basket')&&!markup.includes('Conditional plan'));
+ reviseTerms('0');assert.equal(orderResult().plan.total,3300);
+ assert(markup.includes('Recorded budget remaining'));
+ const otherTarget=orderTargets().find(t=>t.target.role==='top');assert(otherTarget);
+ enterOffer(' Possible duplicate ','25','available','confirmed','',otherTarget,'https://example.invalid/product/123');
+ assert.equal(orderDraft.offers.length,2);assert.equal(orderResult().plan.offers.length,1);
+ assert(markup.includes('Possible duplicate listing of a selected offer'));
+ assert.equal(writes,beforeShop);
+ console.log('PASS: actual order actions reject provably unmet minimum with unknown basis, calculate invariant shipping, and disclose possible duplicate URL/manual entry without inventory writes.');
  actions.orderClear();actions.orderClearConfirm();assert.equal(orderDraft.offers.length,0);assert.equal(orderDraft.retailers.length,0);
  actions.orderBack();assert(markup.includes('Check a found piece'));
  assert.equal(writes,beforeShop);assert.equal(record.data.items.length,5);
