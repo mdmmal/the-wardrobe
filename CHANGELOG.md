@@ -1,5 +1,8 @@
 # Change ledger — The Wardrobe
 
+## Photo-preparation quality diagnostics (2026-12-19)
+- 16 known-mask garment-shaped synthetic scenes, seven exact masks and five conservative refusals after detached-clutter guard; four incorrect challenge masks explicitly retained as limitations, not solved. Compare against original before accepting. Existing 84 illustration candidate counts unchanged (not accuracy). Full npm suite passed, native browser unavailable. See docs/57; next art import readiness.
+
 ## Guided garment capture (2026-12-19)
 - Optional category-first outlines, explicit local rear-camera request, full-aspect clean JPEG review, native picker fallback and explicit acceptance. Stop streams on cancel, capture, background and stale permission results. No changes to schema, artwork, ownership or release.
 - Full source suite passes, synthetic camera lifecycle and UI-action regressions; native current browser NOT RUN (missing executable / download rejected); actual iPhone and owner capture quality deferred. See docs/56. Next: representative photo-quality diagnostics.

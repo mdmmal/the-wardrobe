@@ -401,7 +401,7 @@ function tryPhotoBackground(){
  catch{try{W.photoPrep.draw(canvas,e.image,e.view);}catch{e.ready=false;}result={ok:false,reason:'Could not produce a cutout on this device.'};}
  if(!result.ok){updateBackgroundStatus(result.reason+(e.ready?' Current framing kept.':' Cancel to keep the previous photo.'));if(!e.ready)el('apply-photo-frame')?.setAttribute('disabled','');return;}
  e.view={...e.view,background:W.photoPrep.BACKGROUND};
- updateBackgroundStatus('Cutout preview · check every edge, fabric detail and shoe. Apply only if it looks right.');
+ updateBackgroundStatus('Cutout preview · compare with the original for missing fabric, retained shadows or objects. Keep the background if unsure.');
 }
 function togglePhotoBackground(){
  const e=photoEditor;if(!e?.ready||busy)return;

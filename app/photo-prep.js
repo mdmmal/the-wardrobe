@@ -99,6 +99,10 @@ function isolatePixels(src,w,h){
   if(end>major){second=major;major=end;}else if(end>second)second=end;
  }
  if((major+second)<foreground*.88)return fail('The foreground looks fragmented. A crop is safer.');
+ // A clearly detached, small-but-visible secondary region may be clutter.
+ // Two comparable components remain supported (shoe pairs). We do not
+ // silently delete either region: an accessory or unusual garment may be real.
+ if(second>=foreground*.02&&second<major*.15)return fail('A separate smaller object remains. Remove clutter or keep the background.');
  const pixels=new Uint8ClampedArray(src);
  for(let i=0;i<n;i++)if(mask[i]){const off=i*4;pixels[off]=pixels[off+1]=pixels[off+2]=pixels[off+3]=0;}
  return {ok:true,pixels,bounds:[left,top,fw,fh],removed:tail,foreground,background:bg,tolerance};
