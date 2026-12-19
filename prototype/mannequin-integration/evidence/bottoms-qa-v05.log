@@ -1,0 +1,3 @@
+PASS v0.4 immutable pose, 126 prior part bytes and registrations, 205 prior case records
+PASS 106 exact recipe compiler checks; 131 unauthored requests rejected
+PASS 52 shoe-swap locality checks; 12 bottom-swap locality checks; 2 tuck-swap locality checks

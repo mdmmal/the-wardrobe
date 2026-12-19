@@ -1,0 +1,7 @@
+PASS render/ownership/determinism batch 205 16
+PASS render/ownership/determinism batch 221 16
+PASS render/ownership/determinism batch 237 16
+PASS render/ownership/determinism batch 253 16
+PASS render/ownership/determinism batch 269 16
+PASS render/ownership/determinism batch 285 16
+PASS render/ownership/determinism batch 301 10

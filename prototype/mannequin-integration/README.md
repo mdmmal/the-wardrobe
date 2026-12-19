@@ -1,8 +1,12 @@
-# Mannequin integration — art pack 0.4.0
+# Mannequin integration — art pack 0.5.0
 
 **Dedicated art branch; not a deployed app.** This pack contains native transparent garments, scoped contact masks, independent case compositing and visual QA against the immutable pilot-front-a-v3 pose (992×1585). It does not change the active app or original six assets. The five main reference boards remain read-only.
 
-## Current checkpoint v0.4.0
+## Current checkpoint v0.5.0
+
+[BOTTOMS-CHECKPOINT-v05.md](BOTTOMS-CHECKPOINT-v05.md): 53/84 internally reviewed; footwear and bottoms each 16/16. 59 assets, 153 parts, 311 recipes (174 internally reviewed, 129 diagnostics and eight historical candidates), original v0.4 records preserved. [New exact case matrix](evidence/bottoms-v05-support.csv). Reproduce via `node bottoms-qa.cjs` and `python3 bottoms-evidence.py` after preparation and native QA. Never import unreviewed candidates; owner/device approval is separate.
+
+## Historical checkpoint v0.4.0
 
 [FOOTWEAR-CHECKPOINT-v04.md](FOOTWEAR-CHECKPOINT-v04.md) describes the 14 new independent shoe pairs, 3 new bottoms, contact compiler, observed hem improvements and explicit exceptions. 40/84 references internally reviewed; 46 assets, 126 transparent parts, 205 exact cases (152 reviewed, 45 diagnostic and eight historical). 44 cells remain reference-only. Footwear is now 16/16. The original 61 part hashes and 77 exact recipes are locked. [Review matrix](evidence/footwear-v04-support.csv) enumerates the new exact states and unsupported states. Never import a candidate or mistake internal review for owner approval.
 

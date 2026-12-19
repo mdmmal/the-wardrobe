@@ -53,4 +53,5 @@ module.exports=async({m,save,asset,part,erase,master,images,blank,ctx,draw,clip,
  await require("./attachments.cjs")({m,save,asset,part,erase,master,images,blank,ctx,draw,clip,mask,rectMask,sha,root,W,H,loadImage,Path2D,source,add,teeOps,tuckOps,shoeOps});
  await require("./contact-bottoms.cjs")({m,save,asset,part,erase,master,images,blank,ctx,draw,clip,mask,rectMask,sha,root,W,H,loadImage,Path2D});
  await require("./footwear.cjs")({m,save,asset,part,erase,master,images,blank,ctx,draw,clip,mask,rectMask,sha,root,W,H,loadImage,Path2D});
+ await require("./bottoms.cjs")({m,save,asset,part,erase,master,images,blank,ctx,draw,clip,mask,rectMask,sha,root,W,H,loadImage,Path2D});
 };

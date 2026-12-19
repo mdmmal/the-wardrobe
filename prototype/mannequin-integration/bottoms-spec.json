@@ -1,0 +1,396 @@
+{
+  "B01": {
+    "id": "b01-medium-straight-denim",
+    "subtype": "medium wash straight denim",
+    "cut": "straight regular",
+    "material": "denim",
+    "palette": [
+      "medium blue"
+    ],
+    "family": "straight",
+    "offset": [
+      0,
+      0
+    ],
+    "waistY": 709,
+    "coverEndY": 1472,
+    "path": "M 352 706 Q 495 727 641 706 L 645 737 Q 654 790 655 852 L 655 920 L 660 965 L 694 1440 L 665 1477 L 649 1481 Q 596 1475 550 1482 L 545 1481 L 526 1455 L 518 1330 L 507 1015 L 495 891 Q 481 990 469 1103 L 456 1330 L 451 1455 L 438 1482 Q 400 1475 347 1480 L 335 1475 L 310 1440 L 295 1000 L 330 937 L 333 859 Q 333 799 340 765 Z",
+    "highRise": false,
+    "beltLoops": true,
+    "shoes": [
+      "F05",
+      "F07",
+      "F08",
+      "F01",
+      "F09",
+      "F14",
+      "F15"
+    ]
+  },
+  "B02": {
+    "id": "b02-light-wide-denim",
+    "subtype": "light blue wide leg jeans",
+    "cut": "wide straight",
+    "material": "denim",
+    "palette": [
+      "light blue"
+    ],
+    "family": "wide",
+    "offset": [
+      -4,
+      17
+    ],
+    "waistY": 720,
+    "coverEndY": 1485,
+    "path": "M 354 704 Q 495 722 637 699 L 641 740 L 659 797 L 666 855 L 666 930 L 686 1000 L 739 1450 L 715 1475 Q 618 1494 511 1474 L 507 1468 L 508 1280 L 503 1100 L 497 910 L 494 900 L 488 1000 L 484 1200 L 483 1474 Q 381 1494 281 1474 L 270 1450 L 278 1240 L 300 1000 L 327 954 L 327 888 L 333 825 Q 333 754 348 725 Z",
+    "highRise": false,
+    "beltLoops": true,
+    "shoes": [
+      "F05",
+      "F07",
+      "F08",
+      "F01",
+      "F09",
+      "F14",
+      "F15",
+      "F16"
+    ]
+  },
+  "B03": {
+    "id": "b03-black-relaxed-denim",
+    "subtype": "clean black relaxed jeans",
+    "cut": "relaxed straight",
+    "material": "denim",
+    "palette": [
+      "black"
+    ],
+    "family": "straight",
+    "offset": [
+      -4,
+      20
+    ],
+    "waistY": 721,
+    "coverEndY": 1474,
+    "path": "M 350 701 Q 494 716 632 701 L 638 744 L 650 791 L 654 850 L 656 923 L 664 960 L 674 1406 L 656 1450 L 652 1468 Q 601 1473 534 1468 L 526 1458 L 516 1375 L 505 1195 L 497 1040 L 486 900 L 475 977 L 462 1102 L 448 1270 Q 447 1360 448 1419 L 435 1468 Q 382 1475 325 1468 L 310 1430 L 302 1310 L 309 1000 L 321 950 L 327 918 L 326 850 L 336 774 Z",
+    "highRise": false,
+    "beltLoops": true,
+    "shoes": [
+      "F05",
+      "F07",
+      "F08",
+      "F01",
+      "F09",
+      "F14",
+      "F15"
+    ],
+    "hemExclusions": [
+      "M 335 1488 Q 365 1477 400 1487 L 410 1490 L 410 1520 L 335 1520 Z",
+      "M 555 1489 Q 590 1477 626 1488 L 635 1491 L 635 1520 L 555 1520 Z"
+    ]
+  },
+  "B05": {
+    "id": "b05-faded-baggy-denim",
+    "subtype": "faded blue baggy denim",
+    "cut": "baggy stacked",
+    "material": "denim",
+    "palette": [
+      "faded blue"
+    ],
+    "family": "baggy",
+    "offset": [
+      -2,
+      12
+    ],
+    "waistY": 715,
+    "coverEndY": 1490,
+    "path": "M 353 708 Q 495 729 639 708 L 644 753 Q 653 800 657 853 L 661 920 L 676 960 L 730 1310 L 722 1450 L 683 1489 L 661 1500 Q 648 1486 634 1480 Q 606 1467 578 1482 L 555 1501 L 536 1495 L 509 1430 L 506 1160 L 499 1020 L 494 924 L 482 1010 L 459 1190 L 452 1380 L 459 1458 L 440 1495 L 420 1500 Q 399 1477 373 1478 Q 350 1480 330 1493 L 311 1474 L 277 1448 L 245 1300 L 310 965 L 320 934 Q 323 913 327 885 L 333 835 Q 338 779 349 746 Z",
+    "highRise": false,
+    "beltLoops": true,
+    "shoes": [
+      "F05",
+      "F07",
+      "F08",
+      "F01",
+      "F14",
+      "F15"
+    ],
+    "hemExclusions": [
+      "M 335 1498 Q 350 1489 371 1488 L 381 1490 L 381 1520 L 335 1520 Z"
+    ]
+  },
+  "B06": {
+    "id": "b06-espresso-carpenter",
+    "subtype": "espresso carpenter pants",
+    "cut": "relaxed straight utility",
+    "material": "cotton twill",
+    "palette": [
+      "espresso"
+    ],
+    "family": "straight",
+    "offset": [
+      -3,
+      18
+    ],
+    "waistY": 714,
+    "coverEndY": 1468,
+    "path": "M 356 699 Q 494 716 629 699 L 633 731 Q 645 784 647 823 L 665 823 L 668 854 L 651 861 L 656 920 L 665 961 L 685 1425 L 654 1455 L 638 1455 Q 588 1458 532 1455 L 525 1446 L 510 1280 L 506 1130 L 498 978 L 491 884 L 482 971 L 470 1130 L 450 1280 L 447 1456 Q 390 1459 326 1454 L 316 1438 L 294 970 L 321 937 L 323 887 Q 329 829 334 793 L 348 738 Z",
+    "highRise": false,
+    "beltLoops": true,
+    "shoes": [
+      "F05",
+      "F07",
+      "F08",
+      "F01",
+      "F09",
+      "F14",
+      "F15"
+    ]
+  },
+  "B07": {
+    "id": "b07-olive-relaxed-cargo",
+    "subtype": "olive relaxed cargo trousers",
+    "cut": "relaxed cargo",
+    "material": "cotton twill",
+    "palette": [
+      "olive"
+    ],
+    "family": "relaxed",
+    "offset": [
+      -5,
+      18
+    ],
+    "waistY": 713,
+    "coverEndY": 1470,
+    "path": "M 349 697 Q 492 712 632 696 L 641 736 Q 651 783 654 834 L 659 885 L 660 923 L 668 962 L 707 1430 L 680 1458 L 647 1466 Q 611 1455 568 1467 L 546 1465 L 519 1435 L 510 1240 L 507 1110 L 497 925 L 492 881 L 480 950 L 466 1115 L 454 1260 L 452 1435 L 437 1465 Q 405 1457 365 1464 L 329 1463 L 304 1433 L 270 970 L 308 945 L 315 930 L 319 907 L 326 882 L 332 836 L 337 790 L 345 741 Z",
+    "highRise": false,
+    "beltLoops": true,
+    "shoes": [
+      "F05",
+      "F07",
+      "F08",
+      "F01",
+      "F14",
+      "F15"
+    ],
+    "hemExclusions": [
+      "M 335 1481 Q 355 1474 380 1478 L 386 1482 L 386 1520 L 335 1520 Z",
+      "M 552 1486 Q 576 1476 596 1478 L 601 1481 L 601 1520 L 552 1520 Z"
+    ]
+  },
+  "B08": {
+    "id": "b08-stone-wide-cargo",
+    "subtype": "stone wide utility cargo",
+    "cut": "wide utility",
+    "material": "cotton twill",
+    "palette": [
+      "stone"
+    ],
+    "family": "wide",
+    "offset": [
+      0,
+      0
+    ],
+    "waistY": 709,
+    "coverEndY": 1482,
+    "path": "M 352 705 Q 491 723 633 705 L 640 743 Q 652 787 655 831 L 661 871 L 665 909 Q 663 922 667 933 L 691 970 L 750 1430 L 712 1490 L 675 1510 Q 625 1491 580 1511 L 536 1512 L 492 1440 L 496 1240 L 494 925 L 482 1090 L 479 1250 L 488 1390 L 478 1455 L 437 1512 Q 402 1495 360 1503 L 340 1513 L 299 1507 L 255 1455 L 235 1380 L 245 1130 L 280 975 L 310 950 L 319 935 L 313 925 L 321 910 Q 323 878 329 850 L 335 805 L 345 756 Z",
+    "highRise": false,
+    "beltLoops": true,
+    "shoes": [
+      "F05",
+      "F07",
+      "F08",
+      "F01",
+      "F09",
+      "F14",
+      "F15",
+      "F16"
+    ],
+    "hemExclusions": [
+      "M 310 1506 Q 350 1493 372 1494 Q 389 1495 397 1500 L 401 1520 L 310 1520 Z",
+      "M 563 1512 Q 597 1493 620 1495 Q 644 1497 665 1506 L 665 1520 L 563 1520 Z"
+    ]
+  },
+  "B09": {
+    "id": "b09-charcoal-pleated-wide",
+    "subtype": "charcoal pleated wide trousers",
+    "cut": "high rise wide straight",
+    "material": "wool blend",
+    "palette": [
+      "charcoal"
+    ],
+    "family": "tailored",
+    "offset": [
+      0,
+      0
+    ],
+    "waistY": 632,
+    "coverEndY": 1474,
+    "path": "M 375 633 Q 497 646 623 632 L 628 665 Q 652 726 662 797 L 665 852 L 669 934 L 679 998 L 704 1470 L 690 1481 Q 598 1500 513 1486 L 508 1478 L 505 1240 L 500 1040 L 494 952 L 487 1025 L 480 1240 L 471 1484 Q 378 1500 300 1480 L 292 1473 L 290 1300 L 303 1000 L 316 956 L 322 917 L 325 852 Q 324 786 342 719 L 370 665 Z",
+    "highRise": true,
+    "beltLoops": true,
+    "shoes": [
+      "F05",
+      "F08",
+      "F09",
+      "F12",
+      "F14",
+      "F16"
+    ],
+    "hemExclusions": [
+      "M 342 1487 Q 365 1483 390 1489 L 395 1494 L 342 1494 Z",
+      "M 575 1492 Q 610 1483 642 1488 L 650 1491 L 650 1510 L 575 1510 Z"
+    ]
+  },
+  "B10": {
+    "id": "b10-cream-relaxed-tailoring",
+    "subtype": "cream relaxed tailored trousers",
+    "cut": "high rise relaxed wide pleated",
+    "material": "tailored woven wool blend appearance",
+    "palette": [
+      "cream"
+    ],
+    "family": "tailored",
+    "offset": [
+      0,
+      0
+    ],
+    "waistY": 636,
+    "coverEndY": 1484,
+    "path": "M 375 633 Q 495 655 621 633 L 624 674 Q 635 700 647 733 Q 666 789 666 837 L 671 920 L 689 980 L 715 1430 L 680 1487 Q 640 1500 579 1487 L 535 1494 L 526 1450 L 512 1240 L 505 1100 L 496 930 L 493 870 L 485 940 L 473 1110 L 470 1240 L 463 1450 L 459 1491 Q 409 1484 350 1490 L 315 1486 L 284 1430 L 272 978 L 319 939 L 324 880 Q 325 813 343 752 L 370 678 Z",
+    "highRise": true,
+    "beltLoops": true,
+    "shoes": [
+      "F05",
+      "F08",
+      "F09",
+      "F12",
+      "F14",
+      "F16"
+    ],
+    "hemExclusions": [
+      "M 594 1489 Q 620 1484 645 1486 L 654 1489 L 654 1520 L 594 1520 Z"
+    ]
+  },
+  "B11": {
+    "id": "b11-navy-straight-chino",
+    "subtype": "navy straight chino",
+    "cut": "straight chino",
+    "material": "cotton twill",
+    "palette": [
+      "navy"
+    ],
+    "family": "straight",
+    "offset": [
+      0,
+      0
+    ],
+    "waistY": 711,
+    "coverEndY": 1484,
+    "path": "M 353 707 Q 496 725 641 707 L 648 746 Q 655 795 655 854 L 657 930 L 667 985 L 680 1455 L 654 1496 Q 602 1487 549 1500 L 542 1495 L 528 1440 L 516 1230 L 513 1105 L 497 902 L 494 884 L 484 940 L 468 1100 L 461 1230 L 450 1440 L 436 1499 Q 387 1487 335 1500 L 322 1475 L 298 990 L 330 937 L 333 856 Q 335 795 343 765 Z",
+    "highRise": false,
+    "beltLoops": true,
+    "shoes": [
+      "F05",
+      "F07",
+      "F08",
+      "F01",
+      "F09",
+      "F14",
+      "F15"
+    ],
+    "hemExclusions": [
+      "M 330 1499 L 342 1495 Q 356 1490 377 1493 L 382 1495 L 382 1510 L 330 1510 Z"
+    ]
+  },
+  "B12": {
+    "id": "b12-brown-loose-corduroy",
+    "subtype": "brown loose corduroy pants",
+    "cut": "loose stacked straight",
+    "material": "corduroy",
+    "palette": [
+      "brown"
+    ],
+    "family": "wide",
+    "offset": [
+      0,
+      0
+    ],
+    "waistY": 711,
+    "coverEndY": 1490,
+    "path": "M 352 708 Q 492 729 641 708 L 648 744 Q 657 794 661 842 L 664 922 L 675 965 L 710 1450 L 683 1500 L 655 1513 Q 620 1490 571 1511 L 537 1514 L 514 1455 L 512 1280 L 507 1100 L 495 927 L 491 897 L 481 966 L 466 1115 L 457 1280 L 452 1450 L 432 1513 Q 397 1492 354 1508 L 315 1506 L 295 1452 L 265 985 L 318 942 L 324 900 L 327 855 Q 332 796 342 759 Z",
+    "highRise": false,
+    "beltLoops": true,
+    "shoes": [
+      "F05",
+      "F07",
+      "F08",
+      "F01",
+      "F09",
+      "F14",
+      "F15",
+      "F16"
+    ],
+    "hemExclusions": [
+      "M 325 1507 Q 350 1493 366 1495 Q 381 1497 393 1500 L 393 1520 L 325 1520 Z",
+      "M 560 1513 Q 586 1494 608 1497 Q 635 1499 650 1506 L 650 1520 L 560 1520 Z"
+    ]
+  },
+  "B13": {
+    "id": "b13-black-straight-fleece",
+    "subtype": "black straight sweatpants",
+    "cut": "straight open hem",
+    "material": "fleece",
+    "palette": [
+      "black"
+    ],
+    "family": "sweat",
+    "offset": [
+      0,
+      0
+    ],
+    "waistY": 710,
+    "coverEndY": 1460,
+    "path": "M 355 710 Q 496 727 631 710 L 642 743 L 652 791 L 661 850 L 664 927 L 675 963 L 680 1455 L 672 1470 Q 613 1482 525 1470 L 518 1468 L 515 1288 L 507 1113 L 495 927 L 488 950 L 473 1070 L 462 1241 L 455 1468 Q 380 1481 314 1467 L 308 1458 L 303 1320 L 305 1010 L 322 953 L 325 915 L 328 852 Q 335 780 350 746 Z",
+    "highRise": false,
+    "beltLoops": false,
+    "shoes": [
+      "F05",
+      "F07",
+      "F08",
+      "F01",
+      "F16"
+    ],
+    "hemExclusions": [
+      "M 353 1473 Q 379 1469 402 1472 L 409 1475 L 409 1490 L 353 1490 Z",
+      "M 566 1474 Q 596 1469 625 1472 L 638 1474 L 638 1490 L 566 1490 Z"
+    ]
+  },
+  "B16": {
+    "id": "b16-khaki-tailored-shorts",
+    "subtype": "khaki tailored knee-length shorts",
+    "cut": "relaxed tailored knee length",
+    "material": "cotton twill",
+    "palette": [
+      "khaki"
+    ],
+    "family": "shorts",
+    "offset": [
+      0,
+      0
+    ],
+    "waistY": 713,
+    "coverEndY": 1085,
+    "path": "M 355 708 Q 496 728 641 708 L 645 744 Q 658 799 660 855 L 665 921 L 673 960 L 683 1068 Q 681 1080 668 1084 Q 591 1099 515 1084 L 509 1079 L 500 966 L 494 899 L 488 952 L 473 1084 Q 400 1099 318 1083 L 307 1077 L 307 1067 L 319 965 L 326 917 Q 329 842 335 807 L 345 758 Z",
+    "highRise": false,
+    "beltLoops": true,
+    "shoes": [
+      "F05",
+      "F07",
+      "F08",
+      "F01",
+      "F09",
+      "F13",
+      "F16"
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "exportVersion": "art-pack-0.4.0",
+  "exportVersion": "art-pack-0.5.0",
   "pose": {
     "id": "pilot-front-a-v3",
     "canvas": [
@@ -28,7 +28,8 @@
         "tee-under-jacket-v1",
         "tee-shoulder-mask-v1",
         "tee-full-tuck-s07-v1",
-        "tee-tucked-under-jacket-s07-v1"
+        "tee-tucked-under-jacket-s07-v1",
+        "tee-full-tuck-sheet03-v1"
       ],
       "source": {
         "type": "archived-v09",
@@ -1335,6 +1336,357 @@
       "status": "reviewed",
       "reason": "Internal desktop inspection of native separated pair and exact independent outfit contacts. Illustrative board-derived approximation; owner/device review pending.",
       "contactFamily": "open-heel"
+    },
+    "b01-medium-straight-denim": {
+      "slug": "b01-medium-straight-denim",
+      "referenceCell": "B01",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "medium wash straight denim",
+      "cut": "straight regular",
+      "material": "denim appearance",
+      "basePalette": [
+        "medium blue"
+      ],
+      "parts": [
+        "b01-medium-straight-denim-front-v1",
+        "b01-medium-straight-denim-base-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; garment-only native trace",
+        "path": "sources/b01-worn-v1.png",
+        "sha256": "b794d0a3781f321fcfd6331943730c84c3caeee004d36aaefb3cf93d6171a47c",
+        "referenceCell": "B01",
+        "prompt": "Original archived master and corresponding Sheet 03 board cell; lock pose/anatomy; bare feet; preserve distinct cut; source body excluded."
+      },
+      "status": "reviewed",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
+      "contactFamily": "straight"
+    },
+    "b02-light-wide-denim": {
+      "slug": "b02-light-wide-denim",
+      "referenceCell": "B02",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "light blue wide leg jeans",
+      "cut": "wide straight",
+      "material": "denim appearance",
+      "basePalette": [
+        "light blue"
+      ],
+      "parts": [
+        "b02-light-wide-denim-front-v1",
+        "b02-light-wide-denim-base-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; garment-only native trace",
+        "path": "sources/b02-worn-v1.png",
+        "sha256": "2d37f576c694d31ef495a3ae6920532bf754bfea142dc8590305a326ccc8cd97",
+        "referenceCell": "B02",
+        "prompt": "Original archived master and corresponding Sheet 03 board cell; lock pose/anatomy; bare feet; preserve distinct cut; source body excluded."
+      },
+      "status": "reviewed",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
+      "contactFamily": "wide"
+    },
+    "b03-black-relaxed-denim": {
+      "slug": "b03-black-relaxed-denim",
+      "referenceCell": "B03",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "clean black relaxed jeans",
+      "cut": "relaxed straight",
+      "material": "denim appearance",
+      "basePalette": [
+        "black"
+      ],
+      "parts": [
+        "b03-black-relaxed-denim-front-v1",
+        "b03-black-relaxed-denim-base-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; garment-only native trace",
+        "path": "sources/b03-worn-v1.png",
+        "sha256": "b97d6605d4039083c8445b7b441a09ce841b5dfa5492a3ebb7172ae850353663",
+        "referenceCell": "B03",
+        "prompt": "Original archived master and corresponding Sheet 03 board cell; lock pose/anatomy; bare feet; preserve distinct cut; source body excluded."
+      },
+      "status": "reviewed",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
+      "contactFamily": "straight"
+    },
+    "b05-faded-baggy-denim": {
+      "slug": "b05-faded-baggy-denim",
+      "referenceCell": "B05",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "faded blue baggy denim",
+      "cut": "baggy stacked",
+      "material": "denim appearance",
+      "basePalette": [
+        "faded blue"
+      ],
+      "parts": [
+        "b05-faded-baggy-denim-front-v1",
+        "b05-faded-baggy-denim-base-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; garment-only native trace",
+        "path": "sources/b05-worn-v1.png",
+        "sha256": "3e1cf5264dbaeed54cb02369bd56c795a84d45665f34da743f5d804c9b4c1e0f",
+        "referenceCell": "B05",
+        "prompt": "Original archived master and corresponding Sheet 03 board cell; lock pose/anatomy; bare feet; preserve distinct cut; source body excluded."
+      },
+      "status": "reviewed",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
+      "contactFamily": "baggy"
+    },
+    "b06-espresso-carpenter": {
+      "slug": "b06-espresso-carpenter",
+      "referenceCell": "B06",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "espresso carpenter pants",
+      "cut": "relaxed straight utility",
+      "material": "cotton twill appearance",
+      "basePalette": [
+        "espresso"
+      ],
+      "parts": [
+        "b06-espresso-carpenter-front-v1",
+        "b06-espresso-carpenter-base-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; garment-only native trace",
+        "path": "sources/b06-worn-v1.png",
+        "sha256": "b8b71456e610afabe25fc784548550503e190ac3949dd5fa40c74164cff10952",
+        "referenceCell": "B06",
+        "prompt": "Original archived master and corresponding Sheet 03 board cell; lock pose/anatomy; bare feet; preserve distinct cut; source body excluded."
+      },
+      "status": "reviewed",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
+      "contactFamily": "straight"
+    },
+    "b07-olive-relaxed-cargo": {
+      "slug": "b07-olive-relaxed-cargo",
+      "referenceCell": "B07",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "olive relaxed cargo trousers",
+      "cut": "relaxed cargo",
+      "material": "cotton twill appearance",
+      "basePalette": [
+        "olive"
+      ],
+      "parts": [
+        "b07-olive-relaxed-cargo-front-v1",
+        "b07-olive-relaxed-cargo-base-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; garment-only native trace",
+        "path": "sources/b07-worn-v1.png",
+        "sha256": "f13230175ceaf6d9e37751e11661ad64a53d55dde4e019ec2ebda1b762978949",
+        "referenceCell": "B07",
+        "prompt": "Original archived master and corresponding Sheet 03 board cell; lock pose/anatomy; bare feet; preserve distinct cut; source body excluded."
+      },
+      "status": "reviewed",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
+      "contactFamily": "relaxed"
+    },
+    "b08-stone-wide-cargo": {
+      "slug": "b08-stone-wide-cargo",
+      "referenceCell": "B08",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "stone wide utility cargo",
+      "cut": "wide utility",
+      "material": "cotton twill appearance",
+      "basePalette": [
+        "stone"
+      ],
+      "parts": [
+        "b08-stone-wide-cargo-front-v1",
+        "b08-stone-wide-cargo-base-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; garment-only native trace",
+        "path": "sources/b08-worn-v1.png",
+        "sha256": "e814e0bb83f4ea34577445860dd21ad8361bc82c576765fcad5f076893806596",
+        "referenceCell": "B08",
+        "prompt": "Original archived master and corresponding Sheet 03 board cell; lock pose/anatomy; bare feet; preserve distinct cut; source body excluded."
+      },
+      "status": "reviewed",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
+      "contactFamily": "wide"
+    },
+    "b09-charcoal-pleated-wide": {
+      "slug": "b09-charcoal-pleated-wide",
+      "referenceCell": "B09",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "charcoal pleated wide trousers",
+      "cut": "high rise wide straight",
+      "material": "wool blend appearance",
+      "basePalette": [
+        "charcoal"
+      ],
+      "parts": [
+        "b09-charcoal-pleated-wide-front-v1",
+        "b09-charcoal-pleated-wide-base-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; garment-only native trace",
+        "path": "sources/b09-worn-v1.png",
+        "sha256": "c244f3721a4a641165a5056176a0c2dcee58780758ceba2c8535e950b0671118",
+        "referenceCell": "B09",
+        "prompt": "Original archived master and corresponding Sheet 03 board cell; lock pose/anatomy; bare feet; preserve distinct cut; source body excluded."
+      },
+      "status": "reviewed",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
+      "contactFamily": "tailored"
+    },
+    "b10-cream-relaxed-tailoring": {
+      "slug": "b10-cream-relaxed-tailoring",
+      "referenceCell": "B10",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "cream relaxed tailored trousers",
+      "cut": "high rise relaxed wide pleated",
+      "material": "tailored woven wool blend appearance appearance",
+      "basePalette": [
+        "cream"
+      ],
+      "parts": [
+        "b10-cream-relaxed-tailoring-front-v1",
+        "b10-cream-relaxed-tailoring-base-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; garment-only native trace",
+        "path": "sources/b10-worn-v1.png",
+        "sha256": "456efd8db428589440b10539bc3aa7719426701ca330c74ba00b7d1a3a71fb8f",
+        "referenceCell": "B10",
+        "prompt": "Original archived master and corresponding Sheet 03 board cell; lock pose/anatomy; bare feet; preserve distinct cut; source body excluded."
+      },
+      "status": "reviewed",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
+      "contactFamily": "tailored"
+    },
+    "b11-navy-straight-chino": {
+      "slug": "b11-navy-straight-chino",
+      "referenceCell": "B11",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "navy straight chino",
+      "cut": "straight chino",
+      "material": "cotton twill appearance",
+      "basePalette": [
+        "navy"
+      ],
+      "parts": [
+        "b11-navy-straight-chino-front-v1",
+        "b11-navy-straight-chino-base-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; garment-only native trace",
+        "path": "sources/b11-worn-v1.png",
+        "sha256": "70143dab67d8690a6bd1ee81f71b454f9b56d6c509ff1e283e43d8d3f3c39cc2",
+        "referenceCell": "B11",
+        "prompt": "Original archived master and corresponding Sheet 03 board cell; lock pose/anatomy; bare feet; preserve distinct cut; source body excluded."
+      },
+      "status": "reviewed",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
+      "contactFamily": "straight"
+    },
+    "b12-brown-loose-corduroy": {
+      "slug": "b12-brown-loose-corduroy",
+      "referenceCell": "B12",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "brown loose corduroy pants",
+      "cut": "loose stacked straight",
+      "material": "corduroy appearance",
+      "basePalette": [
+        "brown"
+      ],
+      "parts": [
+        "b12-brown-loose-corduroy-front-v1",
+        "b12-brown-loose-corduroy-base-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; garment-only native trace",
+        "path": "sources/b12-worn-v1.png",
+        "sha256": "b22d84866b34d721426e1f240777bde7a40c01e7240bba6b88bbc77f6bd71204",
+        "referenceCell": "B12",
+        "prompt": "Original archived master and corresponding Sheet 03 board cell; lock pose/anatomy; bare feet; preserve distinct cut; source body excluded."
+      },
+      "status": "reviewed",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
+      "contactFamily": "wide"
+    },
+    "b13-black-straight-fleece": {
+      "slug": "b13-black-straight-fleece",
+      "referenceCell": "B13",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "black straight sweatpants",
+      "cut": "straight open hem",
+      "material": "fleece appearance",
+      "basePalette": [
+        "black"
+      ],
+      "parts": [
+        "b13-black-straight-fleece-front-v1",
+        "b13-black-straight-fleece-base-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; garment-only native trace",
+        "path": "sources/b13-worn-v1.png",
+        "sha256": "3070ec21cd5774b291f1bad61dd0c8d6fb1bcaa52eaecb2e40cc28db9c0e17ce",
+        "referenceCell": "B13",
+        "prompt": "Original archived master and corresponding Sheet 03 board cell; lock pose/anatomy; bare feet; preserve distinct cut; source body excluded."
+      },
+      "status": "reviewed",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
+      "contactFamily": "sweat"
+    },
+    "b16-khaki-tailored-shorts": {
+      "slug": "b16-khaki-tailored-shorts",
+      "referenceCell": "B16",
+      "version": 1,
+      "category": "bottom",
+      "role": "bottom",
+      "subtype": "khaki tailored knee-length shorts",
+      "cut": "relaxed tailored knee length",
+      "material": "cotton twill appearance",
+      "basePalette": [
+        "khaki"
+      ],
+      "parts": [
+        "b16-khaki-tailored-shorts-front-v1",
+        "b16-khaki-tailored-shorts-base-contact-v1"
+      ],
+      "source": {
+        "type": "built-in ImageGen worn derivative; garment-only native trace",
+        "path": "sources/b16-worn-v1.png",
+        "sha256": "31220dc7514b6a6a1894a7c3114a1b9464857ce378573b57b95184b59f6e0d51",
+        "referenceCell": "B16",
+        "prompt": "Original archived master and corresponding Sheet 03 board cell; lock pose/anatomy; bare feet; preserve distinct cut; source body excluded."
+      },
+      "status": "reviewed",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
+      "contactFamily": "shorts"
     }
   },
   "parts": {
@@ -3289,6 +3641,346 @@
         "f16-taupe-boston-clog"
       ],
       "contactStartY": 1475
+    },
+    "tee-full-tuck-sheet03-v1": {
+      "path": "assets/tee-full-tuck-sheet03-v1.png",
+      "sha256": "934ed1b06f2c05b419bd71d6845899b5ebdddcfc51cca782c4359c3c9c6300fc",
+      "x": 201,
+      "y": 126,
+      "width": 771,
+      "height": 532,
+      "owner": "legacy-tee",
+      "purpose": "reusable same-rise tucked torso for B09 / B10",
+      "operation": "source-over",
+      "applicability": [
+        "b09-charcoal-pleated-wide",
+        "b10-cream-relaxed-tailoring"
+      ]
+    },
+    "b01-medium-straight-denim-front-v1": {
+      "path": "assets/b01-medium-straight-denim-front-v1.png",
+      "sha256": "fd81e1ff3fa76cebb549f3ad732b749c0eeedddc91fb669785114a75f09707ec",
+      "x": 312,
+      "y": 706,
+      "width": 346,
+      "height": 776,
+      "owner": "b01-medium-straight-denim",
+      "purpose": "registered visible cloth only; original source skin excluded",
+      "operation": "source-over"
+    },
+    "b01-medium-straight-denim-base-contact-v1": {
+      "path": "assets/b01-medium-straight-denim-base-contact-v1.png",
+      "sha256": "d1e3e55994c73fa41a8f4de90805c9f6b21db69d5b993db72da206b3944e251a",
+      "x": 319,
+      "y": 763,
+      "width": 353,
+      "height": 709,
+      "owner": "b01-medium-straight-denim",
+      "purpose": "master-only covered pelvis/legs mask, exposed ankle and hands preserved",
+      "operation": "destination-out",
+      "applicability": [
+        "b01-medium-straight-denim"
+      ]
+    },
+    "b02-light-wide-denim-front-v1": {
+      "path": "assets/b02-light-wide-denim-front-v1.png",
+      "sha256": "2eed42cba7f068650d8b6b164e3c37fa094229e94221e5ffb1e71133aa1d0bee",
+      "x": 280,
+      "y": 716,
+      "width": 428,
+      "height": 786,
+      "owner": "b02-light-wide-denim",
+      "purpose": "registered visible cloth only; original source skin excluded",
+      "operation": "source-over"
+    },
+    "b02-light-wide-denim-base-contact-v1": {
+      "path": "assets/b02-light-wide-denim-base-contact-v1.png",
+      "sha256": "2f64508b50674f91fe800308a6b7eb260e4ff9690983d20a241dc2985578d38b",
+      "x": 319,
+      "y": 763,
+      "width": 353,
+      "height": 722,
+      "owner": "b02-light-wide-denim",
+      "purpose": "master-only covered pelvis/legs mask, exposed ankle and hands preserved",
+      "operation": "destination-out",
+      "applicability": [
+        "b02-light-wide-denim"
+      ]
+    },
+    "b03-black-relaxed-denim-front-v1": {
+      "path": "assets/b03-black-relaxed-denim-front-v1.png",
+      "sha256": "3f3a5891e622d7065bc00c25c95ce9157da2747e9c883c260e30eea622746ef7",
+      "x": 305,
+      "y": 721,
+      "width": 357,
+      "height": 770,
+      "owner": "b03-black-relaxed-denim",
+      "purpose": "registered visible cloth only; original source skin excluded",
+      "operation": "source-over"
+    },
+    "b03-black-relaxed-denim-base-contact-v1": {
+      "path": "assets/b03-black-relaxed-denim-base-contact-v1.png",
+      "sha256": "6e0a8fd4f2f3c7a8111d6837cc549331d9dcb1f89dcbcb1e56652f59f3e0c940",
+      "x": 319,
+      "y": 763,
+      "width": 353,
+      "height": 711,
+      "owner": "b03-black-relaxed-denim",
+      "purpose": "master-only covered pelvis/legs mask, exposed ankle and hands preserved",
+      "operation": "destination-out",
+      "applicability": [
+        "b03-black-relaxed-denim"
+      ]
+    },
+    "b05-faded-baggy-denim-front-v1": {
+      "path": "assets/b05-faded-baggy-denim-front-v1.png",
+      "sha256": "e1bfaf74b1329337d458a41e5a4c194daaab29f4d73f46d25b0450dde95d4362",
+      "x": 267,
+      "y": 720,
+      "width": 442,
+      "height": 793,
+      "owner": "b05-faded-baggy-denim",
+      "purpose": "registered visible cloth only; original source skin excluded",
+      "operation": "source-over"
+    },
+    "b05-faded-baggy-denim-base-contact-v1": {
+      "path": "assets/b05-faded-baggy-denim-base-contact-v1.png",
+      "sha256": "0bc896dbcd3d724b6dabd432e19dd042d7f6caeb4e1ca2e9e9c8a763d3869b72",
+      "x": 319,
+      "y": 763,
+      "width": 353,
+      "height": 727,
+      "owner": "b05-faded-baggy-denim",
+      "purpose": "master-only covered pelvis/legs mask, exposed ankle and hands preserved",
+      "operation": "destination-out",
+      "applicability": [
+        "b05-faded-baggy-denim"
+      ]
+    },
+    "b06-espresso-carpenter-front-v1": {
+      "path": "assets/b06-espresso-carpenter-front-v1.png",
+      "sha256": "7839b46898faafcb864f26928284b83ae68a4dd0438bce4f676da69fcf37e1bb",
+      "x": 302,
+      "y": 717,
+      "width": 363,
+      "height": 759,
+      "owner": "b06-espresso-carpenter",
+      "purpose": "registered visible cloth only; original source skin excluded",
+      "operation": "source-over"
+    },
+    "b06-espresso-carpenter-base-contact-v1": {
+      "path": "assets/b06-espresso-carpenter-base-contact-v1.png",
+      "sha256": "afa31c512d7b7de516744bf30bfcce30e39a7ba54a7fa658c975ac57a7a7a162",
+      "x": 319,
+      "y": 763,
+      "width": 353,
+      "height": 705,
+      "owner": "b06-espresso-carpenter",
+      "purpose": "master-only covered pelvis/legs mask, exposed ankle and hands preserved",
+      "operation": "destination-out",
+      "applicability": [
+        "b06-espresso-carpenter"
+      ]
+    },
+    "b07-olive-relaxed-cargo-front-v1": {
+      "path": "assets/b07-olive-relaxed-cargo-front-v1.png",
+      "sha256": "ed9934eb8d602903091946eaf96d27943c1b832a7ddbcbac71643212f38c0483",
+      "x": 293,
+      "y": 714,
+      "width": 377,
+      "height": 771,
+      "owner": "b07-olive-relaxed-cargo",
+      "purpose": "registered visible cloth only; original source skin excluded",
+      "operation": "source-over"
+    },
+    "b07-olive-relaxed-cargo-base-contact-v1": {
+      "path": "assets/b07-olive-relaxed-cargo-base-contact-v1.png",
+      "sha256": "3f7d8713cdd1d24248c1248c0f9e1cabaad19f3d89f45091e2c81d9515759224",
+      "x": 319,
+      "y": 763,
+      "width": 353,
+      "height": 707,
+      "owner": "b07-olive-relaxed-cargo",
+      "purpose": "master-only covered pelvis/legs mask, exposed ankle and hands preserved",
+      "operation": "destination-out",
+      "applicability": [
+        "b07-olive-relaxed-cargo"
+      ]
+    },
+    "b08-stone-wide-cargo-front-v1": {
+      "path": "assets/b08-stone-wide-cargo-front-v1.png",
+      "sha256": "c75ad93c32982317fec13e120375aa4165f5a6405dea021f34fd796d92dfc060",
+      "x": 254,
+      "y": 705,
+      "width": 472,
+      "height": 807,
+      "owner": "b08-stone-wide-cargo",
+      "purpose": "registered visible cloth only; original source skin excluded",
+      "operation": "source-over"
+    },
+    "b08-stone-wide-cargo-base-contact-v1": {
+      "path": "assets/b08-stone-wide-cargo-base-contact-v1.png",
+      "sha256": "6a57147576a5db35eb4805508163ac009f5f161db50fa74867c111d6170ab4c2",
+      "x": 319,
+      "y": 763,
+      "width": 353,
+      "height": 719,
+      "owner": "b08-stone-wide-cargo",
+      "purpose": "master-only covered pelvis/legs mask, exposed ankle and hands preserved",
+      "operation": "destination-out",
+      "applicability": [
+        "b08-stone-wide-cargo"
+      ]
+    },
+    "b09-charcoal-pleated-wide-front-v1": {
+      "path": "assets/b09-charcoal-pleated-wide-front-v1.png",
+      "sha256": "d8cf0a2cb033286d659362b40bce29425ae1790878d5aa25884e99856d26c73e",
+      "x": 298,
+      "y": 632,
+      "width": 393,
+      "height": 860,
+      "owner": "b09-charcoal-pleated-wide",
+      "purpose": "registered visible cloth only; original source skin excluded",
+      "operation": "source-over"
+    },
+    "b09-charcoal-pleated-wide-base-contact-v1": {
+      "path": "assets/b09-charcoal-pleated-wide-base-contact-v1.png",
+      "sha256": "8ddd3de44fc4217f247735a789513222dbf14636f065254aa68b699f25549bff",
+      "x": 319,
+      "y": 636,
+      "width": 353,
+      "height": 838,
+      "owner": "b09-charcoal-pleated-wide",
+      "purpose": "master-only covered pelvis/legs mask, exposed ankle and hands preserved",
+      "operation": "destination-out",
+      "applicability": [
+        "b09-charcoal-pleated-wide"
+      ]
+    },
+    "b10-cream-relaxed-tailoring-front-v1": {
+      "path": "assets/b10-cream-relaxed-tailoring-front-v1.png",
+      "sha256": "836d420bfed567f8356737a4e30a0ccc3f00e52886d895a57c748d87cbb7edcd",
+      "x": 295,
+      "y": 633,
+      "width": 390,
+      "height": 860,
+      "owner": "b10-cream-relaxed-tailoring",
+      "purpose": "registered visible cloth only; original source skin excluded",
+      "operation": "source-over"
+    },
+    "b10-cream-relaxed-tailoring-base-contact-v1": {
+      "path": "assets/b10-cream-relaxed-tailoring-base-contact-v1.png",
+      "sha256": "0435e018881273ec36b7bdfcafed084c2ada30dc98173c13d42c5fb91dd1d332",
+      "x": 319,
+      "y": 640,
+      "width": 353,
+      "height": 844,
+      "owner": "b10-cream-relaxed-tailoring",
+      "purpose": "master-only covered pelvis/legs mask, exposed ankle and hands preserved",
+      "operation": "destination-out",
+      "applicability": [
+        "b10-cream-relaxed-tailoring"
+      ]
+    },
+    "b11-navy-straight-chino-front-v1": {
+      "path": "assets/b11-navy-straight-chino-front-v1.png",
+      "sha256": "397b01c866bab00e6b63441858f8f7e98784ee46300bf3ad5fccc065a3addccd",
+      "x": 312,
+      "y": 707,
+      "width": 348,
+      "height": 793,
+      "owner": "b11-navy-straight-chino",
+      "purpose": "registered visible cloth only; original source skin excluded",
+      "operation": "source-over"
+    },
+    "b11-navy-straight-chino-base-contact-v1": {
+      "path": "assets/b11-navy-straight-chino-base-contact-v1.png",
+      "sha256": "8a77307bfab3f7253b70749632ac04d9ab67629c90871598be3bd59dfd668c21",
+      "x": 319,
+      "y": 763,
+      "width": 353,
+      "height": 721,
+      "owner": "b11-navy-straight-chino",
+      "purpose": "master-only covered pelvis/legs mask, exposed ankle and hands preserved",
+      "operation": "destination-out",
+      "applicability": [
+        "b11-navy-straight-chino"
+      ]
+    },
+    "b12-brown-loose-corduroy-front-v1": {
+      "path": "assets/b12-brown-loose-corduroy-front-v1.png",
+      "sha256": "d38c48787133d98124267f293da9df7279647b8aa3d32fa7facd46733c1340be",
+      "x": 294,
+      "y": 708,
+      "width": 392,
+      "height": 806,
+      "owner": "b12-brown-loose-corduroy",
+      "purpose": "registered visible cloth only; original source skin excluded",
+      "operation": "source-over"
+    },
+    "b12-brown-loose-corduroy-base-contact-v1": {
+      "path": "assets/b12-brown-loose-corduroy-base-contact-v1.png",
+      "sha256": "0bc896dbcd3d724b6dabd432e19dd042d7f6caeb4e1ca2e9e9c8a763d3869b72",
+      "x": 319,
+      "y": 763,
+      "width": 353,
+      "height": 727,
+      "owner": "b12-brown-loose-corduroy",
+      "purpose": "master-only covered pelvis/legs mask, exposed ankle and hands preserved",
+      "operation": "destination-out",
+      "applicability": [
+        "b12-brown-loose-corduroy"
+      ]
+    },
+    "b13-black-straight-fleece-front-v1": {
+      "path": "assets/b13-black-straight-fleece-front-v1.png",
+      "sha256": "3795a91926c501e09d285aef824b4002e2658fd7b31dc1dbeb7076c7cf03ae16",
+      "x": 308,
+      "y": 710,
+      "width": 368,
+      "height": 764,
+      "owner": "b13-black-straight-fleece",
+      "purpose": "registered visible cloth only; original source skin excluded",
+      "operation": "source-over"
+    },
+    "b13-black-straight-fleece-base-contact-v1": {
+      "path": "assets/b13-black-straight-fleece-base-contact-v1.png",
+      "sha256": "5b64c9fd38052544794507979039cfcc78116995e75a653e37b8aec9eb15ffe9",
+      "x": 319,
+      "y": 763,
+      "width": 343,
+      "height": 697,
+      "owner": "b13-black-straight-fleece",
+      "purpose": "master-only covered pelvis/legs mask, exposed ankle and hands preserved",
+      "operation": "destination-out",
+      "applicability": [
+        "b13-black-straight-fleece"
+      ]
+    },
+    "b16-khaki-tailored-shorts-front-v1": {
+      "path": "assets/b16-khaki-tailored-shorts-front-v1.png",
+      "sha256": "abe47b4ac7c5e5a2f6d8983b4e3e9758fb996dcf3b2168295e8a8614505f2192",
+      "x": 318,
+      "y": 708,
+      "width": 356,
+      "height": 384,
+      "owner": "b16-khaki-tailored-shorts",
+      "purpose": "registered visible cloth only; original source skin excluded",
+      "operation": "source-over"
+    },
+    "b16-khaki-tailored-shorts-base-contact-v1": {
+      "path": "assets/b16-khaki-tailored-shorts-base-contact-v1.png",
+      "sha256": "600fa9560255bf43747c9c005d7397aad8f06b0b3531b8efb80ff6076222fb19",
+      "x": 318,
+      "y": 763,
+      "width": 347,
+      "height": 322,
+      "owner": "b16-khaki-tailored-shorts",
+      "purpose": "master-only covered pelvis/legs mask, exposed ankle and hands preserved",
+      "operation": "destination-out",
+      "applicability": [
+        "b16-khaki-tailored-shorts"
+      ]
     }
   },
   "cases": {
@@ -13993,6 +14685,5412 @@
       ],
       "status": "reviewed",
       "reason": "Internal desktop native/phone-scale contact review; original body and independent shoe parts. Exact pose and listed state only; owner/device confirmation pending."
+    },
+    "bottom-b01-f05-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b01-medium-straight-denim",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b01-medium-straight-denim-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b01-medium-straight-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of selected complete look, hand/waist and corrected low-top hem crop. Exact only; owner/device review pending."
+    },
+    "bottom-b01-f07-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b01-medium-straight-denim",
+          "version": 1
+        },
+        {
+          "id": "f07-nb9060",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b01-medium-straight-denim-base-contact-v1",
+            "f07-nb9060-screen-left-master-contact-v1",
+            "f07-nb9060-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f07-nb9060-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f07-nb9060-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b01-medium-straight-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b01-f08-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b01-medium-straight-denim",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b01-medium-straight-denim-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b01-medium-straight-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b01-f01-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b01-medium-straight-denim",
+          "version": 1
+        },
+        {
+          "id": "f01-jordan1-high",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b01-medium-straight-denim-base-contact-v1",
+            "f01-jordan1-high-screen-left-master-contact-v1",
+            "f01-jordan1-high-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f01-jordan1-high-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f01-jordan1-high-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b01-medium-straight-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b01-f09-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b01-medium-straight-denim",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b01-medium-straight-denim-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b01-medium-straight-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b01-f14-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b01-medium-straight-denim",
+          "version": 1
+        },
+        {
+          "id": "f14-espresso-chelsea",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b01-medium-straight-denim-base-contact-v1",
+            "f14-espresso-chelsea-screen-left-master-contact-v1",
+            "f14-espresso-chelsea-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b01-medium-straight-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b01-f15-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b01-medium-straight-denim",
+          "version": 1
+        },
+        {
+          "id": "f15-wheat-six-inch",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b01-medium-straight-denim-base-contact-v1",
+            "f15-wheat-six-inch-screen-left-master-contact-v1",
+            "f15-wheat-six-inch-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b01-medium-straight-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b02-f05-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b02-light-wide-denim",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b02-light-wide-denim-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b02-light-wide-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of selected complete look, hand/waist and corrected low-top hem crop. Exact only; owner/device review pending."
+    },
+    "bottom-b02-f07-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b02-light-wide-denim",
+          "version": 1
+        },
+        {
+          "id": "f07-nb9060",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b02-light-wide-denim-base-contact-v1",
+            "f07-nb9060-screen-left-master-contact-v1",
+            "f07-nb9060-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f07-nb9060-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f07-nb9060-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b02-light-wide-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b02-f08-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b02-light-wide-denim",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b02-light-wide-denim-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b02-light-wide-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b02-f01-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b02-light-wide-denim",
+          "version": 1
+        },
+        {
+          "id": "f01-jordan1-high",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b02-light-wide-denim-base-contact-v1",
+            "f01-jordan1-high-screen-left-master-contact-v1",
+            "f01-jordan1-high-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f01-jordan1-high-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f01-jordan1-high-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b02-light-wide-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of the same registered bottom and independent high-top hem contact. Exact only; no fit or owner approval."
+    },
+    "bottom-b02-f09-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b02-light-wide-denim",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b02-light-wide-denim-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b02-light-wide-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b02-f14-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b02-light-wide-denim",
+          "version": 1
+        },
+        {
+          "id": "f14-espresso-chelsea",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b02-light-wide-denim-base-contact-v1",
+            "f14-espresso-chelsea-screen-left-master-contact-v1",
+            "f14-espresso-chelsea-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b02-light-wide-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b02-f15-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b02-light-wide-denim",
+          "version": 1
+        },
+        {
+          "id": "f15-wheat-six-inch",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b02-light-wide-denim-base-contact-v1",
+            "f15-wheat-six-inch-screen-left-master-contact-v1",
+            "f15-wheat-six-inch-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b02-light-wide-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b02-f16-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b02-light-wide-denim",
+          "version": 1
+        },
+        {
+          "id": "f16-taupe-boston-clog",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b02-light-wide-denim-base-contact-v1",
+            "f16-taupe-boston-clog-screen-left-master-contact-v1",
+            "f16-taupe-boston-clog-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f16-taupe-boston-clog-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f16-taupe-boston-clog-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b02-light-wide-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b03-f05-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b03-black-relaxed-denim",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b03-black-relaxed-denim-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b03-black-relaxed-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of selected complete look, hand/waist and corrected low-top hem crop. Exact only; owner/device review pending."
+    },
+    "bottom-b03-f07-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b03-black-relaxed-denim",
+          "version": 1
+        },
+        {
+          "id": "f07-nb9060",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b03-black-relaxed-denim-base-contact-v1",
+            "f07-nb9060-screen-left-master-contact-v1",
+            "f07-nb9060-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f07-nb9060-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f07-nb9060-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b03-black-relaxed-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b03-f08-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b03-black-relaxed-denim",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b03-black-relaxed-denim-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b03-black-relaxed-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b03-f01-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b03-black-relaxed-denim",
+          "version": 1
+        },
+        {
+          "id": "f01-jordan1-high",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b03-black-relaxed-denim-base-contact-v1",
+            "f01-jordan1-high-screen-left-master-contact-v1",
+            "f01-jordan1-high-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f01-jordan1-high-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f01-jordan1-high-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b03-black-relaxed-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b03-f09-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b03-black-relaxed-denim",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b03-black-relaxed-denim-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b03-black-relaxed-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b03-f14-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b03-black-relaxed-denim",
+          "version": 1
+        },
+        {
+          "id": "f14-espresso-chelsea",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b03-black-relaxed-denim-base-contact-v1",
+            "f14-espresso-chelsea-screen-left-master-contact-v1",
+            "f14-espresso-chelsea-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b03-black-relaxed-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b03-f15-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b03-black-relaxed-denim",
+          "version": 1
+        },
+        {
+          "id": "f15-wheat-six-inch",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b03-black-relaxed-denim-base-contact-v1",
+            "f15-wheat-six-inch-screen-left-master-contact-v1",
+            "f15-wheat-six-inch-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b03-black-relaxed-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b05-f05-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b05-faded-baggy-denim",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b05-faded-baggy-denim-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b05-faded-baggy-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of selected complete look, hand/waist and corrected low-top hem crop. Exact only; owner/device review pending."
+    },
+    "bottom-b05-f07-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b05-faded-baggy-denim",
+          "version": 1
+        },
+        {
+          "id": "f07-nb9060",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b05-faded-baggy-denim-base-contact-v1",
+            "f07-nb9060-screen-left-master-contact-v1",
+            "f07-nb9060-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f07-nb9060-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f07-nb9060-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b05-faded-baggy-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b05-f08-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b05-faded-baggy-denim",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b05-faded-baggy-denim-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b05-faded-baggy-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b05-f01-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b05-faded-baggy-denim",
+          "version": 1
+        },
+        {
+          "id": "f01-jordan1-high",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b05-faded-baggy-denim-base-contact-v1",
+            "f01-jordan1-high-screen-left-master-contact-v1",
+            "f01-jordan1-high-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f01-jordan1-high-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f01-jordan1-high-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b05-faded-baggy-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of the same registered bottom and independent high-top hem contact. Exact only; no fit or owner approval."
+    },
+    "bottom-b05-f14-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b05-faded-baggy-denim",
+          "version": 1
+        },
+        {
+          "id": "f14-espresso-chelsea",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b05-faded-baggy-denim-base-contact-v1",
+            "f14-espresso-chelsea-screen-left-master-contact-v1",
+            "f14-espresso-chelsea-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b05-faded-baggy-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b05-f15-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b05-faded-baggy-denim",
+          "version": 1
+        },
+        {
+          "id": "f15-wheat-six-inch",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b05-faded-baggy-denim-base-contact-v1",
+            "f15-wheat-six-inch-screen-left-master-contact-v1",
+            "f15-wheat-six-inch-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b05-faded-baggy-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b06-f05-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b06-espresso-carpenter",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b06-espresso-carpenter-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b06-espresso-carpenter-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of selected complete look, hand/waist and corrected low-top hem crop. Exact only; owner/device review pending."
+    },
+    "bottom-b06-f07-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b06-espresso-carpenter",
+          "version": 1
+        },
+        {
+          "id": "f07-nb9060",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b06-espresso-carpenter-base-contact-v1",
+            "f07-nb9060-screen-left-master-contact-v1",
+            "f07-nb9060-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f07-nb9060-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f07-nb9060-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b06-espresso-carpenter-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b06-f08-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b06-espresso-carpenter",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b06-espresso-carpenter-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b06-espresso-carpenter-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b06-f01-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b06-espresso-carpenter",
+          "version": 1
+        },
+        {
+          "id": "f01-jordan1-high",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b06-espresso-carpenter-base-contact-v1",
+            "f01-jordan1-high-screen-left-master-contact-v1",
+            "f01-jordan1-high-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f01-jordan1-high-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f01-jordan1-high-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b06-espresso-carpenter-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b06-f09-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b06-espresso-carpenter",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b06-espresso-carpenter-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b06-espresso-carpenter-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b06-f14-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b06-espresso-carpenter",
+          "version": 1
+        },
+        {
+          "id": "f14-espresso-chelsea",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b06-espresso-carpenter-base-contact-v1",
+            "f14-espresso-chelsea-screen-left-master-contact-v1",
+            "f14-espresso-chelsea-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b06-espresso-carpenter-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b06-f15-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b06-espresso-carpenter",
+          "version": 1
+        },
+        {
+          "id": "f15-wheat-six-inch",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b06-espresso-carpenter-base-contact-v1",
+            "f15-wheat-six-inch-screen-left-master-contact-v1",
+            "f15-wheat-six-inch-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b06-espresso-carpenter-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b07-f05-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b07-olive-relaxed-cargo",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b07-olive-relaxed-cargo-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b07-olive-relaxed-cargo-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of selected complete look, hand/waist and corrected low-top hem crop. Exact only; owner/device review pending."
+    },
+    "bottom-b07-f07-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b07-olive-relaxed-cargo",
+          "version": 1
+        },
+        {
+          "id": "f07-nb9060",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b07-olive-relaxed-cargo-base-contact-v1",
+            "f07-nb9060-screen-left-master-contact-v1",
+            "f07-nb9060-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f07-nb9060-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f07-nb9060-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b07-olive-relaxed-cargo-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b07-f08-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b07-olive-relaxed-cargo",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b07-olive-relaxed-cargo-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b07-olive-relaxed-cargo-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b07-f01-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b07-olive-relaxed-cargo",
+          "version": 1
+        },
+        {
+          "id": "f01-jordan1-high",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b07-olive-relaxed-cargo-base-contact-v1",
+            "f01-jordan1-high-screen-left-master-contact-v1",
+            "f01-jordan1-high-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f01-jordan1-high-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f01-jordan1-high-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b07-olive-relaxed-cargo-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of the same registered bottom and independent high-top hem contact. Exact only; no fit or owner approval."
+    },
+    "bottom-b07-f14-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b07-olive-relaxed-cargo",
+          "version": 1
+        },
+        {
+          "id": "f14-espresso-chelsea",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b07-olive-relaxed-cargo-base-contact-v1",
+            "f14-espresso-chelsea-screen-left-master-contact-v1",
+            "f14-espresso-chelsea-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b07-olive-relaxed-cargo-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b07-f15-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b07-olive-relaxed-cargo",
+          "version": 1
+        },
+        {
+          "id": "f15-wheat-six-inch",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b07-olive-relaxed-cargo-base-contact-v1",
+            "f15-wheat-six-inch-screen-left-master-contact-v1",
+            "f15-wheat-six-inch-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b07-olive-relaxed-cargo-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b08-f05-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b08-stone-wide-cargo",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b08-stone-wide-cargo-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b08-stone-wide-cargo-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of selected complete look, hand/waist and corrected low-top hem crop. Exact only; owner/device review pending."
+    },
+    "bottom-b08-f07-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b08-stone-wide-cargo",
+          "version": 1
+        },
+        {
+          "id": "f07-nb9060",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b08-stone-wide-cargo-base-contact-v1",
+            "f07-nb9060-screen-left-master-contact-v1",
+            "f07-nb9060-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f07-nb9060-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f07-nb9060-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b08-stone-wide-cargo-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b08-f08-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b08-stone-wide-cargo",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b08-stone-wide-cargo-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b08-stone-wide-cargo-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b08-f01-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b08-stone-wide-cargo",
+          "version": 1
+        },
+        {
+          "id": "f01-jordan1-high",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b08-stone-wide-cargo-base-contact-v1",
+            "f01-jordan1-high-screen-left-master-contact-v1",
+            "f01-jordan1-high-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f01-jordan1-high-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f01-jordan1-high-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b08-stone-wide-cargo-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of the same registered bottom and independent high-top hem contact. Exact only; no fit or owner approval."
+    },
+    "bottom-b08-f09-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b08-stone-wide-cargo",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b08-stone-wide-cargo-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b08-stone-wide-cargo-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b08-f14-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b08-stone-wide-cargo",
+          "version": 1
+        },
+        {
+          "id": "f14-espresso-chelsea",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b08-stone-wide-cargo-base-contact-v1",
+            "f14-espresso-chelsea-screen-left-master-contact-v1",
+            "f14-espresso-chelsea-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b08-stone-wide-cargo-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b08-f15-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b08-stone-wide-cargo",
+          "version": 1
+        },
+        {
+          "id": "f15-wheat-six-inch",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b08-stone-wide-cargo-base-contact-v1",
+            "f15-wheat-six-inch-screen-left-master-contact-v1",
+            "f15-wheat-six-inch-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b08-stone-wide-cargo-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b08-f16-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b08-stone-wide-cargo",
+          "version": 1
+        },
+        {
+          "id": "f16-taupe-boston-clog",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b08-stone-wide-cargo-base-contact-v1",
+            "f16-taupe-boston-clog-screen-left-master-contact-v1",
+            "f16-taupe-boston-clog-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f16-taupe-boston-clog-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f16-taupe-boston-clog-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b08-stone-wide-cargo-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b09-f05-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of selected complete look, hand/waist and corrected low-top hem crop. Exact only; owner/device review pending."
+    },
+    "bottom-b09-f08-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b09-f08-tuck-tee": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-full-tuck-sheet03-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b09-f08-tuck-shirt": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s02-upper-contact-mask-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b09-f08-tuck-linen": {
+      "assets": [
+        {
+          "id": "s01-linen-shirt",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s01-upper-contact-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s01-linen-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b09-f09-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b09-f09-tuck-tee": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-full-tuck-sheet03-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of independently registered top, full-tuck waistband and black loafer contact. Exact only; belt and alternate rise not approved."
+    },
+    "bottom-b09-f09-tuck-shirt": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s02-upper-contact-mask-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b09-f09-tuck-linen": {
+      "assets": [
+        {
+          "id": "s01-linen-shirt",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s01-upper-contact-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s01-linen-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of independently registered top, full-tuck waistband and black loafer contact. Exact only; belt and alternate rise not approved."
+    },
+    "bottom-b09-f12-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f12-black-captoe-oxford",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1",
+            "f12-black-captoe-oxford-screen-left-master-contact-v1",
+            "f12-black-captoe-oxford-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f12-black-captoe-oxford-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f12-black-captoe-oxford-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b09-f12-tuck-tee": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f12-black-captoe-oxford",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1",
+            "f12-black-captoe-oxford-screen-left-master-contact-v1",
+            "f12-black-captoe-oxford-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f12-black-captoe-oxford-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f12-black-captoe-oxford-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-full-tuck-sheet03-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b09-f12-tuck-shirt": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f12-black-captoe-oxford",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s02-upper-contact-mask-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1",
+            "f12-black-captoe-oxford-screen-left-master-contact-v1",
+            "f12-black-captoe-oxford-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f12-black-captoe-oxford-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f12-black-captoe-oxford-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b09-f12-tuck-linen": {
+      "assets": [
+        {
+          "id": "s01-linen-shirt",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f12-black-captoe-oxford",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s01-upper-contact-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1",
+            "f12-black-captoe-oxford-screen-left-master-contact-v1",
+            "f12-black-captoe-oxford-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f12-black-captoe-oxford-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f12-black-captoe-oxford-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s01-linen-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b09-f14-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f14-espresso-chelsea",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1",
+            "f14-espresso-chelsea-screen-left-master-contact-v1",
+            "f14-espresso-chelsea-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b09-f16-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f16-taupe-boston-clog",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1",
+            "f16-taupe-boston-clog-screen-left-master-contact-v1",
+            "f16-taupe-boston-clog-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f16-taupe-boston-clog-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f16-taupe-boston-clog-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b10-f05-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of selected complete look, hand/waist and corrected low-top hem crop. Exact only; owner/device review pending."
+    },
+    "bottom-b10-f08-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b10-f08-tuck-tee": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-full-tuck-sheet03-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b10-f08-tuck-shirt": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s02-upper-contact-mask-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b10-f08-tuck-linen": {
+      "assets": [
+        {
+          "id": "s01-linen-shirt",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s01-upper-contact-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s01-linen-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b10-f09-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b10-f09-tuck-tee": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-full-tuck-sheet03-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of independently registered top, full-tuck waistband and black loafer contact. Exact only; belt and alternate rise not approved."
+    },
+    "bottom-b10-f09-tuck-shirt": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s02-upper-contact-mask-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b10-f09-tuck-linen": {
+      "assets": [
+        {
+          "id": "s01-linen-shirt",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s01-upper-contact-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s01-linen-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b10-f12-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f12-black-captoe-oxford",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1",
+            "f12-black-captoe-oxford-screen-left-master-contact-v1",
+            "f12-black-captoe-oxford-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f12-black-captoe-oxford-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f12-black-captoe-oxford-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b10-f12-tuck-tee": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f12-black-captoe-oxford",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1",
+            "f12-black-captoe-oxford-screen-left-master-contact-v1",
+            "f12-black-captoe-oxford-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f12-black-captoe-oxford-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f12-black-captoe-oxford-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-full-tuck-sheet03-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b10-f12-tuck-shirt": {
+      "assets": [
+        {
+          "id": "s02-dress-shirt",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f12-black-captoe-oxford",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s02-upper-contact-mask-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1",
+            "f12-black-captoe-oxford-screen-left-master-contact-v1",
+            "f12-black-captoe-oxford-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f12-black-captoe-oxford-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f12-black-captoe-oxford-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s02-shirt-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b10-f12-tuck-linen": {
+      "assets": [
+        {
+          "id": "s01-linen-shirt",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f12-black-captoe-oxford",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "s01-upper-contact-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1",
+            "f12-black-captoe-oxford-screen-left-master-contact-v1",
+            "f12-black-captoe-oxford-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f12-black-captoe-oxford-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f12-black-captoe-oxford-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "s01-linen-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b10-f14-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f14-espresso-chelsea",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1",
+            "f14-espresso-chelsea-screen-left-master-contact-v1",
+            "f14-espresso-chelsea-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b10-f16-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f16-taupe-boston-clog",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1",
+            "f16-taupe-boston-clog-screen-left-master-contact-v1",
+            "f16-taupe-boston-clog-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f16-taupe-boston-clog-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f16-taupe-boston-clog-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b11-f05-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b11-navy-straight-chino",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b11-navy-straight-chino-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b11-navy-straight-chino-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of selected complete look, hand/waist and corrected low-top hem crop. Exact only; owner/device review pending."
+    },
+    "bottom-b11-f07-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b11-navy-straight-chino",
+          "version": 1
+        },
+        {
+          "id": "f07-nb9060",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b11-navy-straight-chino-base-contact-v1",
+            "f07-nb9060-screen-left-master-contact-v1",
+            "f07-nb9060-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f07-nb9060-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f07-nb9060-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b11-navy-straight-chino-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b11-f08-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b11-navy-straight-chino",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b11-navy-straight-chino-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b11-navy-straight-chino-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b11-f01-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b11-navy-straight-chino",
+          "version": 1
+        },
+        {
+          "id": "f01-jordan1-high",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b11-navy-straight-chino-base-contact-v1",
+            "f01-jordan1-high-screen-left-master-contact-v1",
+            "f01-jordan1-high-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f01-jordan1-high-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f01-jordan1-high-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b11-navy-straight-chino-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b11-f09-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b11-navy-straight-chino",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b11-navy-straight-chino-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b11-navy-straight-chino-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b11-f14-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b11-navy-straight-chino",
+          "version": 1
+        },
+        {
+          "id": "f14-espresso-chelsea",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b11-navy-straight-chino-base-contact-v1",
+            "f14-espresso-chelsea-screen-left-master-contact-v1",
+            "f14-espresso-chelsea-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b11-navy-straight-chino-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b11-f15-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b11-navy-straight-chino",
+          "version": 1
+        },
+        {
+          "id": "f15-wheat-six-inch",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b11-navy-straight-chino-base-contact-v1",
+            "f15-wheat-six-inch-screen-left-master-contact-v1",
+            "f15-wheat-six-inch-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b11-navy-straight-chino-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b12-f05-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b12-brown-loose-corduroy",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b12-brown-loose-corduroy-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b12-brown-loose-corduroy-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of selected complete look, hand/waist and corrected low-top hem crop. Exact only; owner/device review pending."
+    },
+    "bottom-b12-f07-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b12-brown-loose-corduroy",
+          "version": 1
+        },
+        {
+          "id": "f07-nb9060",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b12-brown-loose-corduroy-base-contact-v1",
+            "f07-nb9060-screen-left-master-contact-v1",
+            "f07-nb9060-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f07-nb9060-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f07-nb9060-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b12-brown-loose-corduroy-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b12-f08-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b12-brown-loose-corduroy",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b12-brown-loose-corduroy-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b12-brown-loose-corduroy-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b12-f01-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b12-brown-loose-corduroy",
+          "version": 1
+        },
+        {
+          "id": "f01-jordan1-high",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b12-brown-loose-corduroy-base-contact-v1",
+            "f01-jordan1-high-screen-left-master-contact-v1",
+            "f01-jordan1-high-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f01-jordan1-high-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f01-jordan1-high-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b12-brown-loose-corduroy-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of the same registered bottom and independent high-top hem contact. Exact only; no fit or owner approval."
+    },
+    "bottom-b12-f09-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b12-brown-loose-corduroy",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b12-brown-loose-corduroy-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b12-brown-loose-corduroy-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b12-f14-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b12-brown-loose-corduroy",
+          "version": 1
+        },
+        {
+          "id": "f14-espresso-chelsea",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b12-brown-loose-corduroy-base-contact-v1",
+            "f14-espresso-chelsea-screen-left-master-contact-v1",
+            "f14-espresso-chelsea-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f14-espresso-chelsea-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b12-brown-loose-corduroy-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b12-f15-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b12-brown-loose-corduroy",
+          "version": 1
+        },
+        {
+          "id": "f15-wheat-six-inch",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b12-brown-loose-corduroy-base-contact-v1",
+            "f15-wheat-six-inch-screen-left-master-contact-v1",
+            "f15-wheat-six-inch-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f15-wheat-six-inch-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b12-brown-loose-corduroy-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b12-f16-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b12-brown-loose-corduroy",
+          "version": 1
+        },
+        {
+          "id": "f16-taupe-boston-clog",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b12-brown-loose-corduroy-base-contact-v1",
+            "f16-taupe-boston-clog-screen-left-master-contact-v1",
+            "f16-taupe-boston-clog-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f16-taupe-boston-clog-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f16-taupe-boston-clog-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b12-brown-loose-corduroy-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b13-f05-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b13-black-straight-fleece",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b13-black-straight-fleece-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b13-black-straight-fleece-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of selected complete look, hand/waist and corrected low-top hem crop. Exact only; owner/device review pending."
+    },
+    "bottom-b13-f07-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b13-black-straight-fleece",
+          "version": 1
+        },
+        {
+          "id": "f07-nb9060",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b13-black-straight-fleece-base-contact-v1",
+            "f07-nb9060-screen-left-master-contact-v1",
+            "f07-nb9060-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f07-nb9060-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f07-nb9060-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b13-black-straight-fleece-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b13-f08-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b13-black-straight-fleece",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b13-black-straight-fleece-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b13-black-straight-fleece-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b13-f01-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b13-black-straight-fleece",
+          "version": 1
+        },
+        {
+          "id": "f01-jordan1-high",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b13-black-straight-fleece-base-contact-v1",
+            "f01-jordan1-high-screen-left-master-contact-v1",
+            "f01-jordan1-high-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f01-jordan1-high-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f01-jordan1-high-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b13-black-straight-fleece-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b13-f16-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b13-black-straight-fleece",
+          "version": 1
+        },
+        {
+          "id": "f16-taupe-boston-clog",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b13-black-straight-fleece-base-contact-v1",
+            "f16-taupe-boston-clog-screen-left-master-contact-v1",
+            "f16-taupe-boston-clog-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f16-taupe-boston-clog-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f16-taupe-boston-clog-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b13-black-straight-fleece-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b16-f05-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b16-khaki-tailored-shorts",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b16-khaki-tailored-shorts-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b16-khaki-tailored-shorts-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of selected complete look, hand/waist and corrected low-top hem crop. Exact only; owner/device review pending."
+    },
+    "bottom-b16-f07-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b16-khaki-tailored-shorts",
+          "version": 1
+        },
+        {
+          "id": "f07-nb9060",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b16-khaki-tailored-shorts-base-contact-v1",
+            "f07-nb9060-screen-left-master-contact-v1",
+            "f07-nb9060-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f07-nb9060-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f07-nb9060-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b16-khaki-tailored-shorts-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b16-f08-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b16-khaki-tailored-shorts",
+          "version": 1
+        },
+        {
+          "id": "f08-samba",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b16-khaki-tailored-shorts-base-contact-v1",
+            "f08-samba-screen-left-master-contact-v1",
+            "f08-samba-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f08-samba-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f08-samba-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b16-khaki-tailored-shorts-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b16-f01-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b16-khaki-tailored-shorts",
+          "version": 1
+        },
+        {
+          "id": "f01-jordan1-high",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b16-khaki-tailored-shorts-base-contact-v1",
+            "f01-jordan1-high-screen-left-master-contact-v1",
+            "f01-jordan1-high-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f01-jordan1-high-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f01-jordan1-high-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b16-khaki-tailored-shorts-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Internal inspection of the same registered bottom and independent high-top hem contact. Exact only; no fit or owner approval."
+    },
+    "bottom-b16-f09-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b16-khaki-tailored-shorts",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b16-khaki-tailored-shorts-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b16-khaki-tailored-shorts-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b16-f13-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b16-khaki-tailored-shorts",
+          "version": 1
+        },
+        {
+          "id": "f13-maple-wallabee",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b16-khaki-tailored-shorts-base-contact-v1",
+            "f13-maple-wallabee-screen-left-master-contact-v1",
+            "f13-maple-wallabee-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f13-maple-wallabee-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f13-maple-wallabee-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b16-khaki-tailored-shorts-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "bottom-b16-f16-untucked": {
+      "assets": [
+        {
+          "id": "legacy-tee",
+          "version": 1
+        },
+        {
+          "id": "b16-khaki-tailored-shorts",
+          "version": 1
+        },
+        {
+          "id": "f16-taupe-boston-clog",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "part": "tee-rear-v1",
+          "op": "source-over"
+        },
+        {
+          "op": "masterMasked",
+          "masks": [
+            "tee-shoulder-mask-v1",
+            "b16-khaki-tailored-shorts-base-contact-v1",
+            "f16-taupe-boston-clog-screen-left-master-contact-v1",
+            "f16-taupe-boston-clog-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f16-taupe-boston-clog-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f16-taupe-boston-clog-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b16-khaki-tailored-shorts-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Independent cloth/waist and footwear contact; exact visual review required."
     }
   },
   "coverage": {
@@ -14291,8 +20389,9 @@
       "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
       "row": 1,
       "column": 1,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "b01-medium-straight-denim",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval."
     },
     "B02": {
       "label": "light washed blue wide jeans",
@@ -14300,8 +20399,9 @@
       "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
       "row": 1,
       "column": 2,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "b02-light-wide-denim",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval."
     },
     "B03": {
       "label": "black clean relaxed jeans",
@@ -14309,8 +20409,9 @@
       "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
       "row": 1,
       "column": 3,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "b03-black-relaxed-denim",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval."
     },
     "B04": {
       "label": "dark indigo slim straight jeans",
@@ -14328,8 +20429,9 @@
       "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
       "row": 2,
       "column": 1,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "b05-faded-baggy-denim",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval."
     },
     "B06": {
       "label": "espresso carpenter pants",
@@ -14337,8 +20439,9 @@
       "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
       "row": 2,
       "column": 2,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "b06-espresso-carpenter",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval."
     },
     "B07": {
       "label": "olive relaxed cargo trousers",
@@ -14346,8 +20449,9 @@
       "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
       "row": 2,
       "column": 3,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "b07-olive-relaxed-cargo",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval."
     },
     "B08": {
       "label": "stone wide utility cargo",
@@ -14355,8 +20459,9 @@
       "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
       "row": 2,
       "column": 4,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "b08-stone-wide-cargo",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval."
     },
     "B09": {
       "label": "charcoal pleated wide trousers",
@@ -14364,8 +20469,9 @@
       "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
       "row": 3,
       "column": 1,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "b09-charcoal-pleated-wide",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval."
     },
     "B10": {
       "label": "cream relaxed tailored trousers",
@@ -14373,8 +20479,9 @@
       "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
       "row": 3,
       "column": 2,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "b10-cream-relaxed-tailoring",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval."
     },
     "B11": {
       "label": "navy straight chino",
@@ -14382,8 +20489,9 @@
       "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
       "row": 3,
       "column": 3,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "b11-navy-straight-chino",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval."
     },
     "B12": {
       "label": "brown loose corduroy pants",
@@ -14391,8 +20499,9 @@
       "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
       "row": 3,
       "column": 4,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "b12-brown-loose-corduroy",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval."
     },
     "B13": {
       "label": "black straight sweatpants",
@@ -14400,8 +20509,9 @@
       "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
       "row": 4,
       "column": 1,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "b13-black-straight-fleece",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval."
     },
     "B14": {
       "label": "heather grey relaxed cuffed joggers",
@@ -14429,8 +20539,9 @@
       "sourceManifest": "../../docs/asset-sheets/03-bottoms.md",
       "row": 4,
       "column": 4,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "b16-khaki-tailored-shorts",
+      "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval."
     },
     "F01": {
       "label": "Air Jordan 1 High",
@@ -15728,6 +21839,648 @@
         "family": "open-heel",
         "hem": "loose knee-length denim shorts",
         "socks": false
+      }
+    }
+  },
+  "bottomContact": {
+    "version": 1,
+    "rule": "Authored exact bottom/shoe/waist recipes only. Shoes behind the visible cloth hem; scoped original-body masks; high-rise shirt behind waistband. Candidate is not supported for display.",
+    "cases": {
+      "bottom-b01-f05-untucked": {
+        "cell": "B01",
+        "foot": "F05",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b01-f07-untucked": {
+        "cell": "B01",
+        "foot": "F07",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b01-f08-untucked": {
+        "cell": "B01",
+        "foot": "F08",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b01-f01-untucked": {
+        "cell": "B01",
+        "foot": "F01",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b01-f09-untucked": {
+        "cell": "B01",
+        "foot": "F09",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b01-f14-untucked": {
+        "cell": "B01",
+        "foot": "F14",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b01-f15-untucked": {
+        "cell": "B01",
+        "foot": "F15",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b02-f05-untucked": {
+        "cell": "B02",
+        "foot": "F05",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b02-f07-untucked": {
+        "cell": "B02",
+        "foot": "F07",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b02-f08-untucked": {
+        "cell": "B02",
+        "foot": "F08",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b02-f01-untucked": {
+        "cell": "B02",
+        "foot": "F01",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b02-f09-untucked": {
+        "cell": "B02",
+        "foot": "F09",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b02-f14-untucked": {
+        "cell": "B02",
+        "foot": "F14",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b02-f15-untucked": {
+        "cell": "B02",
+        "foot": "F15",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b02-f16-untucked": {
+        "cell": "B02",
+        "foot": "F16",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b03-f05-untucked": {
+        "cell": "B03",
+        "foot": "F05",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b03-f07-untucked": {
+        "cell": "B03",
+        "foot": "F07",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b03-f08-untucked": {
+        "cell": "B03",
+        "foot": "F08",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b03-f01-untucked": {
+        "cell": "B03",
+        "foot": "F01",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b03-f09-untucked": {
+        "cell": "B03",
+        "foot": "F09",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b03-f14-untucked": {
+        "cell": "B03",
+        "foot": "F14",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b03-f15-untucked": {
+        "cell": "B03",
+        "foot": "F15",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b05-f05-untucked": {
+        "cell": "B05",
+        "foot": "F05",
+        "presentation": "untucked",
+        "family": "baggy"
+      },
+      "bottom-b05-f07-untucked": {
+        "cell": "B05",
+        "foot": "F07",
+        "presentation": "untucked",
+        "family": "baggy"
+      },
+      "bottom-b05-f08-untucked": {
+        "cell": "B05",
+        "foot": "F08",
+        "presentation": "untucked",
+        "family": "baggy"
+      },
+      "bottom-b05-f01-untucked": {
+        "cell": "B05",
+        "foot": "F01",
+        "presentation": "untucked",
+        "family": "baggy"
+      },
+      "bottom-b05-f14-untucked": {
+        "cell": "B05",
+        "foot": "F14",
+        "presentation": "untucked",
+        "family": "baggy"
+      },
+      "bottom-b05-f15-untucked": {
+        "cell": "B05",
+        "foot": "F15",
+        "presentation": "untucked",
+        "family": "baggy"
+      },
+      "bottom-b06-f05-untucked": {
+        "cell": "B06",
+        "foot": "F05",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b06-f07-untucked": {
+        "cell": "B06",
+        "foot": "F07",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b06-f08-untucked": {
+        "cell": "B06",
+        "foot": "F08",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b06-f01-untucked": {
+        "cell": "B06",
+        "foot": "F01",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b06-f09-untucked": {
+        "cell": "B06",
+        "foot": "F09",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b06-f14-untucked": {
+        "cell": "B06",
+        "foot": "F14",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b06-f15-untucked": {
+        "cell": "B06",
+        "foot": "F15",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b07-f05-untucked": {
+        "cell": "B07",
+        "foot": "F05",
+        "presentation": "untucked",
+        "family": "relaxed"
+      },
+      "bottom-b07-f07-untucked": {
+        "cell": "B07",
+        "foot": "F07",
+        "presentation": "untucked",
+        "family": "relaxed"
+      },
+      "bottom-b07-f08-untucked": {
+        "cell": "B07",
+        "foot": "F08",
+        "presentation": "untucked",
+        "family": "relaxed"
+      },
+      "bottom-b07-f01-untucked": {
+        "cell": "B07",
+        "foot": "F01",
+        "presentation": "untucked",
+        "family": "relaxed"
+      },
+      "bottom-b07-f14-untucked": {
+        "cell": "B07",
+        "foot": "F14",
+        "presentation": "untucked",
+        "family": "relaxed"
+      },
+      "bottom-b07-f15-untucked": {
+        "cell": "B07",
+        "foot": "F15",
+        "presentation": "untucked",
+        "family": "relaxed"
+      },
+      "bottom-b08-f05-untucked": {
+        "cell": "B08",
+        "foot": "F05",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b08-f07-untucked": {
+        "cell": "B08",
+        "foot": "F07",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b08-f08-untucked": {
+        "cell": "B08",
+        "foot": "F08",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b08-f01-untucked": {
+        "cell": "B08",
+        "foot": "F01",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b08-f09-untucked": {
+        "cell": "B08",
+        "foot": "F09",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b08-f14-untucked": {
+        "cell": "B08",
+        "foot": "F14",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b08-f15-untucked": {
+        "cell": "B08",
+        "foot": "F15",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b08-f16-untucked": {
+        "cell": "B08",
+        "foot": "F16",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b09-f05-untucked": {
+        "cell": "B09",
+        "foot": "F05",
+        "presentation": "untucked",
+        "family": "tailored"
+      },
+      "bottom-b09-f08-untucked": {
+        "cell": "B09",
+        "foot": "F08",
+        "presentation": "untucked",
+        "family": "tailored"
+      },
+      "bottom-b09-f08-tuck-tee": {
+        "cell": "B09",
+        "foot": "F08",
+        "presentation": "tuck-tee",
+        "family": "tailored"
+      },
+      "bottom-b09-f08-tuck-shirt": {
+        "cell": "B09",
+        "foot": "F08",
+        "presentation": "tuck-shirt",
+        "family": "tailored"
+      },
+      "bottom-b09-f08-tuck-linen": {
+        "cell": "B09",
+        "foot": "F08",
+        "presentation": "tuck-linen",
+        "family": "tailored"
+      },
+      "bottom-b09-f09-untucked": {
+        "cell": "B09",
+        "foot": "F09",
+        "presentation": "untucked",
+        "family": "tailored"
+      },
+      "bottom-b09-f09-tuck-tee": {
+        "cell": "B09",
+        "foot": "F09",
+        "presentation": "tuck-tee",
+        "family": "tailored"
+      },
+      "bottom-b09-f09-tuck-shirt": {
+        "cell": "B09",
+        "foot": "F09",
+        "presentation": "tuck-shirt",
+        "family": "tailored"
+      },
+      "bottom-b09-f09-tuck-linen": {
+        "cell": "B09",
+        "foot": "F09",
+        "presentation": "tuck-linen",
+        "family": "tailored"
+      },
+      "bottom-b09-f12-untucked": {
+        "cell": "B09",
+        "foot": "F12",
+        "presentation": "untucked",
+        "family": "tailored"
+      },
+      "bottom-b09-f12-tuck-tee": {
+        "cell": "B09",
+        "foot": "F12",
+        "presentation": "tuck-tee",
+        "family": "tailored"
+      },
+      "bottom-b09-f12-tuck-shirt": {
+        "cell": "B09",
+        "foot": "F12",
+        "presentation": "tuck-shirt",
+        "family": "tailored"
+      },
+      "bottom-b09-f12-tuck-linen": {
+        "cell": "B09",
+        "foot": "F12",
+        "presentation": "tuck-linen",
+        "family": "tailored"
+      },
+      "bottom-b09-f14-untucked": {
+        "cell": "B09",
+        "foot": "F14",
+        "presentation": "untucked",
+        "family": "tailored"
+      },
+      "bottom-b09-f16-untucked": {
+        "cell": "B09",
+        "foot": "F16",
+        "presentation": "untucked",
+        "family": "tailored"
+      },
+      "bottom-b10-f05-untucked": {
+        "cell": "B10",
+        "foot": "F05",
+        "presentation": "untucked",
+        "family": "tailored"
+      },
+      "bottom-b10-f08-untucked": {
+        "cell": "B10",
+        "foot": "F08",
+        "presentation": "untucked",
+        "family": "tailored"
+      },
+      "bottom-b10-f08-tuck-tee": {
+        "cell": "B10",
+        "foot": "F08",
+        "presentation": "tuck-tee",
+        "family": "tailored"
+      },
+      "bottom-b10-f08-tuck-shirt": {
+        "cell": "B10",
+        "foot": "F08",
+        "presentation": "tuck-shirt",
+        "family": "tailored"
+      },
+      "bottom-b10-f08-tuck-linen": {
+        "cell": "B10",
+        "foot": "F08",
+        "presentation": "tuck-linen",
+        "family": "tailored"
+      },
+      "bottom-b10-f09-untucked": {
+        "cell": "B10",
+        "foot": "F09",
+        "presentation": "untucked",
+        "family": "tailored"
+      },
+      "bottom-b10-f09-tuck-tee": {
+        "cell": "B10",
+        "foot": "F09",
+        "presentation": "tuck-tee",
+        "family": "tailored"
+      },
+      "bottom-b10-f09-tuck-shirt": {
+        "cell": "B10",
+        "foot": "F09",
+        "presentation": "tuck-shirt",
+        "family": "tailored"
+      },
+      "bottom-b10-f09-tuck-linen": {
+        "cell": "B10",
+        "foot": "F09",
+        "presentation": "tuck-linen",
+        "family": "tailored"
+      },
+      "bottom-b10-f12-untucked": {
+        "cell": "B10",
+        "foot": "F12",
+        "presentation": "untucked",
+        "family": "tailored"
+      },
+      "bottom-b10-f12-tuck-tee": {
+        "cell": "B10",
+        "foot": "F12",
+        "presentation": "tuck-tee",
+        "family": "tailored"
+      },
+      "bottom-b10-f12-tuck-shirt": {
+        "cell": "B10",
+        "foot": "F12",
+        "presentation": "tuck-shirt",
+        "family": "tailored"
+      },
+      "bottom-b10-f12-tuck-linen": {
+        "cell": "B10",
+        "foot": "F12",
+        "presentation": "tuck-linen",
+        "family": "tailored"
+      },
+      "bottom-b10-f14-untucked": {
+        "cell": "B10",
+        "foot": "F14",
+        "presentation": "untucked",
+        "family": "tailored"
+      },
+      "bottom-b10-f16-untucked": {
+        "cell": "B10",
+        "foot": "F16",
+        "presentation": "untucked",
+        "family": "tailored"
+      },
+      "bottom-b11-f05-untucked": {
+        "cell": "B11",
+        "foot": "F05",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b11-f07-untucked": {
+        "cell": "B11",
+        "foot": "F07",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b11-f08-untucked": {
+        "cell": "B11",
+        "foot": "F08",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b11-f01-untucked": {
+        "cell": "B11",
+        "foot": "F01",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b11-f09-untucked": {
+        "cell": "B11",
+        "foot": "F09",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b11-f14-untucked": {
+        "cell": "B11",
+        "foot": "F14",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b11-f15-untucked": {
+        "cell": "B11",
+        "foot": "F15",
+        "presentation": "untucked",
+        "family": "straight"
+      },
+      "bottom-b12-f05-untucked": {
+        "cell": "B12",
+        "foot": "F05",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b12-f07-untucked": {
+        "cell": "B12",
+        "foot": "F07",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b12-f08-untucked": {
+        "cell": "B12",
+        "foot": "F08",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b12-f01-untucked": {
+        "cell": "B12",
+        "foot": "F01",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b12-f09-untucked": {
+        "cell": "B12",
+        "foot": "F09",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b12-f14-untucked": {
+        "cell": "B12",
+        "foot": "F14",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b12-f15-untucked": {
+        "cell": "B12",
+        "foot": "F15",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b12-f16-untucked": {
+        "cell": "B12",
+        "foot": "F16",
+        "presentation": "untucked",
+        "family": "wide"
+      },
+      "bottom-b13-f05-untucked": {
+        "cell": "B13",
+        "foot": "F05",
+        "presentation": "untucked",
+        "family": "sweat"
+      },
+      "bottom-b13-f07-untucked": {
+        "cell": "B13",
+        "foot": "F07",
+        "presentation": "untucked",
+        "family": "sweat"
+      },
+      "bottom-b13-f08-untucked": {
+        "cell": "B13",
+        "foot": "F08",
+        "presentation": "untucked",
+        "family": "sweat"
+      },
+      "bottom-b13-f01-untucked": {
+        "cell": "B13",
+        "foot": "F01",
+        "presentation": "untucked",
+        "family": "sweat"
+      },
+      "bottom-b13-f16-untucked": {
+        "cell": "B13",
+        "foot": "F16",
+        "presentation": "untucked",
+        "family": "sweat"
+      },
+      "bottom-b16-f05-untucked": {
+        "cell": "B16",
+        "foot": "F05",
+        "presentation": "untucked",
+        "family": "shorts"
+      },
+      "bottom-b16-f07-untucked": {
+        "cell": "B16",
+        "foot": "F07",
+        "presentation": "untucked",
+        "family": "shorts"
+      },
+      "bottom-b16-f08-untucked": {
+        "cell": "B16",
+        "foot": "F08",
+        "presentation": "untucked",
+        "family": "shorts"
+      },
+      "bottom-b16-f01-untucked": {
+        "cell": "B16",
+        "foot": "F01",
+        "presentation": "untucked",
+        "family": "shorts"
+      },
+      "bottom-b16-f09-untucked": {
+        "cell": "B16",
+        "foot": "F09",
+        "presentation": "untucked",
+        "family": "shorts"
+      },
+      "bottom-b16-f13-untucked": {
+        "cell": "B16",
+        "foot": "F13",
+        "presentation": "untucked",
+        "family": "shorts"
+      },
+      "bottom-b16-f16-untucked": {
+        "cell": "B16",
+        "foot": "F16",
+        "presentation": "untucked",
+        "family": "shorts"
       }
     }
   },

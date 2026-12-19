@@ -1,3 +1,18 @@
+# Current checkpoint — art-pack-0.5.0 (2026-12-19)
+
+See [BOTTOMS-CHECKPOINT-v05.md](BOTTOMS-CHECKPOINT-v05.md).
+
+- 53/84 board cells prepared and internally reviewed (63.1%); 59 registered assets, 153 independent art/mask parts, 311 exact recipes.
+- Footwear 16/16; bottoms 16/16; tops 1/16; knitwear/outerwear 0/16; supplement 20/20.
+- 174 internally reviewed exact recipes; 129 diagnostics; eight historical candidates.
+- Recovered the previous session's uncommitted 13 bottom designs; removed generated ankle fragments from nine new hem traces; validated 106 new recipes and scoped swaps; version 0.4.0 pose, 126 part registrations and 205 recipe records retained.
+- Remaining 31 cells: 15 tops, 16 knitwear/outerwear. Belt variants, broad layering/tuck compatibility, material-aware recolor, owner acceptance and physical-device tests still outstanding.
+- App remains untouched. Only explicitly reviewed and subsequently owner-approved exact cases may be used by the app.
+
+Historical v0.4 report follows.
+
+---
+
 # Current checkpoint — art-pack-0.4.0 (2026-12-18)
 
 See [FOOTWEAR-CHECKPOINT-v04.md](FOOTWEAR-CHECKPOINT-v04.md) for the latest complete technical report and visual evidence.

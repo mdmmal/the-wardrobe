@@ -2,7 +2,11 @@
 
 Baseline: 2026-12-18, art commit `b7595cd509e5a9b37407e7cd56024cc0988b3bd2`. Read `docs/33-mannequin-integration-handoff.md` first. Art branch owns only `prototype/mannequin-integration/`. This is the work breakdown and acceptance ledger, not an app release plan or evidence that unchecked work is complete.
 
-## Current inventory status (art-pack-0.4.0)
+## Current inventory status (art-pack-0.5.0)
+
+[Bottoms checkpoint](BOTTOMS-CHECKPOINT-v05.md) and [exact new case matrix](evidence/bottoms-v05-support.csv). 53/84 reviewed, 31 reference-only; 59 assets, 153 parts, 311 cases; 174 internally reviewed, 129 diagnostics and eight historical cases. Owner approval and physical iPhone not yet verified.
+
+### Historical v0.4.0
 
 [Footwear checkpoint report](FOOTWEAR-CHECKPOINT-v04.md) and [exact contact matrix](evidence/footwear-v04-support.csv). 40/84 reviewed, 44 reference-only; 46 assets, 126 parts, 205 cases; 152 internally reviewed (not owner approved), 45 candidates and eight legacy candidates. The baseline counts farther below are retained for the v0.3 audit trail.
 
@@ -13,7 +17,8 @@ Baseline: 2026-12-18, art commit `b7595cd509e5a9b37407e7cd56024cc0988b3bd2`. Rea
 - [x] Establish isolated independent RGBA compositing, source/provenance, explicit case operations, evidence and native QA.
 - [x] Prepare 23/84 board designs with at least one internally reviewed exact composition each; 20/20 supplemental cells are included.
 - [x] Prepare and review 17 additional designs (14 footwear, B04/B14/B15).
-- [ ] Prepare and review the remaining 44/84 designs.
+- [x] Prepare and internally review the remaining 13 Sheet 03 bottoms.
+- [ ] Prepare and internally review the remaining 31/84 designs (15 tops, 16 knitwear/outerwear).
 - [ ] Generalize the recurring contact/presentation rules and validate them without relying on whole outfit images.
 - [ ] Review the 18 candidate compositions, the eight legacy states against visual quality (not merely mechanical equality), and expand representative coverage.
 - [ ] Produce material-aware recolor masks after native base art and fit are established; coordinate the import contract with app session.
@@ -42,24 +47,24 @@ Baseline counts: 29 assets (23 board designs + original six), 61 parts, 77 exact
 - [x] F15 — Wheat Timberland 6-inch boot (exact reviewed cases only; illustrated approximation where named)
 - [x] F16 — Taupe Boston-style suede clog (exact reviewed cases only; illustrated approximation where named)
 
-### Bottoms — 3/16 prepared + internally reviewed
+### Bottoms — 16/16 prepared + internally reviewed
 
-- [ ] B01 — medium washed blue straight jeans
-- [ ] B02 — light washed blue wide jeans
-- [ ] B03 — black clean relaxed jeans
+- [x] B01 — medium washed blue straight jeans (exact reviewed cases only)
+- [x] B02 — light washed blue wide jeans (exact reviewed cases only)
+- [x] B03 — black clean relaxed jeans (exact reviewed cases only)
 - [x] B04 — dark indigo slim straight jeans (exact reviewed cases only)
-- [ ] B05 — faded blue baggy jeans
-- [ ] B06 — espresso carpenter pants
-- [ ] B07 — olive relaxed cargo trousers
-- [ ] B08 — stone wide utility cargo
-- [ ] B09 — charcoal pleated wide trousers
-- [ ] B10 — cream relaxed tailored trousers
-- [ ] B11 — navy straight chino
-- [ ] B12 — brown loose corduroy pants
-- [ ] B13 — black straight sweatpants
+- [x] B05 — faded blue baggy jeans (exact reviewed cases only)
+- [x] B06 — espresso carpenter pants (exact reviewed cases only)
+- [x] B07 — olive relaxed cargo trousers (exact reviewed cases only)
+- [x] B08 — stone wide utility cargo (exact reviewed cases only)
+- [x] B09 — charcoal pleated wide trousers (exact reviewed cases only)
+- [x] B10 — cream relaxed tailored trousers (exact reviewed cases only)
+- [x] B11 — navy straight chino (exact reviewed cases only)
+- [x] B12 — brown loose corduroy pants (exact reviewed cases only)
+- [x] B13 — black straight sweatpants (exact reviewed cases only)
 - [x] B14 — heather grey relaxed cuffed joggers (exact reviewed cases only)
 - [x] B15 — washed black loose denim shorts (exact reviewed cases only)
-- [ ] B16 — khaki tailored knee-length shorts
+- [x] B16 — khaki tailored knee-length shorts (exact reviewed cases only)
 
 ### Tops — 1/16 prepared + internally reviewed
 
