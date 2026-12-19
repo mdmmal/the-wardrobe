@@ -52,6 +52,15 @@
   ok(doc().getElementById('form-error').textContent.includes('could not be decoded')&&main().includes('QA cream tee')&&button('savePiece').disabled,'decode failure retains draft metadata and blocks empty photo save');
   await input(fixture);
   ok(!button('savePiece').disabled&&doc().querySelector('.photo-box img'),'valid PNG previews and enables save');
+  click('openColorSampler');await wait(()=>button('sampleColorPoint')&&doc().getElementById('color-sample-frame')?.width===512,'sampling photo loaded');
+  doc().querySelector('.sample-position').open=true;click('sampleColorPoint');
+  ok(doc().getElementById('sample-color-result').textContent.includes('#3E526D')&&sheet().includes('Closest wardrobe colors')&&doc().querySelector('#sample-color-result [data-act="formColor"][data-val="Navy"]'),'center photo sample offers actual swatch and close navy family');
+  click('close');ok(doc().querySelector('#main .palette-current').textContent.includes('Cream'),'cancel photo sampling does not assign a color');
+  click('openColorSampler');await wait(()=>button('sampleColorPoint')&&doc().getElementById('color-sample-frame')?.width===512,'reopen photo sample');
+  const canvas=doc().getElementById('color-sample-frame'),rect=canvas.getBoundingClientRect();canvas.dispatchEvent(new frame.contentWindow.MouseEvent('click',{bubbles:true,clientX:rect.left+rect.width/2,clientY:rect.top+rect.height/2}));
+  doc().querySelector('#sample-color-result [data-act="formColor"][data-val="Navy"]').click();ok(doc().querySelector('#main .palette-current').textContent.includes('Navy'),'only explicit suggestion confirmation changes existing color');
+  click('moreColors');click('formColor','Cream');
+
   await input(new File([new Uint8Array(8*1024*1024+1)],'oversize.png',{type:'image/png'}));
   ok(doc().getElementById('form-error').textContent.includes('8 MB')&&doc().querySelector('.photo-box img')&&!button('savePiece').disabled,'oversized replacement retains accepted original');
   await input(new File(['fake'],'test.heic',{type:'image/heic'}));
@@ -68,6 +77,10 @@
   click('togglePhotoBackground');ok(button('togglePhotoBackground').getAttribute('aria-pressed')==='true','cutout can be created after safe crop');
   click('applyPhotoFrame');await wait(()=>!busy()&&button('useOriginalPhoto'),'apply framed preview');
   ok(doc().querySelector('.photo-box img').alt==='Prepared garment cutout','framed preview is labeled separately');
+  click('openColorSampler');await wait(()=>button('choosePhotoTone','0'),'reviewed cutout offers visible tones');
+  click('choosePhotoTone','0');ok(doc().getElementById('sample-color-result').textContent.includes('Visible cutout tone')&&doc().querySelector('#sample-color-result [data-act="formColor"][data-val="Navy"]'),'cutout tone can be compared and confirmed');
+  click('close');ok(doc().querySelector('#main .palette-current').textContent.includes('Cream'),'declining cutout color leaves previous color intact');
+
   doc().getElementById('optional-details').open=true;await pause(50);click('formFit','Boxy');click('formTag','Everyday');
   click('savePiece','again');await wait(()=>!busy()&&main().includes('New garment'),'clean repeated intake form');
   const batch=[['bottom','Charcoal','QA trousers'],['shoes','Cream','QA runners'],['layer','Olive','QA jacket'],['accessory','Black','QA cap'],['top','White','QA white tee'],['bottom','Denim','QA denim'],['shoes','Brown','QA loafers']];

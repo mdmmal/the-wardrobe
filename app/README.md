@@ -80,3 +80,6 @@ Optional Crop & rotate creates a bounded local prepared PNG while preserving the
 
 ## Plain-background cutout (source only)
 In the photo preparation sheet, try plain background removal and inspect the cutout on a contrasting checkerboard. This bounded local heuristic declines ambiguous borders; it does not identify clothing and cannot guarantee complete fabric. Keep background, Cancel or Use original at any time. Background mode is versioned in the saved derivative, not the original. See [docs/50](../docs/50-plain-background-cutout-and-capture-guides.md).
+
+## Photo color assistance (source only)
+Sample a fabric patch in intake or review visible tones from a prepared cutout. Compare sampled swatch and nearby palette choices, confirm one or cancel. Only the existing primary color family is stored; no exact model, fabric or colorway prediction. See [docs/51](../docs/51-local-photo-color-assistance.md).

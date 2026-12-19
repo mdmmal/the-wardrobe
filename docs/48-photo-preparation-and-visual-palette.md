@@ -38,3 +38,5 @@ Intake visual-color correction is ready in source. Desktop suite last passed on 
 **Follow-up checkpoint:** [reversible photo framing implementation and tests](49-reversible-photo-preparation.md). Manual crop/rotate/normalize shipped to source only; all automatic recognition and foreground isolation remain requirements, not implemented.
 
 **Follow-up:** [plain-background cutout and capture-outline plan](50-plain-background-cutout-and-capture-guides.md). Local heuristic only, with explicit review and refusal. More robust semantic segmentation, sampled colors and assisted recognition remain open.
+
+**Follow-up:** [local photo color assistance](51-local-photo-color-assistance.md) implements user-selected patches and reviewed-cutout candidates, without auto-assigning metadata. Reference ranking and recognition remain open.

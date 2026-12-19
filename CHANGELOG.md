@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## Local photo color assistance (2026-12-19)
+- Optional local fabric patch sampling with crosshair and accessible sliders; up to four visible tones from reviewed cutouts, measured swatch and up to three close approximate palette choices. Refuse transparent patches or distant families and keep manual palette. User confirmation only; same primary color schema and preserved source/derivative bytes.
+- Known-pixel and action regressions, studio-art diagnostic examples and new native intake scenario. Full source tests pass; current actual browser/iPhone verification pending. No colorway/model identification, cloud, deployment or artwork modifications. See docs/51.
+
 ## Reviewable plain-background cutouts (2026-12-19)
 - Added optional local edge-color segmentation, conservative rejection, checkerboard cutout preview, automatic foreground centering, and one-tap background restoration. Original photo and explicit garment mapping remain separate, with versioned derivative and backup protection.
 - Controlled studio-board test found near-white shirt deletion in first attempt; stability guard now declines that case. 46/84 fixed-cell illustrations yield candidates (not an accuracy rate); clipped trousers rejected, a fully framed trouser cell yields a candidate. Real photographs and iPhone QA still required.

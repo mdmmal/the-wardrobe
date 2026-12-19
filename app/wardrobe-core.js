@@ -7,6 +7,7 @@ const C=typeof module!=='undefined'?require('./catalog.js'):root.WardrobeCatalog
 const O=typeof module!=='undefined'?require('./construction.js'):root.WardrobeConstruction;
 const A=typeof module!=='undefined'?require('./art-pack.js'):root.WardrobeArtPack;
 const F=typeof module!=='undefined'?require('./photo-prep.js'):root.WardrobePhotoPrep;
+const S=typeof module!=='undefined'?require('./color-sample.js'):root.WardrobeColorSample;
 const palette={...P.palette,gray:'#89898c',mustard:'#be9741',tan:'#bb9571',lightblue:'#abc6df',red:'#b64d45',pink:'#cf8ca3',purple:'#75618a',green:'#506b48'};
 const cuts=[...P.cuts.filter(x=>x!=='unknown'),'straight','tapered','baggy','oversized','unknown'];
 const empty=()=>({...P.empty(),schema:3});
@@ -58,6 +59,6 @@ function assetState(items,construction){
 }
 const assessable=i=>P.cuts.includes(i.cut)&&i.cut!=='unknown'&&['cream','white','black','charcoal','navy','denim','olive','brown','stone','burgundy','forest'].includes(i.color);
 function combinations(items,lane,anchorId=null,options={}){return P.combinations(items.filter(assessable),lane,anchorId,options);}
-const api={...P,palette,cuts,empty,validate,migrate,evaluate,assetState,assessable,combinations,matchesSpec:C.matchesLegacy,construction:O,artPack:A,photoPrep:F,validAssessment,schema:3};
+const api={...P,palette,cuts,empty,validate,migrate,evaluate,assetState,assessable,combinations,matchesSpec:C.matchesLegacy,construction:O,artPack:A,photoPrep:F,colorSample:S,validAssessment,schema:3};
 if(typeof module!=='undefined')module.exports=api;else root.Wardrobe=api;
 })(globalThis);

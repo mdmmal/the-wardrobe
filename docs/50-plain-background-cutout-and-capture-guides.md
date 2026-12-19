@@ -22,3 +22,5 @@ Canonical `photoView` retains its existing geometry and original/derivative Blob
 
 ## Limitations and next
 This is not a learned garment segmentation model. It cannot know whether the remaining subject is really clothing, distinguish varied textures from background, identify multiple unrelated objects, or guarantee that no material is removed (even stable masks can be wrong). It will refuse many valid photos; original and manual framing are usable. No promise of general room/bed/hanger scenes, semantically correct mask, color recognition or garment identity. Test against representative real clothing photos and actual iPhone latency/memory; investigate local appropriately licensed open-source model only if the additional utility, download and performance justify it. Next application milestone: explicit sampled colors and user confirmation, followed by metadata-assisted reference ranking. Defer custom capture guides until those core intake improvements are proven, as requested; not forgotten.
+
+**Later checkpoint:** [local photo color assistance](51-local-photo-color-assistance.md). Guided capture remains deferred as the owner requested.

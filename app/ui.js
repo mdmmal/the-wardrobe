@@ -168,11 +168,61 @@ function colorChoice(c,f,disabled=''){
 }
 function intakeColorControl(f,disabled){
  const keys=Object.keys(colors).filter(c=>c!=='Ivory');
- return '<div class="field"><div class="row between"><strong>Color</strong>'+(f.color?'<span class="palette-current">'+colorSwatch(f.color)+'<span>'+esc(colorLabel(f.color))+'</span></span>':'')+'</div><div class="palette-buttons palette-quick" role="group" aria-label="Common color families">'+keys.slice(0,7).map(c=>colorChoice(c,f,disabled)).join('')+btn('More colors','moreColors','','btn palette-more','down',disabled)+'</div></div>';
+ return '<div class="field"><div class="row between"><strong>Color</strong>'+(f.color?'<span class="palette-current">'+colorSwatch(f.color)+'<span>'+esc(colorLabel(f.color))+'</span></span>':'')+'</div><div class="palette-buttons palette-quick" role="group" aria-label="Common color families">'+keys.slice(0,7).map(c=>colorChoice(c,f,disabled)).join('')+btn('More colors','moreColors','','btn palette-more','down',disabled)+'</div>'+(f.photo?btn('Sample color from photo','openColorSampler','','btn','photo',disabled):'')+'</div>';
 }
 function allColorsSheet(){
+ colorSampler=null;
  const f=state.form;if(!f)return;
  openSheet('Choose color','<p class="sub">Choose the closest color family. These swatches are approximate, not exact fabric colors or shoe colorways.</p><div class="palette-buttons palette-full" role="group" aria-label="All color families">'+Object.keys(colors).filter(c=>c!=='Ivory').map(c=>colorChoice(c,f,busy?' disabled':'')).join('')+'</div>');
+}
+// Session-only sample suggestions. Only a confirmed existing color-family
+// choice is persisted using the ordinary form color action.
+let colorSampler=null;
+async function openColorSampler(){
+ const f=state.form;if(!f?.photo||busy)return;
+ const prepared=f.photoView,source=prepared?.image||f.photo,session={form:f,source,prepared,point:[.5,.5],pixels:null,tones:[]};
+ colorSampler=session;openSheet('Sample garment color','<p role="status">Reading the photo locally…</p>');
+ try{
+  const img=new Image();img.src=photoUrl(source);await img.decode();
+  if(colorSampler!==session||state.form!==f||f.photoView!==prepared||(f.photoView?.image||f.photo)!==source)return;
+  openSheet('Sample garment color','<p class="sub">Tap a patch of fabric away from glare, shadows and background. Choose the closest color family; nothing is assigned automatically.</p><div class="color-sample-stage"><canvas id="color-sample-frame" role="img" aria-label="Garment photo for color sampling"></canvas><span id="color-sample-marker" aria-hidden="true"></span></div><div id="sample-visible-tones"></div><details class="sample-position"><summary>Position sample without tapping</summary><div class="sample-position-controls">'+['Horizontal','Vertical'].map((label,i)=>'<label for="sample-pos-'+i+'">'+label+'<input id="sample-pos-'+i+'" data-sample-pos="'+i+'" aria-label="'+label+' sample position (percent)" type="range" min="0" max="100" value="50" step="1"></label>').join('')+'</div>'+btn('Sample at marker','sampleColorPoint','','btn')+'</details><div id="sample-color-result" class="stack" aria-live="polite"><p class="caption" role="status">Tap the garment to take a color sample.</p></div>'+btn('Choose a color manually','moreColors','','btn','arrow')+btn('Cancel','close','','textbtn'));
+  const canvas=el('color-sample-frame'),F=W.photoPrep;
+  if(prepared){canvas.width=F.WIDTH;canvas.height=F.HEIGHT;canvas.getContext('2d').drawImage(img,0,0,F.WIDTH,F.HEIGHT);}
+  else F.draw(canvas,img,F.initial());
+  session.pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height);
+  if(prepared?.background===F.BACKGROUND){
+   const d=session.pixels;session.tones=W.colorSample.tones(d.data,d.width,d.height,W.palette);
+   if(session.tones.length)el('sample-visible-tones').innerHTML='<div class="field"><strong>Visible colors in cutout</strong><div class="sample-tone-grid" role="group" aria-label="Visible photo tones">'+session.tones.map((t,i)=>'<button type="button" class="sample-tone" data-act="choosePhotoTone" data-val="'+i+'" aria-label="Review photo color '+attr(t.hex.toUpperCase())+'"><span style="background-color:'+attr(t.hex)+'" aria-hidden="true"></span><span>'+esc(t.hex.toUpperCase())+'</span></button>').join('')+'</div><p class="caption">These are visible pixels, not measured fabric colors. Retained background or shadows may appear.</p></div>';
+  }
+  moveColorMarker(session.point,false);
+ }catch(e){if(colorSampler===session){colorSampler=null;openSheet('Color sampling unavailable','<p class="error" role="alert">Could not read pixels on this device. Choose a color manually; your photo is unchanged.</p>'+btn('Choose color','moreColors','','btn primary'));}}
+}
+function currentColorSampler(){
+ const s=colorSampler,f=state.form;return s?.pixels&&s.form===f&&f.photoView===s.prepared&&(f.photoView?.image||f.photo)===s.source?s:null;
+}
+function moveColorMarker(point,clear=true){
+ const s=currentColorSampler();if(!s||!point.every(Number.isFinite))return;
+ s.point=point.map(v=>Math.max(0,Math.min(1,v)));const marker=el('color-sample-marker');marker.hidden=false;marker.style.left=s.point[0]*100+'%';marker.style.top=s.point[1]*100+'%';
+ s.point.forEach((v,i)=>{el('sample-pos-'+i).value=Math.round(v*100);});
+ if(clear)el('sample-color-result').innerHTML='<p class="caption">Marker moved. Sample at marker to review the color.</p>';
+}
+function showColorSample(sample,source){
+ const s=currentColorSampler();if(!s)return;
+ const out=el('sample-color-result');
+ if(!sample?.ok){out.innerHTML='<p class="error" role="status">'+esc(sample?.reason||'No usable sample. Try another part of the garment.')+'</p>';return;}
+ const near=W.colorSample.nearest(sample.rgb,W.palette),matches=near.filter(x=>x.distance<=28);
+ const key=c=>c[0].toUpperCase()+c.slice(1);
+ out.innerHTML='<div class="sample-measured"><span class="sample-large-swatch" style="background-color:'+attr(sample.hex)+'" aria-hidden="true"></span><div><strong>'+esc(source)+'</strong><p class="caption">Photo color '+esc(sample.hex.toUpperCase())+'</p></div></div>'+
+  (sample.mixed?'<p class="caption">Mixed tones in this patch. Try a solid area for a clearer sample.</p>':'')+
+  (matches.length?'<strong>Closest wardrobe colors</strong><div class="palette-buttons sample-suggestions" role="group" aria-label="Confirm closest wardrobe color">'+matches.map(x=>colorChoice(key(x.key),s.form)).join('')+'</div><p class="caption">Select the main garment color you want to record.</p>':'<p class="caption">No close swatch in this palette. Choose a color manually rather than using an unrelated match.</p>');
+}
+function sampleColorPoint(){
+ const s=currentColorSampler();if(!s||busy)return;const d=s.pixels;
+ el('color-sample-marker').hidden=false;showColorSample(W.colorSample.point(d.data,d.width,d.height,...s.point),'Sampled patch');
+}
+function choosePhotoTone(value){
+ const s=currentColorSampler();if(!s||busy||!/^\d+$/.test(value))return;const tone=s.tones[Number(value)];if(!tone)return;
+ el('color-sample-marker').hidden=true;showColorSample({ok:true,...tone},'Visible cutout tone');
 }
 function catalogDetails(f,disabled){
  if(!f.role)return '';
@@ -200,7 +250,7 @@ function addPage(){
 function render({reset=false}={}){let y=el('main').scrollTop,active=document.activeElement,focusAct=active?.dataset?.act,focusVal=active?.dataset?.val;el('header').innerHTML=header();el('nav').innerHTML=nav();el('nav').hidden=!!state.form;el('nav').style.display=state.form?'none':'';el('main').innerHTML=state.mode==='own'&&storageStatus!=='ready'&&!state.form?'<section class="empty-page"><h2>'+ (storageStatus==='loading'?'Opening your closet…':'Your closet could not be opened')+'</h2><p role="status" class="sub">'+esc(storageStatus==='loading'?'Checking local browser storage.':storageError)+'</p>'+(storageStatus==='error'?btn('Reload','reload','','btn primary','rotate'):'')+btn('Explore example studio','switch','sample','btn','arrow')+'</section>':state.form?addPage():({Style:stylePage,Closet:closetPage,Shop:shopPage,Looks:looksPage}[state.tab])();releaseUnusedPhotos();mannequinClient.hydrate(el('main'));artPackClient.hydrate(el('main'));el('main').scrollTop=reset?0:y;if(!reset&&el('overlay').hidden&&focusAct){let target=[...document.querySelectorAll('[data-act]')].find(b=>b.dataset.act===focusAct&&b.dataset.val===focusVal&&!b.disabled);if(target)target.focus({preventScroll:true})}}
 let prevFocus=null,modalTitle='',pendingRestore=null;
 function openSheet(title,body,sub=''){if(el('overlay').hidden)prevFocus=document.activeElement;modalTitle=title;el('sheet').setAttribute('aria-label',title);el('sheet').innerHTML='<div class="sheet-head"><div><h2>'+esc(title)+'</h2>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+'</div>'+btn('','close','','iconbtn','close','aria-label="Close dialog"')+'</div>'+body;el('overlay').hidden=false;for(let id of ['header','main','nav','toast'])el(id).inert=true;el('sheet').focus();mannequinClient.hydrate(el('sheet'));artPackClient.hydrate(el('sheet'))}
-function closeSheet(){photoEditor=null;pendingRestore=null;el('overlay').hidden=true;for(let id of ['header','main','nav','toast'])el(id).inert=false;if(prevFocus&&prevFocus.isConnected)prevFocus.focus();else el('main').focus();prevFocus=null}
+function closeSheet(){colorSampler=null;photoEditor=null;pendingRestore=null;el('overlay').hidden=true;for(let id of ['header','main','nav','toast'])el(id).inert=false;if(prevFocus&&prevFocus.isConnected)prevFocus.focus();else el('main').focus();prevFocus=null}
 function pieceSheet(r){const w=work(),g=getItem(w.outfit[r],w),locked=w.locked.includes(r),items=w.items.filter(x=>itemSlot(x)===r&&x.available!==false);state.modal={role:r};openSheet(slotName[r],(w.constructionNotice?'<p class="error" role="alert">'+esc(w.constructionNotice)+'</p>':'')+(g?'<div class="context">'+ico(locked?'lock':'info')+'<span>'+(locked?'Locked · other changes keep this piece':'Change only this piece. The rest stays.')+'</span></div>'+btn(locked?'Unlock this piece':'Lock this piece','lock',r,'btn',locked?'unlock':'lock'):'')+items.map(x=>'<button class="choice '+(g?.id===x.id?'selected':'')+'" data-act="choose" data-val="'+attr(r+'|'+x.id)+'" '+(locked&&g?.id!==x.id?'disabled':'')+'>'+art(x)+'<span><strong>'+esc(x.name)+'</strong><span class="sub" style="display:block">'+esc(x.color+(x.fit?' · '+x.fit:''))+'</span>'+(state.mode==='own'?'<span class="caption" style="display:block">'+esc(assessSwap(w,r,x))+'</span>':'')+'</span>'+(g?.id===x.id?'<span class="check">'+ico('check')+'</span>':'<span>'+ico('arrow')+'</span>')+'</button>').join('')+(!items.length?'<p class="sub">No '+slotName[r].toLowerCase()+' in this workspace yet. Record its garment type in Closet.</p>'+btn('Add a garment','add','','btn primary','plus'):'')+(g&&!locked?btn(!['top','bottom','shoes'].includes(r)?'Remove '+slotName[r].toLowerCase():'Clear this piece','choose',r+'|','btn','',''):'')+'','Choose a piece')
 }
 function anchorSheet(){const w=work(),available=w.items.filter(g=>g.available!==false);openSheet('Start with a piece',available.length?'<p class="sub">Choose something you want to wear. We’ll keep it locked until you unlock it.</p><div class="grid">'+available.map(g=>'<button class="tile" data-act="anchorChoose" data-val="'+attr(g.id)+'" '+(w.locked.includes(itemSlot(g))&&w.outfit[itemSlot(g)]!==g.id?'disabled':'')+'>'+art(g)+'<span class="name">'+esc(g.name)+'</span><span class="caption">'+slotName[itemSlot(g)]+(w.locked.includes(itemSlot(g))&&w.outfit[itemSlot(g)]===g.id?' · locked':'')+'</span></button>').join('')+'</div>':'<p class="sub">No available garments. Add a piece or make an existing garment available.</p>'+btn('Open closet','nav','Closet','btn primary','arrow')+btn('Add a piece','add','','btn','plus'))}
@@ -426,7 +476,7 @@ const actions={
  formRole:v=>{if(state.form.role!==v){clearFormMapping(state.form);state.form.details={};}state.form.role=v;render()},formColor:v=>{if(state.form.color!==v)clearFormMapping(state.form);state.form.color=v;closeSheet();render()},formFit:v=>{state.form.optionalOpen=true;clearFormMapping(state.form);state.form.fit=state.form.fit===v?'':v;render()},formAsset:v=>{if(chooseFormAsset(state.form,v))render()},
  formArtLink:v=>{if(chooseArtLink(state.form,v))render()},referencePicker,formReference:v=>{if(chooseFormReference(state.form,v)){closeSheet();render()}},clearReference:()=>{clearFormReference(state.form);render()},
  editCatalogText:key=>{if(!['model','colorway'].includes(key)||!C.fields[dataRole(state.form?.role)]?.includes(key))return;openSheet(C.fieldLabels[key],'<input class="search" id="catalog-text" maxlength="120" aria-label="'+attr(C.fieldLabels[key])+'" value="'+attr(state.form.details?.[key]||'')+'">'+btn('Done','applyCatalogText',key,'btn primary','check'));el('catalog-text').focus()},applyCatalogText:key=>{if(setFormDetail(state.form,key,(el('catalog-text')?.value||'').trim())){closeSheet();render()}},formTag:v=>{let f=state.form;f.optionalOpen=true;f.tags=f.tags.includes(v)?f.tags.filter(x=>x!==v):[...f.tags,v];render()},
- moreColors:allColorsSheet,
+ moreColors:allColorsSheet,openColorSampler,sampleColorPoint,choosePhotoTone,
  editName:()=>{openSheet('Name your garment','<input class="search" id="editname" maxlength="120" aria-label="Garment name" value="'+attr(state.form.name||formName(state.form))+'">'+btn('Done','applyName','','btn primary','check'));el('editname').focus();},
  applyName:()=>{state.form.name=el('editname').value.trim();refreshAfterModal()},
  shopCat:()=>openSheet('Shop category',['Footwear','Tops','Bottoms','Layers','Accessories'].map(v=>btn(v,'setShopCat',v,'btn'+(state.shopCat===v?' primary':''))).join('')),
@@ -543,9 +593,9 @@ actions.snapshotMannequin=id=>{
 };
 actions.reuseLook=reuseLook;actions.confirmReuse=confirmReuse;
 actions.chooseFile=id=>{if(['photo-input','worn-input','backup-input'].includes(id))el(id)?.click();};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||busy)return;const a=actions[b.dataset.act];if(a){const allowed=['reload','switch','workspace','settings','artDownloads','artDownload','artRemoveAsk','artRemove','close','hideToast','cancelAdd','discardAdd'];if(state.mode==='own'&&storageStatus!=='ready'&&!allowed.includes(b.dataset.act))return;a(b.dataset.val||'')}});
+document.addEventListener('click',e=>{if(e.target.id==='color-sample-frame'&&currentColorSampler()&&!busy){const r=e.target.getBoundingClientRect();if(r.width&&r.height){moveColorMarker([(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height],false);sampleColorPoint();}return;}const b=e.target.closest('[data-act]');if(!b||b.disabled||busy)return;const a=actions[b.dataset.act];if(a){const allowed=['reload','switch','workspace','settings','artDownloads','artDownload','artRemoveAsk','artRemove','close','hideToast','cancelAdd','discardAdd'];if(state.mode==='own'&&storageStatus!=='ready'&&!allowed.includes(b.dataset.act))return;a(b.dataset.val||'')}});
 document.addEventListener('toggle',e=>{if(e.target.id==='optional-details'&&state.form&&e.target.isConnected)state.form.optionalOpen=e.target.open;},true);
-document.addEventListener('input',e=>{if(e.target.dataset?.photoTrim!==undefined&&photoEditor?.image&&!busy){photoEditor.view=W.photoPrep.trim(photoEditor.view,Number(e.target.dataset.photoTrim),Number(e.target.value));refreshPhotoFrame();return;}if(e.target.id==='search'&&!busy){const pos=e.target.selectionStart;state.search=e.target.value;render();const s=el('search');s.focus();try{s.setSelectionRange(pos,pos)}catch{}}});
+document.addEventListener('input',e=>{if(e.target.dataset?.samplePos!==undefined&&currentColorSampler()&&!busy){const i=Number(e.target.dataset.samplePos),p=[...colorSampler.point];if(i===0||i===1){p[i]=Number(e.target.value)/100;moveColorMarker(p);}return;}if(e.target.dataset?.photoTrim!==undefined&&photoEditor?.image&&!busy){photoEditor.view=W.photoPrep.trim(photoEditor.view,Number(e.target.dataset.photoTrim),Number(e.target.value));refreshPhotoFrame();return;}if(e.target.id==='search'&&!busy){const pos=e.target.selectionStart;state.search=e.target.value;render();const s=el('search');s.focus();try{s.setSelectionRange(pos,pos)}catch{}}});
 document.addEventListener('change',e=>{
  const file=e.target.files?.[0];
  if(['backup-input','photo-input','worn-input'].includes(e.target.id))e.target.value='';
@@ -570,7 +620,7 @@ document.addEventListener('error',e=>{
  if(im.classList.contains('figure')){const stage=im.parentElement;im.remove();stage.insertAdjacentHTML('beforeend','<div class="empty-visual"><h2>Illustration could not load</h2><p class="sub">Your outfit is unchanged.</p>'+btn('See layout','view','Layout','btn primary','arrow')+'</div>');}
  else{const note=document.createElement('span');note.className='caption image-error';note.textContent='Image unavailable';im.replaceWith(note);}
 },true);
-document.addEventListener('keydown',e=>{if(el('overlay').hidden||busy)return;if(e.key==='Escape'){e.preventDefault();closeSheet()}if(e.key==='Tab'){const a=[...el('sheet').querySelectorAll('button:not([disabled]),input:not([disabled]):not([tabindex="-1"]),select:not([disabled]),[tabindex="0"]')].filter(x=>x.offsetWidth||x.offsetHeight);if(!a.length)return;const i=a.indexOf(document.activeElement);if(e.shiftKey&&(i<=0)){e.preventDefault();a[a.length-1].focus()}else if(!e.shiftKey&&(i<0||i===a.length-1)){e.preventDefault();a[0].focus()}}});
+document.addEventListener('keydown',e=>{if(el('overlay').hidden||busy)return;if(e.key==='Escape'){e.preventDefault();closeSheet()}if(e.key==='Tab'){const a=[...el('sheet').querySelectorAll('button:not([disabled]),input:not([disabled]):not([tabindex="-1"]),select:not([disabled]),summary,[tabindex="0"]')].filter(x=>x.offsetWidth||x.offsetHeight);if(!a.length)return;const i=a.indexOf(document.activeElement);if(e.shiftKey&&(i<=0)){e.preventDefault();a[a.length-1].focus()}else if(!e.shiftKey&&(i<0||i===a.length-1)){e.preventDefault();a[0].focus()}}});
 el('overlay').addEventListener('click',e=>{if(e.target===el('overlay')&&!busy)closeSheet()});
 render({reset:true});boot();
 

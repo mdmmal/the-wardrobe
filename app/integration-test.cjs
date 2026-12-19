@@ -135,7 +135,25 @@ const run=vm.runInNewContext(source+`
  actions.formColor('Burgundy');
  assert(markup.includes('palette-current')&&markup.includes('background-color:#813d48')&&state.form.color==='Burgundy');
  actions.moreColors();assert(el('sheet').innerHTML.includes('data-val="Burgundy" aria-pressed="true"'));actions.close();
+ // Supply bounded synthetic pixel buffers directly (no browser decoding).
+ await intakePhoto(image);
+ assert(markup.includes('openColorSampler'));
+ const photoSession=rgb=>{const data=new Uint8ClampedArray(12*12*4);for(let i=0;i<data.length;i+=4)data.set([...rgb,255],i);
+  return {form:state.form,source:state.form.photo,prepared:state.form.photoView,point:[.5,.5],pixels:{data,width:12,height:12},tones:[]};
+ };
+ colorSampler=photoSession([62,82,109]);actions.sampleColorPoint();
+ assert(el('sample-color-result').innerHTML.includes('#3E526D'));
+ assert(el('sample-color-result').innerHTML.includes('data-val="Navy"'));
+ assert(state.form.color==='Burgundy'&&state.form.photo===image);
+ actions.close();assert(colorSampler===null&&state.form.color==='Burgundy');
+ colorSampler=photoSession([0,255,0]);actions.sampleColorPoint();
+ assert(el('sample-color-result').innerHTML.includes('No close swatch'));
+ assert(!el('sample-color-result').innerHTML.includes('data-act="formColor"'));
+ actions.close();
+ colorSampler=photoSession([62,82,109]);actions.sampleColorPoint();actions.formColor('Navy');
+ assert(state.form.color==='Navy'&&state.form.photo===image&&colorSampler===null);
  actions.cancelAdd();actions.discardAdd();
+ console.log('PASS: local sample suggestion markup, distant-color abstention, explicit confirmation and untouched original/draft on cancel.');
  console.log('PASS: quick and full color picker display swatches, labels and accessible selection without changing canonical color keys.');
  // Reproduce catalog QA's hidden-sheet situation using actual action paths:
  // reference is restored to the edit form, changing fit unlinks it even when
