@@ -74,3 +74,6 @@ See [checkpoint and reproduction](../docs/40-offline-artwork-management.md). Set
 ## Browser release-validation runner
 
 See [docs/43](../docs/43-browser-release-validation.md). On a local development machine, after installing the repository dependencies and Pillow: `npx playwright install chromium`, then `npm run test:browser`. Optionally use `npx playwright install webkit` and `npm run test:browser -- --webkit`. This executes ten isolated synthetic browser scenarios, including PWA offline history writes, cache repair and a staged update; JSON evidence is gitignored under `app/qa/local/`. Never deploy QA routes. Development host preflight was blocked by missing browser executables; the owner Mac full run later passed 10/10 including PWA (docs/47). Private candidate saved, not deployed; real iPhone trial pending. The infrastructure self-test in `npm test` is not browser acceptance.
+
+## Photo preparation (source only)
+Optional Crop & rotate creates a bounded local prepared PNG while preserving the original upload. Compare before/after; Use original or adjust later. Framed previews appear in owned Layout and closet; no automatic segmentation, recognition or recolor. Backups include both photos and immutable history; do not downgrade/re-export with an older build after saving framing. See [implementation and QA](../docs/49-reversible-photo-preparation.md).

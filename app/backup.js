@@ -21,6 +21,11 @@ function canonical(d){
    if(g.details!==undefined)fields.details=C.normalizeDetails(g.details);
    if(g.reference!==undefined)fields.reference=g.reference===null?null:{...g.reference};
   }
+  if(g.photoView!==undefined){
+   const v=g.photoView;
+   if(d.schema!==3||!W.photoPrep.validGeometry(v)||Object.keys(v).sort().join(',')!=='edges,image,turn,version'||!g.photo)throw Error('Invalid garment photo framing.');
+   fields.photoView={...W.photoPrep.geometry(v),image:v.image};
+  }
   if(g.artLink!==undefined){if(d.schema!==3||!W.artPack.validLink(g))throw Error('Invalid garment art link.');fields.artLink=g.artLink===null?null:{...g.artLink};}
   if(g.contentVersion!==undefined){if(typeof g.contentVersion!=='string'||!g.contentVersion||g.contentVersion.length>120)throw Error('Invalid garment revision.');fields.contentVersion=g.contentVersion;}
   return fields;
@@ -78,22 +83,33 @@ async function decode(file,{verify=root.WardrobeStorage?.verifyPhoto,cap=CAP}={}
  let data=canonical(parsed.state);
  // Validate the record structure before any image decode. Each photo wrapper
  // is checked at its canonical position; unknown fields are not imported.
- const photos=[];
+ const photos=[],views=[];
+ const inspectPhoto=(p,cap=PHOTO_CAP,types=['image/png','image/jpeg','image/webp'])=>{
+  if(!p||p.__photo!==true||!types.includes(p.mime)||typeof p.data!=='string'||!p.data.length||p.data.length>4*Math.ceil(cap/3))throw Error('Invalid backup photo.');
+  return p;
+ };
  const inspect=g=>{
+  if(g.photoView!==undefined){
+   if(!g.photo)throw Error('Prepared photo needs its original.');
+   views.push([g,g.photoView,inspectPhoto(g.photoView.image,W.photoPrep.CAP,['image/png'])]);delete g.photoView;
+  }
   if(g.photo===null)return;
-  const p=g.photo;
-  if(!p||p.__photo!==true||!['image/png','image/jpeg','image/webp'].includes(p.mime)||typeof p.data!=='string'||!p.data.length||p.data.length>4*Math.ceil(PHOTO_CAP/3))throw Error('Invalid backup photo.');
-  photos.push([g,p]);g.photo=null;
+  photos.push([g,inspectPhoto(g.photo)]);g.photo=null;
  };
  data.items.forEach(inspect);
  for(const s of [...data.looks,...data.worn]){inspect(s);s.items.forEach(inspect);}
  data=W.migrate(data);
- if(photos.length&&typeof verify!=='function')throw Error('Photo validation is unavailable.');
- for(const [g,p] of photos){
+ if((photos.length||views.length)&&typeof verify!=='function')throw Error('Photo validation is unavailable.');
+ const restore=async(p,cap)=>{
   let binary;try{binary=atob(p.data);}catch{throw Error('Invalid backup photo encoding.');}
-  if(!binary.length||binary.length>PHOTO_CAP)throw Error('Invalid backup photo size.');
+  if(!binary.length||binary.length>cap)throw Error('Invalid backup photo size.');
   const blob=new Blob([Uint8Array.from(binary,c=>c.charCodeAt(0))],{type:p.mime});
-  await verify(blob);g.photo=blob;
+  await verify(blob);return blob;
+ };
+ for(const [g,p] of photos)g.photo=await restore(p,PHOTO_CAP);
+ for(const [g,v,p] of views){
+  const image=await restore(p,W.photoPrep.CAP);await W.photoPrep.verifyImage(image);
+  g.photoView={...W.photoPrep.geometry(v),image};
  }
  W.validate(data);
  if(estimate(data)>cap)throw Error('Restored data exceeds the backup limit.');

@@ -86,14 +86,14 @@ function canSaveForm(f){return !!(f&&(f.photo||f.original?.photo===null)&&f.role
 function formName(f){return (f.name||'').trim()||[f.color,f.fit,f.details?.subtype?C.label(f.details.subtype):roleName[f.role]].filter(Boolean).join(' ')}
 
 // Form metadata is user-entered; absence is not inferred from a photograph.
-function blankForm(){return {photo:null,role:'',color:'',fit:'',tags:[],name:'',details:{},reference:null,referencePhoto:null,referenceBasis:null,artLink:null,asset:null,assetPhoto:null,original:null,error:'',pending:'',optionalOpen:false}}
-function formFromItem(g){const f=blankForm();Object.assign(f,{photo:g.photo,role:uiRole(g.role),color:titleCase(g.color),fit:g.cut==='unknown'?'':titleCase(g.cut),tags:g.lanes.map(l=>intentByLane[l]),name:g.name,optionalOpen:g.cut!=='unknown'||g.lanes.length>0});f.original=g;f.asset=g.asset;f.assetPhoto=g.photo;f.details={...g.details};f.reference=g.reference?{...g.reference}:null;f.artLink=g.artLink?{...g.artLink}:null;f.referencePhoto=g.photo;f.referenceBasis=referenceBasis(f);f.optionalOpen=f.optionalOpen||Object.keys(f.details).length>0;return f;}
+function blankForm(){return {photo:null,photoView:null,role:'',color:'',fit:'',tags:[],name:'',details:{},reference:null,referencePhoto:null,referenceBasis:null,artLink:null,asset:null,assetPhoto:null,original:null,error:'',pending:'',optionalOpen:false}}
+function formFromItem(g){const f=blankForm();Object.assign(f,{photo:g.photo,photoView:g.photoView||null,role:uiRole(g.role),color:titleCase(g.color),fit:g.cut==='unknown'?'':titleCase(g.cut),tags:g.lanes.map(l=>intentByLane[l]),name:g.name,optionalOpen:g.cut!=='unknown'||g.lanes.length>0});f.original=g;f.asset=g.asset;f.assetPhoto=g.photo;f.details={...g.details};f.reference=g.reference?{...g.reference}:null;f.artLink=g.artLink?{...g.artLink}:null;f.referencePhoto=g.photo;f.referenceBasis=referenceBasis(f);f.optionalOpen=f.optionalOpen||Object.keys(f.details).length>0;return f;}
 function formDirty(f){
  if(!f)return false;
  const old=f.original;
  if(!old)return !!(f.photo||f.role||f.color||f.name||f.fit||f.tags.length||f.asset||f.reference||Object.keys(f.details||{}).length);
  const initial=formFromItem(old);
- return ['photo','role','color','fit','name'].some(k=>f[k]!==initial[k])||formAsset(f)!==old.asset||C.detailKey(f.details)!==C.detailKey(old.details)||C.referenceKey(formReference(f))!==C.referenceKey(old.reference)||A.linkKey(formArtLink(f))!==A.linkKey(old.artLink)||JSON.stringify([...f.tags].sort())!==JSON.stringify([...initial.tags].sort());
+ return ['photo','photoView','role','color','fit','name'].some(k=>f[k]!==initial[k])||formAsset(f)!==old.asset||C.detailKey(f.details)!==C.detailKey(old.details)||C.referenceKey(formReference(f))!==C.referenceKey(old.reference)||A.linkKey(formArtLink(f))!==A.linkKey(old.artLink)||JSON.stringify([...f.tags].sort())!==JSON.stringify([...initial.tags].sort());
 }
 function closetItems(w,view,category,search){const q=search.trim().toLowerCase();return (view==='Archived'?w.archived:w.items).filter(g=>(category==='All'||g.role===category)&&[g.name,g.color,g.fit,roleName[g.role],...g.tags||[],...Object.values(g.canonical?.details||{}),C.find(g.canonical?.reference?.id)?.name].join(' ').toLowerCase().includes(q));}
 

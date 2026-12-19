@@ -34,3 +34,5 @@ Proposed sequence; implementation is owned by app lead except the independent ar
 ## Release sequencing
 
 Intake visual-color correction is ready in source. Desktop suite last passed on prior version; do not label new build browser-verified from Node/VM checks. Continue photo editor first while separate art branch works on pose-native expansion. Follow with foreground removal proof + color sampling, reference ranking, material/silhouette evaluation and gated region colorway editor. No backend, no automatic AI-generated photos, no catalog new items required to perform local editor design. Actual owner images/acceptance and phone device performance checks needed at each meaningful gate. No deployment this increment.
+
+**Follow-up checkpoint:** [reversible photo framing implementation and tests](49-reversible-photo-preparation.md). Manual crop/rotate/normalize shipped to source only; all automatic recognition and foreground isolation remain requirements, not implemented.

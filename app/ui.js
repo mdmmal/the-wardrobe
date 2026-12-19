@@ -5,7 +5,7 @@ const icons={
  spark:'<path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>',shirt:'<path d="M8 3L3 6 2 11l5 2 1-3v11h8V10l1 3 5-2-1-5-5-3-4 4z"/>',bag:'<path d="M4 8h16l1 13H3zM8 8V6a4 4 0 018 0v2"/>',bookmark:'<path d="M6 3h12v18l-6-4-6 4z"/>',down:'<path d="m6 9 6 6 6-6"/>',more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="m5 12 4 4L19 6"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>',unlock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 017.5-2"/>',arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',back:'<path d="M20 12H5m6-6-6 6 6 6"/>',rotate:'<path d="M20 10a8 8 0 10-1 8M20 4v7h-7"/>',camera:'<path d="M3 6h5l1-3h6l1 3h5v15H3z"/><circle cx="12" cy="13" r="4"/>',photo:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/>',copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h2"/>',search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.2"/>'};
 const ico=n=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+(icons[n]||icons.info)+'</svg>';
 function btn(label,act,args='',cls='btn',icon='',extra=''){return '<button type="button" class="'+cls+'" data-act="'+act+'" data-val="'+attr(args)+'" '+extra+'>'+(icon?ico(icon):'')+esc(label)+'</button>'}
-function art(g,extra=''){if(!g)return '<div class="art '+extra+'">'+ico('plus')+'</div>';let src=photoUrl(g.photo)||ART[g.art];return '<div class="art '+extra+'">'+(src?'<img class="'+(g.photo?'photo':'')+'" src="'+attr(src)+'" alt="'+attr(g.name)+'" decoding="async">':'<span class="swatch-placeholder" style="background:'+ (colors[g.color]||colors.Other)+'"></span>')+'</div>'}
+function art(g,extra=''){if(!g)return '<div class="art '+extra+'">'+ico('plus')+'</div>';let src=photoUrl(g.photoView?.image||g.photo)||ART[g.art];return '<div class="art '+extra+'">'+(src?'<img class="'+(g.photo?(g.photoView?'photo prepared-photo':'photo'):'')+'" src="'+attr(src)+'" alt="'+attr(g.name+(g.photoView?' · framed photo':''))+'"'+(g.photoView?' data-original-src="'+attr(photoUrl(g.photo))+'"':'')+' decoding="async">':'<span class="swatch-placeholder" style="background:'+ (colors[g.color]||colors.Other)+'"></span>')+'</div>'}
 function inSnapshot(s,id){return s.pieces.find(x=>x.id===id)}
 function layout(o,lookup){
  const image=(r)=>{const g=lookup(o[r]);let html=art(g,r+(o[r]?'':' none'));if(g?.source==='own'&&!g.photo)html=html.replace('</div>','<span class="art-provenance">'+(g.art?'Illustrated equivalent':'Photo missing')+'</span></div>');return html;};
@@ -52,7 +52,7 @@ function stylePage(){
 function constructionSheet(){
  if(state.mode!=='own')return;
  const w=work(),issues=draftIssues(w);
- openSheet('Style details','<p class="sub">These choices belong to this outfit, not to the garments. Layout shows original photos; unsupported styling does not generate a mannequin.</p><h3>Top presentation</h3><div class="segment tuck-segment" role="group" aria-label="Top tuck">'+O.tuckValues.map(v=>btn(tuckLabel[v],'setTuck',v,'','','aria-pressed="'+(w.tuck===v)+'"'+(!w.outfit.top&&v!=='unspecified'?' disabled':''))).join('')+'</div>'+
+ openSheet('Style details','<p class="sub">These choices belong to this outfit, not to the garments. Layout shows your photos (framed if prepared); unsupported styling does not generate a mannequin.</p><h3>Top presentation</h3><div class="segment tuck-segment" role="group" aria-label="Top tuck">'+O.tuckValues.map(v=>btn(tuckLabel[v],'setTuck',v,'','','aria-pressed="'+(w.tuck===v)+'"'+(!w.outfit.top&&v!=='unspecified'?' disabled':''))).join('')+'</div>'+
  (!w.outfit.top?'<p class="caption">Choose a top to set its tuck.</p>':'')+ '<h3>Layers and accessories</h3>'+
  extraSlots.map(r=>{const g=getItem(w.outfit[r],w);return '<div class="row between construction-row"><div class="stack" style="gap:3px"><strong>'+esc(slotName[r])+'</strong><span class="caption">'+esc(g?g.name+(w.locked.includes(r)?' · locked':''):'Not selected')+'</span></div>'+btn(g?'Change':'Add','piece',r,'btn',g?'arrow':'plus','aria-label="'+attr((g?'Change ':'Add ')+slotName[r].toLowerCase())+'"')+'</div>';}).join('')+
  (w.constructionNotice?'<p class="error" role="status">'+esc(w.constructionNotice)+'</p>':'')+[...issues.hard,...issues.notes].map(x=>'<p class="caption">'+esc(x)+'</p>').join('')+btn('Clear outfit','clearDraft','','btn danger','rotate')+btn('Done','close','','btn primary','check'));
@@ -74,7 +74,7 @@ function currentTarget(id){return state.mode==='own'&&!state.shopExample&&shopRe
 function shopGrid(items){
  return '<div class="shop-grid">'+[...items].sort((a,b)=>W.roles.indexOf(a.role)-W.roles.indexOf(b.role)).map(g=>{
   const target=g.provenance==='hypothetical',display=target?{name:g.name,art:g.previewArt||g.asset,color:titleCase(g.color)}:projectItem(g);
-  return '<div class="'+(target?'target':'')+'">'+art(display)+'<div class="label">'+esc(g.name)+'</div><div class="owned-label">'+(target?(g.previewArt||g.asset?'Target · illustration':'Found piece · described'):g.photo?'Owned · original photo':display.art?'Owned · equivalent art':'Owned · photo missing')+'</div></div>';
+  return '<div class="'+(target?'target':'')+'">'+art(display)+'<div class="label">'+esc(g.name)+'</div><div class="owned-label">'+(target?(g.previewArt||g.asset?'Target · illustration':'Found piece · described'):g.photo?(g.photoView?'Owned · framed photo':'Owned · original photo'):display.art?'Owned · equivalent art':'Owned · photo missing')+'</div></div>';
  }).join('')+'</div>';
 }
 function shopEvidence(t){
@@ -188,7 +188,8 @@ function referencePicker(){
 function addPage(){
  const f=state.form,editing=!!f.original,disabled=busy?' disabled':'',saveDisabled=canSaveForm(f)&&!busy&&storageStatus==='ready'?'':'disabled';
  return '<section class="form-page"><div class="row between"><h1 class="serif">'+(editing?'Edit piece':'Add a piece')+'</h1>'+btn('','cancelAdd','','iconbtn','close','aria-label="Cancel '+(editing?'editing':'add garment')+'"'+disabled)+'</div><p class="caption">'+(editing?'Update your details. Saved and worn looks stay unchanged.':'Photo, category and color required. Everything else is optional.')+'</p>'+
- '<div class="photo-box">'+(f.photo?'<img src="'+attr(photoUrl(f.photo))+'" alt="Selected original garment photo">':ico('photo'))+btn(f.photo?'Change photo':'Choose photo','chooseFile','photo-input','photo-pick','camera',disabled)+'<input type="file" class="file-input" tabindex="-1" aria-hidden="true" id="photo-input" accept="image/jpeg,image/png,image/webp" aria-label="Choose an original garment photo"'+disabled+'></div>'+
+ '<div class="photo-box">'+(f.photo?'<img src="'+attr(photoUrl(f.photoView?.image||f.photo))+'" alt="'+(f.photoView?'Framed garment photo':'Selected original garment photo')+'"'+(f.photoView?' data-original-src="'+attr(photoUrl(f.photo))+'"':'')+'>':ico('photo'))+btn(f.photo?'Change photo':'Choose photo','chooseFile','photo-input','photo-pick','camera',disabled)+'<input type="file" class="file-input" tabindex="-1" aria-hidden="true" id="photo-input" accept="image/jpeg,image/png,image/webp" aria-label="Choose an original garment photo"'+disabled+'></div>'+
+ (f.photo?'<div class="row wrap photo-prep-actions">'+btn(f.photoView?'Adjust framing':'Crop & rotate','preparePhoto','','btn','',disabled)+(f.photoView?btn('Use original','useOriginalPhoto','','btn','',disabled):'')+'</div>':'')+
  '<p class="caption">JPEG, PNG or WebP · up to 8 MB. iPhone HEIC needs a compatible copy.</p>'+
  '<div id="form-progress" role="status" class="caption"'+(f.pending?'':' hidden')+'>'+esc(f.pending)+'</div><div id="form-error" class="error" role="alert"'+(f.error?'':' hidden')+'>'+esc(f.error)+'</div>'+(!editing&&f.error.includes('Closet changed in another tab')?btn('Refresh closet & keep draft','refreshDraft','','btn','rotate',disabled):'')+(storageStatus==='error'?'<p class="error" role="alert">'+esc(storageError)+'</p>':'')+
  '<div class="field"><div class="row between"><h2 class="serif">'+esc(formName(f)||'New garment')+'</h2>'+btn(f.name?'Edit name':'Name','editName','','textbtn','',disabled)+'</div><strong>Category</strong><div class="chips">'+roles.map(r=>btn(roleName[r],'formRole',r,'chip','', 'aria-pressed="'+(f.role===r)+'"'+disabled)).join('')+'</div></div>'+
@@ -199,7 +200,7 @@ function addPage(){
 function render({reset=false}={}){let y=el('main').scrollTop,active=document.activeElement,focusAct=active?.dataset?.act,focusVal=active?.dataset?.val;el('header').innerHTML=header();el('nav').innerHTML=nav();el('nav').hidden=!!state.form;el('nav').style.display=state.form?'none':'';el('main').innerHTML=state.mode==='own'&&storageStatus!=='ready'&&!state.form?'<section class="empty-page"><h2>'+ (storageStatus==='loading'?'Opening your closet…':'Your closet could not be opened')+'</h2><p role="status" class="sub">'+esc(storageStatus==='loading'?'Checking local browser storage.':storageError)+'</p>'+(storageStatus==='error'?btn('Reload','reload','','btn primary','rotate'):'')+btn('Explore example studio','switch','sample','btn','arrow')+'</section>':state.form?addPage():({Style:stylePage,Closet:closetPage,Shop:shopPage,Looks:looksPage}[state.tab])();releaseUnusedPhotos();mannequinClient.hydrate(el('main'));artPackClient.hydrate(el('main'));el('main').scrollTop=reset?0:y;if(!reset&&el('overlay').hidden&&focusAct){let target=[...document.querySelectorAll('[data-act]')].find(b=>b.dataset.act===focusAct&&b.dataset.val===focusVal&&!b.disabled);if(target)target.focus({preventScroll:true})}}
 let prevFocus=null,modalTitle='',pendingRestore=null;
 function openSheet(title,body,sub=''){if(el('overlay').hidden)prevFocus=document.activeElement;modalTitle=title;el('sheet').setAttribute('aria-label',title);el('sheet').innerHTML='<div class="sheet-head"><div><h2>'+esc(title)+'</h2>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+'</div>'+btn('','close','','iconbtn','close','aria-label="Close dialog"')+'</div>'+body;el('overlay').hidden=false;for(let id of ['header','main','nav','toast'])el(id).inert=true;el('sheet').focus();mannequinClient.hydrate(el('sheet'));artPackClient.hydrate(el('sheet'))}
-function closeSheet(){pendingRestore=null;el('overlay').hidden=true;for(let id of ['header','main','nav','toast'])el(id).inert=false;if(prevFocus&&prevFocus.isConnected)prevFocus.focus();else el('main').focus();prevFocus=null}
+function closeSheet(){photoEditor=null;pendingRestore=null;el('overlay').hidden=true;for(let id of ['header','main','nav','toast'])el(id).inert=false;if(prevFocus&&prevFocus.isConnected)prevFocus.focus();else el('main').focus();prevFocus=null}
 function pieceSheet(r){const w=work(),g=getItem(w.outfit[r],w),locked=w.locked.includes(r),items=w.items.filter(x=>itemSlot(x)===r&&x.available!==false);state.modal={role:r};openSheet(slotName[r],(w.constructionNotice?'<p class="error" role="alert">'+esc(w.constructionNotice)+'</p>':'')+(g?'<div class="context">'+ico(locked?'lock':'info')+'<span>'+(locked?'Locked · other changes keep this piece':'Change only this piece. The rest stays.')+'</span></div>'+btn(locked?'Unlock this piece':'Lock this piece','lock',r,'btn',locked?'unlock':'lock'):'')+items.map(x=>'<button class="choice '+(g?.id===x.id?'selected':'')+'" data-act="choose" data-val="'+attr(r+'|'+x.id)+'" '+(locked&&g?.id!==x.id?'disabled':'')+'>'+art(x)+'<span><strong>'+esc(x.name)+'</strong><span class="sub" style="display:block">'+esc(x.color+(x.fit?' · '+x.fit:''))+'</span>'+(state.mode==='own'?'<span class="caption" style="display:block">'+esc(assessSwap(w,r,x))+'</span>':'')+'</span>'+(g?.id===x.id?'<span class="check">'+ico('check')+'</span>':'<span>'+ico('arrow')+'</span>')+'</button>').join('')+(!items.length?'<p class="sub">No '+slotName[r].toLowerCase()+' in this workspace yet. Record its garment type in Closet.</p>'+btn('Add a garment','add','','btn primary','plus'):'')+(g&&!locked?btn(!['top','bottom','shoes'].includes(r)?'Remove '+slotName[r].toLowerCase():'Clear this piece','choose',r+'|','btn','',''):'')+'','Choose a piece')
 }
 function anchorSheet(){const w=work(),available=w.items.filter(g=>g.available!==false);openSheet('Start with a piece',available.length?'<p class="sub">Choose something you want to wear. We’ll keep it locked until you unlock it.</p><div class="grid">'+available.map(g=>'<button class="tile" data-act="anchorChoose" data-val="'+attr(g.id)+'" '+(w.locked.includes(itemSlot(g))&&w.outfit[itemSlot(g)]!==g.id?'disabled':'')+'>'+art(g)+'<span class="name">'+esc(g.name)+'</span><span class="caption">'+slotName[itemSlot(g)]+(w.locked.includes(itemSlot(g))&&w.outfit[itemSlot(g)]===g.id?' · locked':'')+'</span></button>').join('')+'</div>':'<p class="sub">No available garments. Add a piece or make an existing garment available.</p>'+btn('Open closet','nav','Closet','btn primary','arrow')+btn('Add a piece','add','','btn','plus'))}
@@ -304,10 +305,47 @@ async function intakePhoto(file){
   if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Choose JPEG, PNG or WebP. HEIC is not supported in this build.');
   if(!file.size||file.size>8*1024*1024)throw Error('Choose a non-empty photo no larger than 8 MB.');
   try{await WardrobeStorage.verifyPhoto(file);}catch(e){throw Error(e.message.includes('36 MP')?e.message:'This photo could not be decoded. Try a compatible JPEG or PNG copy.');}
-  if(state.form===f){f.photo=file;clearFormMapping(f);}
+  if(state.form===f){f.photo=file;f.photoView=null;clearFormMapping(f);}
  }catch(e){f.error=e.message+' Your other details are unchanged.';}
  finally{busy=false;document.body.removeAttribute('aria-busy');f.pending='';render();}
 }
+// Optional editor. The only source is the already verified original. Draft
+// changes do not persist until the garment itself is saved.
+let photoEditor=null;
+async function preparePhoto(){
+ const f=state.form;if(!f?.photo||busy)return;
+ const editor={form:f,source:f.photo,view:f.photoView?W.photoPrep.geometry(f.photoView):W.photoPrep.initial(),image:null};
+ photoEditor=editor;openSheet('Prepare photo','<p role="status">Opening original photo…</p>');
+ try{
+  const img=new Image();img.src=photoUrl(editor.source);await img.decode();
+  if(photoEditor!==editor||state.form!==f||f.photo!==editor.source)return;
+  editor.image=img;
+  openSheet('Prepare photo','<div class="photo-compare"><figure><img src="'+attr(photoUrl(editor.source))+'" alt="Unchanged original garment photo"><figcaption>Original</figcaption></figure><figure><canvas id="photo-frame" role="img" aria-label="Cropped and rotated photo preview"></canvas><figcaption>Prepared</figcaption></figure></div><p class="caption">Trim the edges around the garment, or rotate it. No automatic background removal. Your original stays intact.</p><div class="row photo-prep-actions">'+btn('Rotate left','rotatePhoto','left','btn')+btn('Rotate right','rotatePhoto','right','btn')+'</div><div class="photo-trims">'+['Left','Top','Right','Bottom'].map((label,i)=>'<label class="photo-trim" for="photo-trim-'+i+'"><span>'+label+' <output id="photo-trim-value-'+i+'"></output></span><input id="photo-trim-'+i+'" data-photo-trim="'+i+'" type="range" min="0" max="90" step="1" aria-label="Trim '+label.toLowerCase()+' edge"></label>').join('')+'</div><p id="photo-frame-error" class="error" role="alert" hidden></p>'+btn('Use framing','applyPhotoFrame','','btn primary','check','id="apply-photo-frame"')+'<div class="row photo-prep-actions">'+btn('Reset frame','resetPhotoFrame','','btn')+btn('Cancel','close','','btn')+'</div>');
+  refreshPhotoFrame();
+ }catch(e){if(photoEditor===editor){photoEditor=null;openSheet('Photo preparation unavailable','<p class="error" role="alert">Could not open the photo for framing. Your original remains available.</p>'+btn('Continue with original','close','','btn primary'));}}
+}
+function refreshPhotoFrame(){
+ const e=photoEditor;if(!e?.image)return;
+ const edges=e.view.edges;
+ for(let i=0;i<4;i++){const x=el('photo-trim-'+i);x.max=90-edges[(i+2)%4];x.value=edges[i];x.setAttribute('aria-valuetext',edges[i]+' percent trimmed');el('photo-trim-value-'+i).textContent=edges[i]+'%';}
+ try{W.photoPrep.draw(el('photo-frame'),e.image,e.view);e.ready=true;el('apply-photo-frame')?.removeAttribute('disabled');el('photo-frame-error').hidden=true;}
+ catch{e.ready=false;el('apply-photo-frame')?.setAttribute('disabled','');errMsg('photo-frame-error','Preview could not be drawn. Cancel to keep your original.');}
+}
+function rotatePhoto(direction){if(photoEditor?.image&&!busy){photoEditor.view=W.photoPrep.rotate(photoEditor.view,direction==='right');refreshPhotoFrame();}}
+function resetPhotoFrame(){if(photoEditor?.image&&!busy){photoEditor.view=W.photoPrep.initial();refreshPhotoFrame();}}
+async function applyPhotoFrame(){
+ const e=photoEditor;if(!e?.ready||busy||state.form!==e.form||e.form.photo!==e.source)return;
+ busy=true;document.body.setAttribute('aria-busy','true');
+ try{
+  const image=await new Promise((resolve,reject)=>{el('photo-frame').toBlob(b=>b?resolve(b):reject(Error('Could not prepare image.')),'image/png');});
+  await W.photoPrep.verifyImage(image);
+  const view={...W.photoPrep.geometry(e.view),image};
+  if(photoEditor===e&&state.form===e.form&&e.form.photo===e.source&&W.photoPrep.validView(view,e.source)){e.form.photoView=view;closeSheet();}
+ }catch{if(photoEditor===e)errMsg('photo-frame-error','Could not prepare photo. Your original and previous framing are unchanged.');}
+ finally{busy=false;document.body.removeAttribute('aria-busy');if(photoEditor!==e)render();}
+}
+function useOriginalPhoto(){if(state.form?.photoView&&!busy){state.form.photoView=null;render();}}
+function viewOriginal(id){const g=closetItem(id);if(g?.photo)openSheet('Original photo','<div class="art" style="height:320px"><img class="photo full-photo" src="'+attr(photoUrl(g.photo))+'" alt="Original photo of '+attr(g.name)+'"></div>'+btn('Back to piece','item',id,'btn','back'));}
 function closetItem(id){return [...work().items,...work().archived].find(g=>g.id===id)||null;}
 function itemSheet(id){
  const g=closetItem(id);if(!g)return;
@@ -315,8 +353,8 @@ function itemSheet(id){
  const status=g.archived?'Archived':g.available?'Available':'Unavailable';
  const ref=C.find(g.canonical?.reference?.id),details=g.canonical?.details||{};
  openSheet(g.name,art(g).replace('class="art"','class="art" style="height:230px"')+
- '<p>'+esc(g.color+(g.fit?' · '+g.fit:''))+'</p><p class="caption">'+(isOwned?'Owned garment · '+status:'Illustrated sample, not owned')+'</p>'+
- (isOwned?'<p class="sub">'+(g.tags.length?esc(g.tags.join(' · ')):'No occasion tags yet.')+'</p>'+((g.art||g.canonical?.artLink)?'<p class="caption">Explicit illustrated equivalent · not a fit prediction.</p>':'<p class="caption">'+(g.photo?'Original photo':'No original photo')+' · no illustrated equivalent assigned.</p>')+
+ (g.photoView?'<p class="caption">Framed original photo · original retained.</p>'+btn('View original','viewOriginal',g.id,'btn','photo'):'')+'<p>'+esc(g.color+(g.fit?' · '+g.fit:''))+'</p><p class="caption">'+(isOwned?'Owned garment · '+status:'Illustrated sample, not owned')+'</p>'+
+ (isOwned?'<p class="sub">'+(g.tags.length?esc(g.tags.join(' · ')):'No occasion tags yet.')+'</p>'+((g.art||g.canonical?.artLink)?'<p class="caption">Explicit illustrated equivalent · not a fit prediction.</p>':'<p class="caption">'+(g.photo?(g.photoView?'Framed original photo':'Original photo'):'No original photo')+' · no illustrated equivalent assigned.</p>')+
  (Object.keys(details).length?'<p class="caption">'+esc(Object.entries(details).map(([key,value])=>(key==='subtype'?'Type':C.fieldLabels[key]||key)+': '+(key==='model'||key==='colorway'?value:C.label(value))).join(' · '))+'</p>':'')+(ref?'<div class="choice reference-summary">'+art({name:ref.name,art:'reference-'+ref.id})+'<span><strong>'+esc(ref.name)+'</strong><span class="caption" style="display:block">'+(g.canonical?.artLink?(approvedArtRegistry.has(g.canonical.artLink.packId)?'Explicit equivalent · exact supported looks only':'Historical equivalent · art version unavailable'):'Selected shape reference · not mannequin-ready')+'</span></span></div>':'')+
  (live?btn('Style with this piece','styleItem',g.id,'btn primary','lock'):'')+
  btn('Edit piece','editPiece',g.id,'btn','')+
@@ -364,6 +402,7 @@ const actions={
  archivePiece:id=>{const g=closetItem(id);if(!g||state.mode!=='own')return;openSheet('Archive this piece?','<p class="sub">'+esc(g.name)+' will be hidden from the active closet and excluded from styling. Saved and worn outfits remain unchanged.</p>'+btn('Keep piece','item',id,'btn primary')+btn('Archive piece','confirmArchive',id,'btn danger'));},
  confirmArchive:id=>changeStatus(id,'archive'),restorePiece:id=>changeStatus(id,'restore'),toggleAvailability:id=>changeStatus(id,'toggleAvailability'),
  styleItem:id=>{const w=work(),g=getItem(id);if(!g)return;if(g.available===false){toast('This piece is unavailable.');return;}if(w.locked.includes(itemSlot(g))&&w.outfit[itemSlot(g)]!==id){closeSheet();state.tab='Style';render({reset:true});pieceSheet(itemSlot(g));toast('Unlock the current piece first.');return}if(!changePiece(w,itemSlot(g),id,{anchor:true})){toast(w.constructionNotice||'This piece cannot be selected in the current outfit.');return;}state.tab='Style';w.view=state.mode==='own'?'Layout':w.view;if(state.mode==='own')suggestOwned(w,{quiet:true});refreshAfterModal();toast(g.name+' locked.')},
+ preparePhoto,rotatePhoto,resetPhotoFrame,applyPhotoFrame,useOriginalPhoto,viewOriginal,
  add:startAdd,cancelAdd:()=>{if(formDirty(state.form)){openSheet('Discard this draft?', '<p class="sub">Your unsaved photo or details will be discarded. Previously saved records stay unchanged.</p>'+btn('Keep editing','close','','btn primary')+btn('Discard draft','discardAdd','','btn danger'));}else actions.discardAdd()},
  discardAdd:()=>{state.form=null;state.editId=null;closeSheet();render({reset:true})},
  formRole:v=>{if(state.form.role!==v){clearFormMapping(state.form);state.form.details={};}state.form.role=v;render()},formColor:v=>{if(state.form.color!==v)clearFormMapping(state.form);state.form.color=v;closeSheet();render()},formFit:v=>{state.form.optionalOpen=true;clearFormMapping(state.form);state.form.fit=state.form.fit===v?'':v;render()},formAsset:v=>{if(chooseFormAsset(state.form,v))render()},
@@ -488,7 +527,7 @@ actions.reuseLook=reuseLook;actions.confirmReuse=confirmReuse;
 actions.chooseFile=id=>{if(['photo-input','worn-input','backup-input'].includes(id))el(id)?.click();};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||busy)return;const a=actions[b.dataset.act];if(a){const allowed=['reload','switch','workspace','settings','artDownloads','artDownload','artRemoveAsk','artRemove','close','hideToast','cancelAdd','discardAdd'];if(state.mode==='own'&&storageStatus!=='ready'&&!allowed.includes(b.dataset.act))return;a(b.dataset.val||'')}});
 document.addEventListener('toggle',e=>{if(e.target.id==='optional-details'&&state.form&&e.target.isConnected)state.form.optionalOpen=e.target.open;},true);
-document.addEventListener('input',e=>{if(e.target.id==='search'&&!busy){const pos=e.target.selectionStart;state.search=e.target.value;render();const s=el('search');s.focus();try{s.setSelectionRange(pos,pos)}catch{}}});
+document.addEventListener('input',e=>{if(e.target.dataset?.photoTrim!==undefined&&photoEditor?.image&&!busy){photoEditor.view=W.photoPrep.trim(photoEditor.view,Number(e.target.dataset.photoTrim),Number(e.target.value));refreshPhotoFrame();return;}if(e.target.id==='search'&&!busy){const pos=e.target.selectionStart;state.search=e.target.value;render();const s=el('search');s.focus();try{s.setSelectionRange(pos,pos)}catch{}}});
 document.addEventListener('change',e=>{
  const file=e.target.files?.[0];
  if(['backup-input','photo-input','worn-input'].includes(e.target.id))e.target.value='';
@@ -509,6 +548,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('error',e=>{
  const im=e.target;if(im?.tagName!=='IMG')return;
+ if(im.dataset.originalSrc){const original=im.dataset.originalSrc;delete im.dataset.originalSrc;im.src=original;im.alt='Original photo (prepared preview unavailable)';return;}
  if(im.classList.contains('figure')){const stage=im.parentElement;im.remove();stage.insertAdjacentHTML('beforeend','<div class="empty-visual"><h2>Illustration could not load</h2><p class="sub">Your outfit is unchanged.</p>'+btn('See layout','view','Layout','btn primary','arrow')+'</div>');}
  else{const note=document.createElement('span');note.className='caption image-error';note.textContent='Image unavailable';im.replaceWith(note);}
 },true);

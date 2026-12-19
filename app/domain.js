@@ -13,7 +13,7 @@ function photoUrl(blob){
 }
 function releaseUnusedPhotos(){
  const live=new Set();
- const add=g=>{if(g?.photo)live.add(g.photo);};
+ const add=g=>{if(g?.photo)live.add(g.photo);if(g?.photoView?.image)live.add(g.photoView.image);};
  for(const workspace of Object.values(state.spaces)){
   workspace.items.forEach(add);workspace.archived.forEach(add);
   for(const s of [...workspace.saved,...workspace.worn]){add(s);s.pieces.forEach(add);}
@@ -22,7 +22,7 @@ function releaseUnusedPhotos(){
  for(const [blob,url] of photoURLs){if(!live.has(blob)){URL.revokeObjectURL(url);photoURLs.delete(blob);}}
 }
 function projectItem(g){
- return {id:g.id,role:uiRole(g.role),name:g.name,color:titleCase(g.color),fit:g.cut==='unknown'?'':titleCase(g.cut),tags:g.lanes.map(l=>intentByLane[l]),art:g.asset,source:'own',photo:g.photo,available:W.usable(g),archived:g.archived,canonical:g};
+ return {id:g.id,role:uiRole(g.role),name:g.name,color:titleCase(g.color),fit:g.cut==='unknown'?'':titleCase(g.cut),tags:g.lanes.map(l=>intentByLane[l]),art:g.asset,source:'own',photo:g.photo,photoView:g.photoView,available:W.usable(g),archived:g.archived,canonical:g};
 }
 function ownedArt(pieces,construction){
  const items=pieces.map(g=>g.canonical),mapped=W.assetState(items,construction);
@@ -53,12 +53,13 @@ function matchingOwnedWornPhoto(w){
 function formRecord(f,existing=null){
  if(!canSaveForm(f))throw Error('Photo, category and color required.');
  const g={id:existing?.id||W.uid(),role:dataRole(f.role),name:formName(f),color:f.color==='Ivory'?'cream':f.color.toLowerCase(),cut:!f.fit||f.fit==='Other'?'unknown':f.fit.toLowerCase(),lanes:f.tags.map(v=>lanesByIntent[v]),asset:formAsset(f),provenance:'owned',available:existing?.available??true,archived:existing?.archived??false,photo:f.photo};
+ if(f.photoView)g.photoView=f.photoView;
  const details=C.normalizeDetails(f.details);if(Object.keys(details).length)g.details=details;
  const reference=formReference(f);if(reference)g.reference=reference;
  const artLink=formArtLink(f);if(artLink)g.artLink=artLink;
  // Only an explicit still-valid visual declaration survives the form.
  // Original photos and source provenance remain independent.
- const changed=!existing||['role','name','color','cut','asset','photo'].some(k=>g[k]!==existing[k])||C.detailKey(g.details)!==C.detailKey(existing.details)||C.referenceKey(g.reference)!==C.referenceKey(existing.reference)||A.linkKey(g.artLink)!==A.linkKey(existing.artLink)||JSON.stringify([...g.lanes].sort())!==JSON.stringify([...existing.lanes].sort());
+ const changed=!existing||['role','name','color','cut','asset','photo','photoView'].some(k=>g[k]!==existing[k])||C.detailKey(g.details)!==C.detailKey(existing.details)||C.referenceKey(g.reference)!==C.referenceKey(existing.reference)||A.linkKey(g.artLink)!==A.linkKey(existing.artLink)||JSON.stringify([...g.lanes].sort())!==JSON.stringify([...existing.lanes].sort());
  if(changed)g.contentVersion=W.uid();
  else if(existing.contentVersion)g.contentVersion=existing.contentVersion;
  W.validate({...W.empty(),items:[g]});return g;

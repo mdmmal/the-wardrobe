@@ -1,0 +1,50 @@
+/* Synthetic pixels, native Canvas API and backup schema regression; not browser/device proof. */
+const assert=require('node:assert/strict');
+const {createCanvas,loadImage}=require('@napi-rs/canvas');
+const W=require('./wardrobe-core'),F=W.photoPrep,B=require('./backup');
+(async()=>{
+ const source=createCanvas(100,50),ctx=source.getContext('2d');
+ ['#ff0000','#00ff00','#0000ff','#ffff00'].forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(i%2*50,Math.floor(i/2)*25,50,25);});
+ const original=new Blob([source.toBuffer('image/png')],{type:'image/png'});
+ const canvas=createCanvas(1,1);
+ const rgb=(x,y)=>[...canvas.getContext('2d').getImageData(x,y,1,1).data];
+ const colors=[[255,0,0,255],[0,255,0,255],[0,0,255,255],[255,255,0,255]];
+ const points=[[196,260],[316,260],[196,380],[316,380]];
+ for(let turn=0;turn<4;turn++){
+  F.draw(canvas,source,{...F.initial(),turn});
+  const expected=[[0,1,2,3],[2,0,3,1],[3,2,1,0],[1,3,0,2]][turn];
+  points.forEach(([x,y],i)=>assert.deepEqual(rgb(x,y),colors[expected[i]]));
+  assert.equal(rgb(0,0)[3],0);
+ }
+ const crop=F.trim(F.initial(),0,50);F.draw(canvas,source,crop);
+ assert.deepEqual(rgb(256,200),colors[1]);assert.deepEqual(rgb(256,440),colors[3]);
+ assert.equal(rgb(0,320)[3],0);
+ const asymmetric={...F.initial(),edges:[12,25,30,5]};
+ assert.deepEqual(F.rotate(asymmetric).edges,[5,12,25,30]);
+ assert.deepEqual(F.rotate(F.rotate(asymmetric),false),asymmetric);
+ let v=asymmetric;for(let i=0;i<4;i++)v=F.rotate(v);assert.deepEqual(v,asymmetric);
+ assert.equal(F.trim({...F.initial(),edges:[0,0,80,0]},0,90).edges[0],10);
+ assert(!F.validGeometry({...F.initial(),edges:[60,0,40,0]}));
+ const image=new Blob([canvas.toBuffer('image/png')],{type:'image/png'});await F.verifyImage(image);
+ await assert.rejects(F.verifyImage(original),/dimensions/);
+ const piece=(id,role)=>({id,role,name:id,color:'cream',cut:'regular',lanes:['everyday'],asset:null,provenance:'owned',available:true,archived:false,photo:original,contentVersion:'v1'});
+ const top={...piece('top','top'),photoView:{...crop,image}},bottom=piece('bottom','bottom'),shoe=piece('shoe','shoe');
+ const saved=W.snapshot([top,bottom,shoe],'everyday','Look'),d={...W.empty(),items:[top,bottom,shoe],looks:[saved],worn:[]};
+ W.validate(d);
+ assert.throws(()=>W.validate({...d,items:[{...top,photo:null}]}),/framing/);
+ assert.throws(()=>W.validate({...d,items:[{...top,photoView:{...crop,image:new Blob(['bad'],{type:'image/jpeg'})}}]}),/framing/);
+ const verify=async b=>{await loadImage(Buffer.from(await b.arrayBuffer()));return b;};
+ const restored=await B.decode(await B.encode(d),{verify});
+ const bytes=async b=>Buffer.from(await b.arrayBuffer());
+ assert.deepEqual(await bytes(restored.items[0].photo),await bytes(original));
+ assert.deepEqual(await bytes(restored.items[0].photoView.image),await bytes(image));
+ assert.deepEqual(restored.items[0].photoView.edges,crop.edges);
+ assert.deepEqual(await bytes(restored.looks[0].items[0].photoView.image),await bytes(image));
+ assert(B.estimate(d)>B.estimate({...d,items:[piece('top','top'),bottom,shoe],looks:[]}));
+ const edited={...top};delete edited.photoView;assert(saved.items[0].photoView);assert(!edited.photoView);
+ const raw=JSON.parse(await (await B.encode(d)).text());raw.state.items[0].photoView.image=raw.state.items[0].photo;
+ await assert.rejects(B.decode(new Blob([JSON.stringify(raw)]),{verify}),/dimensions/);
+ raw.state.schema=2;
+ await assert.rejects(B.decode(new Blob([JSON.stringify(raw)]),{verify}),/framing/);
+ console.log('PASS photo preparation: four orientations, clipping, trim limits, immutable original and snapshot bytes, backup roundtrip and malformed view rejection');
+})().catch(e=>{console.error(e);process.exitCode=1;});

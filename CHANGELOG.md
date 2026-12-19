@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## Reversible photo preparation (2026-12-19)
+- Optional crop edge controls, quarter rotation, side-by-side previews, reset/cancel and bounded 512 × 640 local PNG derivative. Original bytes, current explicit equivalent, historical snapshots and backups preserved separately.
+- Added synthetic pixel/backup and form regressions plus extended native browser intake QA (not run for this revision). No automatic background removal/recognition, no release deployment, no art branch changes. See docs/49.
+
 ## Visual intake palette and photo-preparation requirements (2026-12-19)
 - Replaced text-only expanded color list with shared visual swatches, labels and clear selected state. Current extended color preview persists in intake; existing canonical palette/mapping unchanged. Source and workflow tests passed; new actual browser/device check pending.
 - Documented reversible photo crop/normalization, optional local foreground isolation proof, sampled colors, metadata-first assisted matching and separate model/colorway scope. No new photos edited, runtime ML service, art changes or deployment. See docs/48.

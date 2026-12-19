@@ -77,6 +77,17 @@ assert.equal(formRecord(explicit).asset,'tee');assert.equal(formRecord(explicit)
 explicit.color='Black';assert.equal(formRecord(explicit).asset,null);explicit.color='Cream';
 explicit.photo=new Blob(['other'],{type:'image/png'});assert.equal(formRecord(explicit).asset,null);
 assert.equal(chooseFormAsset(explicit,'tee'),true);assert.equal(formRecord(explicit).asset,'tee');
+const mapped=formRecord(explicit),frameForm=formFromItem(mapped);
+frameForm.photoView={...W.photoPrep.initial(),image:new Blob(['synthetic derivative'],{type:'image/png'})};
+assert(formDirty(frameForm));const framed=formRecord(frameForm,mapped);
+assert.equal(framed.asset,'tee');assert.equal(framed.photo,mapped.photo);
+assert.equal(projectItem(framed).photoView,framed.photoView);
+assert.notEqual(framed.contentVersion,mapped.contentVersion);
+const reloaded=formFromItem(framed);assert(!formDirty(reloaded));reloaded.photoView=null;
+assert(formDirty(reloaded));const unframed=formRecord(reloaded,framed);
+assert.equal(unframed.photo,mapped.photo);assert.equal(unframed.asset,'tee');assert(!unframed.photoView);
+assert(framed.photoView);
+console.log('PASS: framing changes display only, preserves explicit art and source bytes, versions snapshot identity and supports reset.');
 clearFormAsset(explicit);assert.equal(formRecord(explicit).asset,null);
 console.log('PASS: editable fields, content identity, historical looks, explicit art invalidation, role-change/availability lock cleanup, archive/restore and filtering.');
 

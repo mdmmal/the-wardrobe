@@ -6,12 +6,14 @@ const P=typeof module!=='undefined'?require('../prototype/closet-v0101/core.js')
 const C=typeof module!=='undefined'?require('./catalog.js'):root.WardrobeCatalog;
 const O=typeof module!=='undefined'?require('./construction.js'):root.WardrobeConstruction;
 const A=typeof module!=='undefined'?require('./art-pack.js'):root.WardrobeArtPack;
+const F=typeof module!=='undefined'?require('./photo-prep.js'):root.WardrobePhotoPrep;
 const palette={...P.palette,gray:'#89898c',mustard:'#be9741',tan:'#bb9571',lightblue:'#abc6df',red:'#b64d45',pink:'#cf8ca3',purple:'#75618a',green:'#506b48'};
 const cuts=[...P.cuts.filter(x=>x!=='unknown'),'straight','tapered','baggy','oversized','unknown'];
 const empty=()=>({...P.empty(),schema:3});
 const assertItem=i=>{
  if(!i||!cuts.includes(i.cut)||!Object.hasOwn(palette,i.color)||!C.validDetails(i.role,i.details)||!C.validReference(i.role,i.details,i.reference))throw Error('Invalid garment record.');
  if(i.asset!==null&&!P.specs.some(s=>s.id===i.asset&&C.matchesLegacy(i,s)))throw Error('Invalid garment record: incompatible illustrated equivalent.');
+ if(!F.validView(i.photoView,i.photo))throw Error('Invalid garment photo framing.');
  if(!A.validLink(i))throw Error('Invalid garment record: art link.');
  if(i.contentVersion!==undefined&&(typeof i.contentVersion!=='string'||!i.contentVersion||i.contentVersion.length>120))throw Error('Invalid garment revision.');
  // The old validator is reused with an intentionally conservative projection
@@ -21,7 +23,7 @@ const assertItem=i=>{
 const validAssessment=(s,version)=>s.styleAssessment===undefined||version===3&&s.method==='rules'&&s.styleAssessment&&typeof s.styleAssessment==='object'&&!Array.isArray(s.styleAssessment)&&Object.keys(s.styleAssessment).sort().join(',')==='engine,recipe'&&[s.styleAssessment.engine,s.styleAssessment.recipe].every(v=>typeof v==='string'&&/^[a-z0-9][a-z0-9-]{0,79}$/.test(v));
 function validateVersion(d,version){
  if(!d||d.schema!==version||!Array.isArray(d.items)||!Array.isArray(d.looks)||!Array.isArray(d.worn))throw Error('Unsupported backup schema.');
- const check=i=>{if(version!==3&&i?.artLink!==undefined)throw Error('Unsupported art link in older schema.');return assertItem(i);};
+ const check=i=>{if(version!==3&&(i?.artLink!==undefined||i?.photoView!==undefined))throw Error('Unsupported garment extension in older schema.');return assertItem(i);};
  const look=r=>{
   if(!r||!Array.isArray(r.items)||r.items.length>O.slots.length)throw Error('Invalid outfit record.');
   if(!validAssessment(r,version))throw Error('Invalid historical style assessment.');
@@ -56,6 +58,6 @@ function assetState(items,construction){
 }
 const assessable=i=>P.cuts.includes(i.cut)&&i.cut!=='unknown'&&['cream','white','black','charcoal','navy','denim','olive','brown','stone','burgundy','forest'].includes(i.color);
 function combinations(items,lane,anchorId=null,options={}){return P.combinations(items.filter(assessable),lane,anchorId,options);}
-const api={...P,palette,cuts,empty,validate,migrate,evaluate,assetState,assessable,combinations,matchesSpec:C.matchesLegacy,construction:O,artPack:A,validAssessment,schema:3};
+const api={...P,palette,cuts,empty,validate,migrate,evaluate,assetState,assessable,combinations,matchesSpec:C.matchesLegacy,construction:O,artPack:A,photoPrep:F,validAssessment,schema:3};
 if(typeof module!=='undefined')module.exports=api;else root.Wardrobe=api;
 })(globalThis);
