@@ -49,6 +49,13 @@
   ok(button('formFit','Wide').getAttribute('aria-pressed')==='true'&&!formReferenceSummary(),'changing cut invalidates current reference rather than silently remapping');
   click('savePiece');await idle();d=(await read()).data;
   ok(d.items.length===7&&d.items.find(g=>g.id===item.id).cut==='wide'&&d.items.find(g=>g.id===item.id).reference==null&&d.items.find(g=>g.id===item.id).asset===null&&await bytes(d.items.find(g=>g.id===item.id).photo)===await bytes(png),'edit retains same owned ID and clears stale mapping');
+  click('add');click('formRole','top');click('formColor','White');details();click('formFit','Oversized');select('subtype','tee');
+  click('referencePicker');click('formReference','T02');
+  ok(formReferenceSummary()&&main().includes('Recorded garment details conflict with the selected reference')&&main().includes('Oversized')&&main().includes('Regular')&&!button('formArtLink'),'manually browsed conflicting cut remains reference-only; on-body confirmation unavailable');
+  click('clearReference');
+  ok(!main().includes('Recorded garment details conflict'),'removing reference clears conflict explanation');
+  click('cancelAdd');if(button('discardAdd'))click('discardAdd');
+  ok((await read()).data.items.length===7,'conflicting-reference draft did not write closet data');
   ok(doc().documentElement.scrollWidth<=390,'390px viewport no document overflow');
   log('ALL CATALOG UI CHECKS PASSED');
  }catch(e){log('FAIL '+e.stack)}

@@ -61,17 +61,30 @@ assert.throws(()=>A.registry([suffixPack]),/approval channel/);
 console.log('PASS: exact full_tuck case IDs, safe browser lookup, diagnostic-only coverage and preflight rejection.');
 
 const photo=new Blob(['fixture'],{type:'image/png'});
-const owned=id=>{const asset=n.assets[id],r=C.find(asset.referenceCell);const g={id,role:r.role,name:r.name,color:r.basePalette[0],cut:'regular',lanes:[],asset:null,provenance:'owned',available:true,archived:false,photo,details:{subtype:r.subtype,...(r.modelTarget?{model:r.modelTarget}:{})},reference:{id:r.id,version:C.version}};return g;};
+const owned=id=>{const asset=n.assets[id],r=C.find(asset.referenceCell);const g={id,role:r.role,name:r.name,color:r.basePalette[0],cut:r.cut||'unknown',lanes:[],asset:null,provenance:'owned',available:true,archived:false,photo,details:{subtype:r.subtype,...(r.modelTarget?{model:r.modelTarget}:{})},reference:{id:r.id,version:C.version}};return g;};
 const confirm=g=>{const links=A.candidates(index,g);assert.equal(links.length,1);return {...g,artLink:links[0]};};
 const tee={...W.demo().find(x=>x.asset==='tee'),id:'tee',provenance:'owned'};
 const bottom=owned('s07-cuffed-trousers'),penny=owned('f09-black-penny'),af1=owned('f05-af1-white'),belt=owned('s13-brown-belt');
 bottom.details.waistband='belt-loops';
+// Regression: a manually browsed visual reference is not permission to
+// contradict explicitly recorded silhouette or garment construction.
+assert.equal(A.candidates(index,{...bottom,cut:'slim'}).length,0,'Slim trousers cannot confirm a wide reference');
+assert.equal(A.candidates(index,{...bottom,details:{...bottom.details,hem:'open'}}).length,0,'Open hem cannot confirm a cuffed reference');
+assert.equal(A.candidates(index,{...bottom,details:{...bottom.details,waist:'low'}}).length,0,'Low rise cannot confirm high rise');
+assert.equal(A.candidates(index,{...bottom,details:{...bottom.details,waistband:'drawstring'}}).length,0,'Drawstring cannot confirm belt-loop reference');
+assert.equal(A.candidates(index,{...bottom,cut:'unknown'}).length,1,'Unspecified metadata still permits explicit visual review');
+
 assert.equal(A.candidates(index,{...af1,color:'red'}).length,0);
 assert.equal(A.candidates(index,{...af1,details:{subtype:'sneaker',model:'Air Jordan 1'}}).length,0);
 assert.equal(A.candidates(index,{...af1,reference:{...af1.reference,version:'future'}}).length,0);
 const pieces=[tee,confirm(bottom),confirm(penny),confirm(belt)];
 const make=(p,tuck='full')=>O.make(O.infer(p).slots,tuck);
 assert.equal(A.resolve(index,pieces,make(pieces)).caseId,ids[0]);
+const conflictingPieces=pieces.map(g=>g.id===bottom.id?{...g,cut:'slim'}:g);
+assert.equal(A.resolve(index,conflictingPieces,make(conflictingPieces)),null);
+const conflictingHistory={...W.empty(),items:conflictingPieces,looks:[{...W.snapshot(conflictingPieces,'everyday','Older conflicting mapping'),construction:make(conflictingPieces)}]};
+W.validate(conflictingHistory); // historical metadata remains readable; renderer fails closed
+
 const aliasPieces=pieces.map(g=>g.artLink?{...g,artLink:{...g.artLink,packId:suffixPack.packId}}:g);
 assert.equal(A.resolve(suffixIndex,aliasPieces,make(aliasPieces)).key,suffixKey);
 const swap=[tee,confirm(bottom),confirm(af1),confirm(belt)];
@@ -101,6 +114,12 @@ assert.throws(()=>W.migrate({...data,schema:2,looks:[]}),/older schema/);
  const backup=await B.encode(data),restored=await B.decode(backup,{verify:async()=>{}});
  assert.deepEqual(restored.items.map(g=>g.artLink),pieces.map(g=>g.artLink));assert.deepEqual(restored.looks[0].items[1].artLink,pieces[1].artLink);
  assert.equal(await restored.items[1].photo.text(),'fixture');
+ const restoredConflict=await B.decode(await B.encode(conflictingHistory),{verify:async()=>{}});
+ assert.deepEqual(restoredConflict.items[1].artLink,pieces[1].artLink);
+ assert.deepEqual(restoredConflict.looks[0].items[1].artLink,pieces[1].artLink);
+ assert.equal(A.resolve(index,restoredConflict.items,restoredConflict.looks[0].construction),null);
+ assert.equal(await restoredConflict.items[1].photo.text(),'fixture');
+
  // No registry is present in the default application: retain old IDs, but use Layout.
  const code=['model.js','domain.js'].map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n');
  vm.runInNewContext(code+`
@@ -122,6 +141,15 @@ assert.throws(()=>W.migrate({...data,schema:2,looks:[]}),/older schema/);
  assert.equal(ownedArt(fixture.items.map(projectItem),fixture.looks[0].construction).split(':')[2],'s07-belt-f09-black-penny');
  assert.equal(projectSnapshot(fixture.looks[0]).art.split(':')[2],'s07-belt-f09-black-penny');
  assert(chooseArtLink(f,''));assert.equal(formArtLink(f),null);assert(formDirty(f));
+ // Re-select the comparable reference manually after changing cut. The
+ // reference can remain, but cannot confer a mapped illustration.
+ f.fit='Slim';assert(chooseFormReference(f,fixture.items[1].reference.id));
+ assert(formReference(f));assert.equal(formArtOptions(f).length,0);
+ assert.equal(chooseArtLink(f,A.linkKey(fixture.items[1].artLink)),false);
+ const changed=formRecord(f,fixture.items[1]);assert.equal(changed.artLink,undefined);
+ assert.equal(changed.photo,fixture.items[1].photo);
+
  `,{Wardrobe:{...W,artPack:{...A,registry:()=>index}},WardrobeCatalog:C,assert,fixture:restored,Blob,URL,structuredClone});
+ console.log('PASS: conflicting shape/hem/waist/waistband refusal at selection and runtime, manual reference remains usable, historical art links and original bytes preserved.');
  console.log('PASS art metadata, malformed/foreign cases, QA approval quarantine, explicit model/color matching, exact owned swap/tuck resolution, unsupported fallback, historical backup and absent-pack preservation.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

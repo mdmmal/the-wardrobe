@@ -126,7 +126,7 @@ function setFormDetail(f,key,value){
 function chooseFormAsset(f,id){if(!id){clearFormAsset(f);return true;}if(!formSpecs(f).some(s=>s.id===id))return false;f.asset=id;f.assetPhoto=f.photo;return true;}
 
 // An explicit, immutable equivalent is optional and independent of the photo.
-const formArtMetadata=f=>({role:dataRole(f.role),details:f.details,reference:formReference(f),color:f.color==='Ivory'?'cream':f.color.toLowerCase(),asset:null});
+const formArtMetadata=f=>({role:dataRole(f.role),cut:!f.fit||f.fit==='Other'?'unknown':f.fit.toLowerCase(),details:f.details,reference:formReference(f),color:f.color==='Ivory'?'cream':f.color.toLowerCase(),asset:null});
 function formArtLink(f){return f?.artLink&&formReference(f)&&A.validLink(formArtMetadata(f),f.artLink)?{...f.artLink}:null;}
 function formArtOptions(f){return f?.color&&f.role?A.candidates(approvedArtRegistry,formArtMetadata(f)):[];}
 function chooseArtLink(f,key){if(!key){f.artLink=null;return true;}const link=formArtOptions(f).find(x=>A.linkKey(x)===key);if(!link)return false;clearFormAsset(f);f.artLink={...link};return true;}

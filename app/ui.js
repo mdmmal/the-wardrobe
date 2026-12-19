@@ -136,6 +136,11 @@ function looksPage(){const w=work(),list=state.looks==='Saved'?w.saved:w.worn;re
 function equivalenceControl(f,disabled){
  const options=formSpecs(f),selected=options.find(s=>s.id===formAsset(f));
  const link=formArtLink(f),available=formArtOptions(f);
+ const conflicts=C.artShapeConflicts(formArtMetadata(f));
+ if(conflicts.length){
+  const explanation=conflicts.map(({field,actual,expected})=>(C.fieldLabels[field]||C.label(field))+': recorded '+C.label(actual)+'; reference '+C.label(expected)).join(' · ');
+  return '<div class="field"><strong>Mannequin equivalent · unavailable</strong><p class="caption">Recorded garment details conflict with the selected reference: '+esc(explanation)+'. Keep the reference for browsing, or choose a better match. Your photo Layout remains usable.</p>'+(link?'<p class="caption">Previous mapping retained, but cannot be rendered with these details.</p>'+btn('Remove illustrated equivalent','formArtLink','','textbtn','',disabled):'')+'</div>';
+ }
  if(link||available.length){
   const choices=available.map(x=>{const selected=A.linkKey(x)===A.linkKey(link),p=approvedArtRegistry.get(x.packId),a=p.assets[x.assetId];return btn((selected?'Confirmed':'Confirm this equivalent')+' · '+p.exportVersion+' · v'+a.version,'formArtLink',A.linkKey(x),'btn'+(selected?' primary':''),selected?'check':'plus','aria-pressed="'+selected+'"'+disabled);}).join('');
   return '<div class="field"><strong>Mannequin equivalent · optional</strong><p class="caption">Compare the selected reference’s silhouette, construction, material and complete base color scheme with your original photo. Only confirm if they resemble each other. Exact supported looks only; not a fit prediction.</p>'+choices+(link?btn('Remove illustrated equivalent','formArtLink','','textbtn','',disabled):'')+(link&&!available.some(x=>A.linkKey(x)===A.linkKey(link))?'<p class="caption">Historical mapping retained; this art version is unavailable here.</p>':'')+'</div>';

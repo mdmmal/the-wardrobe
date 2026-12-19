@@ -54,6 +54,25 @@ function validReference(role,details,ref){
  const entry=find(ref.id);
  return !!entry&&entry.role===role&&details?.subtype===entry.subtype;
 }
+// Visual-reference browsing is deliberately permissive. A confirmed art
+// equivalent, however, must not contradict recorded shape/construction.
+// Only compare fields represented on BOTH sides; a missing field is not
+// evidence of incompatibility. Material/fabric/fibre and exact colorway are
+// not reliably comparable by this catalog and still need visual review.
+function artShapeConflicts(item){
+ const r=find(item?.reference?.id);
+ if(!r||!validReference(item.role,item.details,item.reference)||!validDetails(item.role,item.details))return [];
+ const conflicts=[];
+ const compare=(key,actual,expected)=>{
+  if(actual&&actual!=='unknown'&&actual!=='other'&&expected&&expected!==actual)conflicts.push({field:key,actual,expected});
+ };
+ compare('cut',item.cut,r.cut);
+ for(const key of fields[item.role]){
+  if(['material','model','colorway'].includes(key))continue;
+  compare(key,item.details?.[key],r.construction?.[key==='waist'?'rise':key]);
+ }
+ return conflicts;
+}
 function matchesLegacy(item,spec){
  return pilot.matchesSpec(item,spec)&&!item.reference&&(!item.details?.subtype||item.details.subtype===legacyTypes[spec.id]);
 }
@@ -101,6 +120,6 @@ function suggestReferences({role,details={},cut,color}={}){
  results.sort((a,b)=>b.model-a.model||b.shape-a.shape||Number(b.palette)-Number(a.palette)||a.unknown.length-b.unknown.length||a.entry.id.localeCompare(b.entry.id));
  return results.length?{suggestions:results.slice(0,3),reason:''}:none(role==='shoe'&&details.subtype==='sneaker'?'Record the exact model to suggest a named sneaker. Color alone cannot identify one.':'No sufficiently supported reference. Add known fit, material or construction details, or browse manually.');
 }
-const api={version:data.version,refs,legacy,types,labels,values,fields,fieldLabels,label,find,list,validDetails,validReference,matchesLegacy,normalizeDetails,detailKey,referenceKey,suggestReferences};
+const api={version:data.version,refs,legacy,types,labels,values,fields,fieldLabels,label,find,list,validDetails,validReference,artShapeConflicts,matchesLegacy,normalizeDetails,detailKey,referenceKey,suggestReferences};
 if(typeof module!=='undefined')module.exports=api;else root.WardrobeCatalog=api;
 })(globalThis);

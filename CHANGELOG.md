@@ -1,3 +1,6 @@
+# Reference-equivalence conflict guard (December 19, 2026)
+- Reproduced invalid slim/wide art confirmation. Reject explicit shape/construction contradictions at candidate and runtime resolution, include cut in form metadata, disclose specific conflicts and preserve manual reference/old link/actual photo history. Full source tests and all 17 pinned v0.6 native/owned resolver cases pass. Current native browser 0/10 NOT RUN, no owner approval/import/release. Docs/66.
+
 # Art v0.6 handoff compatibility (December 19, 2026)
 - Fix narrow exact full_tuck case ID validation and browser lookup; respect prepared-candidate diagnostics and reject non-reviewed assets at subset preflight. Prior v0.5 metadata retained; 30 verified parts, all 17 newly reviewed exact native comparisons and synthetic owned resolver/key tests passed. QA excluded from production, no art import or owner approval. Full source pass, native Chromium 0/10 NOT RUN. Docs/65. No design, storage, history or live release change.
 

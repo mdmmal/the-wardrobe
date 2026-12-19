@@ -92,7 +92,7 @@ function registry(packs=[],options={}){
  const index=new Map();for(const p of packs){const v=validatePack(p,options);assert(!index.has(v.packId),'duplicate pack');index.set(v.packId,v);}return index;
 }
 function candidates(index,item){
- if(!item?.reference||item.asset!==null||!C.validReference(item.role,item.details,item.reference))return [];
+ if(!item?.reference||item.asset!==null||!C.validDetails(item.role,item.details)||!C.validReference(item.role,item.details,item.reference)||C.artShapeConflicts(item).length)return [];
  const matching=[];
  for(const [packId,p] of index)for(const a of Object.values(p.assets)){
   if(a.referenceCell===item.reference.id&&a.primaryColor===item.color&&(!a.modelTarget||item.details?.model?.trim().toLowerCase()===a.modelTarget.toLowerCase()))matching.push({packId,assetId:a.slug,assetVersion:a.version,poseId:POSE.id,referenceId:a.referenceCell,color:a.primaryColor});

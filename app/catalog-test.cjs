@@ -57,6 +57,15 @@ const ambiguous={role:'layer',details:{subtype:'sweater',material:'knit'},color:
 assert.equal(ids(ambiguous).length,3);assert.equal(ids(ambiguous)[0],'L02');assert.deepEqual(ids(ambiguous),ids(ambiguous));
 assert(suggest(ambiguous).every(r=>r.reasons.length>0&&r.entry.status==='reference-only'));
 assert.deepEqual(ids({role:'top',details:{subtype:'tee',waist:'high'}}),[]);
+// Explicit conflict diagnostics only compare recorded shape/fields on both
+// sides. Do not invent construction or treat unknown as a contradiction.
+const s07={role:'bottom',cut:'slim',details:{subtype:'trousers',hem:'open',waist:'low',waistband:'drawstring'},reference:{id:'S07',version:C.version}};
+assert.deepEqual(C.artShapeConflicts(s07).map(x=>x.field),['cut','waist','waistband','hem']);
+assert.deepEqual(C.artShapeConflicts({...s07,cut:'unknown',details:{subtype:'trousers'}}),[]);
+assert.deepEqual(C.artShapeConflicts({...s07,cut:'wide',details:{subtype:'trousers',waist:'high',hem:'cuffed',waistband:'belt-loops'}}),[]);
+const oxford={role:'top',cut:'unknown',details:{subtype:'button-shirt',material:'cotton',collar:'button-down'},reference:{id:'T12',version:C.version}};
+assert.deepEqual(C.artShapeConflicts(oxford),[]); // fabric and fibre not mutually exclusive
+assert.deepEqual(C.artShapeConflicts({...oxford,details:{...oxford.details,collar:'point'}}).map(x=>x.field),['collar']);
 console.log('PASS: assisted reference evidence, conflict/refusal, exact model gate, color-context-only, deterministic three-choice cap.');
 console.log('PASS: exact 84 reference cells, six legacy IDs, typed detail validation, schema-1 migration preserves IDs, snapshots and original photo references; new typed style recommendation is independent of legacy art and shopping coverage.');
 const files=['model.js','domain.js'].map(f=>fs.readFileSync(path.join(__dirname,f),'utf8'));

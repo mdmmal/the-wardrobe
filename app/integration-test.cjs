@@ -114,6 +114,16 @@ const run=vm.runInNewContext(source+`
 
 
 
+ // Manual reference browse remains available even for a conflicting shape;
+ // the actual intake markup explains why it cannot become on-body art.
+ actions.add();await intakePhoto(image);actions.formRole('top');actions.formColor('White');actions.formFit('Oversized');
+ assert(setFormDetail(state.form,'subtype','tee'));actions.formReference('T02');
+ assert.equal(formReference(state.form).id,'T02');assert.equal(formArtOptions(state.form).length,0);
+ assert(markup.includes('Recorded garment details conflict with the selected reference')&&markup.includes('Oversized')&&markup.includes('Regular'));
+ assert.equal(state.form.photo,image);assert.equal(writes,0);
+ actions.clearReference();assert(!markup.includes('Recorded garment details conflict'));actions.discardAdd();
+ console.log('PASS: manual reference browsing remains usable; intake reports explicit silhouette conflict, preserves photo and makes no storage write.');
+
  const top=await add('top','White','Regular','White shirt',{subtype:'dress-shirt',collar:'point',length:'regular',material:'cotton'});
  const bottom=await add('bottom','Navy','Wide','Navy trouser',{subtype:'trousers',front:'pleated',waist:'high',waistband:'belt-loops',hem:'cuffed'});
  const shoe=await add('shoes','Brown','Regular','Brown penny',{subtype:'loafer',material:'leather'});
