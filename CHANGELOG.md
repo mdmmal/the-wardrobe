@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## First desktop browser evidence and QA fixes (2026-12-18)
+- Owner Mac Chromium run: 8/10 complete scenarios passed. Catalog hidden-modal selector and PWA runner undefined build argument corrected; targeted reruns pending.
+- Added active-form and explicit-build argument regressions, optional focused run, PWA step diagnostics; full automated tests pass. No production app/asset or release changes. See docs/44.
+
 ## Browser release-validation runner (2026-12-18; QA tooling only)
 - Added a reproducible local-only browser runner for ten scenarios with disposable contexts, exact QA route allowlist, staged digest-checked QA update, offline history/repair checks and JSON evidence.
 - Full source suite and runner infrastructure checks passed; actual Chromium/WebKit runs blocked by missing executables (0/10 executed). No production app, artwork, data or deployment changes. See docs/43.

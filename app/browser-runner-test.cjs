@@ -1,9 +1,21 @@
 // The runner's infrastructure is independently tested without any browser.
 // This suite never claims that a browser scenario has passed.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {scenarios,sha,verifyShell,nextShell,loadFixtures,serve}=require('./browser-runner.cjs');
+const {scenarios,sha,verifyShell,nextShell,loadFixtures,serve,waitForBuild,parseArgs}=require('./browser-runner.cjs');
+const vm=require('node:vm');
 (async()=>{
  const fixtures=loadFixtures(),base=fixtures.initial,old=verifyShell(base),next=nextShell(base),newBuild=verifyShell(next);
+ // Run the serialized wait predicate against both versions, missing control
+ // and not-ready states; verify the Node argument is defined before calling.
+ let waitCalled=false;
+ await waitForBuild({waitForFunction:async(fn,arg,opts)=>{
+  waitCalled=true;assert.equal(arg,old);assert(opts.timeout>0);
+  const evaluate=(build,ready,controller)=>vm.runInNewContext('('+fn.toString()+')(argument)',{argument:arg,window:{WardrobePWA:{build,ready}},navigator:{serviceWorker:{controller}}});
+  assert(evaluate(old,true,{}));assert(!evaluate(newBuild,true,{}));assert(!evaluate(old,false,{}));assert(!evaluate(old,true,null));
+ }},old);assert(waitCalled);
+ assert.deepEqual(parseArgs(['--only=catalog,pwa']).selected,['catalog','pwa']);
+ assert.equal(parseArgs([]).selected.length,10);assert.equal(parseArgs(['--webkit']).engine,'webkit');
+ assert.throws(()=>parseArgs(['--only=pwa,pwa']),/duplicate/);assert.throws(()=>parseArgs(['--only=unknown']),/Unknown/);
  assert.notEqual(old,newBuild);assert.equal(verifyShell(base),old,'The original fixture was not mutated');
  assert(next['app-shell.txt'].toString().includes('name="wardrobe-qa-update" content="fixture-only"'));
  assert(next['index.html'].toString().includes("const NAME='wardrobe-v1-pwa-qa'"));

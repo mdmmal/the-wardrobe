@@ -96,13 +96,17 @@ async function runHarness(browser,server,scenario){
  }catch(e){try{output=await page.locator('pre').innerText({timeout:1500});}catch{}return {id,status:'fail',error:e.message,log:output,errors};}
  finally{await context.close();}
 }
+// Pass the Node-side build explicitly into the serialized browser callback.
+function waitForBuild(page,build){
+ return page.waitForFunction(expected=>window.WardrobePWA?.ready===true&&window.WardrobePWA.build===expected&&!!navigator.serviceWorker.controller,build,{timeout:deadline});
+}
 async function runPwa(browser,server,fixtures){
  const context=await browser.newContext(mobile),setup=await context.newPage(),steps=[],errors=[];
  const scope=server.base+'/pwa-qa/',oldBuild=verifyShell(fixtures.initial),newBuild=verifyShell(fixtures.updated);
  let app=null;
  const pass=s=>steps.push('PASS '+s);
  const openApp=async()=>{app=await context.newPage();app.on('pageerror',e=>errors.push(e.message));return app.goto(scope,{waitUntil:'load',timeout:deadline});};
- const ready=async build=>app.waitForFunction(b=>window.WardrobePWA?.ready===true&&window.WardrobePWA.build===b&&!!navigator.serviceWorker.controller,b,{timeout:deadline});
+ const ready=build=>waitForBuild(app,build);
  const nav=tab=>app.locator('[data-act="nav"][data-val="'+tab+'"]').click();
  const count=async()=>{await app.waitForFunction(()=>document.getElementById('main')&&!document.getElementById('main').textContent.includes('Opening your closet')&&!document.getElementById('main').textContent.includes('could not be opened'));await nav('Closet');await app.locator('.tile').first().waitFor();assert.equal(await app.locator('.tile').count(),3);};
  const hasHistory=async()=>{await app.waitForFunction(()=>document.getElementById('main')&&!document.getElementById('main').textContent.includes('Opening your closet')&&!document.getElementById('main').textContent.includes('could not be opened'));await nav('Looks');await app.locator('[data-act="lookTab"][data-val="Saved"]').click();await app.locator('[data-act="look"]').first().waitFor();assert.equal(await app.locator('[data-act="look"]').count(),1);await app.locator('[data-act="lookTab"][data-val="Worn"]').click();await app.locator('[data-act="look"]').first().waitFor();assert.equal(await app.locator('[data-act="look"]').count(),1);};
@@ -143,36 +147,55 @@ async function runPwa(browser,server,fixtures){
   assert.equal(errors.length,0,'Uncaught browser errors: '+errors.join('; '));
   pass('previous scoped shell removed only after activation');
   return {id:'pwa',status:'pass',checks:steps.length,log:steps.join('\n'),errors};
- }catch(e){return {id:'pwa',status:'fail',error:e.message,log:steps.join('\n'),errors};}
+ }catch(e){
+  let diagnostic='';
+  try{if(app&&!app.isClosed())diagnostic=await app.evaluate(()=>({url:location.pathname,build:document.querySelector('meta[name="wardrobe-release"]')?.content||null,readiness:window.WardrobePWA?.message||null,controlled:!!navigator.serviceWorker?.controller,online:navigator.onLine}));}catch{}
+  return {id:'pwa',status:'fail',error:e.message,log:steps.join('\n'),errors,diagnostic};
+ }
  finally{await context.close();}
 }
 function output(report){
  const dir=path.join(__dirname,'qa/local');fs.mkdirSync(dir,{recursive:true});
- const dest=path.join(dir,'browser-'+report.engine+'.json');
+ const dest=path.join(dir,'browser-'+report.engine+(report.focused?'-focused':'')+'.json');
  fs.writeFileSync(dest,JSON.stringify(report,null,2)+'\n');
  console.log('Evidence: '+path.relative(process.cwd(),dest));
 }
+function parseArgs(flags){
+ const engine=flags.includes('--webkit')?'webkit':'chromium',ids=[...scenarios.map(([id])=>id),'pwa'];
+ const only=flags.filter(x=>x.startsWith('--only='));
+ if(only.length>1||flags.some(x=>!['--webkit','--preflight'].includes(x)&&!x.startsWith('--only=')))throw Error('Usage: node app/browser-runner.cjs [--webkit] [--preflight] [--only=catalog,pwa]');
+ const selected=only.length?only[0].slice(7).split(','):ids;
+ if(!selected.length||new Set(selected).size!==selected.length||selected.some(x=>!ids.includes(x)))throw Error('Unknown or duplicate browser scenario.');
+ return {engine,selected,focused:!!only.length,preflight:flags.includes('--preflight')};
+}
 async function main(){
- const flags=process.argv.slice(2),engine=flags.includes('--webkit')?'webkit':'chromium';
- if(flags.some(x=>!['--webkit','--preflight'].includes(x)))throw Error('Usage: node app/browser-runner.cjs [--webkit] [--preflight]');
+ const {engine,selected,focused,preflight}=parseArgs(process.argv.slice(2));
  const results=[...scenarios.map(([id])=>({id,status:'not-run'})),{id:'pwa',status:'not-run'}];
- const report={date:new Date().toISOString(),engine,platform:process.platform,sourceBuild:null,browserVersion:null,results,scope:'synthetic localhost; not target phone or released app'};
+ const report={date:new Date().toISOString(),engine,platform:process.platform,sourceBuild:null,browserVersion:null,selected,focused,results,scope:'synthetic localhost; not target phone or released app'};
  let browser,server;
  try{
   const fixtures=loadFixtures();report.sourceBuild=verifyShell(fixtures.initial);
   let playwright;try{playwright=require('playwright');}catch{throw Error('Playwright missing. Run npm install, then npx playwright install '+engine+'.');}
   const type=playwright[engine],installed=type.executablePath();
   if(!fs.existsSync(installed))throw Error('Browser executable not installed: '+installed+'. Run npx playwright install '+engine+' on a suitable local development machine.');
-  if(flags.includes('--preflight')){report.preflight='fixture and executable checks only; not browser evidence';output(report);return;}
+  if(preflight){report.preflight='fixture and executable checks only; not browser evidence';output(report);return;}
   browser=await type.launch({headless:true});report.browserVersion=browser.version();
   server=await serve(fixtures);
   for(const [i,scenario] of scenarios.entries()){
+   if(!selected.includes(scenario[0]))continue;
    results[i]=await runHarness(browser,server,scenario);console.log(results[i].status.toUpperCase()+' '+results[i].id+(results[i].error?': '+results[i].error:''));
   }
-  results[scenarios.length]=await runPwa(browser,server,fixtures);console.log(results.at(-1).status.toUpperCase()+' pwa'+(results.at(-1).error?': '+results.at(-1).error:''));
-  if(results.some(r=>r.status!=='pass'))process.exitCode=1;
+  if(selected.includes('pwa')){
+   results[scenarios.length]=await runPwa(browser,server,fixtures);
+   const pwa=results.at(-1);
+   console.log(pwa.status.toUpperCase()+' pwa'+(pwa.error?': '+pwa.error:''));
+   if(pwa.log)console.log(pwa.log);
+   if(pwa.diagnostic)console.log('PWA state on failure: '+JSON.stringify(pwa.diagnostic));
+  }
+  if(results.some(r=>selected.includes(r.id)&&r.status!=='pass'))process.exitCode=1;
+  else if(focused)console.log('Selected scenarios passed; full browser gate not asserted.');
  }catch(e){report.blocker=e.message;console.error('NOT RUN: '+e.message);process.exitCode=2;}
- finally{await browser?.close();await server?.close();if(!flags.includes('--preflight')||report.blocker)output(report);}
+ finally{await browser?.close();await server?.close();if(!preflight||report.blocker)output(report);}
 }
-module.exports={scenarios,sha,verifyShell,nextShell,loadFixtures,serve};
+module.exports={scenarios,sha,verifyShell,nextShell,loadFixtures,serve,waitForBuild,parseArgs};
 if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=2;});

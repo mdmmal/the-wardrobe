@@ -122,6 +122,24 @@ const run=vm.runInNewContext(source+`
  await actions.confirmArchive(shoe);await actions.confirmArchive(other);
  actions.nav('Style');actions.another();assert.equal(w.match.status,'none');assert(w.requestMissing);
  assert.equal(record.data.looks.length,1);assert.equal(record.data.worn.length,1);
+ // Reproduce catalog QA's hidden-sheet situation using actual action paths:
+ // reference is restored to the edit form, changing fit unlinks it even when
+ // the closed historical detail sheet still retains its reference markup.
+ await actions.restorePiece(other);
+ actions.editPiece(other);state.form.details.model='Nike Air Force 1 Low';
+ actions.formReference('F05');assert(markup.includes('reference-summary'));
+ await actions.savePiece('');
+ actions.item(other);assert(el('sheet').innerHTML.includes('reference-summary'));
+ actions.editPiece(other);assert(markup.includes('reference-summary'));
+ actions.formFit('Wide');
+ assert(el('overlay').hidden&&el('sheet').innerHTML.includes('reference-summary'));
+ assert(!markup.includes('reference-summary'));assert.equal(formReference(state.form),null);
+ assert.equal(state.form.fit,'Wide');await actions.savePiece('');
+ const editedShoe=record.data.items.find(g=>g.id===other);
+ assert.equal(editedShoe.cut,'wide');assert.equal(editedShoe.reference,undefined);
+ assert.equal(editedShoe.details.model,'Nike Air Force 1 Low');
+ await verify(editedShoe.photo);
+ console.log('PASS: active edit form removes the selected reference despite retained hidden sheet markup; saved cut, owned identity and exact original photo verified.');
  console.log('PASS: integrated action workflow: photo intake, styling/lock/tuck/belt, unsupported art, revision-aware undo, save/wear/photo history, shop/sample isolation, failed save, backup/restore and archive/no-match.');
 })()
 `,{...context,listeners});

@@ -8,6 +8,7 @@
  const button=(a,v='')=>[...doc().querySelectorAll('[data-act]')].find(x=>x.dataset.act===a&&x.dataset.val===v&&!x.closest('[hidden]'));
  const click=(a,v='')=>{const b=button(a,v);if(!b||b.disabled)throw Error('Missing or disabled action '+a+' '+v);b.click()};
  const main=()=>doc().getElementById('main').textContent,sheet=()=>doc().getElementById('sheet').textContent;
+ const formReferenceSummary=()=>doc().getElementById('main').querySelector('.reference-summary');
  const ready=()=>wait(()=>doc()?.getElementById('main')&&button('nav','Closet')&&!main().includes('Opening your closet')&&!main().includes('could not be opened'),'boot');
  const idle=()=>wait(()=>doc().body.getAttribute('aria-busy')!=='true','idle');
  const bytes=async b=>String(new Uint8Array(await b.arrayBuffer()));
@@ -31,7 +32,7 @@
   select('subtype','sneaker');details();click('formFit','Regular');click('editCatalogText','model');
   doc().getElementById('catalog-text').value='Nike Air Force 1 Low';click('applyCatalogText','model');
   click('referencePicker');ok(sheet().includes('not owned clothing')&&!!button('formReference','F05'),'role/type filtered image-first reference choices explicitly not owned');
-  click('formReference','F05');ok(main().includes('Reference only · not on-body artwork')&&doc().querySelector('.reference-summary img'),'selected visual reference clearly separated from original photo');
+  click('formReference','F05');ok(main().includes('Reference only · not on-body artwork')&&formReferenceSummary()?.querySelector('img'),'selected visual reference clearly separated from original photo');
   click('savePiece');await idle();
   let d=(await read()).data;const item=d.items.find(g=>g.reference?.id==='F05');
   ok(d.schema===3&&d.items.length===7&&item?.asset===null&&item.details.model==='Nike Air Force 1 Low'&&await bytes(item.photo)===await bytes(png),'explicit reference saves original photo and model; no art mapping inferred');
@@ -39,10 +40,14 @@
   frame.contentWindow.location.reload();await pause(350);await ready();click('nav','Closet');
   const search=doc().getElementById('search');search.value='Air Force';search.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));
   ok(doc().querySelectorAll('.tile').length===1,'catalog model/reference text searchable after reload');
-  click('item',item.id);click('editPiece',item.id);details();click('formFit','Wide');
-  ok(!doc().querySelector('.reference-summary'),'changing cut invalidates current reference rather than silently remapping');
+  click('item',item.id);click('editPiece',item.id);details();
+  ok(!!formReferenceSummary(),'editing the saved garment restores its explicit reference in the active form');
+  click('formFit','Wide');
+  // The closed item sheet retains its markup. Only the currently visible
+  // intake form may establish whether its reference was removed.
+  ok(button('formFit','Wide').getAttribute('aria-pressed')==='true'&&!formReferenceSummary(),'changing cut invalidates current reference rather than silently remapping');
   click('savePiece');await idle();d=(await read()).data;
-  ok(d.items.length===7&&d.items.find(g=>g.id===item.id).reference==null&&d.items.find(g=>g.id===item.id).asset===null,'edit retains same owned ID and clears stale mapping');
+  ok(d.items.length===7&&d.items.find(g=>g.id===item.id).cut==='wide'&&d.items.find(g=>g.id===item.id).reference==null&&d.items.find(g=>g.id===item.id).asset===null&&await bytes(d.items.find(g=>g.id===item.id).photo)===await bytes(png),'edit retains same owned ID and clears stale mapping');
   ok(doc().documentElement.scrollWidth<=390,'390px viewport no document overflow');
   log('ALL CATALOG UI CHECKS PASSED');
  }catch(e){log('FAIL '+e.stack)}

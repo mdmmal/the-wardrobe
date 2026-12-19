@@ -60,3 +60,7 @@ The PWA scenario uses the exact generated QA shell and digest map and a second i
 4. The art lead continues docs/41; only approved exact versioned cases enter app integration. Do not block core verification on all 84 designs. Recoloring follows base fit/contacts acceptance; end-to-end gate reruns after new art.
 
 This checkpoint is a readiness tool, not a pass of Gates A–H. It removes repetitive manual browser QA setup; an installed browser and actual target-device validation are still the remaining prerequisites.
+
+## First owner desktop run (subsequent evidence)
+
+See [docs/44](44-first-browser-run-and-harness-corrections.md): 8/10 complete scenarios passed; catalog and PWA harness corrections committed. Apple Silicon architecture mismatch was worked around by using `arch -arm64 .venv/bin/python3 app/build.py` before launching Node directly. Use `node app/browser-runner.cjs --only=catalog,pwa` for focused validation (separate focused report), then run the full suite. Historical preflight statements above describe the original development environment only.
