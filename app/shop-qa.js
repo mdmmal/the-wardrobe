@@ -52,6 +52,9 @@
   click('foundShop');click('checkFound');ok(doc().getElementById('found-error').textContent.includes('Choose a type'),'found-piece validation stays in sheet');
   for(const [id,v] of [['found-type','loafer'],['found-color','black'],['found-cut','regular']])doc().getElementById(id).value=v;
   click('checkFound');ok(sheet().includes('Found piece · described')&&sheet().includes('No item or photo recorded'),'found piece is explicitly hypothetical and not an illustration');
+  click('foundShop');
+  for(const [id,v] of [['found-type','sneaker'],['found-color','navy'],['found-cut','regular']])doc().getElementById(id).value=v;
+  click('checkFound');ok(sheet().includes('Record sneaker height')&&!sheet().includes('Found piece · described'),'refined found sneaker height is not assumed');
   click('foundShop'); // result sheet has Check another piece
   for(const [id,v] of [['found-type','sneaker'],['found-color','cream'],['found-cut','regular']])doc().getElementById(id).value=v;
   click('checkFound');ok(sheet().includes('Check your existing pieces')&&sheet().includes('QA Cream retro runners'),'near-duplicate found piece flags actual owned item');click('close');

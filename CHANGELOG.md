@@ -1,3 +1,6 @@
+# Style and shopping evidence audit (December 19, 2026)
+- Rules-2 requires recorded refined sneaker height, checks all selected accent colors, discloses unspecified pattern/length and prevents Other/missing metadata from multiplying Shop opportunities or distinguishing duplicate shoes. 240 synthetic style drafts, 2,683 independent combinations, 588 constraint mutations and 750 Shop queries; prior rules-1 history retained, no storage/art/release changes. Full source suite pass; current native browser 0/10 NOT RUN. Gate E/F actual owner usefulness and device validation remain open. Docs/69.
+
 # Consolidated shopping independent audit (December 19, 2026)
 - Correct conservative order minimum/free-shipping outcomes for uncertain basis or missing prices, and prevent possible same-retailer/title duplicate purchases when optional URL absent. Independent 3,000 fully priced costs, 4,260 sampled partial completions, 601 drafts / 203,310 subsets passed; full source and actual UI-action VM regressions pass. Native browser 0/10 NOT RUN. Docs/68. No layout, schema, art or live release change.
 

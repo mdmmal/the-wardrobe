@@ -94,18 +94,34 @@ vm.runInNewContext(code+'\n'+ui+`
  assert(setTuck(w,'full'));const prior={...w.outfit};
  assert.notEqual(suggestOwned(w),'none');assert.equal(w.outfit.midlayer,prior.midlayer);assert.equal(w.outfit.tie,prior.tie);assert.equal(w.tuck,'full');assert.equal(w.outfit.belt,prior.belt);assert.equal(w.match.recipeName,'Layered academic');
  assert(stylePage().includes('Layered academic'));assert(stylePage().includes('Mannequin unavailable'));
- const snap=captureOwned(w,data,'Synthetic layered outfit');assert.equal(snap.method,'rules');assert.equal(snap.styleAssessment.engine,'style-rules-1');assert.equal(snap.styleAssessment.recipe,'academic');
+ const snap=captureOwned(w,data,'Synthetic layered outfit');assert.equal(snap.method,'rules');assert.equal(snap.styleAssessment.engine,'style-rules-2');assert.equal(snap.styleAssessment.recipe,'academic');
  assert.equal(projectSnapshot(snap).manual,false);
  out.snap=snap;out.data=data;
  assert(changePiece(w,'shoes',w.outfit.shoes,{anchor:true}));
  w.intent='Streetwear';assert.notEqual(suggestOwned(w),'none');assert.equal(w.outfit.midlayer,prior.midlayer);assert.equal(w.tuck,'full');
  w.match=null;assert.equal(captureOwned(w,data,'Manual choice').styleAssessment,undefined);
+ // A locked sneaker missing height is not silently replaced or marked as
+ // validated for elevated casual; manual layout/history remains available.
+ const sparse={...W.empty(),items:[data.items[0],data.items[1],{...data.items[2],id:'unknown-height-sneaker',asset:null,color:'white',details:{subtype:'sneaker'}}]};
+ syncOwned(sparse,{reset:true});w.intent='Elevated casual';
+ for(const [slot,id] of Object.entries({top:sparse.items[0].id,bottom:sparse.items[1].id,shoes:sparse.items[2].id}))assert(changePiece(w,slot,id,{anchor:slot==='shoes'}));
+ const priorDraft=JSON.stringify(w.outfit);
+ assert.equal(suggestOwned(w),'none');assert.equal(JSON.stringify(w.outfit),priorDraft);assert(w.locked.includes('shoes'));assert(w.match.reason.includes('sneaker height'));
+ assert(stylePage().includes('No suitable outfit')||stylePage().includes('Record sneaker height'));
+ const manual=captureOwned(w,sparse,'Manual despite incomplete metadata');assert.equal(manual.method,'manual');assert.equal(manual.styleAssessment,undefined);
+ 
  `,ctx);
 (async()=>{
  const d={...ctx.out.data,looks:[ctx.out.snap],worn:[{...ctx.out.snap,id:'worn-fixture'}]};
  const copy=await B.decode(await B.encode(d),{verify:async()=>{}});
  assert.deepEqual(copy.looks[0].styleAssessment,JSON.parse(JSON.stringify(d.looks[0].styleAssessment)));
  assert.deepEqual(copy.worn[0].styleAssessment,JSON.parse(JSON.stringify(d.worn[0].styleAssessment)));
+ // A legacy historical assessment is preserved by today's reader; do not
+ // reinterpret rules-1 as rules-2 or recalculate the old look.
+ const legacy={...d,looks:[{...d.looks[0],styleAssessment:{engine:'style-rules-1',recipe:'academic'}}]};
+ const legacyCopy=await B.decode(await B.encode(legacy),{verify:async()=>{}});
+ assert.equal(legacyCopy.looks[0].styleAssessment.engine,'style-rules-1');
+ 
  assert.throws(()=>W.validate({...d,looks:[{...d.looks[0],method:'manual'}]}),/style assessment/i);
  assert.throws(()=>W.migrate({...W.empty(),schema:2,looks:[{...d.looks[0],construction:undefined}]}),/style assessment/i);
  console.log('PASS actual draft/why label, preserved accessories/tuck, history provenance and versioned backup; no art required.');

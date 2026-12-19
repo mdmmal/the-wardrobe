@@ -4,7 +4,7 @@
 'use strict';
 const W=root.Wardrobe||(typeof require==='function'?require('./wardrobe-core.js'):null);
 const C=root.WardrobeCatalog||(typeof require==='function'?require('./catalog.js'):null),O=W.construction;
-const version='style-rules-1';
+const version='style-rules-2';
 const has=(arr,x)=>arr.includes(x);
 const subtype=g=>{
  const t=g?.details?.subtype;
@@ -30,7 +30,9 @@ const palettePairs=[
 ];
 // Reasons describe actual recorded pieces; none calls visual guesses verified.
 function palette(items){
- const clothes=items.filter(g=>['top','bottom','shoe','layer','midlayer','belt','tie','socks','headwear','accessory'].includes(O.slotFor(g)));
+ // All selected slots participate in accent restraint, including bag,
+ // watch and eyewear; recipe palette ranking still describes major pieces.
+ const clothes=items;
  const majors=clothes.filter(g=>['top','bottom','shoe','layer','midlayer'].includes(O.slotFor(g)));
  const colors=[...new Set(majors.map(g=>g.color))],all=[...new Set(clothes.map(g=>g.color))];
  if(items.some(g=>!has([...neutral,...earth,...bright],g.color)))return {ok:false,why:'Record a known main color for every selected piece before asking for a suggestion.'};
@@ -49,7 +51,10 @@ function palette(items){
 function recipe(g,lane,presentation){
  const t=subtype(g.top),b=subtype(g.bottom),s=subtype(g.shoe),m=subtype(g.midlayer),j=subtype(g.layer);
  const top=g.top,bottom=g.bottom,shoe=g.shoe;
- const sneaker=s==='sneaker',dress=has(leatherShoes,s),polishedSneaker=sneaker&&neutral.includes(shoe.color)&&shoe.details?.shoeHeight!=='high'&&shoe.details?.shoeHeight!=='boot'&&shoe.details?.pattern!=='graphic';
+ const sneaker=s==='sneaker',dress=has(leatherShoes,s),shoeHeight=shoe.details?.shoeHeight;
+ // Refined recipes require explicit low/mid evidence. Casual recipes may
+ // still use an unspecified sneaker profile with a review note.
+ const polishedSneaker=sneaker&&neutral.includes(shoe.color)&&(has(['low','mid'],shoeHeight)||lane!=='refined'&&(!shoeHeight||shoeHeight==='other'))&&shoe.details?.pattern!=='graphic';
  const tailoring=has(tailored,b),denim=b==='jeans',athletic=has(sport,b);
  const knit=m&&has(['sweater','vest','cardigan','quarter-zip'],m);
  const fleece=m&&has(['hoodie','sweatshirt'],m);
@@ -105,6 +110,7 @@ function check(items,lane,construction,previewId){
  if(g.belt&&g.bottom.details?.waistband!=='belt-loops')return fail('Confirm belt loops on these bottoms before recommending a belt outfit.','metadata');
  if(g.tie&&(!has(['point','button-down'],g.top.details?.collar)||!has(['dress-shirt','button-shirt'],subtype(g.top))))return fail('Confirm a compatible shirt collar before recommending this tie.','metadata');
  if(g.tie&&has(['hoodie','sweatshirt'],subtype(g.midlayer)))return fail('This tie and mid-layer need intentional styling review.');
+ if(lane==='refined'&&subtype(g.shoe)==='sneaker'&&(!g.shoe.details?.shoeHeight||g.shoe.details.shoeHeight==='other'))return fail('Record sneaker height before checking a refined sneaker outfit.','metadata');
  if(lane==='refined'&&(has(sport,subtype(g.bottom))||has(['hoodie','sweatshirt'],subtype(g.midlayer))))return fail('This athletic combination is outside the current elevated-casual recipes.');
  const patterns=items.filter(i=>['top','bottom','layer','midlayer','shoe','tie'].includes(O.slotFor(i))&&has(['striped','graphic','checked'],i.details?.pattern));
  if(patterns.length>1)return fail('More than one visible graphic, stripe or check needs intentional pattern review.');
@@ -123,11 +129,12 @@ function check(items,lane,construction,previewId){
   reasons.push('Your chosen full tuck defines the trouser waist.');proportion=1;
  }
  if(g.belt&&c.tuck!=='full')notes.push('The belt may be concealed by the top; no visible belt placement is assumed.');
- if(has(broad,g.top.cut)&&has(broad,g.bottom.cut)&&!g.top.details?.length)notes.push('Check actual top length and balance of both wide cuts.');
+ if(has(broad,g.top.cut)&&has(broad,g.bottom.cut)&&(!g.top.details?.length||g.top.details.length==='other'))notes.push('Check actual top length and balance of both wide cuts.');
  if(g.tie&&g.midlayer)notes.push('Check the actual collar, tie and neckline opening; layer contact is not verified by these rules.');
  if(g.midlayer&&g.layer)notes.push('Check that the actual layers fit comfortably together.');
  if(has(broad,g.bottom.cut)&&has(['loafer','oxford','derby','sneaker','boot'],subtype(g.shoe)))notes.push('Check the trouser break and actual shoe bulk in person.');
- if(items.some(i=>!i.details?.pattern))notes.push('Unrecorded patterns were not checked.');
+ if(subtype(g.shoe)==='sneaker'&&(!g.shoe.details?.shoeHeight||g.shoe.details.shoeHeight==='other'))notes.push('Sneaker height was not recorded; check the actual shoe profile.');
+ if(items.some(i=>!i.details?.pattern||i.details.pattern==='other'))notes.push('Unrecorded or unspecified patterns were not checked.');
  notes.push('Secondary colors and actual fabric appearance were not checked.');
  notes.push('Try it on: actual fit, length, drape and comfort are not verified.');
  return {ok:true,recipe:r.id,recipeName:r.name,rank:[r.rank,p.rank,proportion,Number(!!materialPair)],reasons,notes:[...new Set(notes)]};

@@ -47,7 +47,8 @@ function family(g){
  if(['derby','oxford'].includes(t))return 'dress-lace';
  return t||null;
 }
-const height=g=>g.details?.shoeHeight||null;
+const described=v=>v&&v!=='other'?v:null;
+const height=g=>described(g.details?.shoeHeight);
 const silhouette=g=>[family(g)||'untyped',g.role==='shoe'?(height(g)||'unspecified'):g.role==='accessory'?'accessory':cutGroup(g.cut)].join('/');
 function possibleDuplicate(a,b){
  if(a.role!==b.role)return false;
@@ -57,7 +58,7 @@ function possibleDuplicate(a,b){
  if(!['shoe','accessory'].includes(a.role)&&a.cut!=='unknown'&&b.cut!=='unknown'&&cutGroup(a.cut)!==cutGroup(b.cut))return false;
  return a.color==='other'||b.color==='other'||colorGroup(a.color)===colorGroup(b.color);
 }
-const signature=g=>JSON.stringify([O.slotFor(g),family(g)||'untyped',cutGroup(g.cut),colorGroup(g.color),g.details?.pattern||'',g.details?.material||'',g.details?.waistband||'',g.details?.collar||'',height(g)||'']);
+const signature=g=>JSON.stringify([O.slotFor(g),family(g)||'untyped',cutGroup(g.cut),colorGroup(g.color),described(g.details?.pattern)||'',described(g.details?.material)||'',described(g.details?.waistband)||'',described(g.details?.collar)||'',height(g)||'']);
 const groupKey=items=>JSON.stringify(items.map(signature).sort(cmp));
 const priority=(a,b)=>{
  const x=a.ev.rank||[],y=b.ev.rank||[];
@@ -77,6 +78,9 @@ function evidenceContext(items,lane,role){
  // Do not declare a purchase gap if incomplete records in the requested
  // category could conceal a usable existing piece. Unknown optional cut is fine.
  if(category.some(g=>!known(g)||!g.lanes?.length))return fail('Review the missing color, cut or occasion details of your '+names[role]+' before buying.');
+ // An unrecorded height could conceal an already suitable refined sneaker.
+ // Review even unavailable/archived candidates before declaring a gap.
+ if(role==='shoe'&&lane==='refined'&&allCategory.some(g=>R.subtype(g)==='sneaker'&&laneOk(g,lane)&&!height(g)))return fail('Review the missing sneaker height on your existing footwear before buying for this occasion.');
  const pairs=[],groups=new Map(),families=new Set(),reviewGroups=new Set();let truncated=false;
  const build=(i,selected)=>{
   if(truncated)return;
@@ -224,6 +228,7 @@ function checkFound(items,lane,role,details){
  const spec={id:'found',name:[C.label(color),C.label(type)].join(' '),role,color,cut,details:garmentDetails,asset:null,previewArt:null,phrase:'',cues:'Your description · not a product or fit verification',alternatives:''};
  const duplicates=items.filter(g=>g.provenance==='owned'&&possibleDuplicate(spec,g));
  if(duplicates.length)return {target:null,duplicates:duplicates.map(g=>({id:g.id,name:g.name,available:W.usable(g),archived:g.archived})),reason:'A similar piece may already cover this. Check your closet before buying.'};
+ if(role==='shoe'&&lane==='refined'&&type==='sneaker'&&!height(spec))return {target:null,reason:'Record sneaker height before checking it for this occasion.'};
  const ctx=evidenceContext(items,lane,role);
  if(ctx.reason)return {target:null,reason:ctx.reason};
  const hit=validateTarget(spec,ctx,items);

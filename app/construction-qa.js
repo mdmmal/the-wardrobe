@@ -46,7 +46,7 @@
   click('intent');click('setIntent','Elevated casual');
   ok(main().includes('Layered academic')&&main().includes('Fully tucked top')&&b('piece','belt').getAttribute('aria-label').includes('Belt')&&b('piece','tie').getAttribute('aria-label').includes('Tie'),'typed recipe keeps deliberate tuck, belt and tie');
   click('why');ok(sheet().includes('Layered academic')&&sheet().includes('Not a fit prediction'),'recipe rationale and limitation visible');click('close');
-  click('wear');await idle();d=(await read()).data;ok(d.worn[0].styleAssessment?.recipe==='academic'&&d.worn[0].styleAssessment?.engine==='style-rules-1','actual versioned style provenance saved with worn outfit');
+  click('wear');await idle();d=(await read()).data;ok(d.worn[0].styleAssessment?.recipe==='academic'&&d.worn[0].styleAssessment?.engine==='style-rules-2','actual versioned style provenance saved with worn outfit');
   ok(doc().documentElement.scrollWidth<=390,'390px viewport no document-level horizontal overflow');
   log('ALL CONSTRUCTION UI CHECKS PASSED');
  }catch(e){log('FAIL '+e.stack)}

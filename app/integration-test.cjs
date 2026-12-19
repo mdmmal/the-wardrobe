@@ -175,7 +175,12 @@ const run=vm.runInNewContext(source+`
  state.looks='Saved';assert(resolveSavedLook(w,w.saved[0]).changed.includes('Revised again'));
  actions.confirmReuse(saved.id);assert(w.manual);assert.equal(w.tuck,'full');
  assert.equal(w.locked.length,0);
- const beforeShop=writes;actions.nav('Shop');actions.setShopIntent('Elevated casual');actions.setShopCat('Accessories');
+ const beforeShop=writes;actions.nav('Shop');actions.setShopIntent('Elevated casual');actions.setShopCat('Footwear');
+ actions.foundShop();assert(el('sheet').innerHTML.includes('Shoe height (needed for refined sneakers)'));
+ for(const [id,value] of Object.entries({'found-type':'sneaker','found-color':'navy','found-cut':'regular','found-height':'','found-material':''}))el(id).value=value;
+ actions.checkFound();assert(el('sheet').innerHTML.includes('Record sneaker height'));assert(!el('sheet').innerHTML.includes('Found piece · described'));assert.equal(writes,beforeShop);
+ actions.close();actions.setShopCat('Accessories');
+ console.log('PASS: actual found-piece action refuses refined sneaker with missing height, preserves records.');
  const result=shopResult();assert(result.targets.length>0&&result.targets.length<=3);
  assert.match(markup,/Hypothetical · not owned/);
  for(const t of result.targets){assert(!record.data.items.some(g=>g.id===t.id));assert.equal(t.target.provenance,'hypothetical');assert(t.complements.every(W.usable));assert.equal(t.example.filter(g=>g.provenance==='hypothetical').length,1);}
