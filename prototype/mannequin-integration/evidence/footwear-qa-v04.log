@@ -1,0 +1,4 @@
+PASS immutable v0.3 pose, 61 asset-part hashes and 77 exact prior recipes
+PASS 14 native sole alignments; all pair bottoms 1563–1568 px, left/right difference ≤2 px
+PASS 125 compiler-to-exact recipe checks; 125 footwear swap locality checks; 18 independent bottom swaps; 29 unsupported family/template pairs rejected
+Reviewed exact new footwear cases: 98 / 125; remaining diagnostics not owner approved

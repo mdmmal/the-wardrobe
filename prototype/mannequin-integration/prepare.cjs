@@ -13,7 +13,7 @@ const part=(id)=>({part:id,op:'source-over'}),erase=(id)=>({part:id,op:'destinat
  const assets=path.join(root,'assets');fs.mkdirSync(assets,{recursive:true});
  const images={};for(const [k,v] of Object.entries({master:cfg.master,tee:cfg.tee.asset,denim:cfg.denim.asset,runner:cfg.shoes.runner.asset,loafer:cfg.shoes.loafer.asset,contactSource:cfg.contactSource})){
  const p=old+'/assets/'+v.file;assert.equal(sha(fs.readFileSync(p)),v.sha256);images[k]=await loadImage(p)}
- const m={exportVersion:'art-pack-0.3.0',pose:{id:cfg.poseId,canvas:cfg.canvas,path:'../outfit-v09/assets/'+cfg.master.file,sha256:cfg.master.sha256},assets:{},parts:{},cases:{},coverage:{}};
+ const m={exportVersion:'art-pack-0.4.0',pose:{id:cfg.poseId,canvas:cfg.canvas,path:'../outfit-v09/assets/'+cfg.master.file,sha256:cfg.master.sha256},assets:{},parts:{},cases:{},coverage:{}};
  function save(id,c,owner,purpose,operation='source-over',extra={}){
  let a=ctx(c).getImageData(0,0,W,H).data,l=W,t=H,r=0,b=0;
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(a[(y*W+x)*4+3]){l=Math.min(l,x);t=Math.min(t,y);r=Math.max(r,x+1);b=Math.max(b,y+1)}

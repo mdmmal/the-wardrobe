@@ -1,3 +1,17 @@
+# Current checkpoint — art-pack-0.4.0 (2026-12-18)
+
+See [FOOTWEAR-CHECKPOINT-v04.md](FOOTWEAR-CHECKPOINT-v04.md) for the latest complete technical report and visual evidence.
+
+- 40/84 cells internally reviewed (47.6%), 46 registered assets, 126 art/mask parts, 205 exact recipes.
+- Footwear 16/16; bottoms 3/16; tops 1/16; layering 0/16; supplement 20/20.
+- 152 internally reviewed exact recipes, 45 diagnostic candidates, eight historical legacy candidates. No owner/device approval.
+- Reusable art-only hem/footwear compiler with 125 independent shoe swaps, 18 new bottom swaps and 29 unsupported states. Original master, six assets, 61 prior parts and 77 prior recipes retained.
+- 44 cells remain, material-aware recoloring and owner/device approval remain pending.
+
+The report below is the historical v0.3.0 baseline, preserved for audit (not current totals).
+
+---
+
 # The Wardrobe — mannequin integration progress report
 **Date:** 2026-12-18 (Central time context)  
 **Branch:** `art/mannequin-integration`  

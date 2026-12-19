@@ -1,0 +1,343 @@
+{
+  "F01": {
+    "id": "f01-jordan1-high",
+    "family": "high-top",
+    "material": "leather/rubber appearance",
+    "palette": [
+      "black",
+      "white"
+    ],
+    "desc": "Air Jordan 1 High inspired black/white",
+    "left": {
+      "top": "M 290 1400 L 336 1383 Q 343 1366 354 1364 Q 376 1357 400 1365 L 416 1374 L 438 1400",
+      "dx": -5,
+      "dy": 21,
+      "maskY": 1403
+    },
+    "right": {
+      "top": "M 540 1400 L 560 1376 L 575 1365 Q 598 1357 620 1365 L 639 1375 L 663 1400",
+      "dx": -5,
+      "dy": 21,
+      "maskY": 1403
+    },
+    "references": [
+      "https://www.nike.com/jordan/air-jordan-1"
+    ]
+  },
+  "F02": {
+    "id": "f02-jordan3",
+    "family": "mid-top",
+    "material": "leather/elephant-print rubber appearance",
+    "palette": [
+      "white",
+      "grey",
+      "red"
+    ],
+    "desc": "Air Jordan 3 inspired white cement",
+    "left": {
+      "top": "M 290 1415 L 337 1390 Q 343 1383 350 1383 Q 349 1367 375 1367 Q 395 1366 404 1383 L 416 1385 L 441 1415",
+      "dx": -6,
+      "dy": 22,
+      "maskY": 1410
+    },
+    "right": {
+      "top": "M 532 1415 L 558 1386 L 571 1383 Q 578 1367 600 1367 Q 624 1366 632 1383 L 644 1388 L 680 1415",
+      "dx": -3,
+      "dy": 22,
+      "maskY": 1410
+    },
+    "references": [
+      "https://www.nike.com/jordan/air-jordan-3"
+    ]
+  },
+  "F03": {
+    "id": "f03-jordan4",
+    "family": "mid-top",
+    "material": "leather/mesh/rubber appearance",
+    "palette": [
+      "white",
+      "red",
+      "grey"
+    ],
+    "desc": "Air Jordan 4 inspired white/red",
+    "left": {
+      "top": "M 300 1419 L 342 1393 L 350 1388 Q 351 1354 380 1354 Q 407 1353 412 1388 L 425 1390 L 447 1419",
+      "dx": -7,
+      "dy": 24,
+      "maskY": 1410
+    },
+    "right": {
+      "top": "M 533 1419 L 559 1393 L 575 1388 Q 578 1354 607 1354 Q 635 1354 639 1388 L 651 1392 L 683 1419",
+      "dx": -10,
+      "dy": 24,
+      "maskY": 1410
+    },
+    "references": [
+      "https://www.nike.com/jordan/air-jordan-4"
+    ]
+  },
+  "F04": {
+    "id": "f04-jordan11",
+    "family": "high-top",
+    "material": "patent leather/textile/rubber appearance",
+    "palette": [
+      "white",
+      "red",
+      "grey"
+    ],
+    "desc": "Air Jordan 11 inspired white/red",
+    "left": {
+      "top": "M 290 1418 L 337 1385 L 348 1382 Q 350 1368 377 1368 Q 402 1368 409 1382 L 418 1385 L 443 1418",
+      "dx": -6,
+      "dy": 20,
+      "maskY": 1410
+    },
+    "right": {
+      "top": "M 532 1418 L 559 1385 L 572 1382 Q 578 1369 602 1369 Q 626 1369 632 1382 L 644 1385 L 677 1418",
+      "dx": -5,
+      "dy": 20,
+      "maskY": 1410
+    },
+    "references": [
+      "https://www.nike.com/jordan/air-jordan-11"
+    ]
+  },
+  "F06": {
+    "id": "f06-dunk-low",
+    "family": "low-sneaker",
+    "material": "leather/rubber appearance",
+    "palette": [
+      "mustard",
+      "white"
+    ],
+    "desc": "Nike Dunk Low inspired mustard/white",
+    "left": {
+      "top": "M 292 1440 L 339 1415 Q 346 1406 352 1404 Q 374 1397 393 1401 Q 406 1406 414 1416 L 435 1440",
+      "dx": -4,
+      "dy": 21,
+      "maskY": 1434
+    },
+    "right": {
+      "top": "M 532 1440 L 550 1420 Q 560 1408 571 1405 Q 591 1397 614 1402 Q 632 1406 643 1420 L 681 1440",
+      "dx": -3,
+      "dy": 21,
+      "maskY": 1434
+    },
+    "references": [
+      "https://www.nike.com/pt/en/t/buty-meskie-dunk-low-retro-RPBjMHNC/DD1391-100"
+    ]
+  },
+  "F07": {
+    "id": "f07-nb9060",
+    "family": "low-sneaker",
+    "material": "mesh/suede/sculpted rubber appearance",
+    "palette": [
+      "cream",
+      "grey",
+      "beige"
+    ],
+    "desc": "New Balance 9060 inspired cream/grey",
+    "left": {
+      "top": "M 286 1430 L 337 1402 L 349 1397 Q 356 1384 375 1382 Q 393 1382 403 1394 L 411 1392 L 451 1430",
+      "dx": -4,
+      "dy": 23,
+      "maskY": 1422
+    },
+    "right": {
+      "top": "M 529 1430 L 550 1402 L 568 1396 Q 581 1382 601 1382 Q 621 1382 635 1396 L 644 1403 L 683 1430",
+      "dx": -4,
+      "dy": 23,
+      "maskY": 1422
+    },
+    "references": [
+      "https://www.newbalance.com/pd/9060/U9060V1-50899-PMG-NA-AUC.html"
+    ]
+  },
+  "F08": {
+    "id": "f08-samba",
+    "family": "low-sneaker",
+    "material": "leather/suede/gum appearance",
+    "palette": [
+      "white",
+      "black",
+      "gum"
+    ],
+    "desc": "Adidas Samba OG inspired white/black/gum",
+    "left": {
+      "top": "M 295 1455 L 344 1438 Q 349 1429 356 1427 Q 362 1411 377 1410 Q 394 1409 405 1418 L 417 1437 Q 419 1433 420 1427 L 442 1455",
+      "dx": -4,
+      "dy": 24,
+      "maskY": 1467
+    },
+    "right": {
+      "top": "M 532 1455 L 558 1440 L 575 1439 Q 583 1419 590 1415 Q 603 1409 617 1413 Q 628 1418 640 1434 L 653 1438 L 686 1455",
+      "dx": -4,
+      "dy": 24,
+      "maskY": 1467
+    },
+    "references": [
+      "https://www.adidas.com/us/samba-og-shoes/B75806.html"
+    ]
+  },
+  "F10": {
+    "id": "f10-espresso-chunky-penny",
+    "family": "lug-dress",
+    "material": "leather/lug rubber appearance",
+    "palette": [
+      "espresso",
+      "black"
+    ],
+    "desc": "Espresso chunky penny loafer",
+    "left": {
+      "top": "M 292 1480 L 334 1464 L 348 1441 Q 363 1436 376 1435 Q 395 1435 408 1453 L 416 1430 L 430 1458 L 443 1480",
+      "dx": -4,
+      "dy": -2,
+      "maskY": 1465
+    },
+    "right": {
+      "top": "M 528 1480 L 553 1458 L 566 1430 L 574 1453 Q 588 1435 605 1435 Q 623 1436 637 1441 L 659 1464 L 684 1480",
+      "dx": 0,
+      "dy": -2,
+      "maskY": 1465
+    }
+  },
+  "F11": {
+    "id": "f11-black-lug-derby",
+    "family": "lug-dress",
+    "material": "leather/lug rubber appearance",
+    "palette": [
+      "black"
+    ],
+    "desc": "Black lug-sole Derby",
+    "left": {
+      "top": "M 295 1460 L 340 1445 L 350 1440 Q 364 1426 379 1425 Q 397 1425 409 1440 L 417 1434 L 440 1460",
+      "dx": -4,
+      "dy": 3,
+      "maskY": 1450
+    },
+    "right": {
+      "top": "M 530 1460 L 555 1430 L 562 1440 Q 580 1425 598 1425 Q 617 1425 631 1440 L 643 1445 L 680 1460",
+      "dx": -1,
+      "dy": 3,
+      "maskY": 1450
+    }
+  },
+  "F12": {
+    "id": "f12-black-captoe-oxford",
+    "family": "low-dress",
+    "material": "polished leather appearance",
+    "palette": [
+      "black"
+    ],
+    "desc": "Classic cap-toe Oxford",
+    "left": {
+      "top": "M 293 1464 L 337 1445 L 350 1436 Q 365 1422 381 1421 Q 397 1421 409 1437 L 418 1434 L 440 1464",
+      "dx": -4,
+      "dy": 5,
+      "maskY": 1454
+    },
+    "right": {
+      "top": "M 529 1464 L 556 1434 L 568 1437 Q 582 1421 597 1421 Q 615 1421 630 1436 L 644 1445 L 683 1464",
+      "dx": 0,
+      "dy": 5,
+      "maskY": 1454
+    }
+  },
+  "F13": {
+    "id": "f13-maple-wallabee",
+    "family": "low-moc",
+    "material": "suede/crepe appearance",
+    "palette": [
+      "maple",
+      "tan"
+    ],
+    "desc": "Maple suede Wallabee-style moccasin",
+    "left": {
+      "top": "M 290 1458 L 338 1439 L 346 1419 L 353 1428 L 360 1431 Q 376 1428 394 1431 L 401 1429 L 413 1420 L 430 1438 L 446 1458",
+      "dx": -5,
+      "dy": 2,
+      "maskY": 1445
+    },
+    "right": {
+      "top": "M 529 1458 L 553 1438 L 563 1420 L 573 1429 L 580 1431 Q 597 1428 614 1431 L 624 1428 L 633 1419 L 649 1439 L 684 1458",
+      "dx": -1,
+      "dy": 2,
+      "maskY": 1445
+    },
+    "references": [
+      "https://www.clarks.com/en-us/wallabee/26155515-p"
+    ]
+  },
+  "F14": {
+    "id": "f14-espresso-chelsea",
+    "family": "ankle-boot",
+    "material": "suede/elastic/rubber appearance",
+    "palette": [
+      "espresso",
+      "black"
+    ],
+    "desc": "Dark brown suede Chelsea boot",
+    "left": {
+      "top": "M 288 1415 L 348 1398 L 365 1396 L 366 1380 Q 366 1376 371 1376 L 390 1376 L 391 1396 L 410 1397 L 423 1407 L 443 1415",
+      "dx": -5,
+      "dy": 0,
+      "maskY": 1408
+    },
+    "right": {
+      "top": "M 529 1415 L 557 1407 L 568 1397 L 588 1396 L 588 1380 Q 589 1376 594 1376 L 612 1376 L 614 1396 L 633 1397 L 644 1407 L 681 1415",
+      "dx": -1,
+      "dy": 0,
+      "maskY": 1408
+    }
+  },
+  "F15": {
+    "id": "f15-wheat-six-inch",
+    "family": "tall-boot",
+    "material": "nubuck/padded textile/lug rubber appearance",
+    "palette": [
+      "wheat",
+      "brown"
+    ],
+    "desc": "Wheat Timberland six-inch inspired boot",
+    "left": {
+      "top": "M 288 1395 L 337 1370 L 347 1366 L 350 1355 Q 364 1346 378 1347 Q 396 1347 405 1356 L 410 1367 L 423 1371 L 444 1395",
+      "dx": -5,
+      "dy": 5,
+      "maskY": 1380
+    },
+    "right": {
+      "top": "M 530 1395 L 555 1370 L 567 1366 L 573 1355 Q 588 1347 603 1347 Q 620 1347 629 1356 L 635 1367 L 648 1371 L 687 1395",
+      "dx": -1,
+      "dy": 5,
+      "maskY": 1380
+    },
+    "references": [
+      "https://www.timberland.com/en-us/p/men/footwear-10039/mens-timberland-premium-6-inch-waterproof-boot-TB110061713"
+    ]
+  },
+  "F16": {
+    "id": "f16-taupe-boston-clog",
+    "family": "open-heel",
+    "material": "suede/cork/rubber appearance",
+    "palette": [
+      "taupe",
+      "brown"
+    ],
+    "desc": "Boston-style open-back suede clog",
+    "left": {
+      "top": "M 280 1480 L 324 1466 L 344 1453 L 353 1453 Q 357 1438 378 1438 Q 395 1437 407 1444 L 417 1456 L 448 1480",
+      "dx": -3,
+      "dy": -3,
+      "maskY": 1475
+    },
+    "right": {
+      "top": "M 525 1480 L 553 1456 L 571 1453 Q 576 1438 597 1438 Q 615 1437 628 1444 L 639 1453 L 659 1466 L 692 1480",
+      "dx": 0,
+      "dy": -3,
+      "maskY": 1475
+    },
+    "references": [
+      "https://www.birkenstock.com/us/boston-soft-footbed-suede-leather/boston-suede-suedeleather-softfootbed-eva-u_46.html"
+    ]
+  }
+}

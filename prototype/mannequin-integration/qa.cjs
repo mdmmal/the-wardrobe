@@ -20,7 +20,7 @@ async function main(){
  assert.equal(a.slug,id);assert.equal(a.version,1);checkSource(a.source);
  for(const s of Object.values(a.presentationProvenance||{}))checkSource(s);
  for(const p of a.parts){assert.equal(m.parts[p].owner,id);assert(m.parts[p]);}
- if(a.category==='shoe'){assert.equal(a.parts.length,2);assert(m.parts[a.parts[0]].x+m.parts[a.parts[0]].width<=496);assert(m.parts[a.parts[1]].x>=496)}
+ if(a.category==='shoe'){const pair=a.parts.filter(p=>m.parts[p].operation==='source-over');assert.equal(pair.length,2);assert(m.parts[pair[0]].x+m.parts[pair[0]].width<=496);assert(m.parts[pair[1]].x>=496)}
  }
  for(const [id,p] of Object.entries(m.parts)){
  const bytes=fs.readFileSync(path.join(root,p.path));assert.equal(bytes[25],6,'PNG RGBA '+id);
@@ -30,16 +30,20 @@ async function main(){
  if(p.operation==='destination-out')assert(p.applicability?.length,id);
  }
  for(const [cell,s] of Object.entries(m.coverage))if(s.asset)assert.equal(m.assets[s.asset].referenceCell,cell);
- const rendered={};
- for(const [id,c] of Object.entries(m.cases)){
+ const rendered=id=>backdrop(compose(pack,id),bg);
+ const batch=process.argv[2]==='--render-batch',checksOnly=process.argv[2]==='--checks-only';
+ const caseEntries=checksOnly?[]:batch?Object.entries(m.cases).slice(Number(process.argv[3]),Number(process.argv[3])+Number(process.argv[4])):Object.entries(m.cases);
+ for(const [id,c] of caseEntries){
  const ids=new Set(c.assets.map(a=>{assert.equal(m.assets[a.id].version,a.version,id);return a.id}));
  for(const op of c.ops){if(op.part)assert(ids.has(m.parts[op.part].owner),id+' part owner');for(const mask of op.masks||(op.mask?[op.mask]:[]))assert(ids.has(m.parts[mask].owner),id+' mask owner');}
  const result=compose(pack,id),same=compose(pack,id);
  assert.equal(compare(result,same).changed,0,'determinism '+id);
- rendered[id]=backdrop(result,bg);
- fs.writeFileSync(path.join(ev,id+'.png'),rendered[id].toBuffer('image/png'));
+ const light=backdrop(result,bg);
+ fs.writeFileSync(path.join(ev,id+'.png'),light.toBuffer('image/png'));
  if(!id.startsWith('legacy-'))fs.writeFileSync(path.join(ev,id+'-dark.png'),backdrop(result,dark).toBuffer('image/png'));
+ if(global.gc)global.gc();
  }
+ if(batch){console.log('PASS render/ownership/determinism batch',process.argv[3],caseEntries.length);return;}
  // Explicit diagnostic: reproduce the original tuck leak without the S07 mask.
  const leak=JSON.parse(JSON.stringify(m.cases['s07-tucked-legacy-loafer']));for(const op of leak.ops)if(op.masks)op.masks=op.masks.filter(x=>x!=='s07-waist-base-mask-v1');
  fs.writeFileSync(path.join(ev,'diagnostic-s07-waist-leak.png'),backdrop(composeCase(pack,leak),bg).toBuffer('image/png'));
@@ -51,9 +55,9 @@ async function main(){
  const reference=makeRenderer({canvas:createCanvas,Path2D,images:im,config:cfg});
  for(const shoe of ['runner','loafer'])for(const j of [0,1])for(const cp of [0,1]){
  const key=[shoe,j,cp].join('-'),expected=createCanvas(W,H);reference(expected,{tee:true,denim:true,shoe,jacket:!!j,cap:!!cp},{background:bg});
- const d=compare(expected,rendered['legacy-'+key]);assert(d.mean<0.15&&d.large/(W*H)<0.001);console.log('PASS legacy',key,'mean',d.mean.toFixed(5),'max',d.max,'pixels >12',d.large);
+ const d=compare(expected,rendered('legacy-'+key));assert(d.mean<0.15&&d.large/(W*H)<0.001);console.log('PASS legacy',key,'mean',d.mean.toFixed(5),'max',d.max,'pixels >12',d.large);
  }
- const swap=(a,b,region,description,threshold=4)=>{const d=compare(rendered[a],rendered[b],threshold);assert(d.changed>100,description);const [x,y,r,t]=d.bounds;assert(x>=region[0]&&y>=region[1]&&r<=region[2]&&t<=region[3],description+JSON.stringify(d));console.log('PASS independent '+description, d.changed,'px',d.bounds.join(','));};
+ const swap=(a,b,region,description,threshold=4)=>{const d=compare(rendered(a),rendered(b),threshold);assert(d.changed>100,description);const [x,y,r,t]=d.bounds;assert(x>=region[0]&&y>=region[1]&&r<=region[2]&&t<=region[3],description+JSON.stringify(d));console.log('PASS independent '+description, d.changed,'px',d.bounds.join(','));};
  swap('s07-belt-f09-black-penny','s07-belt-f05-af1-white',[280,1400,710,1584],'footwear');
  swap('f05-af1-white-legacy-denim-untucked','f05-af1-white-s10-track-untucked',[300,690,690,1510],'bottom');
  swap('s07-tucked-legacy-loafer','s07-untucked-legacy-loafer',[320,460,670,830],'tuck');
@@ -82,4 +86,11 @@ async function main(){
  console.log('PASS source hashes, immutable pose, RGBA/dimensions/origins, asset/mask ownership, 84-cell coverage, case determinism');
  console.log('Totals',Object.keys(m.assets).length,'assets;',Object.keys(m.parts).length,'parts;',Object.keys(m.cases).length,'cases; reviewed/candidate only, no release claim');
 }
-main().catch(e=>{console.error(e);process.exit(1)});
+// Native canvas resources can accumulate when rendering a large catalog in one
+// process. Bound memory by independent deterministic batches, then run the
+// original golden/locality suite once. Every case is still rendered twice.
+if(!process.argv[2]){
+ const {spawnSync}=require('node:child_process'),size=16,total=Object.keys(m.cases).length;
+ for(let start=0;start<total;start+=size){const r=spawnSync(process.execPath,[__filename,'--render-batch',String(start),String(size)],{stdio:'inherit'});if(r.status!==0)process.exit(r.status||1);}
+ const r=spawnSync(process.execPath,[__filename,'--checks-only'],{stdio:'inherit'});process.exit(r.status===0?0:r.status||1);
+}else main().catch(e=>{console.error(e);process.exit(1)});

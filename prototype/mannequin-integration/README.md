@@ -1,8 +1,12 @@
-# Mannequin integration — art pack 0.3.0
+# Mannequin integration — art pack 0.4.0
 
 **Dedicated art branch; not a deployed app.** This pack contains native transparent garments, scoped contact masks, independent case compositing and visual QA against the immutable pilot-front-a-v3 pose (992×1585). It does not change the active app or original six assets. The five main reference boards remain read-only.
 
-## Handoff status
+## Current checkpoint v0.4.0
+
+[FOOTWEAR-CHECKPOINT-v04.md](FOOTWEAR-CHECKPOINT-v04.md) describes the 14 new independent shoe pairs, 3 new bottoms, contact compiler, observed hem improvements and explicit exceptions. 40/84 references internally reviewed; 46 assets, 126 transparent parts, 205 exact cases (152 reviewed, 45 diagnostic and eight historical). 44 cells remain reference-only. Footwear is now 16/16. The original 61 part hashes and 77 exact recipes are locked. [Review matrix](evidence/footwear-v04-support.csv) enumerates the new exact states and unsupported states. Never import a candidate or mistake internal review for owner approval.
+
+## Historical v0.3 handoff status
 
 - Original six: exported as separate versioned pieces, including separated screen-left/right shoes. Eight historical complete cases reproduced; no visual approval claimed for the old cap, cuffs or collar.
 - First checkpoint: five **new** board cells prepared, explicitly reviewed on desktop: S07 high-rise navy pleated cuffed trousers; S10 black/ivory straight open-hem tricot track pants; S13 brown leather/brass belt; F09 classic black polished penny loafer; F05 white Air Force 1 '07 Low illustrated approximation. The old ecru tee has a separate full-tuck S07 presentation derivative. A tucked under-jacket variant preserves the legacy jacket contact. No ownership assertions.
@@ -19,6 +23,9 @@ node prototype/mannequin-integration/prepare.cjs
 node prototype/mannequin-integration/baseline.cjs
 node prototype/mannequin-integration/qa.cjs
 python3 prototype/mannequin-integration/evidence.py
+node prototype/mannequin-integration/footwear-qa.cjs
+node prototype/mannequin-integration/footwear-diagnostics.cjs
+python3 prototype/mannequin-integration/footwear-evidence.py
 # Isolated local visual review (not the active app):
 python3 -m http.server 8000
 # Open http://localhost:8000/prototype/mannequin-integration/preview.html
@@ -40,7 +47,7 @@ The raw worn derivative PNGs in `sources/` are archived authoring references (no
 - `coverage`: each of T01–T16, L01–L16, B01–B16, F01–F16, S01–S20 independently tracked, with actual board label, manifest, source art, row and column from `reference-catalog.json`. Existing six are not double-counted. `reviewed` means internal desktop art review only; `legacy-candidate` means reproducible historical visual candidate. The app must maintain its own approval/mapping gate.
 - `reviews.json`: explicit review decisions; preparation refuses unknown review IDs.
 
-## Audit and visual findings
+## Historical audit and visual findings (through v0.3; v0.4 changes are in the linked checkpoint)
 
 Original v0.9 is worn-source raster extraction and per-shoe native translation, not a cloth simulation. Its realism comes from raster fabric seams, directional shading and depth. The build-time app preparation makes combined masked-body pieces and two generic single-pair shoe canvases, with eight fixed keys; that is unsuitable as a general asset pack. We preserve original rendering mechanics in the regression cases while separating the master, masks and individual shoes. Original neutral tank and shorts are baked into the master, so a shorter/tucked top can expose them. Legacy under-shirt/jacket masks are scoped to that exact tee and overshirt. Do not inherit them for unrelated collar, sleeve or waist geometry. Previous source alpha has tiny far-field nonzero fringes; legacy regression retains original art rather than pretending that all historical assets are clean. Original shoes rely on trousers to hide ankle openings; the new shoes were generated on bare master feet, extracted individually and tested with specific long hems only.
 
