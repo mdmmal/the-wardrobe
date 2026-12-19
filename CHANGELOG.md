@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## Full desktop browser gate passes; private candidate staged (2026-12-19)
+- Owner Mac Chromium run passed focused PWA and all 10 current named scenarios from source `665496c`; all 11 PWA checkpoints including exact corruption repair, transport, staged update and data preservation passed.
+- Verified same-source seven-file production artifact and confirmed existing Site owner-only, saved unpublished version 3; prior live version 2 retained. No application code, deployed release or artwork branch changes. Owner backup/empty-closet confirmation and actual iPhone trial next. See docs/47.
+
 ## Third browser run and offline repair serialization (2026-12-18)
 - Owner PWA rerun confirmed actual worker-served offline navigation, non-overlapping Save/Wear, persisted history and disconnected/reconnected origin probe. Subsequent corrupt-icon recovery/readiness timed out.
 - Reproduced and fixed a readiness/repair race in client-source regression, added exact worker repair diagnostics/expected-build guard, coalesced lifecycle checks, bounded reconnect and failure evidence. Full automated suite passed; affected and full browser rerun pending. No deployment or art changes. See docs/46.

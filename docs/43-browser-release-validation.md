@@ -72,3 +72,7 @@ See [docs/44](44-first-browser-run-and-harness-corrections.md): 8/10 complete sc
 ## Third owner run
 
 [docs/46](46-browser-offline-repair-race.md): real browser verified offline origin refusal, Save/Wear normal click with feedback visible, offline history reopened, and reconnection. Corrupt-icon readiness timed out. New deterministic PWA client test reproduced a status/repair race; serialized fix and worker diagnostics passed source tests. Focused PWA and full current-build suite still required; later recovery/update cases not run in owner evidence.
+
+## Full current browser gate — PASS
+
+[docs/47](47-browser-gate-pass-and-private-release-candidate.md) supersedes the rerun blocker: owner Mac source `665496c`, focused PWA and all ten current named scenarios pass. All eleven PWA checkpoints pass. The next gate is safe private promotion and actual iPhone validation, not further routine desktop reruns. Expanded artwork and owner utility remain distinct.

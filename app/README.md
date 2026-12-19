@@ -19,7 +19,7 @@ Open http://127.0.0.1:8765/ in a normal browser on that computer. The generated 
 
 ## Catalog and outfit construction (source only, not published)
 - Browse 84 reference designs by type and record optional construction, model and colorway. Reference selection is not mannequin mapping; the six existing equivalents remain separate.
-- Schema-1 and schema-2 data and backup migration to schema 3; real legacy IndexedDB and actual UI test pending due unavailable Chromium. Reproduce using `catalog-qa.html`; see [checkpoint](../docs/35-catalog-and-schema-v2.md).
+- Schema-1 and schema-2 data and backup migration to schema 3; legacy IndexedDB and actual UI synthetic Chromium tests passed (docs/47); actual owner migration and iPhone pending. Reproduce using `catalog-qa.html`; see [checkpoint](../docs/35-catalog-and-schema-v2.md).
 
 - 13 independent outfit slots, explicit tuck, layer/accessory choices, locks, clear/undo, honest unsupported Layout fallback and saved/worn construction identity. Expanded styles are not assessed by the limited matcher. See [construction checkpoint](../docs/36-outfit-construction-schema-v3.md) and run `construction-qa.html` when actual browser QA is available.
 
@@ -57,11 +57,11 @@ See [Gate D checkpoint and reproduction](../docs/37-art-pack-import.md). The def
 
 ## Typed style recipes (source only)
 
-[Style engine checkpoint](../docs/38-style-recipe-engine.md). Owned-only deterministic recipe and palette ranking supports typed athletic, utility, rugby, linen and tailoring looks; advanced explicit styling stays unchanged except core unlocked swaps checked against it. Unknown core details and unsupported recipes abstain. New assessment provenance stays with the history. Shop uses the same recipe evaluator and expanded catalog candidates. Run `node app/style-rules-test.cjs` and the browser matcher/construction QA. Actual browser, owner taste and iPhone pending.
+[Style engine checkpoint](../docs/38-style-recipe-engine.md). Owned-only deterministic recipe and palette ranking supports typed athletic, utility, rugby, linen and tailoring looks; advanced explicit styling stays unchanged except core unlocked swaps checked against it. Unknown core details and unsupported recipes abstain. New assessment provenance stays with the history. Shop uses the same recipe evaluator and expanded catalog candidates. Run `node app/style-rules-test.cjs` and the browser matcher/construction QA. Synthetic browser passed (docs/47); owner taste and iPhone pending.
 
 ## Expanded Shop (source only)
 
-[Shopping checkpoint](../docs/39-shopping-gap-engine.md). Run `node app/shop-test.cjs` and the generated isolated `shop-qa.html`. No live retailer or checkout, no new art mapping, and all found items remain hypothetical until explicitly added through Closet. Browser and iPhone remain pending.
+[Shopping checkpoint](../docs/39-shopping-gap-engine.md). Run `node app/shop-test.cjs` and the generated isolated `shop-qa.html`. No live retailer or checkout, no new art mapping, and all found items remain hypothetical until explicitly added through Closet. Synthetic browser passed (docs/47); iPhone remains pending.
 
 ## Offline artwork management (source only)
 
@@ -69,8 +69,8 @@ See [checkpoint and reproduction](../docs/40-offline-artwork-management.md). Set
 
 ## Consolidated regression checkpoint (source only)
 
-[QA report and corrective changes](../docs/42-consolidated-app-regression.md). Run the full `npm test` or `node app/integration-test.cjs` after build. The workflow test executes actual UI handlers, page generation and canonical data functions using synthetic photos and simulated revisions; not actual browser/IndexedDB. Service worker checks exact cached bytes and recovery; actual offline launch on this build is not yet verified. Existing art download/native cases were rerun in the QA channel only.
+[QA report and corrective changes](../docs/42-consolidated-app-regression.md). Run the full `npm test` or `node app/integration-test.cjs` after build. The workflow test executes actual UI handlers, page generation and canonical data functions using synthetic photos and simulated revisions; not actual browser/IndexedDB. Service worker checks exact cached bytes and recovery; actual synthetic offline launch on the corrected build verified (docs/47); device pending. Existing art download/native cases were rerun in the QA channel only.
 
 ## Browser release-validation runner
 
-See [docs/43](../docs/43-browser-release-validation.md). On a local development machine, after installing the repository dependencies and Pillow: `npx playwright install chromium`, then `npm run test:browser`. Optionally use `npx playwright install webkit` and `npm run test:browser -- --webkit`. This executes ten isolated synthetic browser scenarios, including PWA offline history writes, cache repair and a staged update; JSON evidence is gitignored under `app/qa/local/`. Never deploy QA routes. Current environment preflight was blocked by missing browser executables; actual run and real iPhone trial are pending. The infrastructure self-test in `npm test` is not browser acceptance.
+See [docs/43](../docs/43-browser-release-validation.md). On a local development machine, after installing the repository dependencies and Pillow: `npx playwright install chromium`, then `npm run test:browser`. Optionally use `npx playwright install webkit` and `npm run test:browser -- --webkit`. This executes ten isolated synthetic browser scenarios, including PWA offline history writes, cache repair and a staged update; JSON evidence is gitignored under `app/qa/local/`. Never deploy QA routes. Development host preflight was blocked by missing browser executables; the owner Mac full run later passed 10/10 including PWA (docs/47). Private candidate saved, not deployed; real iPhone trial pending. The infrastructure self-test in `npm test` is not browser acceptance.
