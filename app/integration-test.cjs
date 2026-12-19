@@ -77,6 +77,20 @@ const run=vm.runInNewContext(source+`
  WardrobeStorage.verifyPhoto=verify;delete globalThis.navigator;delete globalThis.isSecureContext;
  actions.discardAdd();
  console.log('PASS: guided capture review, cancel, retake and explicit intake acceptance; no automatic persistence.');
+ // Actual photo editor actions: inspect is a separate view, cannot be saved;
+ // accepted prior derivative is never reconstructed if Apply is unchanged.
+ actions.add();await intakePhoto(image);actions.formRole('top');actions.formColor('Cream');
+ const savedView={...W.photoPrep.initial(),background:W.photoPrep.BACKGROUND,image:new Blob(['synthetic saved derivative bytes'],{type:'image/png'})};
+ state.form.photoView=savedView;const frameNode=el('photo-frame');frameNode.dataset={};let draws=0;
+ frameNode.getContext=()=>({drawImage(){draws++;}});frameNode.toBlob=()=>assert.fail('Do not re-encode accepted view');
+ openSheet('Prepare photo','fixture');photoEditor={form:state.form,source:image,view:W.photoPrep.geometry(savedView),image:{width:128,height:128},preserved:savedView,savedImage:{},ready:true,reviewAvailable:false,inspecting:false};
+ refreshPhotoFrame();assert.equal(draws,1);assert.equal(photoEditor.view.background,W.photoPrep.BACKGROUND);assert(el('photo-removal-toggle').hidden);assert.equal(state.form.photoView,savedView);
+ await actions.applyPhotoFrame();assert(!photoEditor);assert.equal(state.form.photoView,savedView);assert.equal(writes,0);
+ openSheet('Prepare photo','fixture');photoEditor={form:state.form,source:image,view:W.photoPrep.geometry(savedView),image:{},ready:true,reviewAvailable:true,inspecting:false};
+ actions.inspectPhotoRemoval();assert(photoEditor.inspecting);assert(frameNode.hidden);assert(!el('photo-removal-review').hidden);await actions.applyPhotoFrame();assert(photoEditor);assert.equal(state.form.photoView,savedView);
+ actions.inspectPhotoRemoval();assert(!photoEditor.inspecting);assert(!frameNode.hidden);assert(el('photo-removal-review').hidden);actions.close();assert.equal(state.form.photoView,savedView);assert.equal(state.form.photo,image);assert.equal(writes,0);actions.discardAdd();
+ console.log('PASS: actual editor controls keep prior accepted derivative bytes, inspection cannot persist, return/cancel retain original and draft, no writes.');
+
 
  const top=await add('top','White','Regular','White shirt',{subtype:'dress-shirt',collar:'point',length:'regular',material:'cotton'});
  const bottom=await add('bottom','Navy','Wide','Navy trouser',{subtype:'trousers',front:'pleated',waist:'high',waistband:'belt-loops',hem:'cuffed'});

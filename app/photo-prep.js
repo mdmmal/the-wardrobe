@@ -99,6 +99,25 @@ function isolatePixels(src,w,h){
   if(end>major){second=major;major=end;}else if(end>second)second=end;
  }
  if((major+second)<foreground*.88)return fail('The foreground looks fragmented. A crop is safer.');
+ // Two specific ambiguity checks: a coherent subtly different region inside
+ // an almost uniform removed background, and a substantial retained exterior
+ // region that resembles a shaded version of the background. Neither test can
+ // identify fabric or shadow semantically; refuse rather than guess.
+ const neighbors=(i,visit)=>{const x=i%w,y=Math.floor(i/w);if(x>x0)visit(i-1);if(x<x1)visit(i+1);if(y>y0)visit(i-w);if(y<y1)visit(i+w);};
+ function ambiguousRegion(eligible,adjacent,minimum){
+  const visited=new Uint8Array(n);
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+   const seed=y*w+x;if(visited[seed]||!eligible(seed))continue;
+   let head=0,end=1,touches=false;queue[0]=seed;visited[seed]=1;
+   while(head<end){const i=queue[head++];neighbors(i,j=>{if(adjacent(j))touches=true;if(!visited[j]&&eligible(j)){visited[j]=1;queue[end++]=j;}});}
+   if(touches&&end>=minimum)return true;
+  }
+  return false;
+ }
+ if(p95<=1&&ambiguousRegion(i=>mask[i]&&distance(i*4)>=p95+2,i=>!mask[i]&&src[i*4+3]>8,Math.max(area*.008,foreground*.035)))return fail('A subtle color patch touches the garment and may be fabric. Use a more contrasting background.');
+ const shade=i=>{if(mask[i]||src[i*4+3]<250)return false;const d0=src[i*4]-bg[0],d1=src[i*4+1]-bg[1],d2=src[i*4+2]-bg[2],d=distance(i*4);return d>tolerance&&d<=tolerance+45&&Math.max(d0,d1,d2)-Math.min(d0,d1,d2)<=10;};
+ let contrast=0;for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++){const i=y*w+x;if(!mask[i]&&src[i*4+3]>8&&distance(i*4)>tolerance+45)contrast++;}
+ if(contrast>=foreground*.25&&ambiguousRegion(shade,i=>mask[i],Math.max(area*.012,foreground*.075)))return fail('A background-like edge may be shadow or fabric. Try more even light or keep the background.');
  // A clearly detached, small-but-visible secondary region may be clutter.
  // Two comparable components remain supported (shoe pairs). We do not
  // silently delete either region: an accessory or unusual garment may be real.
@@ -109,10 +128,18 @@ function isolatePixels(src,w,h){
 }
 // Only after a candidate is accepted for review do we project it into the
 // normalized frame. No Mask or third-party inference is required.
-function isolate(canvas,scratch){
+function isolate(canvas,scratch,review=null){
  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
  const frame=ctx.getImageData(0,0,w,h),result=isolatePixels(frame.data,w,h);
  if(!result.ok)return result;
+ // Show the exact removed pixels on the unscaled prepared frame, rather
+ // than asking the owner to compare a recentered silhouette to the original.
+ // Review canvas is separate and never used as the persisted derivative.
+ if(review){
+  review.width=w;review.height=h;const overlay=review.getContext('2d').createImageData(w,h);overlay.data.set(frame.data);
+  for(let i=0;i<frame.data.length;i+=4)if(frame.data[i+3]>=250&&result.pixels[i+3]===0){overlay.data[i]=Math.round(frame.data[i]*.35+255*.65);overlay.data[i+1]=Math.round(frame.data[i+1]*.35+54*.65);overlay.data[i+2]=Math.round(frame.data[i+2]*.35+104*.65);}
+  review.getContext('2d').putImageData(overlay,0,0);
+ }
  frame.data.set(result.pixels);scratch.width=w;scratch.height=h;
  scratch.getContext('2d').putImageData(frame,0,0);
  const [x,y,cw,ch]=result.bounds,scale=Math.min((WIDTH-2*PAD)/cw,(HEIGHT-2*PAD)/ch);

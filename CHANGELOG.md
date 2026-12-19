@@ -1,3 +1,6 @@
+# Cutout ambiguity and removal review (December 19, 2026)
+- Two specific synthetic false candidates now refused; added exact removed-pixel inspection separate from exported image, Apply blocked during inspection, previously accepted derivative reopens and applies unchanged without regeneration. No schema or UI redesign. Known-mask 7 exact/7 declines/2 incorrect review-only on initial 16; six extra cases include deliberate false refusal, four more shoe board cells declined. Source suite pass, current browser/device/owner pending. See docs/63. No deployment/art merge.
+
 # Current release-input review (December 19, 2026)
 - Rebuilt default private candidate twice with all seven files byte-identical; worker integrity, no compact experiment/disposable QA code or expanded art in the default production shell; focused PWA test and current source suite pass. Native browser unavailable, owner acceptance deferred; no runtime/deploy/storage change. Docs/62 records hashes, candidate restrictions and next test gate.
 

@@ -26,12 +26,23 @@ const spec=[
  {id:'strong-light-gradient',mask:tee,bg:(x)=>mod(cream,(x-160)*.45),fg:()=>navy,expect:'decline'},
  {id:'clipped-sleeve',mask:(x,y)=>tee(x+60,y),bg:()=>cream,fg:()=>navy,expect:'decline'},
  {id:'low-contrast-uniform',mask:tee,bg:()=>cream,fg:()=>mod(cream,-3),expect:'decline'},
- {id:'near-background-sleeves',mask:tee,bg:()=>cream,fg:(x,y)=>x<103||x>=218?mod(cream,-2):navy,expect:'challenge'},
- {id:'sleeve-side-shadow',mask:tee,bg:(x,y)=>tee(x-13,y-11)?mod(cream,-37):cream,fg:()=>navy,expect:'challenge'},
+ {id:'near-background-sleeves',mask:tee,bg:()=>cream,fg:(x,y)=>x<103||x>=218?mod(cream,-2):navy,expect:'decline'},
+ {id:'sleeve-side-shadow',mask:tee,bg:(x,y)=>tee(x-13,y-11)?mod(cream,-37):cream,fg:()=>navy,expect:'decline'},
  {id:'detached-clutter',mask:tee,bg:(x,y)=>rect(240,264,275,292)(x,y)?rust:cream,fg:()=>navy,expect:'decline'},
  {id:'touching-clutter',mask:tee,bg:(x,y)=>rect(205,260,250,290)(x,y)?rust:cream,fg:()=>navy,expect:'challenge'},
  {id:'enclosed-background',mask:(x,y)=>coat(x,y)&&!rect(140,140,180,224)(x,y),bg:()=>cream,fg:()=>navy,expect:'challenge'},
  {id:'textured-surface',mask:pants,bg:(x,y)=>mod(cream,((Math.floor(x/12)+Math.floor(y/12))%2)*-32),fg:()=>dark,expect:'decline'},
+];
+// Extra counterexamples exercise different directions and contrast without
+// counting them in the original 16-scene checkpoint. True fabric can be
+// background-like; document deliberate false refusals, never remove blindly.
+const extra=[
+ {id:'dark-background-pale-edge',mask:tee,bg:()=>dark,fg:(x,y)=>x<103||x>=218?mod(dark,3):white,expect:'decline'},
+ {id:'shadow-opposite-side',mask:pants,bg:(x,y)=>pants(x+15,y-9)?mod(cream,-34):cream,fg:()=>navy,expect:'decline'},
+ {id:'solid-medium-gray',mask:tee,bg:()=>cream,fg:()=>mod(cream,-39),expect:'clean'},
+ {id:'two-tone-real-fabric',mask:tee,bg:()=>cream,fg:(x,y)=>x<103||x>=218?mod(cream,-38):navy,expect:'decline'},
+ {id:'near-background-but-enclosed-logo',mask:tee,bg:()=>cream,fg:(x,y)=>rect(138,150,182,187)(x,y)?mod(cream,-2):navy,expect:'clean'},
+ {id:'contrast-pair-with-soles',mask:shoes,bg:()=>dark,fg:(x,y)=>y>265?white:rust,expect:'clean'}
 ];
 function build(s){
  const pixels=new Uint8ClampedArray(N*4),truth=new Uint8Array(N);
@@ -53,7 +64,7 @@ function assess(s){
 }
 function pixelCanvas(p){const c=createCanvas(W,H),ctx=c.getContext('2d'),im=ctx.createImageData(W,H);im.data.set(p);ctx.putImageData(im,0,0);return c;}
 function run(output){
- const cases=spec.map(assess);
+ const cases=[...spec,...extra].map(assess);
  for(const {result:r} of cases){
   if(r.expect==='clean'){assert.equal(r.disposition,'candidate',r.id);assert(r.retention>=.98&&r.precision>=.98,r.id+' clean mask');}
   if(r.expect==='decline')assert.equal(r.disposition,'declined',r.id);

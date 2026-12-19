@@ -1,3 +1,6 @@
+# Current photo quality and review checkpoint (December 19, 2026)
+Read docs/63-cutout-review-and-ambiguity.md: owner is not ready for garment/iPhone trial and wants continued development. Two known incorrect cutouts now decline, two ambiguous candidates remain, separate exact removed-pixel review and immutable re-open of previously accepted framing implemented/source-tested. Coverage tradeoff: four extra footwear board cells decline; no general recognition claim. Next bounded optional suggested framing with generous margin and explicit review; actual current browser still unavailable, continue independent work and preserve manual alternative. No deployment, artwork merge or owner photo access.
+
 # Current release inputs (December 19, 2026)
 Read docs/62-current-release-input-review.md: default seven-file candidate built twice with byte-identical release outputs, PWA source tests and QA/expanded-art exclusion pass. Native browser 0/10 NOT RUN; not release-ready, no publication. Next: current native Chromium regression on suitable executable, correct real defects, maintain art handoff, owner trials when available. No speculative new format or broadened scope to substitute for real verification.
 

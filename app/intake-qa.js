@@ -108,6 +108,8 @@
   ok(doc().getElementById('form-error').textContent.includes('HEIC')&&doc().querySelector('.photo-box img'),'unsupported HEIC is explained without losing accepted original');
   click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-frame')?.width===512,'framing preview ready');
   click('togglePhotoBackground');ok(button('togglePhotoBackground').getAttribute('aria-pressed')==='true'&&doc().getElementById('photo-background-status').textContent.includes('Cutout preview'),'plain contrasting background offers reviewed cutout');
+  click('inspectPhotoRemoval');ok(!doc().getElementById('photo-removal-review').hidden&&doc().getElementById('photo-frame').hidden&&button('applyPhotoFrame').disabled,'inspection highlights removed pixels separately and blocks apply');
+  click('inspectPhotoRemoval');ok(doc().getElementById('photo-removal-review').hidden&&!doc().getElementById('photo-frame').hidden&&!button('applyPhotoFrame').disabled,'return to cutout before applying');
   click('togglePhotoBackground');ok(button('togglePhotoBackground').getAttribute('aria-pressed')==='false','restoring the background does not change the original');
   const trim=doc().getElementById('photo-trim-0');trim.value='15';trim.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));
   ok(doc().getElementById('photo-trim-value-0').textContent==='15%','framing edge control reports crop');
@@ -153,6 +155,10 @@
   ok(d.looks.length===1&&d.worn.length===1,'saved and worn records are separate snapshots');
   click('nav','Looks');click('lookTab','Worn');click('look',d.worn[0].id);await input(replacement,'worn-input');click('close');
   click('nav','Closet');click('item',top.id);click('editPiece',top.id);ok(main().includes('QA cream tee'),'edit loads stored metadata and original photo');
+  const acceptedSrc=doc().querySelector('.photo-box img').src;
+  click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-background-status')?.textContent.includes('Previously accepted'),'previous derivative shown without rerunning cutout');
+  ok(button('togglePhotoBackground').getAttribute('aria-pressed')==='true'&&button('inspectPhotoRemoval').hidden,'old cutout has honest review state without regenerated mask');
+  click('applyPhotoFrame');await wait(()=>doc().getElementById('overlay').hidden,'close unchanged framing');ok(doc().querySelector('.photo-box img').src===acceptedSrc,'unchanged framing retains existing derivative URL');
   click('cancelAdd');ok(main().includes('Closet')&&doc().getElementById('overlay').hidden,'unchanged edit cancels without confirmation');
   click('item',top.id);click('editPiece',top.id);setName('QA revised tee');await input(replacement);click('savePiece');await idle();
   d=(await read()).data;

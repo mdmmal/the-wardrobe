@@ -23,7 +23,15 @@ const alpha=(r,x,y)=>r.pixels[(y*100+x)*4+3];
  ])assert(!inspect(c).ok,label+' should decline');
  const transparent=scene('#eee',[['#222',20,20,60,60]]);transparent.getContext('2d').clearRect(0,20,35,35);assert(!inspect(transparent).ok,'irregular alpha declines');
  const frame=createCanvas(F.WIDTH,F.HEIGHT);F.draw(frame,original,F.initial());
- const result=F.isolate(frame,createCanvas(1,1));assert(result.ok);
+ const beforeFrame=frame.getContext('2d').getImageData(0,0,F.WIDTH,F.HEIGHT).data;const review=createCanvas(1,1);
+ const result=F.isolate(frame,createCanvas(1,1),review);assert(result.ok);
+ assert.equal(review.width,F.WIDTH);assert.equal(review.height,F.HEIGHT);
+ const expected=F.isolatePixels(beforeFrame,F.WIDTH,F.HEIGHT),reviewPixels=review.getContext('2d').getImageData(0,0,F.WIDTH,F.HEIGHT).data;assert(expected.ok);
+ let marked=0;for(let i=0;i<beforeFrame.length;i+=4){const changes=beforeFrame[i+3]>=250&&expected.pixels[i+3]===0;
+  if(changes){marked++;assert.equal(reviewPixels[i],Math.round(beforeFrame[i]*.35+255*.65));assert.equal(reviewPixels[i+1],Math.round(beforeFrame[i+1]*.35+54*.65));assert.equal(reviewPixels[i+2],Math.round(beforeFrame[i+2]*.35+104*.65));assert.equal(reviewPixels[i+3],beforeFrame[i+3]);}
+  else if(beforeFrame[i+3]===255)assert.deepEqual([...reviewPixels.subarray(i,i+4)],[...beforeFrame.subarray(i,i+4)]);
+ }assert(marked>0);
+ const plain=createCanvas(F.WIDTH,F.HEIGHT);F.draw(plain,original,F.initial());assert(F.isolate(plain,createCanvas(1,1)).ok);assert.deepEqual(plain.toBuffer('image/png'),frame.toBuffer('image/png'),'inspection never alters persisted derivative bytes');
  const cctx=frame.getContext('2d');assert.equal(cctx.getImageData(5,5,1,1).data[3],0);
  assert.equal(cctx.getImageData(256,320,1,1).data[3],255);
  const png=new Blob([frame.toBuffer('image/png')],{type:'image/png'}),source=new Blob([original.toBuffer('image/png')],{type:'image/png'});
