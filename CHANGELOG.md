@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## Contextual consolidated shopping (2026-12-19)
+- Shop order draft with manual offers and retailer terms, exact size/availability status, cost breakdown, strict retailer limits, lock/edit/remove/reconsider, same-store substitution and conditional plans. Session-only USD, no owned records, no checkout/provider.
+- Source regression passes (including production VM actions and legacy art/history); catalog/Shop real-browser scripts extended, current browser NOT RUN (missing executable). Actual device and owner acceptance deferred; no deployment. See docs/55.
+
 ## Consolidated order planner core (2026-12-19)
 - Pure bounded planner enforces distinct wardrobe needs, store count, manual variant/size evidence, locks, same-store replacement and exact per-order costs; conditional totals separated. Synthetic planner tests passed. Next: contextual Shop UI. See docs/54.
 

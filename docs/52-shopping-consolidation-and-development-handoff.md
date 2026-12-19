@@ -1,6 +1,8 @@
 # The Wardrobe — consolidated shopping decision and next development handoff
 December 19, 2026 • Application track (`main`) • **Owner-approved product direction, not implemented**
 
+**Continuation update:** the original planning brief below is retained. App main now has metadata-assisted reference suggestions ([docs/53](53-assisted-reference-matching.md)), the pure order planner ([docs/54](54-order-planner-core.md)) and contextual Shop UI ([docs/55](55-contextual-order-planning.md)). Full source tests pass; actual current browser, iPhone and owner online shopping acceptance remain open. Use docs/55 for the next assignment. No release or live retailer provider.
+
 ## 1. Product decision
 
 Owner feedback: online shopping is more practical when several purchases can be ordered together; shipping, size availability and the burden of managing many orders matter. The Wardrobe must eventually plan a useful basket, not just recommend individually attractive garments.

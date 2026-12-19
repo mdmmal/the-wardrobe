@@ -1,4 +1,7 @@
-# Current application continuation (December 19, 2026)
+# Current application continuation — source checkpoints (December 19, 2026)
+Read docs/55-contextual-order-planning.md, docs/54 and docs/53: assisted reference matching and manual session-local consolidated shopping are implemented and full source tests pass. Actual current native Chromium NOT RUN (missing executable), real closet/iPhone/owner utility deferred. Next: native browser regression when available, representative capture-guide/intake feasibility per docs/50, and preserve owner acceptance gates. Do not deploy, merge art or add paid/live retail services. Earlier docs/52 planning wording describes the original assignment.
+
+# Original application continuation (December 19, 2026)
 Read docs/52-shopping-consolidation-and-development-handoff.md first for the latest work sequence and owner-approved consolidated shopping decision. Application lead on main continues metadata-first reference suggestions after docs/51 and current regression checks, then develops a small local/manual consolidated shopping planner (default max two retailers; strict single-store mode; shipping/discount/minimum-order budget; same-retailer size alternatives). Do not treat this planning decision as implemented or a new baseline release gate. No fabricated live data, scraping or paid services. Owner's real clothes/worn-photo and authenticated iPhone trials are deferred, not waived; continue independent development. Keep art branch isolated and follow its pinned export/approval contract. Private Site v3 unchanged unless separately validated and authorized. Older milestones below are historical where newer docs supersede their next-task wording.
 
 # Parallel-session ownership (December 18, 2026)

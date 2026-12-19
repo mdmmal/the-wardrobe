@@ -55,6 +55,28 @@
   click('foundShop'); // result sheet has Check another piece
   for(const [id,v] of [['found-type','sneaker'],['found-color','cream'],['found-cut','regular']])doc().getElementById(id).value=v;
   click('checkFound');ok(sheet().includes('Check your existing pieces')&&sheet().includes('QA Cream retro runners'),'near-duplicate found piece flags actual owned item');click('close');
+  // Actual contextual order controls using synthetic manual evidence only.
+  click('orderOpen');ok(main().includes('Plan an order')&&main().includes('session draft'),'order planner stays within Shop and is session-local');
+  click('orderRetailerEditor');
+  const fill=values=>{for(const [id,v] of Object.entries(values)){const e=doc().getElementById(id);if(!e)throw Error('Missing order field '+id);e.value=v;}};
+  fill({'retailer-name':'Synthetic Store','retailer-min':'0','retailer-min-basis':'before','retailer-discount':'0','retailer-discount-min':'0','retailer-shipping':'threshold','retailer-fee':'8','retailer-threshold':'75','retailer-shipping-basis':'after','retailer-tax':'exempt','retailer-tax-rate':'','retailer-tax-shipping':''});
+  click('saveOrderRetailer');const rid=doc().querySelector('[data-act="orderRetailerEditor"][data-val]:not([data-val=""])').dataset.val;
+  click('orderSettings');fill({'order-mode':'single','order-single':rid,'order-budget':'100'});click('saveOrderSettings');
+  ok(main().includes('Single store · Synthetic Store'),'single-store constraint explicitly recorded');
+  click('orderOfferTarget','F09');fill({'offer-target':'F09','offer-retailer':rid,'offer-name':'Synthetic loafers','offer-url':'','offer-variant':'Black','offer-price':'45','offer-desired-size':'10','offer-size':'10','offer-stock':'available','offer-fit':'confirmed','offer-fit-note':''});
+  doc().getElementById('offer-checked').checked=true;click('saveOrderOffer');
+  ok(main().includes('Suggested order plan')&&main().includes('$53.00')&&main().includes('Recorded budget remaining'),'observed offer produces grouped merchandise, shipping and total');
+  const lock=doc().querySelector('[data-act="orderLock"]');lock.click();ok(main().includes('Unlock'),'lock is explicit and reversible');
+  click('orderLock',lock.dataset.val);click('orderReplace',lock.dataset.val);
+  ok(main().includes('stays at Synthetic Store')&&main().includes('No suitable basket'),'same-store replacement abstains without another suitable variant');
+  click('orderInclude',lock.dataset.val);ok(main().includes('Suggested order plan'),'explicit reconsider restores original offer');
+  ok(doc().documentElement.scrollWidth<=390,'order page at 390px has no document overflow');
+  click('orderBack');ok(main().includes('Check a found piece'),'original category-first Shop remains accessible');
+  click('orderOpen');
+  // Session-only drafts disappear on actual reload.
+  frame.contentWindow.location.reload();await pause(350);await ready();click('nav','Shop');click('orderOpen');
+  ok(!main().includes('Synthetic loafers')&&!main().includes('Synthetic Store'),'reload clears all order data without local closet mutation');
+  click('orderBack');
   const after=await read();ok(after.data.items.length===3&&after.data.looks.length===0&&after.data.worn.length===0,'typed targets and found checks never persist');
   log('ALL SHOP UI CHECKS PASSED');
  }catch(e){log('FAIL '+e.stack);}

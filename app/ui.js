@@ -94,8 +94,9 @@ function targetCard(t){
 }
 function shopPage(){
  if(state.mode==='sample'||state.shopExample)return sampleShopPage();
+ if(state.orderPlanOpen)return orderPlanPage();
  const result=shopResult();
- return '<section class="page"><div class="page-head"><div class="row between"><h1 class="serif">Shop</h1>'+btn(state.shopCat,'shopCat','','chip','down')+'</div><div class="row between"><p class="sub">From your closet</p>'+btn(state.shopIntent,'shopIntent','','chip','down','aria-label="Shopping occasion: '+attr(state.shopIntent)+'"')+'</div></div><div class="pad stack">'+btn('Check a found piece','foundShop','','btn','search')+(result.targets.length>1?'<p class="caption">Alternatives to explore, not a shopping list. One may fill the same gap.</p>':'')+'</div>'+
+ return '<section class="page"><div class="page-head"><div class="row between"><h1 class="serif">Shop</h1>'+btn(state.shopCat,'shopCat','','chip','down')+'</div><div class="row between"><p class="sub">From your closet</p>'+btn(state.shopIntent,'shopIntent','','chip','down','aria-label="Shopping occasion: '+attr(state.shopIntent)+'"')+'</div></div><div class="pad stack">'+btn('Check a found piece','foundShop','','btn','search')+btn('Plan an order','orderOpen','','btn','bag')+(result.targets.length>1?'<p class="caption">Alternatives to explore, not a shopping list. One may fill the same gap.</p>':'')+'</div>'+
  (result.targets.length?result.targets.map(targetCard).join(''):'<div class="empty-page">'+ico('bag')+'<h2>No justified target</h2><p class="sub">'+esc(result.reason)+'</p>'+btn('Review my closet','nav','Closet','btn','arrow')+'</div>')+
  '<div class="shop-tools"><p class="caption">Reference examples, not listings. No prices, live stock or fit predictions. Check unavailable and archived pieces before buying.</p>'+btn('Make a search phrase','manualShop','','btn','search')+btn('Explore a sample target','shopExample','','textbtn','arrow')+'</div></section>';
 }
@@ -460,8 +461,9 @@ function copyPhrase(phrase){
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(phrase).then(()=>toast('Search phrase copied.')).catch(()=>copyFallback(phrase));else copyFallback(phrase)}
 function copyFallback(phrase){openSheet('Copy search phrase','<p class="sub">Select and copy this phrase into your preferred retailer or search app.</p><input class="search" readonly id="copytext" value="'+attr(phrase)+'" aria-label="Search phrase">');el('copytext').focus();el('copytext').select()}
 const actions={
+ ...(typeof orderActions!=='undefined'?orderActions:{}),
  nav:v=>{if(state.form)return;closeSheet();state.tab=v;hideToast();render({reset:true})},settings,artDownloads,artDownload,artRemoveAsk,artRemove,workspace:workspaceSheet,
- switch:v=>{closeSheet();state.mode=v;state.tab='Style';state.form=null;state.editId=null;state.closetView='Active';state.search='';state.filter='All';state.shopExample=false;hideToast();render({reset:true})},
+ switch:v=>{closeSheet();state.mode=v;state.orderPlanOpen=false;state.tab='Style';state.form=null;state.editId=null;state.closetView='Active';state.search='';state.filter='All';state.shopExample=false;hideToast();render({reset:true})},
  view:v=>{work().view=v;render()},piece:pieceSheet,anchor:anchorSheet,construction:constructionSheet,
  setTuck:v=>{const w=work(),before=draftCheckpoint(w);if(setTuck(w,v)){closeSheet();render();toast('Top presentation updated.',()=>{if(restoreDraft(w,before))render();else toast('Could not undo because the outfit or request changed.');});}else constructionSheet()},
  clearDraft:()=>openSheet('Clear current outfit?','<p class="sub">Remove all selections, locks and styling details from this draft. Your garments and saved history will stay unchanged.</p>'+btn('Cancel','construction','','btn')+btn('Clear draft','confirmClearDraft','','btn danger')),
@@ -632,4 +634,4 @@ document.addEventListener('keydown',e=>{if(el('overlay').hidden||busy)return;if(
 el('overlay').addEventListener('click',e=>{if(e.target===el('overlay')&&!busy)closeSheet()});
 render({reset:true});boot();
 
-document.addEventListener('change',e=>{const key=e.target.dataset?.catalogField;if(key&&state.form&&!busy&&setFormDetail(state.form,key,e.target.value))render();});
+document.addEventListener('change',e=>{if(e.target.id==='offer-target'&&typeof orderTargetChanged==='function')orderTargetChanged();const key=e.target.dataset?.catalogField;if(key&&state.form&&!busy&&setFormDetail(state.form,key,e.target.value))render();});

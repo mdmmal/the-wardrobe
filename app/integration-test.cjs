@@ -8,11 +8,11 @@ const nodes=new Map(),listeners={};
 const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,inert:false,textContent:'',innerHTML:'',style:{},focus(){},setAttribute(){},removeAttribute(){},isConnected:true});return nodes.get(id)};
 const document={body:node('body'),activeElement:node('main'),getElementById:node,addEventListener:(type,fn)=>listeners[type]=fn};
 const verify=async blob=>{assert.equal(blob.type,'image/png');assert(Buffer.from(await blob.arrayBuffer()).equals(png));return blob;};
-const context={Wardrobe:W,WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeBackup:B,WardrobeStorage:{verifyPhoto:verify},Blob,URL,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),verify,Buffer};
+const context={Wardrobe:W,WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeOrderPlanner:require('./order-planner'),WardrobeBackup:B,WardrobeStorage:{verifyPhoto:verify},Blob,URL,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),verify,Buffer};
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 // Keep real UI action registration and rendering helpers; skip only live boot.
 const ui=read('ui.js').split("document.addEventListener('error'")[0];
-const source=['model.js','domain.js'].map(read).join('\n')+'\n'+ui;
+const source=['model.js','domain.js','order-ui.js'].map(read).join('\n')+'\n'+ui;
 const run=vm.runInNewContext(source+`
 (async()=>{
  let durable={data:W.empty(),revision:0},writes=0,fail=false;
@@ -87,6 +87,37 @@ const run=vm.runInNewContext(source+`
  assert.match(markup,/Hypothetical · not owned/);
  for(const t of result.targets){assert(!record.data.items.some(g=>g.id===t.id));assert.equal(t.target.provenance,'hypothetical');assert(t.complements.every(W.usable));assert.equal(t.example.filter(g=>g.provenance==='hypothetical').length,1);}
  assert.equal(writes,beforeShop);
+ // Order planner uses actual current Shop targets and the same UI actions.
+ actions.orderOpen();assert(markup.includes('Plan an order'));assert(markup.includes('Add retailer'));
+ const fill=values=>Object.entries(values).forEach(([id,value])=>{el(id).value=value;});
+ actions.orderRetailerEditor('');
+ fill({'retailer-name':'Synthetic retailer','retailer-min':'0','retailer-min-basis':'before','retailer-discount':'0','retailer-discount-min':'0','retailer-shipping':'threshold','retailer-fee':'8','retailer-threshold':'75','retailer-shipping-basis':'after','retailer-tax':'exempt','retailer-tax-rate':'','retailer-tax-shipping':'','retailer-note':'Synthetic terms'});
+ actions.saveOrderRetailer('');assert.equal(orderDraft.retailers.length,1);
+ const rid=orderDraft.retailers[0].id;
+ actions.orderSettings();fill({'order-mode':'single','order-single':rid,'order-budget':'100'});actions.saveOrderSettings();
+ assert.equal(orderDraft.mode,'single');assert.equal(orderDraft.budget,10000);
+ const target=orderTargets().find(t=>t.target.role==='accessory');assert(target);
+ function enterOffer(name,price,stock='available',fit='confirmed',id=''){
+  if(id)actions.orderOfferEditor(id);else actions.orderOfferTarget(target.id);
+  fill({'offer-target':target.id,'offer-retailer':rid,'offer-name':name,'offer-url':'','offer-variant':'Black','offer-price':price,'offer-desired-size':'34x34','offer-size':'34×34','offer-stock':stock,'offer-fit':fit,'offer-fit-note':''});
+  el('offer-checked').checked=true;actions.saveOrderOffer(id);
+ }
+ enterOffer('Synthetic offer A','45');enterOffer('Synthetic offer B','50');
+ assert.equal(orderDraft.offers.length,2);assert.equal(orderResult().plan.total,5300);
+ assert(markup.includes('Suggested order plan')&&markup.includes('$53.00'));
+ const first=orderDraft.offers[0].id,second=orderDraft.offers[1].id;
+ actions.orderLock(first);assert(orderDraft.locks.includes(first));
+ actions.orderReplace(first);assert(!orderDraft.excludedIds.includes(first));
+ actions.orderLock(first);actions.orderReplace(first);assert.equal(orderResult().plan.offers[0].id,second);
+ assert.equal(orderDraft.sameStore[target.target.role],rid);
+ enterOffer('Synthetic offer B','50','unavailable','confirmed',second);
+ assert.equal(orderResult().plan,null);assert(markup.includes('Recorded variant unavailable'));
+ actions.orderInclude(first);assert.equal(orderResult().plan.offers[0].id,first);
+ actions.orderRemove(first);assert.equal(orderResult().plan,null);
+ actions.orderClear();actions.orderClearConfirm();assert.equal(orderDraft.offers.length,0);assert.equal(orderDraft.retailers.length,0);
+ actions.orderBack();assert(markup.includes('Check a found piece'));
+ assert.equal(writes,beforeShop);assert.equal(record.data.items.length,5);
+ console.log('PASS: actual contextual order UI actions, cost, store setting, locks, same-retailer replacement, unavailable variant, remove and discard; no closet or history writes.');
  // The sample workspace cannot write any real owned records.
  actions.switch('sample');await actions.save();await actions.wear();assert.equal(writes,beforeShop);actions.switch('own');
  // Quota/conflict simulation: failed form changes do not mutate durable state.

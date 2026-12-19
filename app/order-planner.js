@@ -11,7 +11,7 @@ const retailerKey=v=>String(v||'').normalize('NFKC').trim().toLowerCase().replac
 const observed=v=>text(v)&&Number.isFinite(Date.parse(v));
 const currencies=v=>typeof v==='string'&&/^[A-Z]{3}$/.test(v);
 const shippingModes=['unknown','flat','threshold'];
-const basisModes=['before','after'];
+const basisModes=['unknown','before','after'];
 const stockModes=['available','unavailable','unknown'];
 const fitModes=['confirmed','unknown','mismatch','override'];
 function validTerms(r){
@@ -22,15 +22,16 @@ function validTerms(r){
  (r.taxMode==='unknown'||r.taxMode==='exempt'||r.taxMode==='estimate'&&Number.isSafeInteger(r.taxBps)&&r.taxBps>=0&&r.taxBps<=10000&&typeof r.taxShipping==='boolean');
 }
 function orderCost(offers,terms){
- if(!validTerms(terms)||!offers.length||offers.some(o=>o.currency!==terms.currency||!optionalMoney(o.price)))throw Error('Invalid order cost inputs.');
- const subtotal=offers.every(o=>money(o.price))?offers.reduce((sum,o)=>sum+o.price,0):null;
+ if(!validTerms(terms)||!Array.isArray(offers)||!offers.length||offers.some(o=>!o||o.retailerId!==terms.id||o.currency!==terms.currency||!optionalMoney(o.price)))throw Error('Invalid order cost inputs.');
+ const knownPrices=offers.reduce((sum,o)=>sum+(o.price??0),0);
+ const subtotal=offers.every(o=>money(o.price))?knownPrices:null;
  let discount=null,after=null,shipping=null,tax=null,minimumStatus='unknown';
  if(subtotal!==null&&terms.discount!==null){
   if(terms.discount===0)discount=0;
   else if(terms.discountMinimum!==null)discount=subtotal>=terms.discountMinimum?Math.min(terms.discount,subtotal):0;
   if(discount!==null)after=subtotal-discount;
  }
- const qualification=basis=>basis==='before'?subtotal:after;
+ const qualification=basis=>basis==='before'?subtotal:basis==='after'?after:null;
  if(terms.minimum===0)minimumStatus='met';
  else if(terms.minimum!==null&&qualification(terms.minimumBasis)!==null)minimumStatus=qualification(terms.minimumBasis)>=terms.minimum?'met':'unmet';
  if(terms.shippingMode==='flat')shipping=terms.shippingFee;
@@ -42,7 +43,8 @@ function orderCost(offers,terms){
   tax=Math.round((after+(terms.taxShipping?shipping:0))*terms.taxBps/10000);
  }
  const knownTotal=after!==null&&shipping!==null&&tax!==null?after+shipping+tax:null;
- const knownMinimum=(after??0)+(shipping??0)+(tax??0);
+ const merchandiseMinimum=after??Math.max(0,knownPrices-(terms.discount??knownPrices));
+ const knownMinimum=merchandiseMinimum+(shipping??0)+(tax??0);
  const unknown=[];
  if(subtotal===null)unknown.push('item price');
  if(discount===null)unknown.push('discount or eligibility');
@@ -54,7 +56,7 @@ function orderCost(offers,terms){
 const need=t=>t.target.role; // alternatives in one category are not independent needs
 function eligibleTarget(t){
  return t&&text(t.id)&&t.target?.provenance==='hypothetical'&&['top','bottom','shoe','layer','accessory'].includes(t.target.role)&&
- ['gap','expansion','optional'].includes(t.kind)&&t.complements?.length>0&&t.complements.every(g=>g.provenance==='owned'&&g.available&&!g.archived)&&
+ ['gap','expansion','optional'].includes(t.kind)&&Array.isArray(t.complements)&&t.complements.length>0&&t.complements.every(g=>g&&g.provenance==='owned'&&g.available&&!g.archived)&&
  t.evidence&&[t.evidence.repair,t.evidence.extension,t.evidence.finish].some(n=>Number.isInteger(n)&&n>0);
 }
 function offerIssue(o,targets,retailers,currency){
