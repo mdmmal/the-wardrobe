@@ -1,3 +1,6 @@
+# Current release inputs (December 19, 2026)
+Read docs/62-current-release-input-review.md: default seven-file candidate built twice with byte-identical release outputs, PWA source tests and QA/expanded-art exclusion pass. Native browser 0/10 NOT RUN; not release-ready, no publication. Next: current native Chromium regression on suitable executable, correct real defects, maintain art handoff, owner trials when available. No speculative new format or broadened scope to substitute for real verification.
+
 # Latest Gate H feasibility (December 19, 2026)
 Read docs/61-compact-backup-feasibility.md. QA-only binary exact-byte/reference prototype cut mixed synthetic backup by 67.7% and fresh Node file-backed restore high-water RSS from 448 to 173 MiB. Source-only evidence, no new production format or cap; legacy JSON remains authoritative, old reader does not support new binary. Next: verify current production release inputs and native browser regression when executable available; prioritize owner trial and concrete defects. Compact production adoption requires dual-reader/rollback plan, native file/IDB/device memory evidence. No deploy, art merge, or waiver of owner gates.
 

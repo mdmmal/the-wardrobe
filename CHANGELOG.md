@@ -1,3 +1,6 @@
+# Current release-input review (December 19, 2026)
+- Rebuilt default private candidate twice with all seven files byte-identical; worker integrity, no compact experiment/disposable QA code or expanded art in the default production shell; focused PWA test and current source suite pass. Native browser unavailable, owner acceptance deferred; no runtime/deploy/storage change. Docs/62 records hashes, candidate restrictions and next test gate.
+
 # Latest QA checkpoint — compact backup feasibility (December 19, 2026)
 - QA-only bounded binary container, exact-byte deduplication, manifest/payload checksums, schema-1/2/3 JSON import and legacy re-export within existing limits; 92-reference mixed and 254-reference growth synthetic workloads. Fresh file-backed Node restore peak 448 → 173 MiB, mixed file 90.8 → 29.3 MiB. Tests and reproducible commands in docs/61. No production format, cap, store/UI, art or private deploy change. Older reader rejects binary; native/device/rollback proof pending.
 

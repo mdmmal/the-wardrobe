@@ -13,6 +13,10 @@ assert.equal(read('app-shell.txt').toString(),index);
 assert(source.includes("const BUILD='"+build+"'"));
 assert.deepEqual(fs.readdirSync(folder).sort(),[...names,'index.html','sw.js'].sort());
 assert(index.includes("const NAME='wardrobe-v1-local'")&&!index.includes("const NAME='wardrobe-v1-pwa-qa'"));
+// Baseline release only: QA prototypes, disposable stores/controls and
+// unapproved expanded artwork must not reach the production shell.
+for(const marker of ['WRDBQ001','wardrobe-qa-compact','wardrobe-v1-intake-qa-','TEST_ART_PACK'])assert(!index.includes(marker),'Unexpected QA code in release: '+marker);
+assert(index.includes('globalThis.WardrobeApprovedArtPacks=[];'),'Default production build must not activate expanded art');
 assert(!fs.readFileSync(path.join(__dirname,'dist/index.html'),'utf8').includes('<meta name="wardrobe-release"'));
 assert(fs.readFileSync(path.join(__dirname,'dist/pwa-qa/index.html'),'utf8').includes("const NAME='wardrobe-v1-pwa-qa'"));
 const manifest=JSON.parse(read('manifest.webmanifest'));assert.equal(manifest.display,'standalone');assert.equal(manifest.scope,'./');assert.equal(manifest.start_url,'./');
