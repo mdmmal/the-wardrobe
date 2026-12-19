@@ -5,10 +5,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const W=require('./wardrobe-core'),C=require('./catalog'),M=require('./matcher'),Shop=require('./shop'),B=require('./backup');
 const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR4nGNkSGn5z8DAwMDEAAUAHCQB65X6AkAAAAAASUVORK5CYII=','base64');
 const nodes=new Map(),listeners={};
-const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,inert:false,textContent:'',innerHTML:'',style:{},focus(){},setAttribute(){},removeAttribute(){},isConnected:true});return nodes.get(id)};
+const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,inert:false,textContent:'',innerHTML:'',style:{},focusCount:0,focus(){this.focusCount++;},setAttribute(){},removeAttribute(){},isConnected:true});return nodes.get(id)};
 const document={body:node('body'),activeElement:node('main'),getElementById:node,addEventListener:(type,fn)=>listeners[type]=fn};
 const verify=async blob=>{assert.equal(blob.type,'image/png');assert(Buffer.from(await blob.arrayBuffer()).equals(png));return blob;};
-const context={Wardrobe:W,WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeOrderPlanner:require('./order-planner'),WardrobeCapture:require('./capture-guide'),WardrobeBackup:B,WardrobeStorage:{verifyPhoto:verify},Blob,URL,AbortController,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),verify,Buffer};
+const context={Wardrobe:W,WardrobeFocus:require('./focus-policy'),WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeOrderPlanner:require('./order-planner'),WardrobeCapture:require('./capture-guide'),WardrobeBackup:B,WardrobeStorage:{verifyPhoto:verify},Blob,URL,AbortController,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),verify,Buffer};
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 // Keep real UI action registration and rendering helpers; skip only live boot.
 const ui=read('ui.js').split("document.addEventListener('error'")[0];
@@ -22,6 +22,14 @@ const run=vm.runInNewContext(source+`
   durable={revision:rev+1,data:structuredClone(data)};writes++;return structuredClone(durable);
  }};
  record=await store.load();storageStatus='ready';syncOwned(record.data);
+ // Closing a sheet that is already closed cannot steal current focus.
+ el('nav').hidden=false;el('main').hidden=false;document.activeElement=el('nav');const mainFocus=el('main').focusCount,navFocus=el('nav').focusCount;
+ actions.close();assert.equal(el('main').focusCount,mainFocus);
+ openSheet('Focus fixture','<p>Focus test</p>');assert(el('nav').inert);actions.close();
+ assert(!el('nav').inert);assert.equal(el('nav').focusCount,navFocus+1);
+ document.activeElement=el('main');
+ console.log('PASS actual dialog handlers: no focus steal when already closed, inert background and focus returned to opening control.');
+
  // Render pages as HTML with real source; no native layout or DOM simulation.
  let markup='';
  render=()=>{markup=state.form?addPage():state.tab==='Style'?stylePage():state.tab==='Closet'?closetPage():state.tab==='Shop'?shopPage():looksPage()};

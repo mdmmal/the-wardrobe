@@ -123,6 +123,17 @@
   ok(now.data.looks.length===1&&now.data.worn.length===0,'shared ID removal only affects selected collection');
   click('undo');await idle();ok((await read()).data.worn[0].id===wid,'shared ID undo restores worn entry');
   lookTab('Worn');click('look',wid);
+  // Native focus policy and narrow viewport checks. No device-specific
+  // VoiceOver or text enlargement is inferred from these synthetic actions.
+  click('close');const navStyle=b('nav','Style');navStyle.focus();click('nav','Style');
+  ok(doc().activeElement?.dataset.act==='nav'&&doc().activeElement?.dataset.val==='Style','navigation rerender keeps visible logical focus');
+  b('settings').focus();settings();ok(doc().activeElement===doc().getElementById('sheet'),'dialog initial focus moves to sheet');
+  click('close');ok(doc().activeElement?.dataset.act==='settings','close returns to opening settings control');
+  frame.style.width='320px';await pause(100);
+  const fits=x=>x&&x.scrollWidth<=x.clientWidth+2;
+  ok(fits(doc().getElementById('header'))&&fits(doc().getElementById('main'))&&fits(doc().querySelector('.stage-head'))&&fits(doc().querySelector('.actionline')),'320px style controls fit their horizontal scroll region');
+  settings();ok(fits(doc().getElementById('sheet')),'320px backup settings sheet has no horizontal overflow');click('close');
+  frame.style.width='390px';
   log('ALL LOOKS & BACKUP UI CHECKS PASSED');
  }catch(e){log('FAIL '+e.stack);}
  finally{log(navigator.userAgent);document.querySelector('#cleanup').onclick=()=>{frame.src='about:blank';setTimeout(()=>{indexedDB.deleteDatabase(name);log('Disposed synthetic QA workspace.');},300);};}

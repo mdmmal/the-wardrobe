@@ -1,5 +1,8 @@
 # Change ledger — The Wardrobe
 
+## Accessibility source hardening (2026-12-19)
+- Preserve visible logical focus across rerenders, correct close-already-closed dialog focus steal, modal tab and return, focus-safe feedback, semantic choice labels and narrow-screen control wrapping. Five selected source contrast checks and deterministic focus/actual UI-handler tests pass; full npm suite passed. Native 320px/browser/iPhone/VoiceOver NOT RUN. No redesign or deployment. See docs/60.
+
 ## Storage and backup resilience (2026-12-19)
 - Compatible chunked JSON export/import, photo contribution budget, exact-byte restore reuse within one validation, cancellable progress and actionable quota/transaction failures. 150/100/100 synthetic fixture and 1,051 exact references pass; near-cap 94.6 MiB export peak Node RSS reduced from 619 to 228 MiB, combined restore still ~585 MiB (not iPhone evidence). Bidirectional prior/current backup compatibility passed. Full source suite passed; native browser NOT RUN. No schema/limit change, data deletion, art import or deployment. See docs/59.
 
