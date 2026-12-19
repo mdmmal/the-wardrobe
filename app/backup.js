@@ -41,7 +41,10 @@ function canonical(d){
  };
  return {schema:d.schema,items:d.items.map(garment),looks:d.looks.map(look),worn:d.worn.map(look)};
 }
-const wrapper=(state,exported=new Date().toISOString())=>({format:'wardrobe-local-backup',exported,state});
+const LEGACY_FORMAT='wardrobe-local-backup',PREPARED_FORMAT='wardrobe-local-backup-prepared-v1';
+// Same JSON schema and photo representation, but a distinct wrapper tells
+// pre-photo readers to refuse rather than silently discard the derivatives.
+const wrapper=(state,exported=new Date().toISOString())=>({format:W.requiresPreparedReader(state)?PREPARED_FORMAT:LEGACY_FORMAT,exported,state});
 // The existing JSON format repeats photo data in exact historical snapshots.
 // Report encoded payload contribution, not a browser's physical disk usage.
 const encodedBytes=b=>b instanceof Blob?4*Math.ceil(b.size/3):0;
@@ -109,7 +112,7 @@ async function decode(file,{verify=root.WardrobeStorage?.verifyPhoto,cap=CAP,sig
  let parsed;
  try{parsed=JSON.parse(await file.text());}catch{throw Error('Backup is not valid JSON.');}
  abortIf(signal);
- if(parsed?.format!=='wardrobe-local-backup')throw Error('Not a Wardrobe backup.');
+ if(![LEGACY_FORMAT,PREPARED_FORMAT].includes(parsed?.format))throw Error('Not a Wardrobe backup or unsupported backup format.');
  let data=canonical(parsed.state);parsed=null;
  // Validate the record structure before any image decode. Each photo wrapper
  // is checked at its canonical position; unknown fields are not imported.

@@ -59,6 +59,9 @@ function assetState(items,construction){
 }
 const assessable=i=>P.cuts.includes(i.cut)&&i.cut!=='unknown'&&['cream','white','black','charcoal','navy','denim','olive','brown','stone','burgundy','forest'].includes(i.color);
 function combinations(items,lane,anchorId=null,options={}){return P.combinations(items.filter(assessable),lane,anchorId,options);}
-const api={...P,palette,cuts,empty,validate,migrate,evaluate,assetState,assessable,combinations,matchesSpec:C.matchesLegacy,construction:O,artPack:A,photoPrep:F,colorSample:S,validAssessment,schema:3};
+// A prepared view is an independent saved derivative, including in
+// historical snapshots. Older release readers silently omit this field.
+const requiresPreparedReader=d=>d.items.some(g=>g.photoView!==undefined)||[...d.looks,...d.worn].some(s=>s.items.some(g=>g.photoView!==undefined));
+const api={...P,palette,cuts,empty,validate,migrate,evaluate,assetState,assessable,combinations,matchesSpec:C.matchesLegacy,construction:O,artPack:A,photoPrep:F,colorSample:S,validAssessment,requiresPreparedReader,schema:3};
 if(typeof module!=='undefined')module.exports=api;else root.Wardrobe=api;
 })(globalThis);

@@ -69,7 +69,7 @@
   await open();lookTab('Worn');click('look',wid);
   ok(sheet().includes('Actual photo')&&await bytes((await read()).data.worn[0].photo)===await bytes(wornImg),'worn photo persists across application restart');
   click('close');settings();
-  ok(sheet().includes('Estimated backup size')&&sheet().includes('not encrypted')&&b('chooseFile','backup-input'),'settings shows backup budget/privacy and keyboard-accessible restore');
+  ok(sheet().includes('Estimated backup size')&&sheet().includes('not encrypted')&&sheet().includes('Backups with prepared photos require the updated app')&&b('chooseFile','backup-input'),'settings shows backup budget/privacy and keyboard-accessible restore');
   // A concurrent write must be included in the export, even though the
   // current view is stale. Capture only the synthetic download artifact.
   await mutate(data=>{data.items.find(g=>g.id==='qa-denim').name='QA latest other-tab denim';});
@@ -79,6 +79,7 @@
   click('exportBackup');await idle();await wait(()=>downloaded,'download initiated');let backup=await downloaded;
   doc().removeEventListener('click',capture,true);
   const decoded=await WardrobeBackup.decode(backup);
+  ok(JSON.parse(await backup.text()).format==='wardrobe-local-backup','ordinary legacy-compatible backup retains its JSON wrapper');
   ok(downloadName.endsWith('.wardrobe-backup.json')&&sheet().includes('Private backup prepared')&&decoded.items.find(g=>g.id==='qa-denim').name==='QA latest other-tab denim','export initiates valid file with latest committed revision');
   ok(decoded.looks[0].id===sid&&decoded.worn[0].id===wid&&await bytes(decoded.worn[0].photo)===await bytes(wornImg),'actual exported file includes saved/worn history and exact photo bytes');
   await open();settings();

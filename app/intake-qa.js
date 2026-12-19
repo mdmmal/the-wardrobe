@@ -140,6 +140,8 @@
   ok(d.items.length===8&&d.items.every(g=>g.provenance==='owned'&&g.asset===null&&g.photo instanceof Blob),'eight synthetic garments saved, no inferred equivalents');
   ok(await bytes(find(d,'QA cream tee').photo)===await bytes(fixture),'original photo bytes preserved');
   ok(find(d,'QA cream tee').photoView?.edges[2]===8&&find(d,'QA cream tee').photoView.background==='plain-border-v1'&&find(d,'QA cream tee').photoView.image.type==='image/png','prepared derivative persisted separately from original');
+  const durableVersion=await new Promise((resolve,reject)=>{const req=indexedDB.open(name,1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,tx=db.transaction('state','readonly'),get=tx.objectStore('state').get('wardrobe');get.onsuccess=()=>resolve(get.result.version);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close();};});
+  ok(record.version===2&&durableVersion===2,'prepared photos commit the record compatibility fence without upgrading the IndexedDB database');
   ok(find(d,'QA cream tee').cut==='boxy'&&find(d,'QA cream tee').lanes.includes('everyday'),'optional fit and occasion retained');
   frame.contentWindow.location.reload();await pause(350);await waitReady();click('nav','Closet');
   ok(main().includes('8 active')&&doc().querySelectorAll('.tile').length===8,'same-origin reload repopulates eight real-mode cards');

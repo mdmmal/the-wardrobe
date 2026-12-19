@@ -1,3 +1,6 @@
+# Phase 8 release compatibility and rollback boundary (December 19, 2026)
+- Reproduced exact deployed v3; older backup reader silently drops prepared photo views. Fence new prepared data via sticky envelope version 2 (IndexedDB version and state schema unchanged), prepared JSON wrapper refused by v3; updated reader accepts prior variants, plain backup remains compatible on verified fixture. Exact history/original/derivative bytes, staged writes, dual-release worker simulation and reproducible seven-file build passed; native 0/10 NOT RUN. Docs/70. Forward-compatible recovery required after protected writes, no publication/art merge.
+
 # Style and shopping evidence audit (December 19, 2026)
 - Rules-2 requires recorded refined sneaker height, checks all selected accent colors, discloses unspecified pattern/length and prevents Other/missing metadata from multiplying Shop opportunities or distinguishing duplicate shoes. 240 synthetic style drafts, 2,683 independent combinations, 588 constraint mutations and 750 Shop queries; prior rules-1 history retained, no storage/art/release changes. Full source suite pass; current native browser 0/10 NOT RUN. Gate E/F actual owner usefulness and device validation remain open. Docs/69.
 

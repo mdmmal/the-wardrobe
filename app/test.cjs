@@ -133,7 +133,8 @@ console.log('PASS: default rule suggestion, four hard locks, alternatives, no-ma
 console.log('PASS: bounded owned-only multi-lock matcher and deterministic results; no samples, unavailable pieces, incomplete metadata or incompatible occasions.');
 assert.equal(S.envelope().revision,0);
 assert.throws(()=>S.check(null));
-assert.throws(()=>S.check({version:2,revision:0,data:W.empty()}));
+assert.equal(S.check({version:2,revision:0,data:W.empty()}).version,2);
+assert.throws(()=>S.check({version:3,revision:0,data:W.empty()}));
 assert.throws(()=>S.check({version:1,revision:-1,data:W.empty()}));
 assert.throws(()=>S.check({version:1,data:W.empty()}));
 assert.throws(()=>S.envelope({...W.empty(),items:W.demo()}));

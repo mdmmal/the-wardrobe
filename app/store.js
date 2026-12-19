@@ -3,14 +3,17 @@
 'use strict';
 const W=root.Wardrobe||(typeof require==='function'?require('./wardrobe-core.js'):null);
 const NAME='wardrobe-v1-local', VERSION=1, KEY='wardrobe';
-function envelope(data=W.empty(),revision=0){
+// IndexedDB database/object-store version remains 1. This separate record
+// compatibility marker protects prepared photos from pre-photo readers.
+const LEGACY_RECORD=1,PREPARED_RECORD=2;
+function envelope(data=W.empty(),revision=0,previousVersion=LEGACY_RECORD){
  W.validate(data);
  if(!Number.isSafeInteger(revision)||revision<0)throw Error('Invalid storage revision.');
- return {version:VERSION,revision,data};
+ return {version:previousVersion===PREPARED_RECORD||W.requiresPreparedReader(data)?PREPARED_RECORD:LEGACY_RECORD,revision,data};
 }
 function check(record){
- if(!record||record.version!==VERSION||!Number.isSafeInteger(record.revision)||record.revision<0)throw Error('Missing or unsupported local wardrobe record. No data was reset.');
- return envelope(W.migrate(record.data),record.revision);
+ if(!record||![LEGACY_RECORD,PREPARED_RECORD].includes(record.version)||!Number.isSafeInteger(record.revision)||record.revision<0)throw Error('Missing or unsupported local wardrobe record. No data was reset.');
+ return envelope(W.migrate(record.data),record.revision,record.version);
 }
 function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=>{}}={}){
  return new Promise((resolve,reject)=>{
@@ -58,6 +61,9 @@ function transaction(db,mode,change){
      const current=check(get.result);
      if(change){
       if(current.revision!==change.expected)throw Error('Closet changed in another tab. Reload before retrying; your current draft has not been saved.');
+      // Never demote a protected record implicitly. A failed transaction
+      // commits neither data nor this compatibility marker.
+      if(current.version===PREPARED_RECORD)change.next.version=PREPARED_RECORD;
       const put=store.put(change.next,KEY);
       put.onerror=()=>{problem=put.error;};
       output=change.next;
