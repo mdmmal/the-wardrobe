@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## Consolidated shopping and next application handoff (2026-12-19; documentation only)
+- Owner approved default shopping plans from at most two retailers, strict single-store mode, complete order-cost budgeting (shipping, discounts and thresholds), and size-aware same-store alternatives. Preserve zero-to-three justified targets, honest variant evidence and local-first privacy; no new shopper runtime features or retailer integrations.
+- Added docs/52 and Gate F production tasks, clarified application continuation after photo color assistance, and linked the fresh-chat handoff from README/AGENTS. Physical iPhone, real wardrobe utility and current-build browser evidence remain pending; no code/art change, deployment or new test claims.
+
 ## Local photo color assistance (2026-12-19)
 - Optional local fabric patch sampling with crosshair and accessible sliders; up to four visible tones from reviewed cutouts, measured swatch and up to three close approximate palette choices. Refuse transparent patches or distant families and keep manual palette. User confirmation only; same primary color schema and preserved source/derivative bytes.
 - Known-pixel and action regressions, studio-art diagnostic examples and new native intake scenario. Full source tests pass; current actual browser/iPhone verification pending. No colorway/model identification, cloud, deployment or artwork modifications. See docs/51.
