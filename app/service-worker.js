@@ -17,7 +17,9 @@ async function verified(response,name){
  catch{return false;}
 }
 async function fetchVerified(url,name){
- const response=await fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error'});
+ let response;
+ try{response=await fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error'});}
+ catch(e){throw Error('Shell fetch failed: '+name+' ('+(e?.name||'Error')+')');}
  if(!await verified(response,name))throw Error('Shell integrity mismatch: '+name);
  return response;
 }
@@ -72,10 +74,14 @@ self.addEventListener('message',event=>{
  if(!['WARDROBE_SHELL_STATUS','WARDROBE_SHELL_REPAIR'].includes(event.data?.type)||!event.ports?.[0])return;
  const port=event.ports[0];
  event.waitUntil((async()=>{
-  if(event.data.type==='WARDROBE_SHELL_REPAIR')await populate(true);
-  const cache=await caches.open(CACHE);
-  let complete=true;
-  for(const [url,name] of Object.entries(FILES))if(!await verified(await cache.match(url),name)){complete=false;break;}
-  port.postMessage({type:'WARDROBE_SHELL_STATUS',build:BUILD,complete});
- })().catch(()=>port.postMessage({type:'WARDROBE_SHELL_STATUS',build:BUILD,complete:false})));
+  let error=null;
+  if(event.data.type==='WARDROBE_SHELL_REPAIR'){
+   // A stale client must never direct repair of a different active build.
+   if(event.data.build!==BUILD)error='Repair requested for a different build';
+   else try{await populate(true);}catch(e){error=String(e?.message||e?.name||'Repair failed').slice(0,180);}
+  }
+  const cache=await caches.open(CACHE),missing=[];
+  for(const [url,name] of Object.entries(FILES))if(!await verified(await cache.match(url),name))missing.push(name);
+  port.postMessage({type:'WARDROBE_SHELL_STATUS',build:BUILD,complete:missing.length===0,missing,error});
+ })().catch(()=>port.postMessage({type:'WARDROBE_SHELL_STATUS',build:BUILD,complete:false,missing:null,error:'Cache inspection failed'})));
 });

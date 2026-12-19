@@ -68,3 +68,7 @@ See [docs/44](44-first-browser-run-and-harness-corrections.md): 8/10 complete sc
 ## Second owner run and application correction
 
 [docs/45](45-feedback-layout-and-pwa-transport.md) supersedes the targeted-rerun instruction above: catalog passed, PWA exposed a genuine overlapping feedback defect after controlled restart. The corrected app and test preserve Undo while leaving Wear reachable. Simulated offline now combines context offline with a QA-only origin outage, explicit uncached network probes and worker-served cold navigation. Run only PWA first, then the entire suite on the same new build. Nine of ten scenarios passed across prior runs; current-build browser gate remains open.
+
+## Third owner run
+
+[docs/46](46-browser-offline-repair-race.md): real browser verified offline origin refusal, Save/Wear normal click with feedback visible, offline history reopened, and reconnection. Corrupt-icon readiness timed out. New deterministic PWA client test reproduced a status/repair race; serialized fix and worker diagnostics passed source tests. Focused PWA and full current-build suite still required; later recovery/update cases not run in owner evidence.

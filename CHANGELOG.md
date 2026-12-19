@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## Third browser run and offline repair serialization (2026-12-18)
+- Owner PWA rerun confirmed actual worker-served offline navigation, non-overlapping Save/Wear, persisted history and disconnected/reconnected origin probe. Subsequent corrupt-icon recovery/readiness timed out.
+- Reproduced and fixed a readiness/repair race in client-source regression, added exact worker repair diagnostics/expected-build guard, coalesced lifecycle checks, bounded reconnect and failure evidence. Full automated suite passed; affected and full browser rerun pending. No deployment or art changes. See docs/46.
+
 ## Second browser run and feedback correction (2026-12-18)
 - Owner Mac focused catalog PASS; nine of ten scenarios have observed passes across two runs. PWA installed and reopened with synthetic closet, then failed a normal Wear click because persistent Save feedback blocked the action.
 - Moved app feedback into a reserved row, kept Undo, added actual pointer/geometry regression and loopback transport-outage proof. Full automated tests passed; new current browser run pending. No art or deployment changes. See docs/45.

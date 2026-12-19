@@ -29,7 +29,7 @@ const ctx={self:{registration:{scope},clients:{claim:async()=>claim++},addEventL
 vm.runInNewContext(source,ctx);
 function lifecycle(type){let promise;listeners[type]({waitUntil:p=>promise=p});return promise;}
 function request(url,method='GET',mode='navigate'){let promise;listeners.fetch({request:{url,method,mode},respondWith:p=>promise=p});return promise;}
-async function status(type='WARDROBE_SHELL_STATUS'){let promise,result;listeners.message({data:{type},ports:[{postMessage:x=>result=x}],waitUntil:p=>promise=p});await promise;return result;}
+async function status(type='WARDROBE_SHELL_STATUS',requestedBuild=build){let promise,result;listeners.message({data:{type,build:requestedBuild},ports:[{postMessage:x=>result=x}],waitUntil:p=>promise=p});await promise;return result;}
 (async()=>{
  tamper=true;await assert.rejects(lifecycle('install'),/integrity mismatch/);
  assert(!state.has(key)&&state.has(previous));assert.equal(claim,0);
@@ -41,11 +41,12 @@ async function status(type='WARDROBE_SHELL_STATUS'){let promise,result;listeners
  assert.equal((await status()).complete,true);
  const brokenIcon=scope+'icon-192.png';
  state.get(key).set(brokenIcon,new Response('corrupt icon'));
- assert.equal((await status()).complete,false);
+ const bad=await status();assert.equal(bad.complete,false);assert.deepEqual(Array.from(bad.missing),['icon-192.png']);
+ const wrong=await status('WARDROBE_SHELL_REPAIR','wrong-build');assert.equal(wrong.complete,false);assert.match(wrong.error,/different build/);
  await assert.rejects(request(brokenIcon,'GET','cors'));
  state.get(key).delete(scope+'app-shell.txt');assert.equal((await status()).complete,false);
  const fallback=await request(scope);assert.equal(fallback.status,503);assert((await fallback.text()).includes('No closet records'));
- net=true;await status('WARDROBE_SHELL_REPAIR');assert.equal((await status()).complete,true);
+ net=true;const repair=await status('WARDROBE_SHELL_REPAIR');assert.equal(repair.complete,true);assert.equal(repair.missing.length,0);assert.equal(repair.error,null);assert.equal((await status()).complete,true);
  assert.equal(Buffer.compare(Buffer.from(await (await request(brokenIcon,'GET','cors')).arrayBuffer()),read('icon-192.png')),0);
  state.get(key).set(scope+'app-shell.txt',new Response('corrupt shell'));
  assert.equal((await status()).complete,false);
@@ -54,6 +55,6 @@ async function status(type='WARDROBE_SHELL_STATUS'){let promise,result;listeners
  tamper=false;assert.equal(await (await request(scope)).text(),index);assert.equal((await status()).complete,true);
  assert(state.has(art));
 
- state.get(key).delete(scope+'app-shell.txt');tamper=true;assert.equal((await status('WARDROBE_SHELL_REPAIR')).complete,false);assert(state.get(key).size>0);assert(state.has(other)&&state.has(external)&&state.has(art));
+ state.get(key).delete(scope+'app-shell.txt');tamper=true;const failure=await status('WARDROBE_SHELL_REPAIR');assert.equal(failure.complete,false);assert.match(failure.error,/integrity mismatch: app-shell.txt/);assert(failure.missing.includes('app-shell.txt'));assert(state.get(key).size>0);assert(state.has(other)&&state.has(external)&&state.has(art));
  console.log('PASS: release manifest, exact icon dimensions, integrity map, isolated QA, staged install, failed-update isolation, scoped cleanup, offline navigation, request allowlist, cache eviction, cached corruption, mixed-version rejection and verified repair.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

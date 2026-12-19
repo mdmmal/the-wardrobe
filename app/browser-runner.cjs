@@ -106,8 +106,13 @@ function waitForBuild(page,build){
 async function runPwa(browser,server,fixtures){
  const context=await browser.newContext(mobile),setup=await context.newPage(),steps=[],errors=[];
  const scope=server.base+'/pwa-qa/',oldBuild=verifyShell(fixtures.initial),newBuild=verifyShell(fixtures.updated);
- let app=null,offline=false;
- const transportChecks=[];
+ let app=null,offline=false,stage='setup';
+ const transportChecks=[],failedRequests=[];
+ // Passive QA-only transport evidence helps distinguish an actual failed
+ // worker fetch from a stale readiness message or corrupt cache.
+ context.on('requestfailed',req=>{
+  if(req.url().startsWith(server.base+'/')&&failedRequests.length<40)failedRequests.push({path:new URL(req.url()).pathname,error:req.failure()?.errorText||null});
+ });
  const pass=s=>steps.push('PASS '+s);
  const openApp=async()=>{
   app=await context.newPage();app.on('pageerror',e=>errors.push(e.message));
@@ -133,15 +138,28 @@ async function runPwa(browser,server,fixtures){
  const nav=tab=>app.locator('[data-act="nav"][data-val="'+tab+'"]').click();
  const count=async()=>{await app.waitForFunction(()=>document.getElementById('main')&&!document.getElementById('main').textContent.includes('Opening your closet')&&!document.getElementById('main').textContent.includes('could not be opened'));await nav('Closet');await app.locator('.tile').first().waitFor();assert.equal(await app.locator('.tile').count(),3);};
  const hasHistory=async()=>{await app.waitForFunction(()=>document.getElementById('main')&&!document.getElementById('main').textContent.includes('Opening your closet')&&!document.getElementById('main').textContent.includes('could not be opened'));await nav('Looks');await app.locator('[data-act="lookTab"][data-val="Saved"]').click();await app.locator('[data-act="look"]').first().waitFor();assert.equal(await app.locator('[data-act="look"]').count(),1);await app.locator('[data-act="lookTab"][data-val="Worn"]').click();await app.locator('[data-act="look"]').first().waitFor();assert.equal(await app.locator('[data-act="look"]').count(),1);};
+ const cacheEvidence=()=>setup.evaluate(async ({scope,build,expected})=>{
+  const key='wardrobe-shell:'+scope+':'+build;if(!(await caches.keys()).includes(key))return {cache:'absent'};
+  const cache=await caches.open(key);
+  const results={};
+  for(const [name,digest] of Object.entries(expected)){
+   const response=await cache.match(new URL(name,scope).href);
+   if(!response){results[name]='missing';continue;}
+   const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await response.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
+   results[name]=actual===digest?'verified':'digest-mismatch';
+  }
+  return results;
+ },{scope,build:oldBuild,expected:JSON.parse(fixtures.initial['sw.js'].toString().match(/^const DIGESTS=(.*);$/m)[1])});
  const corrupt=async name=>setup.evaluate(async ({scope,build,name})=>{
-  const cache=await caches.open('wardrobe-shell:'+scope+':'+build);await cache.put(new URL(name,scope).href,new Response('synthetic corruption'));
+  const cache=await caches.open('wardrobe-shell:'+scope+':'+build),url=new URL(name,scope).href;
+  await cache.put(url,new Response('synthetic corruption'));return (await (await cache.match(url)).text())==='synthetic corruption';
  },{scope,build:oldBuild,name});
  try{
   await setup.goto(server.base+'/pwa-qa.html');await setup.locator('#seed').click();
   await setup.waitForFunction(()=>document.querySelector('pre').textContent.includes('Seeded 3 synthetic owned garments'),null,{timeout:deadline});
-  await setOffline(false);await openApp();await ready(oldBuild);await count();pass('secure loopback install, verified worker control and synthetic closet');
-  await setOffline(true);await app.close();await openApp();await ready(oldBuild);await count();pass('cold offline navigation from worker with origin unreachable and three persisted items');
-  await nav('Style');await app.locator('[data-act="save"]').click();await app.waitForFunction(()=>!document.body.hasAttribute('aria-busy'));
+  stage='install and control';await setOffline(false);await openApp();await ready(oldBuild);await count();pass('secure loopback install, verified worker control and synthetic closet');
+  stage='cold offline launch';await setOffline(true);await app.close();await openApp();await ready(oldBuild);await count();pass('cold offline navigation from worker with origin unreachable and three persisted items');
+  stage='offline Save and Wear';await nav('Style');await app.locator('[data-act="save"]').click();await app.waitForFunction(()=>!document.body.hasAttribute('aria-busy'));
   // Regression: normal pointer click must work while persistent Save Undo is
   // still present. No force click, dismissal or programmatic event.
   const feedback=app.locator('#toast');
@@ -154,17 +172,18 @@ async function runPwa(browser,server,fixtures){
   });
   assert(bounds.position==='static'&&bounds.mainBottom<=bounds.feedbackTop+1&&bounds.feedbackBottom<=bounds.navTop+1,'Persistent feedback must not overlay actions or navigation: '+JSON.stringify(bounds));
   await app.locator('[data-act="wear"]').click();await app.waitForFunction(()=>!document.body.hasAttribute('aria-busy'));await feedback.waitFor({state:'visible'});assert((await feedback.innerText()).includes('Marked worn'));await hasHistory();pass('offline saved and worn writes; persistent Save Undo did not block Wear');
-  await app.close();await openApp();await ready(oldBuild);await hasHistory();pass('offline history survives page restart');
-  await setOffline(false);
-  await corrupt('icon-192.png');await app.reload();await ready(oldBuild);
+  stage='offline history restart';await app.close();await openApp();await ready(oldBuild);await hasHistory();pass('offline history survives page restart');
+  stage='reconnect transport';await setOffline(false);pass('origin reachable after reconnect');
+  stage='inject and repair icon corruption';assert(await corrupt('icon-192.png'),'Corruption fixture must actually replace the icon bytes');
+  await app.reload();await ready(oldBuild);
   const repaired=await setup.evaluate(async ({scope,build})=>{const c=await caches.open('wardrobe-shell:'+scope+':'+build),r=await c.match(new URL('icon-192.png',scope).href);return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await r.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');},{scope,build:oldBuild});
   assert.equal(repaired,sha(fixtures.initial['icon-192.png']));pass('damaged cached icon detected and repaired to exact bytes');
-  await corrupt('app-shell.txt');await setOffline(true);await app.close();
+  stage='corrupt offline shell';assert(await corrupt('app-shell.txt'),'Corruption fixture must actually replace the shell bytes');await setOffline(true);await app.close();
   const failed=await openApp();assert.equal(failed.status(),503);assert((await app.locator('body').innerText()).includes('No closet records'));pass('damaged offline shell shows explicit reconnect instead of executing');
-  await setOffline(false);await app.reload();await ready(oldBuild);await hasHistory();pass('online exact shell recovery preserves history');
+  stage='recover shell online';await setOffline(false);await app.reload();await ready(oldBuild);await hasHistory();pass('online exact shell recovery preserves history');
   // A synthetic, digest-consistent new build is served only by this QA server.
   // It must wait while old controlled windows remain, never force activation.
-  server.advance();
+  stage='staged worker update';server.advance();
   await app.evaluate(async scope=>{const r=await navigator.serviceWorker.getRegistration(scope);await r.update();},scope);
   await app.waitForFunction(async scope=>{const r=await navigator.serviceWorker.getRegistration(scope);return r?.waiting?.state==='installed';},scope,{timeout:deadline});
   // Verify the old controlled client is still functional after the new worker
@@ -172,7 +191,7 @@ async function runPwa(browser,server,fixtures){
   assert.equal(await app.locator('meta[name="wardrobe-release"]').getAttribute('content'),oldBuild);
   const another=await context.newPage();try{await another.goto(scope);assert.equal(await another.locator('meta[name="wardrobe-release"]').getAttribute('content'),oldBuild);assert.equal(await another.locator('meta[name="wardrobe-qa-update"]').count(),0);}finally{await another.close();}
   pass('updated worker waits; active and newly controlled pages retain exact old shell');
-  await app.close();
+  stage='activate verified update';await app.close();
   await setup.waitForFunction(async scope=>{const r=await navigator.serviceWorker.getRegistration(scope);return !!r?.active&&r.active.state==='activated'&&!r.waiting&&!r.installing;},scope,{timeout:deadline});
   await openApp();await ready(newBuild);
   assert.equal(await app.locator('meta[name="wardrobe-qa-update"]').getAttribute('content'),'fixture-only');
@@ -182,8 +201,11 @@ async function runPwa(browser,server,fixtures){
   pass('previous scoped shell removed only after activation');
   return {id:'pwa',status:'pass',checks:steps.length,log:steps.join('\n'),errors,transportChecks,blockedRequests:server.blockedRequests.length};
  }catch(e){
-  let diagnostic='';
-  try{if(app&&!app.isClosed())diagnostic=await app.evaluate(()=>({url:location.pathname,build:document.querySelector('meta[name="wardrobe-release"]')?.content||null,readiness:window.WardrobePWA?.message||null,controlled:!!navigator.serviceWorker?.controller,online:navigator.onLine}));}catch{}
+  let diagnostic={stage};
+  try{if(app&&!app.isClosed())Object.assign(diagnostic,await app.evaluate(()=>({url:location.pathname,build:document.querySelector('meta[name="wardrobe-release"]')?.content||null,readiness:window.WardrobePWA?.message||null,lastCheck:window.WardrobePWA?.lastCheck||null,lastRepair:window.WardrobePWA?.lastRepair||null,controlled:!!navigator.serviceWorker?.controller,online:navigator.onLine})));}catch{}
+  try{diagnostic.initialCache=await cacheEvidence();}catch{}
+  diagnostic.failedRequests=failedRequests;
+  diagnostic.recentServed=server.requests.slice(-20);
   return {id:'pwa',status:'fail',error:e.message,log:steps.join('\n'),errors,diagnostic,transportChecks,transportBlocked:offline,blockedRequests:server.blockedRequests.length};
  }
  finally{server.setNetworkBlocked(false);await context.close();}
