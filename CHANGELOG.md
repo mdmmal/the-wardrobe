@@ -1,5 +1,10 @@
 # Change ledger — The Wardrobe
 
+## Reviewable plain-background cutouts (2026-12-19)
+- Added optional local edge-color segmentation, conservative rejection, checkerboard cutout preview, automatic foreground centering, and one-tap background restoration. Original photo and explicit garment mapping remain separate, with versioned derivative and backup protection.
+- Controlled studio-board test found near-white shirt deletion in first attempt; stability guard now declines that case. 46/84 fixed-cell illustrations yield candidates (not an accuracy rate); clipped trousers rejected, a fully framed trouser cell yields a candidate. Real photographs and iPhone QA still required.
+- Record owner-requested garment-specific camera outline capture guides as deferred follow-up. No cloud, runtime model, deployment or art branch changes. See docs/50.
+
 ## Reversible photo preparation (2026-12-19)
 - Optional crop edge controls, quarter rotation, side-by-side previews, reset/cancel and bounded 512 × 640 local PNG derivative. Original bytes, current explicit equivalent, historical snapshots and backups preserved separately.
 - Added synthetic pixel/backup and form regressions plus extended native browser intake QA (not run for this revision). No automatic background removal/recognition, no release deployment, no art branch changes. See docs/49.

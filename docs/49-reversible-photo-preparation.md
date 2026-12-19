@@ -16,3 +16,5 @@ Backup export includes both blobs; import structurally validates the geometry an
 
 ## Next
 Proceed with a bounded local background-isolation experiment on representative non-private photos and actual iPhone feasibility (license, download, memory, latency, failure review). Add explicit sample-from-photo color suggestions with user confirmation; then rank catalog candidates from confirmed metadata and later visual evidence. Continue asset branch pose/registration work separately. Do not promise automatic identification, perfect masks, exact colorways or arbitrary model rendering. No required owner input while away from clothes.
+
+**Later checkpoint:** [plain-background cutout and deferred capture-guide requirement](50-plain-background-cutout-and-capture-guides.md). This extends the same non-destructive pipeline, without deploying or claiming robust isolation.

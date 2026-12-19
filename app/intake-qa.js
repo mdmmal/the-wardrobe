@@ -57,14 +57,17 @@
   await input(new File(['fake'],'test.heic',{type:'image/heic'}));
   ok(doc().getElementById('form-error').textContent.includes('HEIC')&&doc().querySelector('.photo-box img'),'unsupported HEIC is explained without losing accepted original');
   click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-frame')?.width===512,'framing preview ready');
+  click('togglePhotoBackground');ok(button('togglePhotoBackground').getAttribute('aria-pressed')==='true'&&doc().getElementById('photo-background-status').textContent.includes('Cutout preview'),'plain contrasting background offers reviewed cutout');
+  click('togglePhotoBackground');ok(button('togglePhotoBackground').getAttribute('aria-pressed')==='false','restoring the background does not change the original');
   const trim=doc().getElementById('photo-trim-0');trim.value='15';trim.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));
   ok(doc().getElementById('photo-trim-value-0').textContent==='15%','framing edge control reports crop');
   click('rotatePhoto','right');ok(doc().getElementById('photo-trim-value-1').textContent==='15%','rotation preserves selected crop');
   click('close');ok(!button('useOriginalPhoto'),'cancel leaves original selected');
   click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-frame')?.width===512,'reopen framing');
-  const edge=doc().getElementById('photo-trim-2');edge.value='15';edge.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));
+  const edge=doc().getElementById('photo-trim-2');edge.value='8';edge.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));
+  click('togglePhotoBackground');ok(button('togglePhotoBackground').getAttribute('aria-pressed')==='true','cutout can be created after safe crop');
   click('applyPhotoFrame');await wait(()=>!busy()&&button('useOriginalPhoto'),'apply framed preview');
-  ok(doc().querySelector('.photo-box img').alt==='Framed garment photo','framed preview is labeled separately');
+  ok(doc().querySelector('.photo-box img').alt==='Prepared garment cutout','framed preview is labeled separately');
   doc().getElementById('optional-details').open=true;await pause(50);click('formFit','Boxy');click('formTag','Everyday');
   click('savePiece','again');await wait(()=>!busy()&&main().includes('New garment'),'clean repeated intake form');
   const batch=[['bottom','Charcoal','QA trousers'],['shoes','Cream','QA runners'],['layer','Olive','QA jacket'],['accessory','Black','QA cap'],['top','White','QA white tee'],['bottom','Denim','QA denim'],['shoes','Brown','QA loafers']];
@@ -76,7 +79,7 @@
   let record=await read(),d=record.data;
   ok(d.items.length===8&&d.items.every(g=>g.provenance==='owned'&&g.asset===null&&g.photo instanceof Blob),'eight synthetic garments saved, no inferred equivalents');
   ok(await bytes(find(d,'QA cream tee').photo)===await bytes(fixture),'original photo bytes preserved');
-  ok(find(d,'QA cream tee').photoView?.edges[2]===15&&find(d,'QA cream tee').photoView.image.type==='image/png','prepared derivative persisted separately from original');
+  ok(find(d,'QA cream tee').photoView?.edges[2]===8&&find(d,'QA cream tee').photoView.background==='plain-border-v1'&&find(d,'QA cream tee').photoView.image.type==='image/png','prepared derivative persisted separately from original');
   ok(find(d,'QA cream tee').cut==='boxy'&&find(d,'QA cream tee').lanes.includes('everyday'),'optional fit and occasion retained');
   frame.contentWindow.location.reload();await pause(350);await waitReady();click('nav','Closet');
   ok(main().includes('8 active')&&doc().querySelectorAll('.tile').length===8,'same-origin reload repopulates eight real-mode cards');
@@ -100,7 +103,7 @@
   click('item',top.id);click('editPiece',top.id);setName('QA revised tee');await input(replacement);click('savePiece');await idle();
   d=(await read()).data;
   ok(find(d,'QA revised tee').id===top.id&&d.items.length===8&&await bytes(find(d,'QA revised tee').photo)===await bytes(replacement),'edit updates same item with replacement photo');
-  ok(!find(d,'QA revised tee').photoView&&d.looks[0].items.find(g=>g.id===top.id).photoView?.edges[2]===15,'replacement clears framing only on live item; historical framing retained');
+  ok(!find(d,'QA revised tee').photoView&&d.looks[0].items.find(g=>g.id===top.id).photoView?.edges[2]===8&&d.looks[0].items.find(g=>g.id===top.id).photoView.background==='plain-border-v1','replacement clears framing only on live item; historical framing retained');
   ok(d.looks[0].items.find(g=>g.id===top.id).name==='QA cream tee'&&await bytes(d.looks[0].items.find(g=>g.id===top.id).photo)===await bytes(fixture)&&await bytes(d.worn[0].photo)===await bytes(replacement),'old snapshot photo/name and worn photo immutable');
   click('nav','Style');ok(button('save').getAttribute('aria-pressed')==='false','changed outfit not mistaken for old saved snapshot');click('view','Worn');ok(main().includes('No worn photo yet'),'changed garment does not reuse obsolete worn photo');click('view','Layout');
   click('nav','Closet');click('item',top.id);click('editPiece',top.id);click('formRole','layer');click('savePiece');await idle();

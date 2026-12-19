@@ -2,23 +2,25 @@
  * keeps the verified original blob, including its original encoding. */
 (function(root){
 'use strict';
-const WIDTH=512,HEIGHT=640,PAD=26,CAP=2*1024*1024;
+const WIDTH=512,HEIGHT=640,PAD=26,CAP=2*1024*1024,BACKGROUND='plain-border-v1';
 const initial=()=>({version:1,turn:0,edges:[0,0,0,0]}); // left, top, right, bottom, %
 function validGeometry(v){
- return !!v&&v.version===1&&Number.isInteger(v.turn)&&v.turn>=0&&v.turn<4&&Array.isArray(v.edges)&&v.edges.length===4&&v.edges.every(n=>Number.isInteger(n)&&n>=0&&n<=90)&&v.edges[0]+v.edges[2]<=90&&v.edges[1]+v.edges[3]<=90;
+ return !!v&&v.version===1&&Number.isInteger(v.turn)&&v.turn>=0&&v.turn<4&&Array.isArray(v.edges)&&v.edges.length===4&&v.edges.every(n=>Number.isInteger(n)&&n>=0&&n<=90)&&v.edges[0]+v.edges[2]<=90&&v.edges[1]+v.edges[3]<=90&&(v.background===undefined||v.background===BACKGROUND);
 }
-const geometry=v=>({version:1,turn:v.turn,edges:[...v.edges]});
+const geometry=v=>({version:1,turn:v.turn,edges:[...v.edges],...(v.background===BACKGROUND?{background:BACKGROUND}:{})});
+const plainGeometry=v=>{const g=geometry(v);delete g.background;return g;};
+const validViewShape=v=>validGeometry(v)&&Object.keys(v).sort().join(',')===(v.background===BACKGROUND?'background,edges,image,turn,version':'edges,image,turn,version');
 function validView(v,original){
- return v===undefined||validGeometry(v)&&Object.keys(v).sort().join(',')==='edges,image,turn,version'&&original instanceof Blob&&original.size>0&&v.image instanceof Blob&&v.image.type==='image/png'&&v.image.size>0&&v.image.size<=CAP;
+ return v===undefined||validViewShape(v)&&original instanceof Blob&&original.size>0&&v.image instanceof Blob&&v.image.type==='image/png'&&v.image.size>0&&v.image.size<=CAP;
 }
 function rotate(v,clockwise=true){
  if(!validGeometry(v))throw Error('Invalid framing.');
  const [l,t,r,b]=v.edges;
- return {...geometry(v),turn:(v.turn+(clockwise?1:3))%4,edges:clockwise?[b,l,t,r]:[t,r,b,l]};
+ return {...plainGeometry(v),turn:(v.turn+(clockwise?1:3))%4,edges:clockwise?[b,l,t,r]:[t,r,b,l]};
 }
 function trim(v,i,value){
  if(!validGeometry(v)||!Number.isInteger(i)||i<0||i>3||!Number.isFinite(value))throw Error('Invalid framing.');
- const next=geometry(v);next.edges[i]=Math.max(0,Math.min(90-next.edges[(i+2)%4],Math.round(value)));return next;
+ const next=plainGeometry(v);next.edges[i]=Math.max(0,Math.min(90-next.edges[(i+2)%4],Math.round(value)));return next;
 }
 function draw(canvas,image,v){
  if(!validGeometry(v))throw Error('Invalid framing.');
@@ -36,12 +38,90 @@ function draw(canvas,image,v){
  if(v.turn===3){ctx.translate(0,w);ctx.rotate(-Math.PI/2);}
  ctx.drawImage(image,0,0,w,h);ctx.restore();
 }
+// Conservative deterministic background candidate. No semantic inference:
+ // remove ONLY pixels reachable from the border and similar to its stable color.
+ // The source is the bounded prepared frame, not the full-resolution upload.
+ // Failure never changes the caller's canvas or stored original.
+function isolatePixels(src,w,h){
+ const fail=reason=>({ok:false,reason});
+ if(!Number.isInteger(w)||!Number.isInteger(h)||w<24||h<24||w*h>WIDTH*HEIGHT||src.length!==w*h*4)return fail('Photo is too small or unsupported for this preview.');
+ const n=w*h;let x0=w,y0=h,x1=-1,y1=-1,opaque=0;
+ for(let i=0;i<n;i++)if(src[i*4+3]>=250){
+  opaque++;const x=i%w,y=Math.floor(i/w);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+ }
+ const bw=x1-x0+1,bh=y1-y0+1,area=bw*bh;
+ if(bw<32||bh<32||opaque<area*.96)return fail('The photo has an irregular or transparent edge. Keep the current framing.');
+ // Sample just inside all four boundaries; use per-channel medians and a
+ // deliberately narrow range, not the majority color of the garment.
+ const sides=[[],[],[],[]];
+ for(let x=x0;x<=x1;x++){sides[0].push((y0*w+x)*4);sides[2].push((y1*w+x)*4);}
+ for(let y=y0;y<=y1;y++){sides[1].push((y*w+x1)*4);sides[3].push((y*w+x0)*4);}
+ const border=sides.flat(),median=c=>{const values=border.map(i=>src[i+c]).sort((a,b)=>a-b);return values[Math.floor(values.length/2)];};
+ const bg=[median(0),median(1),median(2)],distance=i=>Math.max(Math.abs(src[i]-bg[0]),Math.abs(src[i+1]-bg[1]),Math.abs(src[i+2]-bg[2]));
+ const distances=border.map(distance).sort((a,b)=>a-b);
+ const p95=distances[Math.floor((distances.length-1)*.95)];
+ if(p95>19)return fail('The border has several colors or uneven lighting. Use framing instead.');
+ const tolerance=Math.min(26,Math.max(10,p95+7));
+ // Even a single sustained non-background run at the edge may be part of a
+ // cut-off garment. Decline rather than attempt to reconstruct the missing edge.
+ for(const side of sides){let mismatches=0,run=0,maxRun=0;for(const i of side){if(src[i+3]<250||distance(i)>tolerance){mismatches++;maxRun=Math.max(maxRun,++run);}else run=0;}
+  if(mismatches>side.length*.02||maxRun>4)return fail('A garment or clutter may touch the edge. Leave a little space around it.');
+ }
+ const queue=new Int32Array(n);
+ function flood(limit){
+  const mask=new Uint8Array(n);let head=0,tail=0;
+  function add(i){if(!mask[i]&&src[i*4+3]>=250&&distance(i*4)<=limit){mask[i]=1;queue[tail++]=i;}}
+  for(const i of border)add(i/4);
+  while(head<tail){const i=queue[head++],x=i%w,y=Math.floor(i/w);if(x>x0)add(i-1);if(x<x1)add(i+1);if(y>y0)add(i-w);if(y<y1)add(i+w);}
+  return {mask,tail};
+ }
+ const {mask,tail}=flood(tolerance),strict=flood(Math.max(4,tolerance-5));
+ // A tiny tolerance adjustment should not swallow a large part of an item.
+ // This catches many low-contrast white-on-white and dark-on-dark failures;
+ // it cannot prove that retained pixels are a real garment.
+ if(tail-strict.tail>Math.max(area*.045,(area-tail)*.12))return fail('The foreground changes too much with small color shifts. Use a contrasting background.');
+ let left=w,top=h,right=-1,bottom=-1,foreground=0;
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+  const i=y*w+x;if(!mask[i]&&src[i*4+3]>8){foreground++;left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x);bottom=Math.max(bottom,y);}
+ }
+ if(tail<area*.12||foreground<area*.075||right-left<24||bottom-top<24)return fail('Could not separate a clear garment from the background.');
+ const fw=right-left+1,fh=bottom-top+1;
+ // Reject sparse remnants (e.g. seams of a white garment on white) or
+ // highly fragmented clutter. Two major components are allowed for shoe pairs.
+ if(foreground/(fw*fh)<.28)return fail('Too little solid foreground remains. Try a contrasting background.');
+ let major=0,second=0;
+ const seen=new Uint8Array(n);
+ for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++){
+  const seed=y*w+x;if(seen[seed]||mask[seed]||src[seed*4+3]<=8)continue;
+  let head=0,end=1;queue[0]=seed;seen[seed]=1;
+  const visit=i=>{if(!seen[i]&&!mask[i]&&src[i*4+3]>8){seen[i]=1;queue[end++]=i;}};
+  while(head<end){const i=queue[head++],xx=i%w,yy=Math.floor(i/w);if(xx>left)visit(i-1);if(xx<right)visit(i+1);if(yy>top)visit(i-w);if(yy<bottom)visit(i+w);}
+  if(end>major){second=major;major=end;}else if(end>second)second=end;
+ }
+ if((major+second)<foreground*.88)return fail('The foreground looks fragmented. A crop is safer.');
+ const pixels=new Uint8ClampedArray(src);
+ for(let i=0;i<n;i++)if(mask[i]){const off=i*4;pixels[off]=pixels[off+1]=pixels[off+2]=pixels[off+3]=0;}
+ return {ok:true,pixels,bounds:[left,top,fw,fh],removed:tail,foreground,background:bg,tolerance};
+}
+// Only after a candidate is accepted for review do we project it into the
+// normalized frame. No Mask or third-party inference is required.
+function isolate(canvas,scratch){
+ const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+ const frame=ctx.getImageData(0,0,w,h),result=isolatePixels(frame.data,w,h);
+ if(!result.ok)return result;
+ frame.data.set(result.pixels);scratch.width=w;scratch.height=h;
+ scratch.getContext('2d').putImageData(frame,0,0);
+ const [x,y,cw,ch]=result.bounds,scale=Math.min((WIDTH-2*PAD)/cw,(HEIGHT-2*PAD)/ch);
+ ctx.clearRect(0,0,w,h);ctx.drawImage(scratch,x,y,cw,ch,(w-cw*scale)/2,(h-ch*scale)/2,cw*scale,ch*scale);
+ scratch.width=scratch.height=1;
+ return {ok:true,bounds:result.bounds};
+}
 async function verifyImage(blob){
  if(!(blob instanceof Blob)||blob.type!=='image/png'||blob.size<24||blob.size>CAP)throw Error('Invalid prepared photo.');
  const b=new Uint8Array(await blob.slice(0,24).arrayBuffer()),d=new DataView(b.buffer);
  if(![137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82].every((n,i)=>b[i]===n)||d.getUint32(16)!==WIDTH||d.getUint32(20)!==HEIGHT)throw Error('Invalid prepared photo dimensions.');
  return blob;
 }
-const api={WIDTH,HEIGHT,CAP,initial,validGeometry,geometry,validView,rotate,trim,draw,verifyImage};
+const api={WIDTH,HEIGHT,CAP,BACKGROUND,initial,validGeometry,geometry,plainGeometry,validViewShape,validView,rotate,trim,draw,isolatePixels,isolate,verifyImage};
 if(typeof module!=='undefined')module.exports=api;else root.WardrobePhotoPrep=api;
 })(globalThis);

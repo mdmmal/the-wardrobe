@@ -12,7 +12,7 @@
     "test:pilot": "cd prototype/closet-v0101 && node test.cjs && node backup-test.cjs",
     "test": "npm run test:design && npm run test:pilot && npm run test:app",
     "build:app": "python3 app/build.py",
-    "test:app": "python3 app/build.py && node app/test.cjs && node app/photo-prep-test.cjs && node app/catalog-test.cjs && node app/construction-test.cjs && node app/art-pack-test.cjs && node app/art-offline-test.cjs && node app/style-rules-test.cjs && node app/shop-test.cjs && node app/pwa-test.cjs && node app/pwa-client-test.cjs && node app/integration-test.cjs && node app/browser-runner-test.cjs",
+    "test:app": "python3 app/build.py && node app/test.cjs && node app/photo-prep-test.cjs && node app/photo-isolation-test.cjs && node app/catalog-test.cjs && node app/construction-test.cjs && node app/art-pack-test.cjs && node app/art-offline-test.cjs && node app/style-rules-test.cjs && node app/shop-test.cjs && node app/pwa-test.cjs && node app/pwa-client-test.cjs && node app/integration-test.cjs && node app/browser-runner-test.cjs",
     "test:browser": "python3 app/build.py && node app/browser-runner.cjs"
   },
   "devDependencies": {

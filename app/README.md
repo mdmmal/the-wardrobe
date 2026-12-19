@@ -77,3 +77,6 @@ See [docs/43](../docs/43-browser-release-validation.md). On a local development 
 
 ## Photo preparation (source only)
 Optional Crop & rotate creates a bounded local prepared PNG while preserving the original upload. Compare before/after; Use original or adjust later. Framed previews appear in owned Layout and closet; no automatic segmentation, recognition or recolor. Backups include both photos and immutable history; do not downgrade/re-export with an older build after saving framing. See [implementation and QA](../docs/49-reversible-photo-preparation.md).
+
+## Plain-background cutout (source only)
+In the photo preparation sheet, try plain background removal and inspect the cutout on a contrasting checkerboard. This bounded local heuristic declines ambiguous borders; it does not identify clothing and cannot guarantee complete fabric. Keep background, Cancel or Use original at any time. Background mode is versioned in the saved derivative, not the original. See [docs/50](../docs/50-plain-background-cutout-and-capture-guides.md).

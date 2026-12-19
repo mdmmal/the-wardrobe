@@ -23,7 +23,7 @@ function canonical(d){
   }
   if(g.photoView!==undefined){
    const v=g.photoView;
-   if(d.schema!==3||!W.photoPrep.validGeometry(v)||Object.keys(v).sort().join(',')!=='edges,image,turn,version'||!g.photo)throw Error('Invalid garment photo framing.');
+   if(d.schema!==3||!W.photoPrep.validViewShape(v)||!g.photo)throw Error('Invalid garment photo framing.');
    fields.photoView={...W.photoPrep.geometry(v),image:v.image};
   }
   if(g.artLink!==undefined){if(d.schema!==3||!W.artPack.validLink(g))throw Error('Invalid garment art link.');fields.artLink=g.artLink===null?null:{...g.artLink};}
