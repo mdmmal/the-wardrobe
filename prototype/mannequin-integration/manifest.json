@@ -1,5 +1,5 @@
 {
-  "exportVersion": "art-pack-0.5.0",
+  "exportVersion": "art-pack-0.6.0",
   "pose": {
     "id": "pilot-front-a-v3",
     "canvas": [
@@ -1687,6 +1687,215 @@
       "status": "reviewed",
       "reason": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
       "contactFamily": "shorts"
+    },
+    "t02-white-regular-tee": {
+      "slug": "t02-white-regular-tee",
+      "referenceCell": "T02",
+      "version": 1,
+      "category": "top",
+      "role": "base",
+      "subtype": "crewneck tee",
+      "cut": "regular",
+      "material": "cotton jersey appearance",
+      "basePalette": [
+        "white"
+      ],
+      "parts": [
+        "t02-white-regular-tee-front-v1",
+        "t02-white-regular-tee-body-contact-v1",
+        "t02-white-regular-tee-tuck-v1"
+      ],
+      "source": {
+        "type": "ImageGen worn derivative; manually traced garment-only source",
+        "path": "sources/t02-worn-v1.png",
+        "sha256": "27968500b3419709488d9eede4da895b5c84a310199d4d1be61e86a3385501b3",
+        "referenceCell": "T02",
+        "dimensions": [
+          1008,
+          1560
+        ],
+        "offset": [
+          -1,
+          0
+        ],
+        "prompt": "Original archived master and exact Sheet 01 reference; preserve pose, neck and cuffs; garment pixels only."
+      },
+      "status": "reviewed",
+      "reason": "Native regular white jersey silhouette, crew collar and short sleeve contact; reviewed across listed casual and high-rise waist states."
+    },
+    "t07-breton-stripe-tee": {
+      "slug": "t07-breton-stripe-tee",
+      "referenceCell": "T07",
+      "version": 1,
+      "category": "top",
+      "role": "base",
+      "subtype": "striped crewneck tee",
+      "cut": "regular",
+      "material": "cotton jersey appearance",
+      "basePalette": [
+        "cream",
+        "navy"
+      ],
+      "parts": [
+        "t07-breton-stripe-tee-front-v1",
+        "t07-breton-stripe-tee-body-contact-v1"
+      ],
+      "source": {
+        "type": "ImageGen worn derivative; manually traced garment-only source",
+        "path": "sources/t07-worn-v1.png",
+        "sha256": "6e4a0d943db59c5a32ab1ca1d4a574a1918288df5165a0285eba0020604c2432",
+        "referenceCell": "T07",
+        "dimensions": [
+          1008,
+          1560
+        ],
+        "offset": [
+          -1,
+          0
+        ],
+        "prompt": "Original archived master and exact Sheet 01 reference; preserve pose, neck and cuffs; garment pixels only."
+      },
+      "status": "candidate",
+      "reason": "Legacy visual candidate; owner acceptance pending"
+    },
+    "t09-cream-rib-polo": {
+      "slug": "t09-cream-rib-polo",
+      "referenceCell": "T09",
+      "version": 1,
+      "category": "top",
+      "role": "base",
+      "subtype": "short sleeve knit polo",
+      "cut": "regular",
+      "material": "ribbed knit appearance",
+      "basePalette": [
+        "cream"
+      ],
+      "parts": [
+        "t09-cream-rib-polo-front-v1",
+        "t09-cream-rib-polo-body-contact-v1",
+        "t09-cream-rib-polo-tuck-v1"
+      ],
+      "source": {
+        "type": "ImageGen worn derivative; manually traced garment-only source",
+        "path": "sources/t09-worn-v1.png",
+        "sha256": "55d5797722d88bb4ea1a38eeb2f6d565d5437c27d0d9e4e41b955e3ab32713ac",
+        "referenceCell": "T09",
+        "dimensions": [
+          1008,
+          1560
+        ],
+        "offset": [
+          -1,
+          0
+        ],
+        "prompt": "Original archived master and exact Sheet 01 reference; preserve pose, neck and cuffs; garment pixels only."
+      },
+      "status": "reviewed",
+      "reason": "Distinct ribbed cream short-sleeve polo, intact placket and cuffs; reviewed exact waist contact including high-rise tuck."
+    },
+    "t12-blue-oxford": {
+      "slug": "t12-blue-oxford",
+      "referenceCell": "T12",
+      "version": 1,
+      "category": "top",
+      "role": "base",
+      "subtype": "button-down Oxford shirt",
+      "cut": "regular",
+      "material": "Oxford cotton appearance",
+      "basePalette": [
+        "blue"
+      ],
+      "parts": [
+        "t12-blue-oxford-front-v1",
+        "t12-blue-oxford-body-contact-v1",
+        "t12-blue-oxford-tuck-v1"
+      ],
+      "source": {
+        "type": "ImageGen worn derivative; manually traced garment-only source",
+        "path": "sources/t12-worn-v1.png",
+        "sha256": "759265d1676b6a70c259fa6750a87eabf07155c6fdc26c5950c7e6d803b19374",
+        "referenceCell": "T12",
+        "dimensions": [
+          1008,
+          1560
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "prompt": "Original archived master and exact Sheet 01 reference; preserve pose, neck and cuffs; garment pixels only."
+      },
+      "status": "reviewed",
+      "reason": "Structured blue Oxford, button-down collar, cuffs and independent high-rise tuck torso; exact lower contacts only."
+    },
+    "t13-white-relaxed-poplin": {
+      "slug": "t13-white-relaxed-poplin",
+      "referenceCell": "T13",
+      "version": 1,
+      "category": "top",
+      "role": "base",
+      "subtype": "open collar poplin shirt",
+      "cut": "relaxed",
+      "material": "cotton poplin appearance",
+      "basePalette": [
+        "white"
+      ],
+      "parts": [
+        "t13-white-relaxed-poplin-front-v1",
+        "t13-white-relaxed-poplin-body-contact-v1",
+        "t13-white-relaxed-poplin-tuck-v1"
+      ],
+      "source": {
+        "type": "ImageGen worn derivative; manually traced garment-only source",
+        "path": "sources/t13-worn-v1.png",
+        "sha256": "f0bf86b0b07b5604f70cfdbc98fd2da777c891767023b6b65c9cc92580fbe40b",
+        "referenceCell": "T13",
+        "dimensions": [
+          1008,
+          1560
+        ],
+        "offset": [
+          -1,
+          0
+        ],
+        "prompt": "Original archived master and exact Sheet 01 reference; preserve pose, neck and cuffs; garment pixels only."
+      },
+      "status": "reviewed",
+      "reason": "Relaxed white poplin, open collar and finished cuff contact; exact high-rise tucked and untucked interfaces; not deeper open neckline."
+    },
+    "t14-brown-camp-collar": {
+      "slug": "t14-brown-camp-collar",
+      "referenceCell": "T14",
+      "version": 1,
+      "category": "top",
+      "role": "base",
+      "subtype": "short sleeve camp collar shirt",
+      "cut": "relaxed",
+      "material": "woven fabric appearance",
+      "basePalette": [
+        "brown"
+      ],
+      "parts": [
+        "t14-brown-camp-collar-front-v1",
+        "t14-brown-camp-collar-body-contact-v1"
+      ],
+      "source": {
+        "type": "ImageGen worn derivative; manually traced garment-only source",
+        "path": "sources/t14-worn-v1.png",
+        "sha256": "24f9d069e741e0a586d2302fa95c1d8370bc92aa4d33b577bba19613de4c6c28",
+        "referenceCell": "T14",
+        "dimensions": [
+          1008,
+          1560
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "prompt": "Original archived master and exact Sheet 01 reference; preserve pose, neck and cuffs; garment pixels only."
+      },
+      "status": "candidate",
+      "reason": "Legacy visual candidate; owner acceptance pending"
     }
   },
   "parts": {
@@ -3980,6 +4189,216 @@
       "operation": "destination-out",
       "applicability": [
         "b16-khaki-tailored-shorts"
+      ]
+    },
+    "t02-white-regular-tee-front-v1": {
+      "path": "assets/t02-white-regular-tee-front-v1.png",
+      "sha256": "4e86badb4367a5a2e6a636b9aa44b097ef23a11893a4ebf2c5ea0ea45edf008d",
+      "x": 268,
+      "y": 259,
+      "width": 451,
+      "height": 497,
+      "owner": "t02-white-regular-tee",
+      "purpose": "Native independently swappable garment front; source body excluded.",
+      "operation": "source-over"
+    },
+    "t02-white-regular-tee-body-contact-v1": {
+      "path": "assets/t02-white-regular-tee-body-contact-v1.png",
+      "sha256": "2528d9d88cc75ca6bd32e07209281f3c569a52a978f060273e8f0c6c119503e7",
+      "x": 240,
+      "y": 249,
+      "width": 512,
+      "height": 431,
+      "owner": "t02-white-regular-tee",
+      "purpose": "Scoped master-only covered body contact; preserves exposed anatomy.",
+      "operation": "destination-out",
+      "applicability": [
+        "t02-white-regular-tee"
+      ]
+    },
+    "t02-white-regular-tee-tuck-v1": {
+      "path": "assets/t02-white-regular-tee-tuck-v1.png",
+      "sha256": "d3a01d3953c7ab50c32c353bd554b0c7fca92dfd0049b3aad13538a5a8fd5363",
+      "x": 268,
+      "y": 259,
+      "width": 451,
+      "height": 416,
+      "owner": "t02-white-regular-tee",
+      "purpose": "High-rise tucked torso contour; independently visible cuffs preserved",
+      "operation": "source-over",
+      "applicability": [
+        "b09-charcoal-pleated-wide",
+        "b10-cream-relaxed-tailoring"
+      ]
+    },
+    "t07-breton-stripe-tee-front-v1": {
+      "path": "assets/t07-breton-stripe-tee-front-v1.png",
+      "sha256": "4702598d11e896cabb525b911adb14a9b8720d6169d494b81b03c1d32fd68ca8",
+      "x": 282,
+      "y": 260,
+      "width": 425,
+      "height": 486,
+      "owner": "t07-breton-stripe-tee",
+      "purpose": "Native independently swappable garment front; source body excluded.",
+      "operation": "source-over"
+    },
+    "t07-breton-stripe-tee-body-contact-v1": {
+      "path": "assets/t07-breton-stripe-tee-body-contact-v1.png",
+      "sha256": "16c9ba9d9cdd46cd7c534ed78a0d52b17de68bcb50b6e47a365bdfbca9477751",
+      "x": 240,
+      "y": 249,
+      "width": 512,
+      "height": 431,
+      "owner": "t07-breton-stripe-tee",
+      "purpose": "Scoped master-only covered body contact; preserves exposed anatomy.",
+      "operation": "destination-out",
+      "applicability": [
+        "t07-breton-stripe-tee"
+      ]
+    },
+    "t09-cream-rib-polo-front-v1": {
+      "path": "assets/t09-cream-rib-polo-front-v1.png",
+      "sha256": "134d932206378185c2c5303c6c1b97b8e3149ac72c4356856a34efb0874c130e",
+      "x": 281,
+      "y": 249,
+      "width": 420,
+      "height": 481,
+      "owner": "t09-cream-rib-polo",
+      "purpose": "Native independently swappable garment front; source body excluded.",
+      "operation": "source-over"
+    },
+    "t09-cream-rib-polo-body-contact-v1": {
+      "path": "assets/t09-cream-rib-polo-body-contact-v1.png",
+      "sha256": "b159f022146fb941adbe15ab2d071cd21b81f98bc5f7edadb7c1fac65320d1af",
+      "x": 240,
+      "y": 249,
+      "width": 512,
+      "height": 431,
+      "owner": "t09-cream-rib-polo",
+      "purpose": "Scoped master-only covered body contact; preserves exposed anatomy.",
+      "operation": "destination-out",
+      "applicability": [
+        "t09-cream-rib-polo"
+      ]
+    },
+    "t09-cream-rib-polo-tuck-v1": {
+      "path": "assets/t09-cream-rib-polo-tuck-v1.png",
+      "sha256": "131180ddf8db616f31f0de3007ef0149a20c38aa50957e546f3c3e7edb588fce",
+      "x": 281,
+      "y": 249,
+      "width": 420,
+      "height": 426,
+      "owner": "t09-cream-rib-polo",
+      "purpose": "High-rise tucked torso contour; independently visible cuffs preserved",
+      "operation": "source-over",
+      "applicability": [
+        "b09-charcoal-pleated-wide",
+        "b10-cream-relaxed-tailoring"
+      ]
+    },
+    "t12-blue-oxford-front-v1": {
+      "path": "assets/t12-blue-oxford-front-v1.png",
+      "sha256": "89a840a3a3839edbc4a45c10c96c4e9f470dcf2acad1ced40c33c827a9eefcbc",
+      "x": 241,
+      "y": 238,
+      "width": 496,
+      "height": 573,
+      "owner": "t12-blue-oxford",
+      "purpose": "Native independently swappable garment front; source body excluded.",
+      "operation": "source-over"
+    },
+    "t12-blue-oxford-body-contact-v1": {
+      "path": "assets/t12-blue-oxford-body-contact-v1.png",
+      "sha256": "2cc870132dac424c62ba3f53d529ccf82d373d82300a7fc18cdbaedb5a01234f",
+      "x": 240,
+      "y": 249,
+      "width": 512,
+      "height": 559,
+      "owner": "t12-blue-oxford",
+      "purpose": "Scoped master-only covered body contact; preserves exposed anatomy.",
+      "operation": "destination-out",
+      "applicability": [
+        "t12-blue-oxford"
+      ]
+    },
+    "t12-blue-oxford-tuck-v1": {
+      "path": "assets/t12-blue-oxford-tuck-v1.png",
+      "sha256": "18b66fbdff10b7f43358e9420762354555e0e7490f128ddd3fc723858bef6e93",
+      "x": 241,
+      "y": 238,
+      "width": 496,
+      "height": 573,
+      "owner": "t12-blue-oxford",
+      "purpose": "High-rise tucked torso contour; independently visible cuffs preserved",
+      "operation": "source-over",
+      "applicability": [
+        "b09-charcoal-pleated-wide",
+        "b10-cream-relaxed-tailoring"
+      ]
+    },
+    "t13-white-relaxed-poplin-front-v1": {
+      "path": "assets/t13-white-relaxed-poplin-front-v1.png",
+      "sha256": "c66b52e50e3ef72bc59d8a32823384e5b4233c668f2e908fef0d85a22f82d1dc",
+      "x": 241,
+      "y": 250,
+      "width": 497,
+      "height": 545,
+      "owner": "t13-white-relaxed-poplin",
+      "purpose": "Native independently swappable garment front; source body excluded.",
+      "operation": "source-over"
+    },
+    "t13-white-relaxed-poplin-body-contact-v1": {
+      "path": "assets/t13-white-relaxed-poplin-body-contact-v1.png",
+      "sha256": "8300638bf04b036faacc1a30460d54d2d05343e2fa55981d4e086959a0195fd2",
+      "x": 240,
+      "y": 249,
+      "width": 512,
+      "height": 543,
+      "owner": "t13-white-relaxed-poplin",
+      "purpose": "Scoped master-only covered body contact; preserves exposed anatomy.",
+      "operation": "destination-out",
+      "applicability": [
+        "t13-white-relaxed-poplin"
+      ]
+    },
+    "t13-white-relaxed-poplin-tuck-v1": {
+      "path": "assets/t13-white-relaxed-poplin-tuck-v1.png",
+      "sha256": "ec009169c64d0c0d82dada11ee127ce430e89450ed632c60585874a80c0df546",
+      "x": 241,
+      "y": 250,
+      "width": 497,
+      "height": 545,
+      "owner": "t13-white-relaxed-poplin",
+      "purpose": "High-rise tucked torso contour; independently visible cuffs preserved",
+      "operation": "source-over",
+      "applicability": [
+        "b09-charcoal-pleated-wide",
+        "b10-cream-relaxed-tailoring"
+      ]
+    },
+    "t14-brown-camp-collar-front-v1": {
+      "path": "assets/t14-brown-camp-collar-front-v1.png",
+      "sha256": "dadd9f1f1a142b20e86dd8e560214700efb970eb97545b9c48a51ab8956784ff",
+      "x": 244,
+      "y": 242,
+      "width": 492,
+      "height": 527,
+      "owner": "t14-brown-camp-collar",
+      "purpose": "Native independently swappable garment front; source body excluded.",
+      "operation": "source-over"
+    },
+    "t14-brown-camp-collar-body-contact-v1": {
+      "path": "assets/t14-brown-camp-collar-body-contact-v1.png",
+      "sha256": "9ed931c62b6d2764cd9768fe874422466fa5de5cf6580191fa3ca7ba312a8cdf",
+      "x": 240,
+      "y": 249,
+      "width": 512,
+      "height": 431,
+      "owner": "t14-brown-camp-collar",
+      "purpose": "Scoped master-only covered body contact; preserves exposed anatomy.",
+      "operation": "destination-out",
+      "applicability": [
+        "t14-brown-camp-collar"
       ]
     }
   },
@@ -20091,6 +20510,1114 @@
       ],
       "status": "candidate",
       "reason": "Independent cloth/waist and footwear contact; exact visual review required."
+    },
+    "top-t02-b01-f05-untucked": {
+      "assets": [
+        {
+          "id": "t02-white-regular-tee",
+          "version": 1
+        },
+        {
+          "id": "b01-medium-straight-denim",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t02-white-regular-tee-body-contact-v1",
+            "b01-medium-straight-denim-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b01-medium-straight-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t02-white-regular-tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Native regular white jersey silhouette, crew collar and short sleeve contact; reviewed across listed casual and high-rise waist states. Desktop review of this exact composition; owner/device pending."
+    },
+    "top-t02-b02-f01-untucked": {
+      "assets": [
+        {
+          "id": "t02-white-regular-tee",
+          "version": 1
+        },
+        {
+          "id": "b02-light-wide-denim",
+          "version": 1
+        },
+        {
+          "id": "f01-jordan1-high",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t02-white-regular-tee-body-contact-v1",
+            "b02-light-wide-denim-base-contact-v1",
+            "f01-jordan1-high-screen-left-master-contact-v1",
+            "f01-jordan1-high-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f01-jordan1-high-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f01-jordan1-high-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b02-light-wide-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t02-white-regular-tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Native regular white jersey silhouette, crew collar and short sleeve contact; reviewed across listed casual and high-rise waist states. Desktop review of this exact composition; owner/device pending."
+    },
+    "top-t02-b09-f05-untucked": {
+      "assets": [
+        {
+          "id": "t02-white-regular-tee",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t02-white-regular-tee-body-contact-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t02-white-regular-tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Native regular white jersey silhouette, crew collar and short sleeve contact; reviewed across listed casual and high-rise waist states. Desktop review of this exact composition; owner/device pending."
+    },
+    "top-t02-b09-f09-full_tuck": {
+      "assets": [
+        {
+          "id": "t02-white-regular-tee",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t02-white-regular-tee-body-contact-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t02-white-regular-tee-tuck-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Native regular white jersey silhouette, crew collar and short sleeve contact; reviewed across listed casual and high-rise waist states. Desktop review of this exact composition; owner/device pending."
+    },
+    "top-t02-b16-f05-untucked": {
+      "assets": [
+        {
+          "id": "t02-white-regular-tee",
+          "version": 1
+        },
+        {
+          "id": "b16-khaki-tailored-shorts",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t02-white-regular-tee-body-contact-v1",
+            "b16-khaki-tailored-shorts-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b16-khaki-tailored-shorts-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t02-white-regular-tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Native regular white jersey silhouette, crew collar and short sleeve contact; reviewed across listed casual and high-rise waist states. Desktop review of this exact composition; owner/device pending."
+    },
+    "top-t07-b01-f05-untucked": {
+      "assets": [
+        {
+          "id": "t07-breton-stripe-tee",
+          "version": 1
+        },
+        {
+          "id": "b01-medium-straight-denim",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t07-breton-stripe-tee-body-contact-v1",
+            "b01-medium-straight-denim-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b01-medium-straight-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t07-breton-stripe-tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Native independent top and explicit lower contact; visual review required."
+    },
+    "top-t07-b03-f05-untucked": {
+      "assets": [
+        {
+          "id": "t07-breton-stripe-tee",
+          "version": 1
+        },
+        {
+          "id": "b03-black-relaxed-denim",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t07-breton-stripe-tee-body-contact-v1",
+            "b03-black-relaxed-denim-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b03-black-relaxed-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t07-breton-stripe-tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Native independent top and explicit lower contact; visual review required."
+    },
+    "top-t07-b08-f01-untucked": {
+      "assets": [
+        {
+          "id": "t07-breton-stripe-tee",
+          "version": 1
+        },
+        {
+          "id": "b08-stone-wide-cargo",
+          "version": 1
+        },
+        {
+          "id": "f01-jordan1-high",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t07-breton-stripe-tee-body-contact-v1",
+            "b08-stone-wide-cargo-base-contact-v1",
+            "f01-jordan1-high-screen-left-master-contact-v1",
+            "f01-jordan1-high-screen-right-master-contact-v1"
+          ]
+        },
+        {
+          "part": "f01-jordan1-high-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f01-jordan1-high-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b08-stone-wide-cargo-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t07-breton-stripe-tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Native independent top and explicit lower contact; visual review required."
+    },
+    "top-t07-b16-f05-untucked": {
+      "assets": [
+        {
+          "id": "t07-breton-stripe-tee",
+          "version": 1
+        },
+        {
+          "id": "b16-khaki-tailored-shorts",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t07-breton-stripe-tee-body-contact-v1",
+            "b16-khaki-tailored-shorts-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b16-khaki-tailored-shorts-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t07-breton-stripe-tee-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Native independent top and explicit lower contact; visual review required."
+    },
+    "top-t09-b01-f05-untucked": {
+      "assets": [
+        {
+          "id": "t09-cream-rib-polo",
+          "version": 1
+        },
+        {
+          "id": "b01-medium-straight-denim",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t09-cream-rib-polo-body-contact-v1",
+            "b01-medium-straight-denim-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b01-medium-straight-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t09-cream-rib-polo-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Distinct ribbed cream short-sleeve polo, intact placket and cuffs; reviewed exact waist contact including high-rise tuck. Desktop review of this exact composition; owner/device pending."
+    },
+    "top-t09-b09-f05-untucked": {
+      "assets": [
+        {
+          "id": "t09-cream-rib-polo",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t09-cream-rib-polo-body-contact-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t09-cream-rib-polo-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Distinct ribbed cream short-sleeve polo, intact placket and cuffs; reviewed exact waist contact including high-rise tuck. Desktop review of this exact composition; owner/device pending."
+    },
+    "top-t09-b09-f09-full_tuck": {
+      "assets": [
+        {
+          "id": "t09-cream-rib-polo",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t09-cream-rib-polo-body-contact-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t09-cream-rib-polo-tuck-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Distinct ribbed cream short-sleeve polo, intact placket and cuffs; reviewed exact waist contact including high-rise tuck. Desktop review of this exact composition; owner/device pending."
+    },
+    "top-t09-b10-f09-full_tuck": {
+      "assets": [
+        {
+          "id": "t09-cream-rib-polo",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t09-cream-rib-polo-body-contact-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t09-cream-rib-polo-tuck-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Distinct ribbed cream short-sleeve polo, intact placket and cuffs; reviewed exact waist contact including high-rise tuck. Desktop review of this exact composition; owner/device pending."
+    },
+    "top-t12-b01-f05-untucked": {
+      "assets": [
+        {
+          "id": "t12-blue-oxford",
+          "version": 1
+        },
+        {
+          "id": "b01-medium-straight-denim",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t12-blue-oxford-body-contact-v1",
+            "b01-medium-straight-denim-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b01-medium-straight-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t12-blue-oxford-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Structured blue Oxford, button-down collar, cuffs and independent high-rise tuck torso; exact lower contacts only. Desktop review of this exact composition; owner/device pending."
+    },
+    "top-t12-b09-f05-untucked": {
+      "assets": [
+        {
+          "id": "t12-blue-oxford",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t12-blue-oxford-body-contact-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t12-blue-oxford-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Structured blue Oxford, button-down collar, cuffs and independent high-rise tuck torso; exact lower contacts only. Desktop review of this exact composition; owner/device pending."
+    },
+    "top-t12-b09-f09-full_tuck": {
+      "assets": [
+        {
+          "id": "t12-blue-oxford",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t12-blue-oxford-body-contact-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t12-blue-oxford-tuck-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Structured blue Oxford, button-down collar, cuffs and independent high-rise tuck torso; exact lower contacts only. Desktop review of this exact composition; owner/device pending."
+    },
+    "top-t12-b10-f09-full_tuck": {
+      "assets": [
+        {
+          "id": "t12-blue-oxford",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t12-blue-oxford-body-contact-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t12-blue-oxford-tuck-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Structured blue Oxford, button-down collar, cuffs and independent high-rise tuck torso; exact lower contacts only. Desktop review of this exact composition; owner/device pending."
+    },
+    "top-t13-b01-f05-untucked": {
+      "assets": [
+        {
+          "id": "t13-white-relaxed-poplin",
+          "version": 1
+        },
+        {
+          "id": "b01-medium-straight-denim",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t13-white-relaxed-poplin-body-contact-v1",
+            "b01-medium-straight-denim-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b01-medium-straight-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t13-white-relaxed-poplin-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Relaxed white poplin, open collar and finished cuff contact; exact high-rise tucked and untucked interfaces; not deeper open neckline. Desktop review of this exact composition; owner/device pending."
+    },
+    "top-t13-b09-f05-untucked": {
+      "assets": [
+        {
+          "id": "t13-white-relaxed-poplin",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t13-white-relaxed-poplin-body-contact-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t13-white-relaxed-poplin-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Relaxed white poplin, open collar and finished cuff contact; exact high-rise tucked and untucked interfaces; not deeper open neckline. Desktop review of this exact composition; owner/device pending."
+    },
+    "top-t13-b09-f09-full_tuck": {
+      "assets": [
+        {
+          "id": "t13-white-relaxed-poplin",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t13-white-relaxed-poplin-body-contact-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t13-white-relaxed-poplin-tuck-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Relaxed white poplin, open collar and finished cuff contact; exact high-rise tucked and untucked interfaces; not deeper open neckline. Desktop review of this exact composition; owner/device pending."
+    },
+    "top-t13-b10-f09-full_tuck": {
+      "assets": [
+        {
+          "id": "t13-white-relaxed-poplin",
+          "version": 1
+        },
+        {
+          "id": "b10-cream-relaxed-tailoring",
+          "version": 1
+        },
+        {
+          "id": "f09-black-penny",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "full_tuck"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t13-white-relaxed-poplin-body-contact-v1",
+            "b10-cream-relaxed-tailoring-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f09-black-penny-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f09-black-penny-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t13-white-relaxed-poplin-tuck-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b10-cream-relaxed-tailoring-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "reviewed",
+      "reason": "Relaxed white poplin, open collar and finished cuff contact; exact high-rise tucked and untucked interfaces; not deeper open neckline. Desktop review of this exact composition; owner/device pending."
+    },
+    "top-t14-b01-f05-untucked": {
+      "assets": [
+        {
+          "id": "t14-brown-camp-collar",
+          "version": 1
+        },
+        {
+          "id": "b01-medium-straight-denim",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t14-brown-camp-collar-body-contact-v1",
+            "b01-medium-straight-denim-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b01-medium-straight-denim-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t14-brown-camp-collar-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Native independent top and explicit lower contact; visual review required."
+    },
+    "top-t14-b09-f05-untucked": {
+      "assets": [
+        {
+          "id": "t14-brown-camp-collar",
+          "version": 1
+        },
+        {
+          "id": "b09-charcoal-pleated-wide",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t14-brown-camp-collar-body-contact-v1",
+            "b09-charcoal-pleated-wide-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b09-charcoal-pleated-wide-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t14-brown-camp-collar-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Native independent top and explicit lower contact; visual review required."
+    },
+    "top-t14-b16-f05-untucked": {
+      "assets": [
+        {
+          "id": "t14-brown-camp-collar",
+          "version": 1
+        },
+        {
+          "id": "b16-khaki-tailored-shorts",
+          "version": 1
+        },
+        {
+          "id": "f05-af1-white",
+          "version": 1
+        }
+      ],
+      "presentation": {
+        "tuck": "untucked"
+      },
+      "ops": [
+        {
+          "op": "masterMasked",
+          "masks": [
+            "t14-brown-camp-collar-body-contact-v1",
+            "b16-khaki-tailored-shorts-base-contact-v1"
+          ]
+        },
+        {
+          "part": "f05-af1-white-screen-left-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "f05-af1-white-screen-right-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "b16-khaki-tailored-shorts-front-v1",
+          "op": "source-over"
+        },
+        {
+          "part": "t14-brown-camp-collar-front-v1",
+          "op": "source-over"
+        }
+      ],
+      "status": "candidate",
+      "reason": "Native independent top and explicit lower contact; visual review required."
     }
   },
   "coverage": {
@@ -20110,8 +21637,9 @@
       "sourceManifest": "../../docs/asset-sheets/01-tops.md",
       "row": 1,
       "column": 2,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "t02-white-regular-tee",
+      "reason": "Native regular white jersey silhouette, crew collar and short sleeve contact; reviewed across listed casual and high-rise waist states."
     },
     "T03": {
       "label": "charcoal cropped boxy tee",
@@ -20155,8 +21683,9 @@
       "sourceManifest": "../../docs/asset-sheets/01-tops.md",
       "row": 2,
       "column": 3,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "prepared-candidate",
+      "asset": "t07-breton-stripe-tee",
+      "reason": "Native registered garment; exact cases require desktop and owner review."
     },
     "T08": {
       "label": "olive thermal henley",
@@ -20173,8 +21702,9 @@
       "sourceManifest": "../../docs/asset-sheets/01-tops.md",
       "row": 3,
       "column": 1,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "t09-cream-rib-polo",
+      "reason": "Distinct ribbed cream short-sleeve polo, intact placket and cuffs; reviewed exact waist contact including high-rise tuck."
     },
     "T10": {
       "label": "black pique polo",
@@ -20200,8 +21730,9 @@
       "sourceManifest": "../../docs/asset-sheets/01-tops.md",
       "row": 3,
       "column": 4,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "t12-blue-oxford",
+      "reason": "Structured blue Oxford, button-down collar, cuffs and independent high-rise tuck torso; exact lower contacts only."
     },
     "T13": {
       "label": "crisp white relaxed poplin shirt",
@@ -20209,8 +21740,9 @@
       "sourceManifest": "../../docs/asset-sheets/01-tops.md",
       "row": 4,
       "column": 1,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "reviewed",
+      "asset": "t13-white-relaxed-poplin",
+      "reason": "Relaxed white poplin, open collar and finished cuff contact; exact high-rise tucked and untucked interfaces; not deeper open neckline."
     },
     "T14": {
       "label": "brown camp-collar short-sleeve shirt",
@@ -20218,8 +21750,9 @@
       "sourceManifest": "../../docs/asset-sheets/01-tops.md",
       "row": 4,
       "column": 2,
-      "status": "reference-only",
-      "reason": "Native worn derivative and contact validation not yet prepared"
+      "status": "prepared-candidate",
+      "asset": "t14-brown-camp-collar",
+      "reason": "Native registered garment; exact cases require desktop and owner review."
     },
     "T15": {
       "label": "stone linen short-sleeve button shirt",
@@ -22481,6 +24014,156 @@
         "foot": "F16",
         "presentation": "untucked",
         "family": "shorts"
+      }
+    }
+  },
+  "topContact": {
+    "version": 1,
+    "rule": "Only explicit top/bottom/shoe/tuck recipes; layer waist above shirt only for authored full-tuck cases, not generic cut substitution.",
+    "cases": {
+      "top-t02-b01-f05-untucked": {
+        "cell": "T02",
+        "bottom": "B01",
+        "foot": "F05",
+        "presentation": "untucked"
+      },
+      "top-t02-b02-f01-untucked": {
+        "cell": "T02",
+        "bottom": "B02",
+        "foot": "F01",
+        "presentation": "untucked"
+      },
+      "top-t02-b09-f05-untucked": {
+        "cell": "T02",
+        "bottom": "B09",
+        "foot": "F05",
+        "presentation": "untucked"
+      },
+      "top-t02-b09-f09-full_tuck": {
+        "cell": "T02",
+        "bottom": "B09",
+        "foot": "F09",
+        "presentation": "full_tuck"
+      },
+      "top-t02-b16-f05-untucked": {
+        "cell": "T02",
+        "bottom": "B16",
+        "foot": "F05",
+        "presentation": "untucked"
+      },
+      "top-t07-b01-f05-untucked": {
+        "cell": "T07",
+        "bottom": "B01",
+        "foot": "F05",
+        "presentation": "untucked"
+      },
+      "top-t07-b03-f05-untucked": {
+        "cell": "T07",
+        "bottom": "B03",
+        "foot": "F05",
+        "presentation": "untucked"
+      },
+      "top-t07-b08-f01-untucked": {
+        "cell": "T07",
+        "bottom": "B08",
+        "foot": "F01",
+        "presentation": "untucked"
+      },
+      "top-t07-b16-f05-untucked": {
+        "cell": "T07",
+        "bottom": "B16",
+        "foot": "F05",
+        "presentation": "untucked"
+      },
+      "top-t09-b01-f05-untucked": {
+        "cell": "T09",
+        "bottom": "B01",
+        "foot": "F05",
+        "presentation": "untucked"
+      },
+      "top-t09-b09-f05-untucked": {
+        "cell": "T09",
+        "bottom": "B09",
+        "foot": "F05",
+        "presentation": "untucked"
+      },
+      "top-t09-b09-f09-full_tuck": {
+        "cell": "T09",
+        "bottom": "B09",
+        "foot": "F09",
+        "presentation": "full_tuck"
+      },
+      "top-t09-b10-f09-full_tuck": {
+        "cell": "T09",
+        "bottom": "B10",
+        "foot": "F09",
+        "presentation": "full_tuck"
+      },
+      "top-t12-b01-f05-untucked": {
+        "cell": "T12",
+        "bottom": "B01",
+        "foot": "F05",
+        "presentation": "untucked"
+      },
+      "top-t12-b09-f05-untucked": {
+        "cell": "T12",
+        "bottom": "B09",
+        "foot": "F05",
+        "presentation": "untucked"
+      },
+      "top-t12-b09-f09-full_tuck": {
+        "cell": "T12",
+        "bottom": "B09",
+        "foot": "F09",
+        "presentation": "full_tuck"
+      },
+      "top-t12-b10-f09-full_tuck": {
+        "cell": "T12",
+        "bottom": "B10",
+        "foot": "F09",
+        "presentation": "full_tuck"
+      },
+      "top-t13-b01-f05-untucked": {
+        "cell": "T13",
+        "bottom": "B01",
+        "foot": "F05",
+        "presentation": "untucked"
+      },
+      "top-t13-b09-f05-untucked": {
+        "cell": "T13",
+        "bottom": "B09",
+        "foot": "F05",
+        "presentation": "untucked"
+      },
+      "top-t13-b09-f09-full_tuck": {
+        "cell": "T13",
+        "bottom": "B09",
+        "foot": "F09",
+        "presentation": "full_tuck"
+      },
+      "top-t13-b10-f09-full_tuck": {
+        "cell": "T13",
+        "bottom": "B10",
+        "foot": "F09",
+        "presentation": "full_tuck"
+      },
+      "top-t14-b01-f05-untucked": {
+        "cell": "T14",
+        "bottom": "B01",
+        "foot": "F05",
+        "presentation": "untucked"
+      },
+      "top-t14-b09-f05-untucked": {
+        "cell": "T14",
+        "bottom": "B09",
+        "foot": "F05",
+        "presentation": "untucked"
+      },
+      "top-t14-b16-f05-untucked": {
+        "cell": "T14",
+        "bottom": "B16",
+        "foot": "F05",
+        "presentation": "untucked"
       }
     }
   },

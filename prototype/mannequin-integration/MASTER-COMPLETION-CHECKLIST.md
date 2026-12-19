@@ -2,7 +2,11 @@
 
 Baseline: 2026-12-18, art commit `b7595cd509e5a9b37407e7cd56024cc0988b3bd2`. Read `docs/33-mannequin-integration-handoff.md` first. Art branch owns only `prototype/mannequin-integration/`. This is the work breakdown and acceptance ledger, not an app release plan or evidence that unchecked work is complete.
 
-## Current inventory status (art-pack-0.5.0)
+## Current inventory status (art-pack-0.6.0)
+
+[Tops checkpoint](TOPS-CHECKPOINT-v06.md) and [exact top cases](evidence/tops-v06-support.csv). 57/84 reviewed, 2 diagnostic, 25 reference-only; 65 assets, 169 parts, 335 recipes, of which 191 reviewed, 136 candidate and eight historical. Owner and iPhone not verified.
+
+### Historical v0.5.0
 
 [Bottoms checkpoint](BOTTOMS-CHECKPOINT-v05.md) and [exact new case matrix](evidence/bottoms-v05-support.csv). 53/84 reviewed, 31 reference-only; 59 assets, 153 parts, 311 cases; 174 internally reviewed, 129 diagnostics and eight historical cases. Owner approval and physical iPhone not yet verified.
 
@@ -18,7 +22,8 @@ Baseline: 2026-12-18, art commit `b7595cd509e5a9b37407e7cd56024cc0988b3bd2`. Rea
 - [x] Prepare 23/84 board designs with at least one internally reviewed exact composition each; 20/20 supplemental cells are included.
 - [x] Prepare and review 17 additional designs (14 footwear, B04/B14/B15).
 - [x] Prepare and internally review the remaining 13 Sheet 03 bottoms.
-- [ ] Prepare and internally review the remaining 31/84 designs (15 tops, 16 knitwear/outerwear).
+- [x] Prepare and review four additional Sheet 01 tops; two additional registered tops remain diagnostic.
+- [ ] Prepare and internally review the remaining 27/84 designs (11 tops, 16 knitwear/outerwear).
 - [ ] Generalize the recurring contact/presentation rules and validate them without relying on whole outfit images.
 - [ ] Review the 18 candidate compositions, the eight legacy states against visual quality (not merely mechanical equality), and expand representative coverage.
 - [ ] Produce material-aware recolor masks after native base art and fit are established; coordinate the import contract with app session.
@@ -66,22 +71,22 @@ Baseline counts: 29 assets (23 board designs + original six), 61 parts, 77 exact
 - [x] B15 — washed black loose denim shorts (exact reviewed cases only)
 - [x] B16 — khaki tailored knee-length shorts (exact reviewed cases only)
 
-### Tops — 1/16 prepared + internally reviewed
+### Tops — 5/16 prepared + internally reviewed
 
 - [x] T01 — washed black oversized tee, long loose sleeves (exact reviewed cases only)
-- [ ] T02 — white regular crewneck tee
+- [x] T02 — white regular crewneck tee (v0.6 exact reviewed cases)
 - [ ] T03 — charcoal cropped boxy tee
 - [ ] T04 — espresso ribbed tank
 - [ ] T05 — ecru long-sleeve heavyweight tee
 - [ ] T06 — muted burgundy original graphic tee, abstract print without words
-- [ ] T07 — navy striped Breton tee
+- [ ] T07 — navy striped Breton tee (registered candidate; neckline contact unresolved)
 - [ ] T08 — olive thermal henley
-- [ ] T09 — cream short-sleeve knit polo
+- [x] T09 — cream short-sleeve knit polo (v0.6 exact reviewed cases)
 - [ ] T10 — black pique polo
 - [ ] T11 — navy/cream striped rugby shirt
-- [ ] T12 — sky-blue Oxford button-down
-- [ ] T13 — crisp white relaxed poplin shirt
-- [ ] T14 — brown camp-collar short-sleeve shirt
+- [x] T12 — sky-blue Oxford button-down (v0.6 exact reviewed cases)
+- [x] T13 — crisp white relaxed poplin shirt (v0.6 exact reviewed cases)
+- [ ] T14 — brown camp-collar short-sleeve shirt (registered candidate; neckline contact unresolved)
 - [ ] T15 — stone linen short-sleeve button shirt
 - [ ] T16 — washed black denim button-up shirt
 

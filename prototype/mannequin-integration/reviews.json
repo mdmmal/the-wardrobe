@@ -53,7 +53,11 @@
     "b11-navy-straight-chino": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
     "b12-brown-loose-corduroy": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
     "b13-black-straight-fleece": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
-    "b16-khaki-tailored-shorts": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval."
+    "b16-khaki-tailored-shorts": "Native independent cloth trace and master-only coverage mask; internal visual review with legacy tee and F05 exact case only; no owner/device approval.",
+    "t02-white-regular-tee": "Native regular white jersey silhouette, crew collar and short sleeve contact; reviewed across listed casual and high-rise waist states.",
+    "t09-cream-rib-polo": "Distinct ribbed cream short-sleeve polo, intact placket and cuffs; reviewed exact waist contact including high-rise tuck.",
+    "t12-blue-oxford": "Structured blue Oxford, button-down collar, cuffs and independent high-rise tuck torso; exact lower contacts only.",
+    "t13-white-relaxed-poplin": "Relaxed white poplin, open collar and finished cuff contact; exact high-rise tucked and untucked interfaces; not deeper open neckline."
   },
   "cases": {
     "s07-tucked-legacy-runner": "Desktop visual check of listed independent parts at 390px and native contacts; owner/device approval pending.",
@@ -229,6 +233,23 @@
     "bottom-b16-f01-untucked": "Internal inspection of the same registered bottom and independent high-top hem contact. Exact only; no fit or owner approval.",
     "bottom-b09-f09-tuck-tee": "Internal inspection of independently registered top, full-tuck waistband and black loafer contact. Exact only; belt and alternate rise not approved.",
     "bottom-b09-f09-tuck-linen": "Internal inspection of independently registered top, full-tuck waistband and black loafer contact. Exact only; belt and alternate rise not approved.",
-    "bottom-b10-f09-tuck-tee": "Internal inspection of independently registered top, full-tuck waistband and black loafer contact. Exact only; belt and alternate rise not approved."
+    "bottom-b10-f09-tuck-tee": "Internal inspection of independently registered top, full-tuck waistband and black loafer contact. Exact only; belt and alternate rise not approved.",
+    "top-t02-b01-f05-untucked": "Native regular white jersey silhouette, crew collar and short sleeve contact; reviewed across listed casual and high-rise waist states. Desktop review of this exact composition; owner/device pending.",
+    "top-t02-b02-f01-untucked": "Native regular white jersey silhouette, crew collar and short sleeve contact; reviewed across listed casual and high-rise waist states. Desktop review of this exact composition; owner/device pending.",
+    "top-t02-b09-f05-untucked": "Native regular white jersey silhouette, crew collar and short sleeve contact; reviewed across listed casual and high-rise waist states. Desktop review of this exact composition; owner/device pending.",
+    "top-t02-b09-f09-full_tuck": "Native regular white jersey silhouette, crew collar and short sleeve contact; reviewed across listed casual and high-rise waist states. Desktop review of this exact composition; owner/device pending.",
+    "top-t02-b16-f05-untucked": "Native regular white jersey silhouette, crew collar and short sleeve contact; reviewed across listed casual and high-rise waist states. Desktop review of this exact composition; owner/device pending.",
+    "top-t09-b01-f05-untucked": "Distinct ribbed cream short-sleeve polo, intact placket and cuffs; reviewed exact waist contact including high-rise tuck. Desktop review of this exact composition; owner/device pending.",
+    "top-t09-b09-f05-untucked": "Distinct ribbed cream short-sleeve polo, intact placket and cuffs; reviewed exact waist contact including high-rise tuck. Desktop review of this exact composition; owner/device pending.",
+    "top-t09-b09-f09-full_tuck": "Distinct ribbed cream short-sleeve polo, intact placket and cuffs; reviewed exact waist contact including high-rise tuck. Desktop review of this exact composition; owner/device pending.",
+    "top-t09-b10-f09-full_tuck": "Distinct ribbed cream short-sleeve polo, intact placket and cuffs; reviewed exact waist contact including high-rise tuck. Desktop review of this exact composition; owner/device pending.",
+    "top-t12-b01-f05-untucked": "Structured blue Oxford, button-down collar, cuffs and independent high-rise tuck torso; exact lower contacts only. Desktop review of this exact composition; owner/device pending.",
+    "top-t12-b09-f05-untucked": "Structured blue Oxford, button-down collar, cuffs and independent high-rise tuck torso; exact lower contacts only. Desktop review of this exact composition; owner/device pending.",
+    "top-t12-b09-f09-full_tuck": "Structured blue Oxford, button-down collar, cuffs and independent high-rise tuck torso; exact lower contacts only. Desktop review of this exact composition; owner/device pending.",
+    "top-t12-b10-f09-full_tuck": "Structured blue Oxford, button-down collar, cuffs and independent high-rise tuck torso; exact lower contacts only. Desktop review of this exact composition; owner/device pending.",
+    "top-t13-b01-f05-untucked": "Relaxed white poplin, open collar and finished cuff contact; exact high-rise tucked and untucked interfaces; not deeper open neckline. Desktop review of this exact composition; owner/device pending.",
+    "top-t13-b09-f05-untucked": "Relaxed white poplin, open collar and finished cuff contact; exact high-rise tucked and untucked interfaces; not deeper open neckline. Desktop review of this exact composition; owner/device pending.",
+    "top-t13-b09-f09-full_tuck": "Relaxed white poplin, open collar and finished cuff contact; exact high-rise tucked and untucked interfaces; not deeper open neckline. Desktop review of this exact composition; owner/device pending.",
+    "top-t13-b10-f09-full_tuck": "Relaxed white poplin, open collar and finished cuff contact; exact high-rise tucked and untucked interfaces; not deeper open neckline. Desktop review of this exact composition; owner/device pending."
   }
 }

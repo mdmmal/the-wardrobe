@@ -13,7 +13,7 @@ const part=(id)=>({part:id,op:'source-over'}),erase=(id)=>({part:id,op:'destinat
  const assets=path.join(root,'assets');fs.mkdirSync(assets,{recursive:true});
  const images={};for(const [k,v] of Object.entries({master:cfg.master,tee:cfg.tee.asset,denim:cfg.denim.asset,runner:cfg.shoes.runner.asset,loafer:cfg.shoes.loafer.asset,contactSource:cfg.contactSource})){
  const p=old+'/assets/'+v.file;assert.equal(sha(fs.readFileSync(p)),v.sha256);images[k]=await loadImage(p)}
- const m={exportVersion:'art-pack-0.5.0',pose:{id:cfg.poseId,canvas:cfg.canvas,path:'../outfit-v09/assets/'+cfg.master.file,sha256:cfg.master.sha256},assets:{},parts:{},cases:{},coverage:{}};
+ const m={exportVersion:'art-pack-0.6.0',pose:{id:cfg.poseId,canvas:cfg.canvas,path:'../outfit-v09/assets/'+cfg.master.file,sha256:cfg.master.sha256},assets:{},parts:{},cases:{},coverage:{}};
  function save(id,c,owner,purpose,operation='source-over',extra={}){
  let a=ctx(c).getImageData(0,0,W,H).data,l=W,t=H,r=0,b=0;
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(a[(y*W+x)*4+3]){l=Math.min(l,x);t=Math.min(t,y);r=Math.max(r,x+1);b=Math.max(b,y+1)}
@@ -59,6 +59,7 @@ const part=(id)=>({part:id,op:'source-over'}),erase=(id)=>({part:id,op:'destinat
  // Optional independently produced art assets added in the next preparation stage.
  const extension=path.join(root,'extend.cjs');
  if(fs.existsSync(extension))await require(extension)({m,save,asset,part,erase,master,images,blank,ctx,draw,clip,mask,rectMask,sha,root,W,H,loadImage,Path2D});
+ await require("./tops.cjs")({m,save,asset,part,erase,master,images,blank,ctx,draw,clip,mask,rectMask,sha,root,W,H,loadImage,Path2D});
  // Only named, manually inspected cases/art are reviewed; not an owner/device release.
  const reviewed=JSON.parse(fs.readFileSync(path.join(root,'reviews.json'),'utf8'));
  for(const [id,reason] of Object.entries(reviewed.assets)){assert(m.assets[id]);m.assets[id].status='reviewed';m.assets[id].reason=reason;if(m.assets[id].referenceCell)m.coverage[m.assets[id].referenceCell]={status:'reviewed',asset:id,reason}}

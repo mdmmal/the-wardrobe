@@ -1,0 +1,17 @@
+PASS v0.5 immutable pose, 153 previous part registrations/hashes, 311 previous case records
+PASS 24 authored exact recipes; 2472 unauthored tuples rejected (plus unknown top and presentation)
+PASS top swap T02/T07 149188 px, 268,259,718,755
+PASS top swap T07/T09 142266 px, 281,249,706,745
+PASS top swap T09/T12 212870 px, 242,238,736,810
+PASS top swap T12/T13 215597 px, 241,238,736,810
+PASS top swap T13/T14 214506 px, 241,242,736,794
+PASS bottom swap t02 257526 px, 298,636,690,1491
+PASS bottom swap t09 265569 px, 298,636,690,1491
+PASS bottom swap t12 247247 px, 298,644,690,1491
+PASS bottom swap t13 248365 px, 298,636,690,1491
+PASS bottom swap t14 252550 px, 298,636,690,1491
+PASS tuck-only stress t02 32618 px, 342,630,644,755
+PASS tuck-only stress t09 24374 px, 348,631,634,729
+PASS tuck-only stress t12 43400 px, 339,623,641,798
+PASS tuck-only stress t13 42101 px, 341,610,643,794
+PASS 5 independent top, 5 independent bottom, 4 tuck-only locality checks

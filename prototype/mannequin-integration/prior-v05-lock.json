@@ -1,0 +1,940 @@
+{
+  "version": "art-pack-0.5.0",
+  "commit": "5b2a196ca271356bfd7d98258812c131156a1268",
+  "pose": {
+    "id": "pilot-front-a-v3",
+    "canvas": [
+      992,
+      1585
+    ],
+    "path": "../outfit-v09/assets/pilot-front-a-v3__master.png",
+    "sha256": "1d3609601e89b09620f080538a7c23d2313c6a709f577f74f49078a5033659e9"
+  },
+  "parts": {
+    "tee-rear-v1": {
+      "sha256": "fb485d919f309113c21da2dfdc4805dba016cac97943d0ef278ff1d76f0c3688",
+      "registration": "d5ec0d415dba069987c45b9e1342b435de7c6ff4ede2061891d5512197f3a937"
+    },
+    "tee-front-v1": {
+      "sha256": "6e6c14c01dce649c7ba6bb3a706845e7805f070127a71bffc5e76c239bfce49c",
+      "registration": "5692c13ca5cfaae6af1c059b95630fe4e9aa1d3c71709b7c98e0f01f5c58af60"
+    },
+    "tee-under-jacket-v1": {
+      "sha256": "d3f1bc422ddcbe89476a6475b94532ab6b17f68dd154759b054e5a5314229417",
+      "registration": "e87d892d7563a971b956c0f67df9c339978ef065594b0e0001dee7cb2750b7f4"
+    },
+    "tee-shoulder-mask-v1": {
+      "sha256": "3b18bb3728ac7dc43266eda16e156ab12f3fb8e1309ab8e4f707a4a8ac169771",
+      "registration": "985797b1efbee5d1821f42cfc6d0e668a544d16e271ba6c08eeba913cefb8a68"
+    },
+    "denim-v1": {
+      "sha256": "6a9e45976fb83c82e6ca9843b53f7c6d2ba05c56223281a8a1631a438da90069",
+      "registration": "d25f400bbd882a4c4c4e5c9d20017346efcdfa5d4003ed9b79ae6bf8e13e1265"
+    },
+    "runner-screen-left-v1": {
+      "sha256": "ff20701bc55667bca5d222229dd21282ee1d0fb80f259a31c2e1381668dd38ad",
+      "registration": "01de04b3203851942539ceee7c59fcbda447ca964941e16b05faa3f8b9e965c3"
+    },
+    "runner-screen-right-v1": {
+      "sha256": "8a9042744d4ad52462351ccb2cc18ce6d3d1756897141c2948064c8e1cc8f275",
+      "registration": "2006f2369fabd50932bc48624817b92d6fae00409d3aeeaa3c54c4b56f6ebc79"
+    },
+    "loafer-screen-left-v1": {
+      "sha256": "ed288364b09564de1abd93ea5bb7f080e0b41f18eb85d47cd0d31ec3ba203c8f",
+      "registration": "5313e99054880dc587525d9d341d95e1d1730eba2da771c0a89b109acc1c9a4c"
+    },
+    "loafer-screen-right-v1": {
+      "sha256": "a8162b4c6b89fc1f09a1374dba16e0132688e757d808d1cb4f36b2e432b79be7",
+      "registration": "fa462b0001e0ec17cefbcfea4b2d9971b71e81abde6599fd6a1795ce773355b7"
+    },
+    "overshirt-front-v1": {
+      "sha256": "648f54f2bec20a166204135bd13df5dffa1b62bea5960ede80db48fb8b326f67",
+      "registration": "d4f8affef8e03a2da6c68d8575f5392344ac15dbb9cb9eb17690f0474454fa71"
+    },
+    "overshirt-contact-mask-v1": {
+      "sha256": "c0d0d032260a71af25398c0c575cdc8d5b948a91a8b080d3dbd37214dbef6948",
+      "registration": "8286d171c585af201119962e47b9402bef7beec4a9059f80c00f1c0f7df81176"
+    },
+    "cap-front-shadow-v1": {
+      "sha256": "01bd71fa077fe5955a082da61fa7c2a31cf04b38819a54cf14852227c61c9a22",
+      "registration": "f68b8a0aa8704da041699cff2d0be872e28015fe63efc37f5c98c011ccf08ddc"
+    },
+    "s07-trousers-v1": {
+      "sha256": "8576f9a0914fd41582c7b8649b20f23b23230000b51c8ebf177d051768eed91f",
+      "registration": "2400df92fc09c96772113e9fb3c5ba35ad0fc4b9689cf68ff7dfd036e49a6c1b"
+    },
+    "tee-full-tuck-s07-v1": {
+      "sha256": "934ed1b06f2c05b419bd71d6845899b5ebdddcfc51cca782c4359c3c9c6300fc",
+      "registration": "aa3e4b4bbb9dc22a5de57e9f4371ee4ba09d55b20085c0a76b49ab54a82f7335"
+    },
+    "s10-track-v1": {
+      "sha256": "e6d091e425e0304580bf2863a0fec2e6f0b64d38b8e1fd0cd59ed5e8f42f5b4d",
+      "registration": "bcd460415ed46258203ba42a750be1c31677933dcd4785fd093b793989bdaa26"
+    },
+    "s07-waist-base-mask-v1": {
+      "sha256": "b731e751ce63b38fbc4829a0bd0d8d755ad8c215c88553d6fcdaa33339659a8c",
+      "registration": "ce6abba2b8474783667f6f1ae5481e085717fd6cebc7593f614cf8a8fb49bd61"
+    },
+    "f09-black-penny-screen-left-v1": {
+      "sha256": "a1320e5edaeadf6a6ee5018389ed065f141605918b69123f40c80c2a641a520f",
+      "registration": "ad6da1fb7282c14a369c5751b628fdba6f86465e56ed0280779215485be6e7fc"
+    },
+    "f09-black-penny-screen-right-v1": {
+      "sha256": "11e18f4039685e0c1efe843e8b31bdd5bddcb255fa4ebf73b1b6f4b8c98cb1ea",
+      "registration": "243651a9e70bf8f148e8c3d2224b974e9ae95f4405df8028b5026ec603fe2417"
+    },
+    "f05-af1-white-screen-left-v1": {
+      "sha256": "251f2af29ff119ae7ff1978ac2b14f88cdc6abb6193d4f25ecf0230807b0c8a4",
+      "registration": "58a6f99374583475a6df616146bd5aeb6bba0b96bb50e5a655a465bc3ab35d32"
+    },
+    "f05-af1-white-screen-right-v1": {
+      "sha256": "f31ce116b53626f09e73b168604684586613e5d681d357d744dda3eb7b701a5e",
+      "registration": "35e4d735ee66f048f4f4f1f2d55d75d532c0876fd34c5dfd0f946e4035bf2afc"
+    },
+    "s13-leather-v1": {
+      "sha256": "981283ae99c2f63ccf1004a0de4fdaf1efb36580f66291c4c56da894fc8e73e6",
+      "registration": "6a796a52cb166d801cb0b1d7bce7efc10c74779bd15ffcb57812c94fc37c6053"
+    },
+    "s07-loop-contact-v1": {
+      "sha256": "a3fd14743f943f237f1fe15aec4db2203ff80b1548d1628af6c33e49e047654f",
+      "registration": "007ff60912f1abc5f1e5c5186c7370fbe33395c8373ceeacbf87b5eefaa3dfc9"
+    },
+    "tee-tucked-under-jacket-s07-v1": {
+      "sha256": "8815e6b5915bb761cbc4567743ea91c8c4e82f8a51017d8aa2bd48bbfb2afe23",
+      "registration": "220fff7033f283675a15fe56e164423d07414b89d721598944973dc105e3b651"
+    },
+    "s02-shirt-front-v1": {
+      "sha256": "9be0e13d3194c93f397d6187f5a2ea099e98731b5f5aff05ec6043b2644a4981",
+      "registration": "1b3858c13104f5deef9e0cae892ef971b712e2cdb2d7a8fa532076e5c32e4665"
+    },
+    "s15-tie-front-v1": {
+      "sha256": "449986e545cd5a27908379839d95880f3044ed24ce3bc1edfa103febed632be7",
+      "registration": "4227014b3b5bbd33c8d39f6e6b7ae5f4eb76419e7e97c17f85a82114ba33c75a"
+    },
+    "s02-under-vneck-v1": {
+      "sha256": "b75882440c81f9efef8827b8b10bd4de730f2c5290eafe01ce3d6918224936e1",
+      "registration": "df182415424a75478b2e4f42e5e0390f923d043be3e3ab942e878d0e9ba0e033"
+    },
+    "s05-vneck-front-v1": {
+      "sha256": "9d5c657a11467168cd1b12b69feb66a2c9a7924129305c3089c10b787fd7d4d2",
+      "registration": "37106427d73ba00fdb3cbba321464dd3ea64d453c4ac557d16322fa4c483902e"
+    },
+    "s02-upper-contact-mask-v1": {
+      "sha256": "8c3b01f04eec11dbe24f0232887c7833e979466c98f18986dc7b9fd745eecc90",
+      "registration": "f1a465e15e0a002187851e13fead4e81a8858ac71a459480fe8c47100148b990"
+    },
+    "s05-upper-contact-mask-v1": {
+      "sha256": "826940ccc3d061f2bb171b5a33814e17fc4e2137a440cdc9bb84295b88eca7fe",
+      "registration": "4594dff05fdef786d7f998a6fc8460ab9c57d1a3c07740caced10de788643a17"
+    },
+    "s01-linen-front-v1": {
+      "sha256": "4ac80cc6311398330d3ca7f1002afbb699b9bd8f9c1f596e7b07d26246c5b647",
+      "registration": "43980e579f51e8c825fd4adcee1ab02820ec258b415f134420b8359f9b8d2702"
+    },
+    "s01-upper-contact-v1": {
+      "sha256": "f6e84bd2591f7d53924a57ce8eb41b1eae28437416b2b702ead7e8681dafd7f0",
+      "registration": "82f3182b22cd1f1b88370cfb5fcb9ef53ddd5833ac028f1bc74aa4f62f5388aa"
+    },
+    "s09-side-adjuster-front-v1": {
+      "sha256": "7714e1741f34ff3f83bfc0b02316df7de2d21ca5063aa826adba2a805020cc03",
+      "registration": "261eb3e2dc5083808d36d4c0fbff2759a81596828d55be5716bdc9b0571f791d"
+    },
+    "s09-waist-contact-v1": {
+      "sha256": "e29fd000c66c391f88821e7ecfe7c81284a7311f336c3000637af3e2b8bf4239",
+      "registration": "856444c951e7c3d39be5f592a649659788165780b5db0b33d61ff683bb42ce7e"
+    },
+    "s06-cardigan-front-v1": {
+      "sha256": "94d4bdbe6f6e05b932636be6c4960d7ebb8bc91e9657b74bc5fcb7d159ea422f",
+      "registration": "749937aa80719459ddf602f4abc5118d4393df5a5955dd6f513b965a70eb1a19"
+    },
+    "s02-under-cardigan-v1": {
+      "sha256": "ac0b253729261ffde8f1a652a7effd929b76593b8a781257273016332d8536d2",
+      "registration": "d03077b621fd1a174a9f30cc2114bcc2e77b0969e2e15fe2258a9d72fa294e4c"
+    },
+    "s06-upper-contact-v1": {
+      "sha256": "b20f38e46f287c0513827ff014402256105f41530b8e54b0c1f2af7d7655b873",
+      "registration": "cb5f150e220bda4afdd787d037694e53a5ea2823c24900b63c29e951c1d6b45c"
+    },
+    "t01-rear-sleeves-v1": {
+      "sha256": "8be6b561660343ff2a1b21433406f4e1808fb82ec83b407b4ed9478b6bbc2466",
+      "registration": "ac2d1bde45fcaa2bc7366a0c232e342092b18cfe21ad23902f60cb4df84deb64"
+    },
+    "t01-front-v1": {
+      "sha256": "08ea459c307f8eb016e3d4cc0aa2667392e5ef33bf8995a9d94a110991a02792",
+      "registration": "dfd4c313e4f1ffb926125212ca7d7f0cf29425fac2e6deae58b71ea2cf73f6de"
+    },
+    "t01-shoulder-contact-v1": {
+      "sha256": "56a21ffb575b1391f8c14d786f84438f98d59f4d1a0d749d9d81b6231f2364ef",
+      "registration": "392e3855879013b907d0e6d865bdd6e748245bf1aada7568d3bdfab3a78ab21b"
+    },
+    "s12-fleece-front-v1": {
+      "sha256": "25544ccf582e04f3f5ec202692da5fc327fc00b3812b43bb9c65ccaa0fdf80f3",
+      "registration": "89c46594e535be99bbe9432f173ee8f0b7e616c2430163ff973c82f4ab63f759"
+    },
+    "s12-waist-contact-v1": {
+      "sha256": "91b29fdccb496fa689350866650d5abd47a92f195d2ca80b9fb54ee086389ece",
+      "registration": "15101d538779ec8c1df8caceec465f94f41003c514ac4f5b4594a1d1529c7d81"
+    },
+    "s08-trousers-front-v1": {
+      "sha256": "f94a64818ddb52cb4492e03254465056acf9fe5bcfab576145042f5f04e9f569",
+      "registration": "961a82e5ed8c17f50fe36e79ddc58b91d37e9a27a52250adca2fd7890f61a64b"
+    },
+    "s08-covered-leg-mask-v1": {
+      "sha256": "34c3598f54a18a1db1a2ce0314f233250020dd9c8b092c186bed4b802d2e074c",
+      "registration": "51c6b73275d33fdbce6da7383b90a6cf64bc943006db04404a8184a846ac3da1"
+    },
+    "s16-sock-left-v1": {
+      "sha256": "c7ac539607f386a4267802eaeebd0ad02b9389dc45e62cf4cbdfc13c973c8a0e",
+      "registration": "7a58e8fc386ac640d15055d2b37408af9d0b91ce68ed279d28aabaea5e2bc072"
+    },
+    "s16-sock-right-v1": {
+      "sha256": "9b93a976481afd330b80f96d8a4f81f6e38130134808809be8fc67555df6900f",
+      "registration": "cb65da8513b456d5d1fbd4455379320fcdf93151649cce10404fd66e8db004fd"
+    },
+    "s16-foot-contact-mask-v1": {
+      "sha256": "b9c0817e155f5a5e0de53f7e71573164a69622cdcf2e01db2ebab4bd86b064fe",
+      "registration": "e54d864a6340bc30787f91e8b87ea97cfe694670bd31c295354c43b15b9a53a1"
+    },
+    "s17-optical-frame-v1": {
+      "sha256": "e6eadc08f67a9bcee8814228f5d39191fee60ea25e878bb6920d6e705c841d4c",
+      "registration": "1ef313ee58dd893e39cd0edae2906f4399f316b592b8d66f53d01bc85c747b54"
+    },
+    "s18-sunglass-front-v1": {
+      "sha256": "f824a7da0cf72223aa42619370f4f248de8cc738163783389e8837b45c63ff27",
+      "registration": "e3ea4affc623477aec7aa756518fb4eb03626ca6a194523107ba62bc45824b2e"
+    },
+    "s19-watch-front-v1": {
+      "sha256": "8274d1475f38c94f86b1f00d8f7c056dc2a8b138e22d3f8345ec6bf0582304e3",
+      "registration": "2f8ee05d4a9359e06414fb93cd49b9649697a54bf49d8109c69d2dbbe162e7a7"
+    },
+    "s20-bag-outer-v1": {
+      "sha256": "774770dd6c87580cdaf61454739c00189c0604ee6ebdcaca6a1b40564cb852eb",
+      "registration": "31ca854910dea469f657efbd1857c7a28977b5271256e37c2a71d4909de598cc"
+    },
+    "s20-strap-front-v1": {
+      "sha256": "1314bd2c7f818f884ce474feb1c1cec5c10b67092b6d431bde8c022e0a5a1624",
+      "registration": "1a6f87153b3cbef46a92d41b6dd46ed7894f2309fb117fa5bb94f79cda9cfe7b"
+    },
+    "s20-bag-inner-v1": {
+      "sha256": "b9ffce2b39aa7f0f94afb85b3696a00f5aae08e664a2ff8da8412c32a1c4183a",
+      "registration": "7fdadf431389cc3338637ffe8bdbcfc2b91a9d706fc728f40dd619247905dd0c"
+    },
+    "s14-black-leather-v1": {
+      "sha256": "6c5c93812a4a80129c7d6250596dd847fc03ac32bd43288009b1fab5448060b9",
+      "registration": "799cce766fd8bbae17520aa08872eaa765edc4424ee98909f5506a5ef7c60130"
+    },
+    "s14-s08-leather-v1": {
+      "sha256": "8a001ee8e6d0dbcea50fc602a36f4c01220970c85403d586cdcfd962249cdf18",
+      "registration": "1a86a6cc5f5d34570428db312648fbebee18d069ae341cd304beb32b59bea5f3"
+    },
+    "s08-loop-contact-v1": {
+      "sha256": "74fc23ccb8979b9b33c1eb3988654f56130ccf1e601ca021ce636499555a08ae",
+      "registration": "de38a5d0de809b6d7b0d98fd20b431087056aaee82aaf455b3812d1fc327b72b"
+    },
+    "s03-polo-front-v1": {
+      "sha256": "9f35e271df3d18524be5cf9fcc29f23ce5e897b7eeb57b79aeeac67bc69f6186",
+      "registration": "5a495185f74d30d4b8a553fd6133c7ff91091f4ea8e2b59cee7840650df8f2be"
+    },
+    "s04-henley-front-v1": {
+      "sha256": "0b409f1c4610e7ca1b3a66363b8fc7a3b5a8af10d461c910bd9e6278b9223836",
+      "registration": "77be20c486d78014a605d6e1cb21a47c86f26a3c94466a0f270dc7a73a755f03"
+    },
+    "s03-upper-mask-v1": {
+      "sha256": "b2ee2e2968374808fd6e88a2ffebbe3e91dd169dd2cce483d5c1d183ea583234",
+      "registration": "27ddee61568a4b72306d3607712bce84bf25d9f690702098ca4b137c6ae85b34"
+    },
+    "s04-upper-mask-v1": {
+      "sha256": "b2ee2e2968374808fd6e88a2ffebbe3e91dd169dd2cce483d5c1d183ea583234",
+      "registration": "17412a01b13bb22944ab939972efd08c47e92129fbd182ba313028f91cb4f439"
+    },
+    "s11-nylon-front-v1": {
+      "sha256": "922c23abb5b45c49b86beeae58124f5a1e701a255e5648253c062c7ba762028a",
+      "registration": "c3fc67fa9f7e43467cde6e11b375d76044d27f777fc481f687a1f63e833cf178"
+    },
+    "s11-drawcord-contact-v1": {
+      "sha256": "609351660d6ae23e2c58074dba2139be1caf9c91535b0942a425f4b84cc4edd2",
+      "registration": "3859bb45e132154ee4b3f938dc0e4d87a199ccf5c7dece559f465458a6d9a959"
+    },
+    "b04-indigo-slim-front-v1": {
+      "sha256": "5e0cc6d59f126b8b06e89ea8e440f94132c31df0091749f83fcaf4ee8a5a4e72",
+      "registration": "88d7240a10486268e287a918221c2fbd61b7857da19e2ebd588b44ba57b7fb38"
+    },
+    "b04-indigo-slim-base-contact-v1": {
+      "sha256": "ae4777df045a310af24f89be7d955b6a6f7713ac13df4af9b9c9817944856217",
+      "registration": "fd6db2d33da7bb348c72cb8e68eca6bffed1ddb692ef3da3777ba98770e0dfe9"
+    },
+    "b14-grey-jogger-front-v1": {
+      "sha256": "4deb444a54ca5dd37ee17f5a7946b6019d05c7f8ca7465962f36d5cc864303b6",
+      "registration": "42ed3700fba04597f37552352e8ad12ca47c0959d2e8a56e6c51020d864ddfc2"
+    },
+    "b14-grey-jogger-base-contact-v1": {
+      "sha256": "fd4fbf5f06dc573991a19de364c599bf3369f73f8c965f6c8bf7e4b4b017907d",
+      "registration": "bc6cda884a64f39b2485c9426c03081ac572eee1e8041d7e2e1334afb007dce6"
+    },
+    "b15-washed-denim-shorts-front-v1": {
+      "sha256": "b17d986a52d1362ff393006553c0a21cb7e262b970b9e584f01b56d43d660ba6",
+      "registration": "7dde19915828fa1f7e56a198a7b3e19e96241a193fd328ecbc34ead30737c6d3"
+    },
+    "b15-washed-denim-shorts-base-contact-v1": {
+      "sha256": "1821e6f904d9c551c9c125824a9598c7413a1923e2b0053013cb08720a62cf38",
+      "registration": "731bb83e200bc316c4a0f0ef2e71eb7549cedb2315b6b9c94a55bcb9984e1fbc"
+    },
+    "s10-track-neutral-contact-v1": {
+      "sha256": "5bc4c4a5fa476837fdd1e9e8261bca76933b30af87dc55871a4ac2066e16c881",
+      "registration": "37bc85628c9618e93f1abbff1ba32095354dbae91954d589f11e26386210c39c"
+    },
+    "s11-nylon-neutral-contact-v1": {
+      "sha256": "8c8444babd6756ce8b23340cdf8adec745b827a3d5f3fe501857d9be3970696a",
+      "registration": "4a624b2d8b79213058ad22a2e7838c8c3fedbc6f49a1f5ecd874be57adbba66c"
+    },
+    "s11-neutral-drawcord-v1": {
+      "sha256": "609351660d6ae23e2c58074dba2139be1caf9c91535b0942a425f4b84cc4edd2",
+      "registration": "cf29a76343eb216b1f41f662c5b1d31f4a542d68f85f06ee1c54999c17c72d0a"
+    },
+    "f01-jordan1-high-screen-left-v1": {
+      "sha256": "2820c20aec2a5bfd03cf38b9bf6c4b5d50f180251a659a968e2314ee9697ae79",
+      "registration": "d8f3e03ea2271fa56743f81ba8a691293130a9d6b258db58031ffe7d4e59f507"
+    },
+    "f01-jordan1-high-screen-left-master-contact-v1": {
+      "sha256": "46f8ac0556fc9b0e4184155cbe4423b02ef8fd79e079bd3649d51353becbc185",
+      "registration": "90b8d2c0424496612bf7ae0183fbd19c55e147bc01df6567e199fbc1862002cf"
+    },
+    "f01-jordan1-high-screen-right-v1": {
+      "sha256": "4677f104a72fbd540fbf68f7ed2691d1a1440b09ff33eb70398474e245cd8c86",
+      "registration": "06c40afbc1a6fd0bbe93778c8638f5af299d932cd5e05611384ed3901e52d608"
+    },
+    "f01-jordan1-high-screen-right-master-contact-v1": {
+      "sha256": "ed21da2920e2636d7620d7db977a7e58ce897b47699d6f1d5b0b5f3b678d66a9",
+      "registration": "8a3d745a88980cd6433efee20283b092692a3f51f14a8b9b0af32c1b83e50b01"
+    },
+    "f02-jordan3-screen-left-v1": {
+      "sha256": "792824a627a35b3fb0e3dea9cd3496574ff5cf2ffd2c9318ff714957b9555536",
+      "registration": "e294ec9dbed3d575826d9762549dd5551b8e3eca306886becef1c93b4d433622"
+    },
+    "f02-jordan3-screen-left-master-contact-v1": {
+      "sha256": "6214e58357543cc6974804e7262adee829669669b48f2c31e574c7f4ff30f559",
+      "registration": "8a77055f1fe3a6880fcf719c2e0f1005146b04f18a4f7e227b0ec5eec9c7b00a"
+    },
+    "f02-jordan3-screen-right-v1": {
+      "sha256": "cfa5c42d96432a2b9ccdf960e7aab5f0916098c7a548fadf8b575959316aeda1",
+      "registration": "4951dc9925a3ea8b6d1e95df370ee184886fef65305af666b8a95cc8d67aa5f5"
+    },
+    "f02-jordan3-screen-right-master-contact-v1": {
+      "sha256": "08895c28fc9427da5856c250b92559e52418d3107be4c85b335b7ef2d3bb2152",
+      "registration": "62387575f326bde8dcc2819b2d81972c9ed3b64e501b193159ae339992b7c5a9"
+    },
+    "f03-jordan4-screen-left-v1": {
+      "sha256": "462ab573c42c660e979aaccbd189382792becf32366b60c533c5446f3f22541d",
+      "registration": "cc75ea12a79f0adcca5b55b660713c0fb3dd87c40737f8562c0801e348f2a86e"
+    },
+    "f03-jordan4-screen-left-master-contact-v1": {
+      "sha256": "6214e58357543cc6974804e7262adee829669669b48f2c31e574c7f4ff30f559",
+      "registration": "387f96a1e864ae2d9c83f7fc036dac6ffe35e813640d7201c4af7e650a7aad59"
+    },
+    "f03-jordan4-screen-right-v1": {
+      "sha256": "31d0c7b2ab97a58f724af99d3a9cb896727efa937cf9e4ca0fece057f899a81f",
+      "registration": "572a882735dbebf08ca2f8c6422cde426cfcd00ee91fc1bbc3b19f8c526a5818"
+    },
+    "f03-jordan4-screen-right-master-contact-v1": {
+      "sha256": "08895c28fc9427da5856c250b92559e52418d3107be4c85b335b7ef2d3bb2152",
+      "registration": "5f366eb2c92817dd942e5f91002e730c4f55347dc8cc5eadf178c1e83ad3465d"
+    },
+    "f04-jordan11-screen-left-v1": {
+      "sha256": "494378a8606dd0dcc11abff1e905a3f36ece222056f1cf83b7b4cd175ba44d57",
+      "registration": "85889b85a23572b4c8473d10a708e0f01ccccc23b4d4239ab80362fd82d940a7"
+    },
+    "f04-jordan11-screen-left-master-contact-v1": {
+      "sha256": "6214e58357543cc6974804e7262adee829669669b48f2c31e574c7f4ff30f559",
+      "registration": "e6d50edeecb7c69cf62b02c6c0e8472aebb4f9d60e8f18c48044ee2167b88507"
+    },
+    "f04-jordan11-screen-right-v1": {
+      "sha256": "9263f22baec88b83e0645bb331e5964ce5708341105a2d2716d2e8796ad1e4e0",
+      "registration": "93b5d66a0106843a829dc4f2acddb7c9d8c0e307b309f095fc88868c9ce2a386"
+    },
+    "f04-jordan11-screen-right-master-contact-v1": {
+      "sha256": "08895c28fc9427da5856c250b92559e52418d3107be4c85b335b7ef2d3bb2152",
+      "registration": "34da4bdb325c00a283ba5f56f1bb71577a0dcfe5796bf11fa17bd4b228a2228f"
+    },
+    "f06-dunk-low-screen-left-v1": {
+      "sha256": "968040e4d9dcda5697b80e4fff7f2705c0731719100a6ce2376a260d7299b723",
+      "registration": "7e0a5304d40695d3ff2a2cccf7cf5237e5d23c45e560ca1fa67ef803759917fc"
+    },
+    "f06-dunk-low-screen-left-master-contact-v1": {
+      "sha256": "9f4381aeb4b40abab6a2a65c8235a55efe31c6c180cd82cec4fa1e4f06d43742",
+      "registration": "6f202fe1a43e7fc3ffdf3e144e945f5bcb697754a37436b7d46e68e0ead80fb0"
+    },
+    "f06-dunk-low-screen-right-v1": {
+      "sha256": "1318fdc864e104e52d25a56af50c224204debf2023505c13af12ce092a77e893",
+      "registration": "16455022212c837b656077483e4cdcc16719aa28bce61cb43423c5493c31b86f"
+    },
+    "f06-dunk-low-screen-right-master-contact-v1": {
+      "sha256": "4391df933451402c4510868970f2b91364e83c9e9017ce5c81cc8a4fa5ae75da",
+      "registration": "6d6920eb0ad0b1250a170245f6b49387a9655721765a6efce23aaa4902d8c257"
+    },
+    "f07-nb9060-screen-left-v1": {
+      "sha256": "a3ed125a116a306ee274d32a3c49ca9076b0366a2e8ca589abfa503c58bc2441",
+      "registration": "7e9ad47d85403552c90c062507c18f70b7797b6c0fc141c937453d77776a51bb"
+    },
+    "f07-nb9060-screen-left-master-contact-v1": {
+      "sha256": "314215c4d581a6c7e05a1ba16f428215c503659247d14aacb336478adf323e36",
+      "registration": "7a983961993f5ab245bb460c21ba7906409ebff05ac487850a27b99c86693a97"
+    },
+    "f07-nb9060-screen-right-v1": {
+      "sha256": "fa87ed87c79efc58580f64b4fbdc68b45927ddbd2bfadcf036576ca9e16877dc",
+      "registration": "4716332a8ee963ef0fa0328b8e782035cc0f02a5471d25147b86d57bbaeff345"
+    },
+    "f07-nb9060-screen-right-master-contact-v1": {
+      "sha256": "6809c96378434ef08175707a7bf622e4a03e04efd1bd60538489d022df58c3f7",
+      "registration": "cd5df709297495a609a4a94edd69229fe75060de53003f0a7cf7652283cd5e6c"
+    },
+    "f08-samba-screen-left-v1": {
+      "sha256": "a66741e73fc345c0cbe39c42577d022ab0edd00acf924099ff15d136904aea8f",
+      "registration": "2e2241d8bf43d9e7fd376268bbb27efe758304d78fbbd788231ba39e390e00c7"
+    },
+    "f08-samba-screen-left-master-contact-v1": {
+      "sha256": "f6f5e11f287eb5cfc2a962ed9a78e6e7171618f55fab67b4f017fefd323d4d14",
+      "registration": "4aafa5d71eb931178bc9ddd8ed2523776e7f39ac62374d8f44474c373991b97f"
+    },
+    "f08-samba-screen-right-v1": {
+      "sha256": "bcc533229db2dc911f3fc7fec973c2539e3a4813ac83d909fe82f95416653979",
+      "registration": "f55212482866a82e24d0befc8d6767c8ae051b107f6742aa98bbd7548ddc8d7b"
+    },
+    "f08-samba-screen-right-master-contact-v1": {
+      "sha256": "7a5cb776e6b45232ee5d7bda9d62c1783738f0e1dbe68d0a3d3e3ebb49ca27e5",
+      "registration": "888e2e855ad6eb8a7e3150ccdd9c562e883f58ad0027966c5a227fd42d449b58"
+    },
+    "f10-espresso-chunky-penny-screen-left-v1": {
+      "sha256": "95678478eacff8cf0b0d3edc7fd00ad462b882abed176d0894135dac59abc459",
+      "registration": "924f7b68aaea1128def03645de93802a9192ba8a661ab87542a362bb8c7d0e97"
+    },
+    "f10-espresso-chunky-penny-screen-left-master-contact-v1": {
+      "sha256": "645916d51b0119fffe45f4b11a27cfc9fe2c7d3b772618c431af539408b077ac",
+      "registration": "9b63270db47825725b9b1f6e9751a7e4de239d83046ac1b6b83b78c1f9ceaadc"
+    },
+    "f10-espresso-chunky-penny-screen-right-v1": {
+      "sha256": "f96ee20ee6167b012a1cb257284612eff2039d853d0d242b190026250adc011e",
+      "registration": "2afc66b3ebc9ff0d295c380908eb243da94d917d66add06450e07b4bb65ddf0d"
+    },
+    "f10-espresso-chunky-penny-screen-right-master-contact-v1": {
+      "sha256": "cfa09013ae47451aca5b1adc942cf2fea968ceaac34bdfd2e51fcaa97b6851c9",
+      "registration": "e7fe29843fc727b5ced12555574a7c8c11f41184d5c9d5bc3df94a1233a139d7"
+    },
+    "f11-black-lug-derby-screen-left-v1": {
+      "sha256": "7d5955edf806d46ce48207df779c3a236be3f9a82b03db8a38142686f8a9a5b0",
+      "registration": "8f491994875cfef627326d446d10c8bdc99f6ae52be9cdd162b07ec8cfabc359"
+    },
+    "f11-black-lug-derby-screen-left-master-contact-v1": {
+      "sha256": "e1b9cba158daa3704d7ed076984f430d1dbad24dfb79c45a61b955b2dd50d369",
+      "registration": "a6b1e5df7acc362554f987797a23cb62466d7620ae84cb75a5503eb130018359"
+    },
+    "f11-black-lug-derby-screen-right-v1": {
+      "sha256": "0932682d0440500438be3384eca5dd92b51e9a236c67c1d5ddf4c75b98ef0a0d",
+      "registration": "2c9c8fe6bd176a8d9a502a09c2730b0206b566f01b7e65443c50b017273aadc4"
+    },
+    "f11-black-lug-derby-screen-right-master-contact-v1": {
+      "sha256": "237afaf5300f0416331ebba88bc04459b46ce95952af153c97ac7fc855fde860",
+      "registration": "ed3039a57de44db7a975768e8a6241689d445d4b102257f78f27dacff57e1d80"
+    },
+    "f12-black-captoe-oxford-screen-left-v1": {
+      "sha256": "d2f637a5dd94d5cc216bb91d3e7e04ed66b2a8dd95a0a56010682b3ccf5aca4c",
+      "registration": "c7f5f274615e92295ff4200fa2c2aea1264fc2eb60ef6f0c210bff3009628249"
+    },
+    "f12-black-captoe-oxford-screen-left-master-contact-v1": {
+      "sha256": "0df59b92fb9ffc01feba0a2c2931991c644623331ac59168fffed801b59699ae",
+      "registration": "9478071918565728e3186e7baf013ed84e67952d5880f40d2c8cbe210387edcf"
+    },
+    "f12-black-captoe-oxford-screen-right-v1": {
+      "sha256": "e5cd01e8ab362ddfa4dcba47e8dcb038058765284533f71a270fc4da41c4c8f0",
+      "registration": "4f4dd8755c3cc5d2110fa21b91013ae460b59a11475d7351ef2721edd5b23d34"
+    },
+    "f12-black-captoe-oxford-screen-right-master-contact-v1": {
+      "sha256": "7336f3edeb354e79b50849cdf737bc3d976195354e70421200e8b6abfdac3c0a",
+      "registration": "e5392127fa240b49f722d4d1f47e2268ad7ca92fab0ae588b92b9364cf54fea2"
+    },
+    "f13-maple-wallabee-screen-left-v1": {
+      "sha256": "5353977f506a524ecde48f6910114e7e754db388aad1a70190d9b31c8c36d74f",
+      "registration": "a8f022021e55e26067c02235fe32fbaa2022ba9a7036598ac1ad53d01677b328"
+    },
+    "f13-maple-wallabee-screen-left-master-contact-v1": {
+      "sha256": "c61e8f2cbb69d07b9b3b944169a1b92687742ef61d679931e31f75bcf9c25376",
+      "registration": "9bfe30c396be7682337819a8e3e9ea37316d1f7d9a2bd45858fb265655ba3dbe"
+    },
+    "f13-maple-wallabee-screen-right-v1": {
+      "sha256": "62beab5a14523a226fea14646a8cefad7554793796d0bf9a267b5b89b722319b",
+      "registration": "619c61fd631166425dfd55ed72f5ca82a8b26198753f6e388d5fb06394038057"
+    },
+    "f13-maple-wallabee-screen-right-master-contact-v1": {
+      "sha256": "58356fe9796eeee334884cb0187cde81487336c16a5b3362a1a3ddafad3874ed",
+      "registration": "a4aa00bcb3917eefba942b8a65af5fa92ac580b5e3978ed802fdb77f16c593ed"
+    },
+    "f14-espresso-chelsea-screen-left-v1": {
+      "sha256": "8e307a6b5d3a1d809a03dd216efb037f5de28875c8a930925eaf3c6eb192027f",
+      "registration": "3e76726293d4b2d80903a870dce369c613c04828e8761186b965741381c206ad"
+    },
+    "f14-espresso-chelsea-screen-left-master-contact-v1": {
+      "sha256": "e4cefb2740a4edaae89e500e85b27eeede4dcab8fb83e1c6496ae6c34d36257d",
+      "registration": "ef228e3809bdc437f3384e35525b73b8a826d291e1a2612c4f185d32848e61f7"
+    },
+    "f14-espresso-chelsea-screen-right-v1": {
+      "sha256": "071766d9c466c010a72fd23e082cdf321bcbfdd72bd3cef2a2e7992e88437702",
+      "registration": "e1087cbf7d8c091c14472a097619d33caa484d8ee5610593063f7a6519aa3918"
+    },
+    "f14-espresso-chelsea-screen-right-master-contact-v1": {
+      "sha256": "53f5b0f492800861c3106d226d1fb02e0ef751188b29efb4860f6adcda0d670c",
+      "registration": "85b91549f73791dad5d3e6c517b08583d0a9927aa640956f1dc3ced5146a0033"
+    },
+    "f15-wheat-six-inch-screen-left-v1": {
+      "sha256": "226fbd7d81d2c8229964ef1f1161f5da1cbc638695388743dda9fb821bf5dd23",
+      "registration": "2651d5de68e01191f395a09721040675424b09c99d7cdccae07222e26498cdcd"
+    },
+    "f15-wheat-six-inch-screen-left-master-contact-v1": {
+      "sha256": "80281c8bc2615dc51c54a53400e0abaf5a5741b864f6a32b4fc1db2914eead64",
+      "registration": "20223890f2eecb4f1e532191fe2e498ca36aeb75bcf02847e0e29b78815be42f"
+    },
+    "f15-wheat-six-inch-screen-right-v1": {
+      "sha256": "8ac60bfb220d6d2e248912d3e53bbaa2ad5273c3e17c87d0e7496567df536398",
+      "registration": "06c7caeb33ab8bd34f8a60e46bc2cacc1953f1937cdeffff605a109710c317d4"
+    },
+    "f15-wheat-six-inch-screen-right-master-contact-v1": {
+      "sha256": "2e201163dba7012d43b607df1eb8dae5516ae1402a03b4ed4e934a379b173707",
+      "registration": "633813cce24ce46f7777ed34b903683c8d6e299de533aaf080e99a95fa192895"
+    },
+    "f16-taupe-boston-clog-screen-left-v1": {
+      "sha256": "56af17330a5f682e535e4d9f051ba51ea6300cc45f2fc1d0d3f77d1fd2452b52",
+      "registration": "4610779e295278142ecb193d0adaefd5242ed7464588125215e9462fc74a2dad"
+    },
+    "f16-taupe-boston-clog-screen-left-master-contact-v1": {
+      "sha256": "e01e7a61d31da11f19eaa843a4493688644bb5be5b80ec8912812a3d31daed77",
+      "registration": "b8928fef786faa558a101a0803658aef0450e10f7f35d58e3403a22b4896096f"
+    },
+    "f16-taupe-boston-clog-screen-right-v1": {
+      "sha256": "8df1b58fd61094cbc33b5ba4736df45bf7b26ff1703ac61aee3445078f9c1500",
+      "registration": "ea54f528f2d74eea1c9e6a9556fe16bd443e741f54ee58d3e3563f03db9f4c82"
+    },
+    "f16-taupe-boston-clog-screen-right-master-contact-v1": {
+      "sha256": "9c784c9ac07694087cd7352934a5fbd9b42565ca6f5b8e55e38591f1bd52001f",
+      "registration": "ca89d1825e601284592b48852407dd9118eea1c818be5b52cb91e2bb00458242"
+    },
+    "tee-full-tuck-sheet03-v1": {
+      "sha256": "934ed1b06f2c05b419bd71d6845899b5ebdddcfc51cca782c4359c3c9c6300fc",
+      "registration": "25514c9b20875b2bb2b7592eaa31fa3eb0a0054f360c8b691c54c11313158bf3"
+    },
+    "b01-medium-straight-denim-front-v1": {
+      "sha256": "fd81e1ff3fa76cebb549f3ad732b749c0eeedddc91fb669785114a75f09707ec",
+      "registration": "8721ba0736bdcc4306c93dfd76d27a08f01adb00c3cf17e157102c47d36d197d"
+    },
+    "b01-medium-straight-denim-base-contact-v1": {
+      "sha256": "d1e3e55994c73fa41a8f4de90805c9f6b21db69d5b993db72da206b3944e251a",
+      "registration": "b98c8b1d0870c2f9aefa88912a8fccb5f84ba2e2682ffd2e1c4bad9e5182971d"
+    },
+    "b02-light-wide-denim-front-v1": {
+      "sha256": "2eed42cba7f068650d8b6b164e3c37fa094229e94221e5ffb1e71133aa1d0bee",
+      "registration": "6c06239ca5ad1f16f870fcb9527dee7c5413ff1e7a98715ede38af77dff0ea0c"
+    },
+    "b02-light-wide-denim-base-contact-v1": {
+      "sha256": "2f64508b50674f91fe800308a6b7eb260e4ff9690983d20a241dc2985578d38b",
+      "registration": "3042e0a932793f8b6f08cfb01e0e0920ed5e4e075bddbf98048d65a385aba64e"
+    },
+    "b03-black-relaxed-denim-front-v1": {
+      "sha256": "3f3a5891e622d7065bc00c25c95ce9157da2747e9c883c260e30eea622746ef7",
+      "registration": "c5055e8c00e8e1e2453d9f8d3118e336c2138b20a21b551ebdb0124886eaccd2"
+    },
+    "b03-black-relaxed-denim-base-contact-v1": {
+      "sha256": "6e0a8fd4f2f3c7a8111d6837cc549331d9dcb1f89dcbcb1e56652f59f3e0c940",
+      "registration": "6ee9b52cf4301aa5f85fb6ea12b03b139350637b3620b65ffb3f81c60ca6bab0"
+    },
+    "b05-faded-baggy-denim-front-v1": {
+      "sha256": "e1bfaf74b1329337d458a41e5a4c194daaab29f4d73f46d25b0450dde95d4362",
+      "registration": "60de2bc7e4dd54d09c17a75b225cfa4749ac04b05154f855555612a3023ede37"
+    },
+    "b05-faded-baggy-denim-base-contact-v1": {
+      "sha256": "0bc896dbcd3d724b6dabd432e19dd042d7f6caeb4e1ca2e9e9c8a763d3869b72",
+      "registration": "bd0dedc9c3e9082d8e1e0f9c4dbbbc46704be83b36d6abf36957874266b75fbd"
+    },
+    "b06-espresso-carpenter-front-v1": {
+      "sha256": "7839b46898faafcb864f26928284b83ae68a4dd0438bce4f676da69fcf37e1bb",
+      "registration": "a78bda2fcc2f7521117d9d437e736d2dee9bae1a97a2ba9b138e0e18c8b93b37"
+    },
+    "b06-espresso-carpenter-base-contact-v1": {
+      "sha256": "afa31c512d7b7de516744bf30bfcce30e39a7ba54a7fa658c975ac57a7a7a162",
+      "registration": "fe988223d31ddc4495b0d80638af2e4ec8b9eef22073f4b444aae8a72ac32b7a"
+    },
+    "b07-olive-relaxed-cargo-front-v1": {
+      "sha256": "ed9934eb8d602903091946eaf96d27943c1b832a7ddbcbac71643212f38c0483",
+      "registration": "2c1949b6668de70e63af1240d8124d8a6196d71cb4fd7ce2587d90d73c4ea5be"
+    },
+    "b07-olive-relaxed-cargo-base-contact-v1": {
+      "sha256": "3f7d8713cdd1d24248c1248c0f9e1cabaad19f3d89f45091e2c81d9515759224",
+      "registration": "2caf2d3071f34e20388ba7a48573369527880221e0e62d5f19f99982ea9e3628"
+    },
+    "b08-stone-wide-cargo-front-v1": {
+      "sha256": "c75ad93c32982317fec13e120375aa4165f5a6405dea021f34fd796d92dfc060",
+      "registration": "21eeff76d7faa332e1bb07396e0de0740e907da39a7c2bb97b145294907fd614"
+    },
+    "b08-stone-wide-cargo-base-contact-v1": {
+      "sha256": "6a57147576a5db35eb4805508163ac009f5f161db50fa74867c111d6170ab4c2",
+      "registration": "fe94ee8d5c82a39450e69b18073792000400bbde9966b2a62d883f1bdee6a624"
+    },
+    "b09-charcoal-pleated-wide-front-v1": {
+      "sha256": "d8cf0a2cb033286d659362b40bce29425ae1790878d5aa25884e99856d26c73e",
+      "registration": "e39051436c5c40eac5e1bad70ccba6eec37c3086a53b03702b41d55340335b6c"
+    },
+    "b09-charcoal-pleated-wide-base-contact-v1": {
+      "sha256": "8ddd3de44fc4217f247735a789513222dbf14636f065254aa68b699f25549bff",
+      "registration": "2a60824cb62eb93a064eb7e0d7a5d1558356bbb47d1bfb5473a12d76abe9519c"
+    },
+    "b10-cream-relaxed-tailoring-front-v1": {
+      "sha256": "836d420bfed567f8356737a4e30a0ccc3f00e52886d895a57c748d87cbb7edcd",
+      "registration": "10c43d222b34ad0f36deb3ff9a9b2c5e5d627a051b142ac6d100ee2f5604395e"
+    },
+    "b10-cream-relaxed-tailoring-base-contact-v1": {
+      "sha256": "0435e018881273ec36b7bdfcafed084c2ada30dc98173c13d42c5fb91dd1d332",
+      "registration": "64291b23a0b6f45258c330d134534285904ff95d4557ed38cb3c3aa7ab425ff7"
+    },
+    "b11-navy-straight-chino-front-v1": {
+      "sha256": "397b01c866bab00e6b63441858f8f7e98784ee46300bf3ad5fccc065a3addccd",
+      "registration": "01e53688295f8a8de41ec442981a5088888e2161e5a8509d679b1a2b7ac2da6a"
+    },
+    "b11-navy-straight-chino-base-contact-v1": {
+      "sha256": "8a77307bfab3f7253b70749632ac04d9ab67629c90871598be3bd59dfd668c21",
+      "registration": "2f14cf018231bb80354d8b2ec1514e282f4061896b2298ad5a5fb56c90d010bc"
+    },
+    "b12-brown-loose-corduroy-front-v1": {
+      "sha256": "d38c48787133d98124267f293da9df7279647b8aa3d32fa7facd46733c1340be",
+      "registration": "705a78a9e2c376080c5e37487d8a32102409853525a6ae29121a40358bef17b4"
+    },
+    "b12-brown-loose-corduroy-base-contact-v1": {
+      "sha256": "0bc896dbcd3d724b6dabd432e19dd042d7f6caeb4e1ca2e9e9c8a763d3869b72",
+      "registration": "58162bc5f8740e551c4200cba60e8d77f46d91ef28e1e8b7c88be8a06913bea6"
+    },
+    "b13-black-straight-fleece-front-v1": {
+      "sha256": "3795a91926c501e09d285aef824b4002e2658fd7b31dc1dbeb7076c7cf03ae16",
+      "registration": "2bdca8f7a7b8a5ea4868c3baa742b2c260b5a243040ae903a5d7ed72dd7e2394"
+    },
+    "b13-black-straight-fleece-base-contact-v1": {
+      "sha256": "5b64c9fd38052544794507979039cfcc78116995e75a653e37b8aec9eb15ffe9",
+      "registration": "c25e0e03a873f4716503ec3c6c790814c897f44b46748f98de25521933a76f56"
+    },
+    "b16-khaki-tailored-shorts-front-v1": {
+      "sha256": "abe47b4ac7c5e5a2f6d8983b4e3e9758fb996dcf3b2168295e8a8614505f2192",
+      "registration": "bb66d4153f3fc5f41928a640f23f850d402110b6ae36c82f68990fc51879f7fe"
+    },
+    "b16-khaki-tailored-shorts-base-contact-v1": {
+      "sha256": "600fa9560255bf43747c9c005d7397aad8f06b0b3531b8efb80ff6076222fb19",
+      "registration": "5ed652768c7c17a00f7d50f5aad422d96d39de53ac5598418f9609a9001d348c"
+    }
+  },
+  "cases": {
+    "legacy-runner-0-0": "06b5e854218c452122bbf319b672679f50cc8f11e707e710c70b92efb7f7484b",
+    "legacy-runner-0-1": "11002d5fbd2ec906fd999ab08e9ee27947f2d4fdda2ad76c12097d8725bf9fb0",
+    "legacy-runner-1-0": "27631c51279c0030c52a450db032700ab28f633c6de7c929258abdf0ec42e43e",
+    "legacy-runner-1-1": "fdf19957cae71f88c4d46dc1bd4621e38f47f909a95ab47819fbcdb09747a423",
+    "legacy-loafer-0-0": "a59e4955425a3ede0eaca7f2d8986dfd9538d882b70275d178add9609699e604",
+    "legacy-loafer-0-1": "27f6578d6521b0938871de49338d0a69ddb2cd0a7d1cc43d9eb4aeba6115cd1d",
+    "legacy-loafer-1-0": "04205db89dbc47c760d4e8996594e8bfa305e825d0492812c665cd5f9fd28e29",
+    "legacy-loafer-1-1": "263a39df11653fae0ea77d5337a98686744937e23c82467658062ac6fa17713b",
+    "s07-tucked-legacy-runner": "b3f1086153a196c62ebf33ec58f58d5cb338b0d5430c53a5d0b16b1102707771",
+    "s07-untucked-legacy-runner": "572f0ca98e8954d6ac5cbcf2c799d87e83252f0678d0006f7f73b91847445a6e",
+    "s10-untucked-legacy-runner": "25f2d6ded3bb05f9c6ab8f6b183a621d5439cf3a27f4c4e9aaed755fa5b18119",
+    "s07-tucked-legacy-loafer": "f7dab594e58f139cd1b79dc58595cb3188630b478cecc432eec9c473d9952f7c",
+    "s07-untucked-legacy-loafer": "04336baae10fb87cfa39b5c489c98a82a016c26a408dd60ac2f44a9eeb32e3cb",
+    "s10-untucked-legacy-loafer": "6c8147e4eca7dcffbe7df1bd4ac0e71a9ed6f9fd2e2d1e364356a74b77d520a7",
+    "f09-black-penny-legacy-denim-untucked": "4418c3f86f3c0dbd9db36f3275aa943cdf9b384acfd754feb92b52e93d584e53",
+    "f09-black-penny-s07-cuffed-trousers-untucked": "eff9c047bf754d7ce862524314470c2b07e3fb34388a08ebe40862ffc3602895",
+    "f09-black-penny-s07-tucked": "73d3e913e245fd6aaa7b10b6ec605141e55b137a2879da351138fa0c176da534",
+    "f09-black-penny-s10-track-untucked": "59c6aa012e0266cf8e5e0adfadf7fbfb70ce773f2d5db192e67a919a7c24d8f5",
+    "f05-af1-white-legacy-denim-untucked": "98dc0d2cde980b7492682eabc1ff9b145d368c9ef50faf6bf1a0bb5ba48e35ad",
+    "f05-af1-white-s07-cuffed-trousers-untucked": "c086480207c99e9a713a19e163e79037cd9aad7624a9d51d5a7d6d3c217fd87b",
+    "f05-af1-white-s07-tucked": "a113115f8e0c12f722fb5e18335aece1981309037996f1d42596df5078a2009f",
+    "f05-af1-white-s10-track-untucked": "fa23c1e4e8b3c7cc68f171ec21fb6ab200f6229165df0bcf2bf28cd7d8c27c60",
+    "s07-belt-legacy-loafer": "ab224a5f343da5614592fbb7b057122cb113bb7bfb58ddeb55efeb52e258118b",
+    "s07-belt-f09-black-penny": "43aea99ff8021af7868cd420ffb24edf0d80536358be74bbc41d54377052c4b1",
+    "s07-belt-f05-af1-white": "1b0c58c6571bd5d71f0bfd8e159ebf76b7f1aabdefd1181134acae7126ad0299",
+    "s07-belt-overshirt-legacy-loafer": "6a385dc61e3c80c8ee9c26cedbcaf8eb41a74c8a322ec0efcbad4fb01773c0a8",
+    "s07-belt-overshirt-f09-black-penny": "e4e8d10a02c28cea666d35a4ae79d30794a60edca6a5ed4445ba5515f10fe9f4",
+    "s02-shirt-f09-black-penny": "7a4dc1631e409eb3dfbf387dfb84f6b7ab3ab59ebf2a835291443633cac3124b",
+    "s02-tie-f09-black-penny": "c498b2c81bae5900b283aafd907f68875c65789704d0308bd868b8b518454a86",
+    "s02-vneck-f09-black-penny": "2c5183c240df89b30daf4e8e8db4df23e6ab4424668a5f18e4a7c087b13bd778",
+    "s02-tie-vneck-f09-black-penny": "bbdf39602441abcd6b9712a049630d343dc3e7c4cf284573894619df120850e3",
+    "s02-shirt-legacy-loafer": "ff8ae120654d9fa52c4f79cede10b95ec220ce68f96c5184cd301729a0a578a8",
+    "s02-tie-legacy-loafer": "fedeec72ae1e9eec4d1bd5209c849cd6f30f1de2a91b3e766a84f36e8a51fa48",
+    "s02-vneck-legacy-loafer": "844fdca75c9a7d3e63cc369d8115a54ab8ffb6868cc0308e77b4eabd2af41000",
+    "s02-tie-vneck-legacy-loafer": "07044d6af999722456c967644257d0fa112cb9bd4cdfed89f9206b13a8f413be",
+    "s01-s09-legacy-loafer": "d565e5179ca2fba609712591c849dab8e9816b05e6064e3391234b60477dc3e0",
+    "s02-s09-legacy-loafer": "a13f951c719538dc8edb7e2b113c5d7123db1870399a70f4a25f8d5747fe3f9b",
+    "s01-s07-legacy-loafer": "fe363eec4dad71675f3e130d17780e927378deb77fdd170dc7c3f294e6b754ff",
+    "s02-cardigan-legacy-loafer": "d305a635c17b96a480da5d789dd99015396f56f500956f74c1fb68a044ff3428",
+    "s02-tie-cardigan-legacy-loafer": "2962e9445c2c08cc6beeebbee19aacd9d3c9232c0a770bd9527bac02ffd9e7b7",
+    "s01-s09-f09-black-penny": "cd6210393be10d7adfc9f63f82c767a65458dfaab4dc92716c11bb4e3a652f29",
+    "s02-s09-f09-black-penny": "337b947939327670f1cdd1541b473e9caba84e60772cec7544b36cc438015524",
+    "s01-s07-f09-black-penny": "4b0a154bb5dcab961ce38ed4f62a53fc41865e74d89212631ab5a893db39cdc6",
+    "s02-cardigan-f09-black-penny": "ce6dd8731527eea42f79cbdaba76549f833fbf01aa321669d5f4a5e83f967cc7",
+    "s02-tie-cardigan-f09-black-penny": "684e31ae5a07aeb2118c14cd41f9639c25684766766e2559e4b752a824bc395a",
+    "t01-legacy-denim-legacy-runner": "97d024cbdba8eb4cc9ce1bf9d21ce940e0354b0313b47de907e9333651c77c0b",
+    "t01-s12-wide-fleece-legacy-runner": "bfd1eb02f5f40aefcd58abb6bac5b7ce24c04fa81183074d6223e72722f2d687",
+    "t01-s10-track-legacy-runner": "5cc3f8e5cff5e8c3177ae217391cce1366d87e44f303b4bf9efb37e4c88fda9a",
+    "s12-tucked-tee-legacy-runner": "5fa51df2cb66be92eaa83d407465522f3875e5e9daed68b9f5b20914ee4e57d0",
+    "s12-legacy-tee-legacy-runner": "3377efe268213d77d2403b5075e7ef2ba94b6d76f6b3a236e5e27339232fba0b",
+    "t01-legacy-denim-f05-af1-white": "1ba8e76b8af8c44e19bf99f1fb9c8d950d790956c03b7eae9505ee363d5faa27",
+    "t01-s12-wide-fleece-f05-af1-white": "aaefe8b72b659e8cb2584d85c9e940e5abd45256fb71b3ff0f4128c3aceb2d37",
+    "t01-s10-track-f05-af1-white": "c6ee4b75c80653675d5adf30a0afdbe7960d8f2b97c4d0aa544924aab73cdfdb",
+    "s12-tucked-tee-f05-af1-white": "bbcdd50bdd114d818a4b7cfca9df37b4d41f965803f4c26cd3ddbf5740554eb0",
+    "s12-legacy-tee-f05-af1-white": "2f8fb235cc71c713302bdd04271f5f759a17880659463badd2b86054d66d5e68",
+    "s08-bare-f09-black-penny": "2d7ed3c57f7e0829440613219ed1ee95953017ad5d6ebdb561e7cb48bc022241",
+    "s08-socks-f09-black-penny": "7b8e348a36cf5b2a123acba2fa8a377191386b338168053bbbb69407461e89e7",
+    "s08-socks-black-belt-f09-black-penny": "90a8ab230ac321ae134be861c48b3c8c3015b8f94b7d7cedf0509071c1463386",
+    "s07-black-belt-f09-black-penny": "99bf8374d753ad264c7b1091c85294a4151dd38286d199bbb7a0eb818e03c82a",
+    "s08-bare-legacy-loafer": "4f7fef8f27ca60ed996511d9b4b496766720f22cfa2be46257b16a78fd4d78b7",
+    "s08-socks-legacy-loafer": "8dc4d19793fdce3bdc742a8a6c7f2b1ce922328c00895739a4fa568482a17b1b",
+    "s08-socks-black-belt-legacy-loafer": "f1e54b3a27212d26cab5d88bf427708fd4c9ab46d622d0dca3a75564927e2736",
+    "s07-black-belt-legacy-loafer": "6269937db4d14d669770fcac5dc1a0ea8398ca0bb8aff322bc5bb322b6057d24",
+    "s03-knit-polo-legacy-denim-legacy-runner": "90f006505157d2a0d4ceeaf54f5e110e1d765073e6ab77e4c9cd1e346fd70255",
+    "s03-knit-polo-s11-nylon-track-legacy-runner": "e7366e4e65358251f5fac6a216ded2a8ac7b4db103acd8dd19a971d6943f11f3",
+    "s03-knit-polo-legacy-denim-f05-af1-white": "94f09b83e3d3809f8a5ee3fd7e7013d3b0c3e687c2c81233494d43ae57826228",
+    "s03-knit-polo-s11-nylon-track-f05-af1-white": "6d682f32501cb81a559b056e2e6eed42f1656b38a17abf3f75f39bddada7aa53",
+    "s04-knit-henley-legacy-denim-legacy-runner": "ec9e3a4e79c1a3f3a9aa7df186e959fb6b35681d826d9ba5a7894674c07c743d",
+    "s04-knit-henley-s11-nylon-track-legacy-runner": "aff92b17851983a915140e5cdc4f88b57cab9a2b298c88657bd7b3c3b10ec3d0",
+    "s04-knit-henley-legacy-denim-f05-af1-white": "5f60379e1fd8c7192be71f233648fdf1ea2e7a73b1f09a0b7f9d473ba7fb2ab3",
+    "s04-knit-henley-s11-nylon-track-f05-af1-white": "ee51326dc23662a24d49907bdd4f4f82ce6cd62eae33dbaec2f232dbb2312fcc",
+    "accessory-optical": "84ad93d7db921e98b21b7cb632385185f078b885029b44c6af5a0c420b13b9e6",
+    "accessory-sunglasses": "c6b1bf30507a51a696b5441183b4ba237e43168699034268206dec5fca886ad0",
+    "accessory-watch": "175e95cf0aaea24bfef971d8ecbd9e46d5198b10fe4ef5900639e2fb16c86ec9",
+    "accessory-tote": "5cf09c8577463e3b401e12cab3bb881330c6e3587067b654a81934a92a21dacd",
+    "accessory-optical-watch-tote": "b024db1a49d788c31ef512fc631e225b2b1847929dc06fbe9e847daa9b9f8041",
+    "accessory-sunglass-watch-tote": "1abe0cd97cdbfefb6dfa64938b82495cd4f544cdfa3a6520b5fc5a14b34e77d4",
+    "contact-template-slim": "6a450a5c3226f6bfc13585cbafe53772adb4741f20e1411c5ec294776759dffc",
+    "contact-template-elastic": "865250533340dcc745f6247d5fc1dee09a7b10b6ff6cc13bedc5f3145c2b6a81",
+    "contact-template-shorts": "ad5c5027a55ca924ea977d523ee4677989d5d63e524f7de2166ec795515e1402",
+    "contact-f01-denim": "374d7fbf943d3c4eae1dd53c0334d2854c6a0758a133a3b482c1c0f9820d455d",
+    "contact-f01-cuff": "a894259c95bf5aba36d2ef9bb11e12001ad69efcf9ef1eaf9488020c3347338f",
+    "contact-f01-track": "63936192f2bcfcc0ece9d02f97d5925684ea1e1a067acf538e248b13bb723ec2",
+    "contact-f01-wide": "b78458987d77936942bea38569c67a59c84422d2dc6ae8cefee13718b0ae2630",
+    "contact-f01-crop": "1eba04148fa5a220fdcc8b09b5c7daf02cdf1ae53ba949e6ed92a157b4cda94d",
+    "contact-f01-gathered": "3dad51cc4d996ac403d0c5f09d6cdd3b49a5edfffb973b7fb32054cce6bf7d93",
+    "contact-f01-slim": "fece72848ab3e0b1aa2ff513a365f8867ab233b00450f3f37921836fe5d4959b",
+    "contact-f01-elastic": "cfd53206d9f0ec051ed7118c7aa788ecb9f2ed2c6a956e480e10cfeb055105d1",
+    "contact-f01-shorts": "654e2b4f1539ad95b8cd727e047bb18aef4f81905f7cd75287cdd781a722c1d4",
+    "contact-f02-denim": "23567c31fcb7fc961102e506abe8c8f4f420abb11bf0fe07bc7b44ffe65b1308",
+    "contact-f02-cuff": "50b79151e7ee6f6ebc8b74542809e7e1cc74337f1e2405875893c9f08c1f316a",
+    "contact-f02-track": "f42aa461b69c33ac08609476930ea3cced9cc937312c48cff44e5032d7b8f302",
+    "contact-f02-wide": "7e2026a8e9b6831030c73fd7b6622699212fa57d1eca1f535c945d72cd2f0db0",
+    "contact-f02-crop": "5186ecee92cf2eeca07145897e177f965381f3a7180ca542117d6648bc823f56",
+    "contact-f02-gathered": "d4d077d3722ceb5f0bfd569eed137a8c25bb364723f779a76b40742acb6555ba",
+    "contact-f02-slim": "a5608b2a2bdff4c71225bdfac9297c38d87bc8c850ef6277553b9ffcd45c2cc5",
+    "contact-f02-elastic": "d8cb6abe2fd67aece837fc2b461dc89e899473db0e6a9cbc8e68be42b3c6892a",
+    "contact-f02-shorts": "dd9e6a578ba294911c8aa15d54281b7382f730dd0e222e1a875b6d5c13d94cfd",
+    "contact-f03-denim": "000fbb79d5a4f13a9dd8ba9b387624f8b8bf38e41c52e7a83fd6cc5817621bd6",
+    "contact-f03-cuff": "4e113678c0d80eb42d2ac8472e16d753752cc3adf1b833034233a5e6ffbd93c3",
+    "contact-f03-track": "df73b06fd7ec5ce9609d8870012e490cfb54ff1c7befdd116836c537322a4c66",
+    "contact-f03-wide": "7768d9dd0c6e17925bbbaaf8de64d9c73fcc8a04177ec079ff46c239b1c8207f",
+    "contact-f03-crop": "c66ffcd7cbd4002464c799acb6675ca022f496ecc990f4a031204089b000f3f7",
+    "contact-f03-gathered": "4af4f1365a573f4c04910ea3a5d3e53ae2b3de0a95d6d51ef209a748f364e9da",
+    "contact-f03-slim": "9e8a664ddc9646728fbb9903a1d9738338037bf555b579f88fad06591769fe36",
+    "contact-f03-elastic": "64e7b68f665121c320676d14f29da2908593bb43327a1dca411feb97fedf1050",
+    "contact-f03-shorts": "6873f7ebd0b52253755775bb307d0b2511d85f6d7afce6eb53949b67b7af0e65",
+    "contact-f04-denim": "d91d97ce5c19db9ca623fde8d70bccc9ad752dfe868cc760b45dc291b628e2b7",
+    "contact-f04-cuff": "4060fb80b5796ed8c6404423a057ecc1e1ad555ce568da1ef640258d7a94a9cd",
+    "contact-f04-track": "d07ac166b085f5ac845b2d1ded2782bc297e2b4e2ecb202cd5d67c63224979e5",
+    "contact-f04-wide": "18218da2038e823f909c08b43e1ef3f076bcf863c914541ee7fad17c87e64893",
+    "contact-f04-crop": "e32e62f50cb3b279b2ef69139cccf891c7cf0713b3a58751a3ff54a71fac6d2c",
+    "contact-f04-gathered": "37a059854a80dc7a193bfa9e587ebc8f8ca9691475f87728ffad3ef703168464",
+    "contact-f04-slim": "a5eb576ee322825dd50eac0f97117d5cb1e7cfcbac440a255edc0587b914621c",
+    "contact-f04-elastic": "59398258946989f4eb12fac6e91adbd45774d7a16c58bea1a9a30fedf5a443d4",
+    "contact-f04-shorts": "76468b32e77ae01e13af5654ab0737a73467201a5325bca40d9f2f124db37bd6",
+    "contact-f06-denim": "ce144dfa8447b7621c832e4bac4bdb9847a538c1c6f0917fdb72aa14cd13ac7c",
+    "contact-f06-cuff": "89776e6c2b2ce8b3e0cd33af201b69a91283885cfc65ec3b5cad0cc5e88768e7",
+    "contact-f06-track": "21e908645d3d964c3ea276871e2a339b0c5c0fbbbe2702bcb9d6f9c052d56afc",
+    "contact-f06-wide": "c585ab2f56937fc55ff5ffc76c42031a3654094e34eabf5e3a60fdebaab19f31",
+    "contact-f06-tailored": "d3bc0285830101a45798d58025e0be1167ade0f50d07438a87c6576a1d929d57",
+    "contact-f06-crop": "1a7b308347ee0e10b8785eefe32ff4f64a5d7448e95331af1d47fde3cd028288",
+    "contact-f06-socks": "6681f88d2fe7140fef4e722ce9573bfad89f4d747df2355355cf8fe215bc9788",
+    "contact-f06-gathered": "831035b9e980940d6342609936a4df88da4a0cef26085f783c2cdbe12d98c5f8",
+    "contact-f06-slim": "02f43f72704f0259b71a1437f4e49260a1372cf59dc7a0403c763b4d966d4816",
+    "contact-f06-elastic": "f05ae4e39c9dc8eeda82aa9371fd01ac101e2af83f76429b41968b35c435ed9e",
+    "contact-f06-shorts": "cb54124c8bf73d326f34acba783caebad9ad7516eb06c12b08aa38f4e413b321",
+    "contact-f07-denim": "6b0a2c9b280508169eac50e0c73b188f86d75cdfb5d603c80e483354342eb265",
+    "contact-f07-cuff": "9b9e0d5dd88900a15d2ad1bc6c68f947648933d3fc76a31156984316415999a3",
+    "contact-f07-track": "022db0e45a8fa32a115547253999f75a277f91fffafae392962a833dbe2622c5",
+    "contact-f07-wide": "6fe1d710bfa9b38c6d38b75315551767396414aae4eca283643791c3723dacac",
+    "contact-f07-tailored": "9561b9515828e012a5ed15e4408b7cca568b224de05e86db6a19c1b6d0c746d1",
+    "contact-f07-crop": "91c2577f698df5afe6a8181a7fd90708049b85d870bdd16d34c7753bfe57eef9",
+    "contact-f07-socks": "f9841f69a9e8c57ca64ade1e80573e9fbc0dfc35128918bbb239c6e5016df597",
+    "contact-f07-gathered": "1355e2d39f2bf04a287b6c4ece481674b799adac4f8eee2a1067c22724e621e0",
+    "contact-f07-slim": "bb421f416b27d6f01958ce0bce2e7e0a033a75b2fdb40aa8f00034b7662fc616",
+    "contact-f07-elastic": "3aa42c13ed3934fff55cb8514d5f96428b1aa4201f69365a7a7bddf1014082a0",
+    "contact-f07-shorts": "9a94997f1a3219f85b6f63ce6700befe870c66397be7cb5d9f602d3ca08dfd57",
+    "contact-f08-denim": "a909dbb2cb453cabbe105c50b4007733e9d68b0a701645d287643533392e9ae6",
+    "contact-f08-cuff": "ffbcfecdc00e7f92b91629f1748b79d553471eaf98b139cba3f6650f308d5be7",
+    "contact-f08-track": "9042ea96135c709fd6f0e43cd1dc5ee0e4e9e9720ae328411293d2a68a00f7e2",
+    "contact-f08-wide": "133d5d6ed5a591702d50f41b49ee23b4b8076a56aa73e7c3713759ca69240d19",
+    "contact-f08-tailored": "a8de7d47f1ec79a8e1da940871e45cf7a78d3188383e72cda640b392977c5ff6",
+    "contact-f08-crop": "35c8afd77d74bdf7e3cfdad8c8e4c3ff3b0c37f4969cd7730199b7065cc287ac",
+    "contact-f08-socks": "c5d86009865871ac3f8225c95544a12c811f4beff6cc096ccc6f89b1747a9472",
+    "contact-f08-gathered": "da1f7da41ecf6ca601de7a38855e4e7386930b0623759b438baf3ab8d0db6ca4",
+    "contact-f08-slim": "1c6dc7a0cda16b39ef69eef71cd4d9398eec534de5380fb5508020bb0c878853",
+    "contact-f08-elastic": "cd4419d6bfcf27f7d5e6ada0dac69fd4b68d33818ff9e944820c63f01f14fd3e",
+    "contact-f08-shorts": "01b9397f5b3c12cf80b1712cdade3a6aafd99e5b1292c3f61718b8eb485279e2",
+    "contact-f10-denim": "88c167559e4d83a40899a248ee72eb5685304e77f2c7bff90ec18c83e5806cfb",
+    "contact-f10-cuff": "f5606fff64d7623cde695b53a130afc282f8ae0987911e0590d8f52bda4bd10d",
+    "contact-f10-tailored": "9430c25137afb3b87f5a70d195919da1cbcd47ce103f09b04c71b808e4f6f238",
+    "contact-f10-crop": "e84e903c3cc2877ebd7c0330987735c81aaf393f306e9b8708fecf85a6d39ebf",
+    "contact-f10-socks": "b4ca881c509fed7e0229b47c55700bb3f827a38f28b6de7a0cefeacbd51188a8",
+    "contact-f10-wide": "842ebcd9441c1c6373b70b36f80514e0be197ca201aa3e5d4416dc0f078a75e9",
+    "contact-f10-slim": "4c1c2c9a3c29e0fcde9c063b7305dc7d7a470381896bd2e8110fc3953948f56e",
+    "contact-f10-shorts": "776ba91119061975f9e2888959537957cbc3acb52ff275feaf9ddccc6bff5804",
+    "contact-f11-denim": "ff12ffba7b01b6ca5c6b29d83691cf1e7ce63d4a86b83bdcf5ba535821c9203e",
+    "contact-f11-cuff": "2aac25d391525b58d8f47b33e083e2b4513da57f4c55aee050a285b07de85aa7",
+    "contact-f11-tailored": "ea2a98adfd29a66dc734f404372a9b0be7f99682694e6596603a7e125cd251d7",
+    "contact-f11-crop": "a95021bec7b8d7f7dc91196d8f4fffa6d11c1419b8d803a29eeed76f780161c8",
+    "contact-f11-socks": "28e29194cce0cdf6e465b49ddfe9ea7638c6372945bf653839b4c67b9c7c8e86",
+    "contact-f11-wide": "d3cc92c21a39d6d23856a40194622ab97d8d54b1909861750bd535f99d1264bb",
+    "contact-f11-slim": "c707abefa9f0ef1d5da1b7871372679c4a3bb9d7a0f28c2fd10d3ebe24be96dc",
+    "contact-f11-shorts": "8a9c0cd42e79ef006f1582608229a7a8c2de65cfe88dbc57e1ae2ff358c8e5df",
+    "contact-f12-denim": "24fb7a3f12b0a34c872aa6c2857df66fa8d68c5be771f73edb88f25a8bdc95b9",
+    "contact-f12-cuff": "5d1d06b4717931fd0faa5a9c451f0a5a5d379e32e0e38e27fc699bfb16f2d6ca",
+    "contact-f12-tailored": "0777079f1fe6a06904a0d24f2abc6f1e9259c3010ea82689c7d25b8ed074ac09",
+    "contact-f12-crop": "ed757c04fed2b5291d4020992e89344444d2f780ea7f632aeb4c652733ae794d",
+    "contact-f12-socks": "72d3d9af8b0d6ddfa712959c52dbae15eaccde3d35a9a02477822cd158aeb364",
+    "contact-f12-wide": "22aa1b31da842a070018e3dc013a94606e3809554d5bf847ac2952254065678a",
+    "contact-f12-slim": "4e40e0dfda24e5908e02b24991066f7c7a39e1489b8d54402d46a4b9099d1e94",
+    "contact-f12-shorts": "f2e24b4796edd63ce76e48e39928438b4e8099de5d27dc042d20b362a2de8e41",
+    "contact-f13-denim": "76b87122009d8a0c0346586a4501183d574ddf89ad472087575b2f761613e213",
+    "contact-f13-cuff": "281ecafa578a5624c4cf6856de6946a5f60bb00f38ac92d02301b417c11c5500",
+    "contact-f13-tailored": "353c99d02f53aa859f9586a3992ff709da58a7a7078608b514accf69b9136f46",
+    "contact-f13-crop": "6553e2ea7a8d38c75c9970be2f269cb936990b2f6445faad1f7234cd66b5835b",
+    "contact-f13-socks": "a9da9a4e39916af6cb1f8d22a90b8ee3b7bbda9e08e36c593dd726e9391b8eae",
+    "contact-f13-wide": "b969da53b900b747bbdb60ecf70c67091a859f3b26964b2122bc2aeeb6d3ab75",
+    "contact-f13-slim": "928fbe8ad65292fb2144472e2472cb6ee8fa23e158c096b718f38d803d7d2bbf",
+    "contact-f13-shorts": "409e506a1f42566348c2c53a2bcdf9f0951e3c12250aea156c5d4a7ac2061760",
+    "contact-f14-denim": "3c664e8871e809aef4c5cc7d4fda9837b30e2109cd47b1a5993debed6c2d73b1",
+    "contact-f14-cuff": "79db561409571c92a5bca6cfbffddc313730729cba05b7c95e5776a79da90036",
+    "contact-f14-track": "15a87d97cf268dd19b22d52d65e0353ddcb5fdb0a2fe235130ae44fe07d5d097",
+    "contact-f14-wide": "0d385de9745268cc721ddcace7eddfa309f4268bce515f9d42c09bd5fb851e23",
+    "contact-f14-crop": "8d793fd12ababdd2cb0b07f1154f441d6d415275ae971c5ee040d73bb484e294",
+    "contact-f14-gathered": "eca7963df3d92a58f0e2b50907be1d56a15d00f7ad0df562ae4166aa9c29cf5a",
+    "contact-f14-slim": "6e599b3edc1712f4694fff87a0616ad8742c53b2cbdbde453c217e9bdcab7c53",
+    "contact-f14-elastic": "2e149fc4f9abb27651fa0cf7ee7706effd6297a6bcb6123795b9a054ce4cf72a",
+    "contact-f14-shorts": "cbab8c1c1d22239225012d2ae1e77e2b23ecab6db27faf4a4f1590a7166c990b",
+    "contact-f15-denim": "273317bff88d9306a2b9c4a8ab5a8746723049fab05f678a2ed89bcb7543a7c7",
+    "contact-f15-cuff": "acdc9b1a1555cedec2b1f0177f3f07a65ee0a5dc5aaed97acc79cc9be51cc007",
+    "contact-f15-track": "0a77761ff817c0d34d8ae2cd2969e40ce47593e616d97f561cd506bbf1aed68b",
+    "contact-f15-wide": "8034fa2b9b1f88b368a6cbea4c4a279120271ba575d787837bbf7ae50dd84a9d",
+    "contact-f15-crop": "19408ec152b3a6a5186b119183c467411dada041e08919110e3279c790f90d20",
+    "contact-f15-gathered": "69836ae48819caf5da3c18ad9f323ca49bc8805d1fdfd6f99e02047f0864b3d6",
+    "contact-f15-slim": "32cfcd35de37527745bd9675ab3639f394f816e9b58811974c1382dd69cf434a",
+    "contact-f15-elastic": "296d6612ac620ba39b0be94f9af233519612b53c56e767920be6f02e7fe7289a",
+    "contact-f15-shorts": "390f1388c9fa853b7a813dce73aac4a16dd6da9cee20e1e7a1671d78514fc566",
+    "contact-f16-denim": "3f07c6e956af9941c95d5d01634a991bbb943ecc2d4f52e3473944ed80f162ef",
+    "contact-f16-cuff": "81e954a1a7e1b30fc841785a3fe36876e58da46c028f379f792ff53f3ec272fa",
+    "contact-f16-wide": "42b4680f95bacfe96f520befaf5d06ed55a875abdf4213eb4b46ceb940ec5909",
+    "contact-f16-crop": "77b5f29dcc0799b16abe7c5f3b4fb69f92f3f40ef19063d7bbea5a5d5bd20173",
+    "contact-f16-socks": "bd8b44d851b1dcbbcfc65fd04ec8bc07c9c4768fb507eb75b2012faf744745fe",
+    "contact-f16-shorts": "8fcad4fcb311a9f3b33f2d6d75b36a271d219404fdc002d74347e6b006486244",
+    "bottom-b01-f05-untucked": "ec4da840c464a2b78e00e0a0bbee8fc68577cdfae3a910a82224b9294ca0e10c",
+    "bottom-b01-f07-untucked": "96c71f9099bc196514ac5cc0daec57d590e2a95a288fb17bee59261ad094ea17",
+    "bottom-b01-f08-untucked": "94fa1465f14d914327b6d6be40a65e357990666c849909a362bc0467fb8d54c6",
+    "bottom-b01-f01-untucked": "b536dc946bf279fa3e4d8f1b7bfa48485ba2b9ec420ad907b2a1abdce60cb036",
+    "bottom-b01-f09-untucked": "0d4bbe6764749646d59b887255b6eddddc3f0994590d1934402278408fb1be5e",
+    "bottom-b01-f14-untucked": "93a1d98fe41414b444229a6e4076731e2ca5387ba03129513ee0bcc1f7179bdf",
+    "bottom-b01-f15-untucked": "dbd46a25864fc22e1981088c4f4d1aa56ca06c34199149820affd78ceefcee1b",
+    "bottom-b02-f05-untucked": "19ecaa30906b7768fbfea0ed3f830e5ff46f2d7064a6931ea0442c495835810f",
+    "bottom-b02-f07-untucked": "e07f02eeef31c9ddc5ffddc25d80a6412c108681db9fd52befa842cc7378dfbd",
+    "bottom-b02-f08-untucked": "d68d393f3d0067d276e86839cc545937d728b454794f0d43ddcf84bbabe7d3e6",
+    "bottom-b02-f01-untucked": "3e5dc66d90f7173787b7d743d70e1d56bb7e2ae6b136f7af73086c461e5f0f86",
+    "bottom-b02-f09-untucked": "c0e5dc828cc8ebbd86285c9632e2982e72453d12e0d37cba2a7c66ec78dd68a0",
+    "bottom-b02-f14-untucked": "1271593cdb4a2c03c8ecd70cfcd4b086e876a4dd2328ee079aa2f1a11f137c34",
+    "bottom-b02-f15-untucked": "5cbb3a31380d38d01ac28bdf8b3736f7e5751400a560186b3d3c72069629abc3",
+    "bottom-b02-f16-untucked": "e57f7b16a83d86a91ba1f3977d1e6885ce71462937af472a3fc50b07e417d659",
+    "bottom-b03-f05-untucked": "2afed870c6d5aafb8e56c1cb7c1cab4cc7e7ae5aef1827605601da5d3f5f802e",
+    "bottom-b03-f07-untucked": "30168519e58f8bfe22e9b176fcddae6332d74b4f7a225ab581836cf64b615059",
+    "bottom-b03-f08-untucked": "01ad0cfcfb427cfd161c7be2dd739b82c36423bf6378b06f8fbef8d93f755b0e",
+    "bottom-b03-f01-untucked": "7471dcabdaeee2a1f99ccab58985ee1f64104d66804b0fc83128870582eb28fc",
+    "bottom-b03-f09-untucked": "aae9be05b4858d0169683f178dd38c3ea27c1992b89226c027aa9adb03450350",
+    "bottom-b03-f14-untucked": "0c633951893b04b22ced8bccedfde2584de2e41ea5fe7b054b92d7c5bdb169be",
+    "bottom-b03-f15-untucked": "b8ff9d094c691547b62712a2e092f5a3ac51ea960ba396cb9caf44df9a17cfe1",
+    "bottom-b05-f05-untucked": "641f5263e3088204e3a0431f4722a042cd9fae502b60b79e51ef1d05f4ac0761",
+    "bottom-b05-f07-untucked": "9465de08edc47f454975abdbdd84249ee7d9a006b70f506cc681ad079ec5ea5e",
+    "bottom-b05-f08-untucked": "523a9fc07c4fadcd3be6c5c965987b19b232c1e9ccf3799b76247b02981dd8ac",
+    "bottom-b05-f01-untucked": "fce0775af3de12ddab9145182c48f45b2c5cc23780da45860718da89512e9c8f",
+    "bottom-b05-f14-untucked": "5e4c8bbc675109453438c330a2eb553cff19fd6a21a7e4aaaa10711477363ab5",
+    "bottom-b05-f15-untucked": "6ffc2bf8dd401557951bcbb21122f33fecf25b12558198add8018c18b336dac3",
+    "bottom-b06-f05-untucked": "d00d04442d2095e7c436aef444e5c75e1fd843d06bbc024778d5df5f45751ae9",
+    "bottom-b06-f07-untucked": "918672b3a41d844cadad833825bac7ce016d80314dac7d6024e1dd40515bea7c",
+    "bottom-b06-f08-untucked": "6d1b7c5e3f2e814cd6c1e2ec9b5212f5761a7ef5ae28d4dfcef77cf02b249034",
+    "bottom-b06-f01-untucked": "3b2df25cde7325a89bb6a1240c1d9e152c360e98b58b38fff9ff84cd9efde5cd",
+    "bottom-b06-f09-untucked": "2095941dc9470667490a064e004b7f96b7ad94cb5daa6aba227b4444b74d4a4c",
+    "bottom-b06-f14-untucked": "629dc9824589f7e1fa9812eb6b8731ddb90c392e561d814a0fb65e270011f0b1",
+    "bottom-b06-f15-untucked": "72accba3d42902973c3f793f1e3d1f5c9ad578e5f442af87a9a47806dd67df70",
+    "bottom-b07-f05-untucked": "2f82314bfab2d6a9332d772ce9c69aa691d96d2212a4f8ade36adae936cd5c1d",
+    "bottom-b07-f07-untucked": "25c54823c5cffe79d4bd0f0931979eb91074502b0413cbd29476e82422e13bc7",
+    "bottom-b07-f08-untucked": "ab06d46f1ea50182799bc4a088c0f34d60df093d5bf2d203f83cf4ed5682924e",
+    "bottom-b07-f01-untucked": "0806328041bc1bd2631a1ecee4bfc16f565788f5445a63760965b8aa14ad51db",
+    "bottom-b07-f14-untucked": "7ddefd631b15c8d1cced65dadf3627827bebcc2870c86ab2cd43e22b99eaef0f",
+    "bottom-b07-f15-untucked": "b96b3e8ce6fc7a3895dabaaef394d10ea389a10799f70531b8042279e74836cd",
+    "bottom-b08-f05-untucked": "2097efc31107dda27c5417edab98d2bc0a9885e902a2e011dd25a2ba6fc24f68",
+    "bottom-b08-f07-untucked": "9eee92163ca099358bff8cde31259494ca1559d42f68a56e9cb4a29380f6e9e0",
+    "bottom-b08-f08-untucked": "f9408f70eb9ddf63f91eba29af7b96358fc62e11d71309a5c8a95b25db1ddcb8",
+    "bottom-b08-f01-untucked": "84c69fb36b321500218c0ae459e6fe0181884d39d41d327f5029a9434f74f185",
+    "bottom-b08-f09-untucked": "e9e8904b643759fc0a1c04980fc26eefaa91c2b074cf3d1f9ec6686725b2bfec",
+    "bottom-b08-f14-untucked": "0743be831503f21e42a6a86ab8ae2597f50cd3da7259ee50e4aec19dd4b7a601",
+    "bottom-b08-f15-untucked": "824f0225952df9e5ea41301b98e9e026eb0ea8d46c37078ca4313cc61ebe8d8a",
+    "bottom-b08-f16-untucked": "a04282357602b6a703eb1445a493b8602bdd161f41d90e5661c1be5afd1c53ff",
+    "bottom-b09-f05-untucked": "5601824da047621e61b750e49934f87198b8a6ca84ae01091194b130dae4c3ae",
+    "bottom-b09-f08-untucked": "7d4c376728b7a6cd56e743aa2448f0b51526e20fd7028b6b66a466c4fd5f0c64",
+    "bottom-b09-f08-tuck-tee": "5c80a90f930a4d773c80174fb5b6869b3392f5054c136b2844caaca12809a49b",
+    "bottom-b09-f08-tuck-shirt": "86f76fd808236b750de0770503b337a95387ab70fa0210ca794bd7c4c43454a2",
+    "bottom-b09-f08-tuck-linen": "6c9c86901c4b98c007b2efab6aa47be54b0690ad0806be7ae2194d8e6649d23e",
+    "bottom-b09-f09-untucked": "ce59305d37ca07711f8625131d3c14660a71519ee213078358d69f94aba9f0ff",
+    "bottom-b09-f09-tuck-tee": "9945de033c571f1eff48de8e93e4e11f290ceff6fa46654d57e847f3309ed1ed",
+    "bottom-b09-f09-tuck-shirt": "33ff107fdce20e4436caa82d17fedd2c3976e120d632859098e2b24bc279f8d6",
+    "bottom-b09-f09-tuck-linen": "aeab616bcc99b229dbf2318a643ff4c12c82e9e94c2d09bad4e6f0586a268e58",
+    "bottom-b09-f12-untucked": "dfeb37402e2a3d89a0b0f717932146816c2e83101d98b257efa7daae4fb22650",
+    "bottom-b09-f12-tuck-tee": "265d67973c0a3687769bba6ffd80e63ef5d30a94bd1ab7b35ddbcc498ad5ac99",
+    "bottom-b09-f12-tuck-shirt": "94f760405aa596e2d97be31acf8fb94825e741eabce25215a401837a876e203a",
+    "bottom-b09-f12-tuck-linen": "fe681d825bfd432f3abac78321c78a972e81842ffc6b3e3f8778cce672a2f50d",
+    "bottom-b09-f14-untucked": "8cb8892b64e84b9647f1bd41a6e667c716c4151458f128cdd9449571901a6057",
+    "bottom-b09-f16-untucked": "cd3303bcc1db7b520d4484cc561b3d163f9a34bde77f8c76adaff065f098e94b",
+    "bottom-b10-f05-untucked": "a4856410e4a3d468de004aab1f58d49b8353c12555242348d31367ffa7be5a04",
+    "bottom-b10-f08-untucked": "2a0d131119df69313c45c8f7fbdcaf68e961a698cd4b61c557ae0ae278a98329",
+    "bottom-b10-f08-tuck-tee": "49b0d8b8508dcd88effb6fe6e8507c4731f49bf4c6abc69cd7f061db18070619",
+    "bottom-b10-f08-tuck-shirt": "4b08e7ba36a3667bdc157044aa1395b303c12b81c3ec645f99cfc8865f873486",
+    "bottom-b10-f08-tuck-linen": "b53ed258fa5e5e2ecd89381f4b42102ef66caa29846fd2a0b8a26067d4d41900",
+    "bottom-b10-f09-untucked": "92b5557351657d86ad86c022cab19bcfdea60b065d89b54b4f85488a748464e8",
+    "bottom-b10-f09-tuck-tee": "1c0ebc0867a9242d37f8b79546fc703b1b5ea8cb555dd19ca1414d4c7c78f513",
+    "bottom-b10-f09-tuck-shirt": "0817edfd460d047538f62c54db0fb0ed6acc188007f4ae59369d28539233b478",
+    "bottom-b10-f09-tuck-linen": "36532203cf84891a3c6823f76bd1a92922ff6df79a5d9222bd2e27a846b309ea",
+    "bottom-b10-f12-untucked": "ba863e4d14639de2499954e38546a40d7ad97041727cf0e0c1291a0436ec9e07",
+    "bottom-b10-f12-tuck-tee": "00303ce7de783954434d2ac5db56f8dcd138aafb63ee986f927392af83ece862",
+    "bottom-b10-f12-tuck-shirt": "a2f37492c03b8ef9df89f0914a209b564dbae303d7014611ab170e343f7e6874",
+    "bottom-b10-f12-tuck-linen": "8504d62f3f14fd10ac079693acd9188f01c549bb4dd64b7a9e957d32859f9e58",
+    "bottom-b10-f14-untucked": "21064b209c4e11c29348a9d35b07a647584635ffd892dd44799073663ec69dfb",
+    "bottom-b10-f16-untucked": "c22885dc3b20ae39a61acb2d7dc1133f014d8c7dc4138c908f27764639799edf",
+    "bottom-b11-f05-untucked": "373c48be1d63ec90fb07bffb1fedfa8f89d1180dcea4b5a2543fc3de17b8b366",
+    "bottom-b11-f07-untucked": "1cf5c6775502ec046d2f7bdf5b4a23da1a982e0cfe43cb1b1c63667a3fa4055f",
+    "bottom-b11-f08-untucked": "bd527bb889daeb5488c2c97d31cc5df5ab5ae8867d582bc8257328c782e179b1",
+    "bottom-b11-f01-untucked": "ee0e72e6062af933923d173aa0ca631d422d641df0a486530eb8eaafb777faae",
+    "bottom-b11-f09-untucked": "6ca7af60afd43ee1711eeb1a4c017fbe6935478bae70b9f782587afbb9901cd2",
+    "bottom-b11-f14-untucked": "3c636bf63a0578c5b7cd88234408ef0666fb4da80b125a22058e5fccaaa2ebc2",
+    "bottom-b11-f15-untucked": "e1608a61cb84933f79111097b9ef0b9bfe1dd98f3de3acf2afc35d979ab94656",
+    "bottom-b12-f05-untucked": "24a16855f3b8189cd7aa64b0c8f71e061752db9e8ac89638feba10751cda5231",
+    "bottom-b12-f07-untucked": "1623dff53a2201136dfe9b37fb41476c89168406763519d539ebb86340a27215",
+    "bottom-b12-f08-untucked": "f9c670a479b9e8d5c898c42ad81902c57e4e29c667225e5f926d136445941cd0",
+    "bottom-b12-f01-untucked": "d964e49afdca1c0ae89dbc0789953989acb989989b6ac44e37bcbb58c923e869",
+    "bottom-b12-f09-untucked": "0a3cee3ad61ae7a5c26566fbac277fb40c6bb7695d1851f4c9365e17d5ce526f",
+    "bottom-b12-f14-untucked": "6971c90c0787ede4f6f203da83b43a320e11bcb5a0a4cfedeac5b7cba56a67df",
+    "bottom-b12-f15-untucked": "7d18285305c83f2bdc397efe3ee79c552194924242bc8955c60705bcd7e9efc5",
+    "bottom-b12-f16-untucked": "ec84be0aa159201aa6f0d2eb599ab618a57118c97a0c9be12770adcc68e675d8",
+    "bottom-b13-f05-untucked": "f64ff0c44932be4dc3e8fcb0d4673ec4dedc6b8188784a0362b6a0f60f40f287",
+    "bottom-b13-f07-untucked": "ff26947f8f10e0d1afaa7405f519c64cd2028faf8d42da4f0f791f081e337e78",
+    "bottom-b13-f08-untucked": "03262acaf2d94f135ed83dfadcb4794ba8b389a032ee3357f926a6ca676e4fe5",
+    "bottom-b13-f01-untucked": "1fc9618f3f2acfa0ea183289f9ef7f204625bc3388d5960fbaf2834d746f6182",
+    "bottom-b13-f16-untucked": "6463ffa0776c28443785c465b8f9e209558abcaa3e0bd28529489e6986658503",
+    "bottom-b16-f05-untucked": "2b4612533c515e4729747582f180a1698af0299edd931d34c8276e44f76286af",
+    "bottom-b16-f07-untucked": "05949672bf07757f95f91377895dd7201f192df8b3753fdf7ed4418c44885c6c",
+    "bottom-b16-f08-untucked": "5e0dd7459ee37b5ff2f35453d95c99190bc7646abfa6ce8bdefd815c701089e4",
+    "bottom-b16-f01-untucked": "f62cec95282cc39200df9cfe21655c4990c15ed9e766631e4b5fa42a8d9aad99",
+    "bottom-b16-f09-untucked": "dc209b19e82f6d3baf7743ecba41f828f8b04e11d1f8fcd98a738ecf14a53d8b",
+    "bottom-b16-f13-untucked": "1795b3df27f81879862f3de31f226d87040e1e330439c9f1d69a3e06e6f09f15",
+    "bottom-b16-f16-untucked": "2a49c7a5a8bbf814bd5e20e52db192ed9d4fc69921278ef66959a310b25f3d2a"
+  }
+}

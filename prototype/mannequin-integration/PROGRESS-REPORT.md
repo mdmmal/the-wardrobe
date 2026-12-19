@@ -1,3 +1,17 @@
+# Current checkpoint — art-pack-0.6.0 (2026-12-19)
+
+See [TOPS-CHECKPOINT-v06.md](TOPS-CHECKPOINT-v06.md).
+
+- 57/84 internally reviewed (67.9%); 2 prepared diagnostic cells; 25 reference-only. 65 registered assets, 169 parts, 335 exact recipes (191 reviewed, 136 candidate, eight historical).
+- Footwear 16/16, bottoms 16/16, tops 5/16, layering 0/16, supplement 20/20.
+- Four additional reviewed tops, two registered but blocked candidates. New exact tuck parts preserve the original visible cuffs and narrow into supported high-rise trouser waistbands.
+- Remaining 27 cells: 11 tops (including two contact corrections), 16 layers. Belt/collar/layer compatibility, selective recolor, owner and physical device validation remain pending.
+- Isolated art prototype only; app and main unchanged.
+
+Historical checkpoints follow.
+
+---
+
 # Current checkpoint — art-pack-0.5.0 (2026-12-19)
 
 See [BOTTOMS-CHECKPOINT-v05.md](BOTTOMS-CHECKPOINT-v05.md).

@@ -1,3 +1,7 @@
+# Latest artwork checkpoint — v0.6.0
+
+[Sheet 01 tops checkpoint](TOPS-CHECKPOINT-v06.md): 57/84 internally reviewed; two additional registered diagnostic tops. Actual new contact and high-rise tuck art, exact candidate/reviewed cases, prior v0.5 immutable lock. Run `node prepare.cjs`, `node tops-qa.cjs`, `node qa.cjs --render-batch 311 24`, `node qa.cjs --checks-only`; then `python tops-evidence.py`. Review the support CSV, not arbitrary combinations. Owner/device approval and app import remain separate.
+
 # Mannequin integration — art pack 0.5.0
 
 **Dedicated art branch; not a deployed app.** This pack contains native transparent garments, scoped contact masks, independent case compositing and visual QA against the immutable pilot-front-a-v3 pose (992×1585). It does not change the active app or original six assets. The five main reference boards remain read-only.
