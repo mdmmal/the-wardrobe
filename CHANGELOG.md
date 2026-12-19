@@ -1,5 +1,8 @@
 # Change ledger — The Wardrobe
 
+## Owner-private release version 3 deployed (2026-12-19)
+- Owner confirmed empty real closet. Reconfirmed owner-only access, published preverified saved Site version 3 at unchanged origin; native deployment succeeded. No source or data migration/reset change. Previous version 2 retained; actual iPhone runtime and owner art/utility acceptance pending (docs/47).
+
 ## Full desktop browser gate passes; private candidate staged (2026-12-19)
 - Owner Mac Chromium run passed focused PWA and all 10 current named scenarios from source `665496c`; all 11 PWA checkpoints including exact corruption repair, transport, staged update and data preservation passed.
 - Verified same-source seven-file production artifact and confirmed existing Site owner-only, saved unpublished version 3; prior live version 2 retained. No application code, deployed release or artwork branch changes. Owner backup/empty-closet confirmation and actual iPhone trial next. See docs/47.

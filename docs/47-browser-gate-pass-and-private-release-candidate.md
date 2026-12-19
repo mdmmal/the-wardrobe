@@ -56,3 +56,13 @@ Use the phone trial in docs/29, updated to the new feature set:
 - Device checks for small/large text, reduced motion, VoiceOver and safe areas; collect owner feedback and correct concrete blockers. Current base app may not illustrate many actual items; art branch continues separately. No release claim until actual owner trial.
 
 This closes the ten-scenario synthetic desktop browser gate only. All current production art expansion, iPhone and genuine personal styling/shopping quality acceptance remain pending.
+
+## Promotion result — December 19, 2026
+
+The owner confirmed no real clothes or saved outfits had been added to the existing app. Reconfirmed custom owner-only policy (one owner, no editors/groups/external visitors) and exact saved version 3. Native private deployment returned **succeeded** at 1:06 AM Central, deployment ID `appgdep_6b262d031d288191b50b156bc8f1ba1a`, version 3, same URL https://the-wardrobe-v1.leantrout6.chatgpt.site. No audience or origin changes, no app-data deletion/reset, no expanded art activation. Previous version 2 remains saved; downgrade after schema-3 writes still requires data compatibility review. This confirms publication only, not authenticated runtime, device TLS trust, worker readiness or iPhone acceptance. Owner now needs to use the three-stage trial below. No further desktop terminal reruns needed unless a code change warrants regression.
+
+1. Through **Safari**, close any old Wardrobe windows, open the private URL and sign in if prompted. Never continue through a certificate warning. Add to Home Screen as web app; open connected, check Settings → Offline access.
+2. Add just a few actual pieces first, compare Layout / supported Mannequin, try a shoe-anchored outfit, Save and Wear. Verify original photos and reopen. Export backup privately to Files.
+3. Cold launch in airplane mode and check history and local writes, reconnect. Report what actually works and any concrete blockers; do not spend time cataloging the entire wardrobe until this passes.
+
+Gate H remains open for device and owner acceptance; art work remains isolated on its own branch.
