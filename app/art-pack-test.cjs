@@ -4,6 +4,20 @@ const bytes=fs.readFileSync(__dirname+'/fixtures/art-pack-0.3.0-manifest.json'),
 assert.equal(I.sha(bytes),'765023fc7a72771bd298948ebc119432868782a08401c813117cb44e4636ba87');
 const n=A.inspect(raw),counts=Object.values(n.cases).reduce((a,c)=>(a[c.status]=(a[c.status]||0)+1,a),{});
 assert.equal(Object.keys(n.assets).length,29);assert.equal(Object.keys(n.parts).length,61);assert.deepEqual(counts,{'legacy-candidate':8,reviewed:51,candidate:18});
+ // Read-only handoff audit: check compatibility after schema validation.
+ const H=require('./art-handoff-audit.cjs');
+ assert.deepEqual(H.compare(n,structuredClone(n)),{retainedParts:61,retainedCases:77,retainedAssets:29,additive:[]});
+ const advanced=structuredClone(n);advanced.assets['legacy-tee'].parts.push('new-contact-v1');
+ assert.deepEqual(H.compare(n,advanced).additive,[{id:'legacy-tee',added:['new-contact-v1']}]);
+ for(const [edit,reason] of [
+  [x=>x.pose.sha256='f'.repeat(64),/master pose changed/],
+  [x=>delete x.parts[Object.keys(x.parts)[0]],/part changed/],
+  [x=>x.cases[Object.keys(x.cases)[0]].ops.reverse(),/case changed/],
+  [x=>x.assets['legacy-tee'].version++,/asset identity changed/],
+  [x=>x.assets['legacy-tee'].parts.pop(),/asset part removed/]
+ ]){const changed=structuredClone(n);edit(changed);assert.throws(()=>H.compare(n,changed),reason);}
+ console.log('PASS: read-only art handoff monotonic compatibility audit, appended parts allowed, changed/removed pose/identity/part/case blocked.');
+
 const ids=['s07-belt-f09-black-penny','s07-belt-f05-af1-white','s02-tie-vneck-f09-black-penny','s08-socks-black-belt-f09-black-penny'];
 for(const mutate of [
  x=>x.pose.sha256='f'.repeat(64),

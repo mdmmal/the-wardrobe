@@ -1,5 +1,8 @@
 # Change ledger — The Wardrobe
 
+## Art v0.5 handoff readiness (2026-12-19)
+- Read-only pinned manifest audit: 59 assets, 153 parts, 311 exact cases; previous 61 parts/77 cases retained. 25 selected parts verified, five independent native RGBA cases match exactly; QA channel rejected by production registry. Reusable strict compatibility audit and regression tests. No art merge/import/approval or deployment. Full source suite passes, browser NOT RUN. Next Gate H storage/backup and resilience. See docs/58.
+
 ## Photo-preparation quality diagnostics (2026-12-19)
 - 16 known-mask garment-shaped synthetic scenes, seven exact masks and five conservative refusals after detached-clutter guard; four incorrect challenge masks explicitly retained as limitations, not solved. Compare against original before accepting. Existing 84 illustration candidate counts unchanged (not accuracy). Full npm suite passed, native browser unavailable. See docs/57; next art import readiness.
 
