@@ -96,12 +96,12 @@ Source milestone: [catalog shopping gap engine](39-shopping-gap-engine.md). Synt
 - [ ] **Partial:** found type/color/cut with optional construction, duplicate and hypothetical check implemented; exact model verification and actual store test pending. Try-found-piece manually as hypothetical: select type/color/model and compare with current targets; actual Add to Closet confirms ownership and image. Never fabricate inventory, stock, price, retailer scan or availability. External links only if explicitly grounded.
 - [ ] Use personal data to avoid redundant purchase, consider seasonal/occasion needs and comfort. Test empty/sparse closet, unavailable duplicate, similar-but-different width/formality, existing outfit, multiple stores/low effort. Owner tests a real shopping decision before scope expansion.
 
-**Owner-approved future online shopping extension — [docs/52](52-shopping-consolidation-and-development-handoff.md) (planning only, not implemented):**
+**Owner-approved future online shopping extension — [docs/52](52-shopping-consolidation-and-development-handoff.md) (pure planner implemented; contextual UI pending, [docs/54](54-order-planner-core.md)):**
 - [ ] Default Consolidated mode: prioritize a coherent list from at most two retailers; strict Single-store mode limits all offers to the chosen retailer.
 - [ ] Manually sourced, variant-specific offer evidence with sizes, availability status, observed time and retailer identity. Unknown data stays unknown. Prefer useful same-store alternatives for unavailable sizes without false fit/stock claims.
 - [ ] Calculate each order's merchandise subtotal, discounts, eligible minimum/free-shipping thresholds, shipping, known/unknown taxes and total budget; re-evaluate the whole basket on changes. Never add redundant clothing merely to meet a minimum or spend the budget.
 - [ ] Preserve existing closet-based zero-to-three targets, owned/hypothetical boundaries, found-piece flow and abstention. Distinct needs, optional locks, explainable retailer grouping, unfilled needs and explicit alternatives; never silently relax size/budget/store constraints.
-- [ ] Implement a small offline pure planner with synthetic offers, then contextual mobile Shop integration and tests. No retailer scan, paid services, fake stock/prices or checkout. Validate real online order usefulness with owner before expanding data acquisition.
+- [ ] **Partial — pure planner implemented and tested:** implement a small offline pure planner with synthetic offers, then contextual mobile Shop integration and tests. No retailer scan, paid services, fake stock/prices or checkout. Validate real online order usefulness with owner before expanding data acquisition.
 
 **Gate F:** owner can identify useful item in-store quickly, understand why and avoid fake/inaccurate retail claims. Future consolidated extension has separate acceptance cases in docs/52 and does not block the baseline MVP trial.
 

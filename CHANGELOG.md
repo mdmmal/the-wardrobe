@@ -1,5 +1,8 @@
 # Change ledger — The Wardrobe
 
+## Consolidated order planner core (2026-12-19)
+- Pure bounded planner enforces distinct wardrobe needs, store count, manual variant/size evidence, locks, same-store replacement and exact per-order costs; conditional totals separated. Synthetic planner tests passed. Next: contextual Shop UI. See docs/54.
+
 ## Assisted metadata reference matching (2026-12-19)
 - Optional explainable top-three matching from confirmed typed metadata, conservative conflicts/abstention, exact-recorded-model gate and manual browse/skip. No photo recognition or automatic art assignment; no schema or release change.
 - Full npm test passed; extended catalog actual-browser script NOT RUN (Chromium missing). See docs/53; next local order planner.
