@@ -19,10 +19,15 @@ function manager(index,{base=safely(()=>root.document?.baseURI),cacheStorage=saf
   if(!hash(p.packId)||!(f.path==='master.png'||/^assets\/[a-z0-9][a-z0-9-]{0,95}\.png$/.test(f.path)))throw Error('Unsupported art path.');
   return new URL('art-packs/'+p.packId+'/'+f.path,scope).href;
  }
+ // Cancellation is best-effort cleanup, not a gate to rejection. A
+ // producer/tee branch can leave its cancel promise pending indefinitely.
+ function abandonBody(body){try{Promise.resolve(body?.cancel()).catch(()=>{});}catch{/* preserve the original failure */}}
  async function bounded(response){
-  if(!response||response.status!==200||response.redirected||Number(response.headers.get('content-length'))>MAX_FILE||!response.body)throw Error('Art download unavailable.');
+  if(!response||response.status!==200||response.redirected||Number(response.headers.get('content-length'))>MAX_FILE||!response.body){abandonBody(response?.body);throw Error('Art download unavailable.');}
   const reader=response.body.getReader(),chunks=[];let size=0;
-  try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>MAX_FILE){await reader.cancel();throw Error('Art file too large.');}chunks.push(value);}}finally{reader.releaseLock();}
+  try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>MAX_FILE)throw Error('Art file too large.');chunks.push(value);}}
+  catch(e){abandonBody(reader);throw e;}
+  finally{reader.releaseLock();}
   const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length;}return bytes;
  }
  async function checked(response,p,f){
@@ -41,9 +46,9 @@ function manager(index,{base=safely(()=>root.document?.baseURI),cacheStorage=saf
   if(!supportedOrigin||!secure||!crypto?.subtle||!fetcher)throw Error('Secure connection required for artwork.');
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000),url=fileURL(p,f);
   try{const res=await fetcher(url,{credentials:'same-origin',redirect:'error',cache:'no-store',signal:controller.signal});
-   if(res.url&&res.url!==url)throw Error('Unexpected art response URL.');
+   if(res.url&&res.url!==url){abandonBody(res.body);throw Error('Unexpected art response URL.');}
    return await checked(res,p,f);
-  }finally{clearTimeout(timer);}
+  }catch(e){controller.abort();throw e;}finally{clearTimeout(timer);}
  }
  async function retained(){
   if(!canRead)return [];

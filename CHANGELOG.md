@@ -1,3 +1,6 @@
+# Offline artwork interruption and version recovery (December 19, 2026)
+- Fix rejected-response body cleanup, nonblocking streaming byte-cap rejection and failed-network abort. Actual 31-file v0.6 and 7-file v0.5 QA subsets: missing-only resume, corrupt/evicted-file repair, quota-interrupted retry, 18/18 native offline pixel hashes match independent evidence, exact history/version isolation. Simulated storage/transport; full source tests pass; native browser 0/10 NOT RUN. Docs/67. No owner approval, art merge, schema or deployment change.
+
 # Reference-equivalence conflict guard (December 19, 2026)
 - Reproduced invalid slim/wide art confirmation. Reject explicit shape/construction contradictions at candidate and runtime resolution, include cut in form metadata, disclose specific conflicts and preserve manual reference/old link/actual photo history. Full source tests and all 17 pinned v0.6 native/owned resolver cases pass. Current native browser 0/10 NOT RUN, no owner approval/import/release. Docs/66.
 
