@@ -8,6 +8,8 @@ See [TOPS-CHECKPOINT-v06.md](TOPS-CHECKPOINT-v06.md).
 - Remaining 27 cells: 11 tops (including two contact corrections), 16 layers. Belt/collar/layer compatibility, selective recolor, owner and physical device validation remain pending.
 - Isolated art prototype only; app and main unchanged.
 
+Owner scope addendum (2026-12-19): material-aware customizable colorways for all registered garment, footwear and accessory assets are mandatory. See [COLORWAY-PRODUCTION-PLAN.md](COLORWAY-PRODUCTION-PLAN.md) for per-region requirements, preset/custom/photo-assisted contract, QA, ownership and progress index. Objective base coverage remains 57/84 (67.9%); colorway-validated 0/90 target assets; estimated full art job ~47% under proposed weights, not a measured labor percentage. Documentation-only scope update; no colorway implementation or new artwork claimed.
+
 Historical checkpoints follow.
 
 ---

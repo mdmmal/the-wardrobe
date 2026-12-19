@@ -6,6 +6,10 @@ Baseline: 2026-12-18, art commit `b7595cd509e5a9b37407e7cd56024cc0988b3bd2`. Rea
 
 [Tops checkpoint](TOPS-CHECKPOINT-v06.md) and [exact top cases](evidence/tops-v06-support.csv). 57/84 reviewed, 2 diagnostic, 25 reference-only; 65 assets, 169 parts, 335 recipes, of which 191 reviewed, 136 candidate and eight historical. Owner and iPhone not verified.
 
+### Expanded scope progress (owner request, 2026-12-19)
+
+**Base artwork:** 57/84 internally reviewed (67.9%); 27 remain (2 diagnostic, 25 reference-only). **Colorway validation:** 0/90 target assets (84 references plus six legacy). **Entire expanded art job:** approximately 47% under the explicitly proposed weighted milestone index in [COLORWAY-PRODUCTION-PLAN.md](COLORWAY-PRODUCTION-PLAN.md), not a measured work-hour estimate. The score comprises 10/10 foundation, 30.54/45 base artwork, 6/15 contact/presentation, 0/20 colorways, 0/10 final acceptance/handoff. No full release approval.
+
 ### Historical v0.5.0
 
 [Bottoms checkpoint](BOTTOMS-CHECKPOINT-v05.md) and [exact new case matrix](evidence/bottoms-v05-support.csv). 53/84 reviewed, 31 reference-only; 59 assets, 153 parts, 311 cases; 174 internally reviewed, 129 diagnostics and eight historical cases. Owner approval and physical iPhone not yet verified.
@@ -175,12 +179,17 @@ Rules should compose registered parts from selected asset IDs and their versions
 - [ ] Inspect full image and relevant crops at native resolution and phone width, including dark backdrop; compare visually against original quality. Fix defects before moving from candidate to reviewed.
 - [ ] Commit source references/provenance, actual independent art, reproducible test and evidence; update manifest/coverage, candidate/reviewed/rejected status and limitations.
 
-## 6. Material-aware colorway preparation (after base fit)
+## 6. Material-aware colorway preparation (mandatory, after useful base fit)
 
-- [ ] Record separated color regions (body fabric, trims, seams, graphics, ribbing, laces, panels, midsole/outsole, logos/marks and hardware as appropriate).
-- [ ] Create non-destructive alpha/color masks preserving fabric shading, seams, texture, specular highlights and contact darkness; no flat fill over a raster silhouette.
-- [ ] Test light → dark and dark → light, saturated/neutral combinations and multicolor shoe panels. Preserve model recognition and avoid tint leakage. Be honest about uncertain colorway names and unsupported regions.
-- [ ] Provide art-side mask metadata and visual evidence for import; app session handles user color controls, storage and inventory mapping. Do not block base artwork production on premature recoloring.
+See the detailed [colorway production plan](COLORWAY-PRODUCTION-PLAN.md) for all clothing, footwear, accessory regions, proof sequence, acceptance tests and ownership. No validated new colorway pipeline yet.
+
+- [ ] Prepare versioned native, non-destructive color masks for 84 reference designs and six legacy equivalents, separating main cloth, contrasting patterns, ribbing, trim, stitches, hardware, graphics and model-specific shoe panel regions.
+- [ ] Preserve fabric detail, realistic shading, folds, material-specific specular response, seams and contact shadows; validate light-to-dark and dark-to-light, neutral/saturated and multicolor cases. Preserve original geometry, alpha and immutable pixels at reset.
+- [ ] Validate all 16 footwear reference pairs plus legacy runner/loafer, with linked semantic left/right colors and independently fitted masks for upper panels, tongue, laces, lining, brand marks where applicable, midsoles/outsoles and hardware. Verify genuine named colorway references/edition or label custom/approximation.
+- [ ] Validate accessories: belt strap, buckle/metal/loops; tie and sock patterns; eyewear frame/lens tint/hardware; watch strap, case/dial/metal; tote panel/strap/lining/hardware; original cap crown/brim/marks. Preserve materials and contacts; protected regions default locked.
+- [ ] Produce representative proof then expand to full per-asset validated coverage ledger; track candidate/unsupported masks, color-shift limits and reasons rather than implying blanket accuracy.
+- [ ] Provide preset colorways, independent custom color regions, visually editable swatches and reset in isolated proof; photo-assisted suggestions with manual confirmation and lighting/edition uncertainty. Keep actual mapped wardrobe colors and hypothetical edits distinct.
+- [ ] Provide the versioned colorway export/import contract, validated evidence, app-session request for production UI/photo intake/persistence/offline/history, supported material and colorway constraints. Do not edit main or active app.
 
 ## 7. QA and evidence gates
 
@@ -199,7 +208,7 @@ Rules should compose registered parts from selected asset IDs and their versions
 - [ ] 84/84 board cells have independent, correctly registered reviewed artwork; original six preserved separately.
 - [ ] Supported combinations are composed from independent parts and reusable, scoped contact rules, with validated golden cases and honest unsupported/missing states. No manually retouched flattened runtime outfits.
 - [ ] All selected garments remain represented; no silent substitute garment. Source references, native geometry, quality and reproducibility are documented.
-- [ ] Deliver versioned manifest/schema, relative asset paths/hashes, source provenance, placement/mask metadata, rules/operation examples, colorway-mask metadata, compatibility/evidence matrix and fallback contract.
+- [ ] Deliver versioned manifest/schema, relative asset paths/hashes, source provenance, placement/mask metadata, rules/operation examples, validated material-region colorway masks/presets and colorway contract, compatibility/evidence matrix and fallback contract. Explicitly track all 90 target assets and preserve original source bytes and historical palettes.
 - [ ] Deliver tests, commands, native/phone comparison evidence, QA report, coverage ledger and remaining limitations.
 - [ ] Verify remote branch commit and changes limited to the art directory; deliver exact commit/branch to development session. Coordinate import changes and device acceptance. No direct main merge, deployment or active-app changes by this session.
 
