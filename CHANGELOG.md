@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## Offline artwork manager (2026-12-18; source only)
+- Scoped explicit verified pack downloads, per-file progress, partial resume/repair, retained version limit, explicit removal and cache-first renderer. Separate from app shell and owner photo storage.
+- Synthetic simulated cache/transport tests and cold native QA bytes verified for 25 PNGs / four cases. Actual browser/iPhone and visual acceptance pending, no deployment or approved pack activation. See docs/40; art handoff docs/41.
+
 ## Catalog shopping intelligence (2026-12-18; source only)
 - 76 reference-based shopping specifications, deterministic actual-wardrobe gap/expansion/optional evidence, grouped opportunities, similar and unavailable/archived garment restraint. Legacy fallback retained.
 - Image-first alternatives with actual complements and explicit tuck label; describe a found piece to screen redundancy or checked hypothetical utility. No retailer scans, purchase, ownership or renderer claims.

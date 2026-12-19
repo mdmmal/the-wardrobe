@@ -73,7 +73,7 @@ with tempfile.TemporaryDirectory() as tmp:
  subprocess.run(['node',str(p/'prepare-mannequin.cjs'),str(pack_path)],check=True)
  pack=pack_path.read_text()
 model='\n'.join((p/f).read_text() for f in ['store.js','backup.js','style-rules.js','matcher.js','shop.js','model.js','domain.js'])
-tpl=tpl.replace('@@ART@@',json.dumps(art,separators=(',',':'))).replace('@@MODEL@@',core+'\n'+model+'\n'+(p/'mannequin.js').read_text()+'\nconst MANNEQUIN_PACK='+pack+';\nconst mannequinClient=WardrobeMannequin.browserClient(MANNEQUIN_PACK);\n'+(p/'art-pack-client.js').read_text()+'\nconst artPackClient=WardrobeArtPackClient.browserClient(approvedArtRegistry);\n').replace('@@VIEW@@',(p/'ui.js').read_text())
+tpl=tpl.replace('@@ART@@',json.dumps(art,separators=(',',':'))).replace('@@MODEL@@',core+'\n'+model+'\n'+(p/'mannequin.js').read_text()+'\nconst MANNEQUIN_PACK='+pack+';\nconst mannequinClient=WardrobeMannequin.browserClient(MANNEQUIN_PACK);\n'+(p/'art-offline.js').read_text()+'\nconst artOffline=WardrobeArtOffline.manager(approvedArtRegistry);\n'+(p/'art-pack-client.js').read_text()+'\nconst artPackClient=WardrobeArtPackClient.browserClient(approvedArtRegistry,artOffline);\n').replace('@@VIEW@@',(p/'ui.js').read_text())
 dist=p/'dist'
 dist.mkdir(exist_ok=True)
 copy_packs(dist)
@@ -153,3 +153,19 @@ pwa_release(dist/'pwa-qa',pwa_qa,qa=True)
 qa_setup='<!doctype html><html lang="en"><meta charset="utf-8"><title>Wardrobe PWA QA controls</title><h1>Isolated PWA offline test</h1><p>Synthetic QA only; not part of the release.</p><button id="seed">Seed synthetic closet</button> <a href="pwa-qa/">Open PWA QA app</a> <button id="diagnose">Inspect QA shell transport</button> <button id="cleanup">Dispose QA cache and closet</button><pre style="white-space:pre-wrap"></pre><script>'
 qa_setup+=core+'\n'+(p/'store.js').read_text()+'\n'+(p/'pwa-qa.js').read_text()+'</script></html>'
 (dist/'pwa-qa.html').write_text(qa_setup)
+
+# Isolated browser API QA: synthetic RGBA pixels, not an approved mannequin
+# package, never embedded in or copied to the release. The manager receives
+# a synthetic already-trusted descriptor solely to exercise browser storage.
+offline_qa=dist/'art-offline-qa'
+if offline_qa.exists():shutil.rmtree(offline_qa)
+offline_qa.mkdir()
+test_id=hashlib.sha256(b'wardrobe-offline-browser-qa-v1').hexdigest()
+test_pack={'packId':test_id,'pose':{'path':'master.png','canvas':[2,2]},'parts':{'part':{'path':'assets/part.png','width':2,'height':2}}}
+for f in [test_pack['pose'],test_pack['parts']['part']]:
+ out=BytesIO();Image.new('RGBA',(2,2),(51,75,100,127) if f['path']=='master.png' else (80,90,110,190)).save(out,format='PNG')
+ data=out.getvalue();f['sha256']=hashlib.sha256(data).hexdigest()
+ dst=offline_qa/'art-packs'/test_id/f['path'];dst.parent.mkdir(exist_ok=True,parents=True);dst.write_bytes(data)
+offline_qa_html='<!doctype html><html lang="en"><meta charset="utf-8"><title>Wardrobe isolated artwork cache QA</title><h1>Artwork offline storage QA</h1><p>Synthetic PNGs only. Does not use the real closet, shell or approved artwork. Connectivity refusal is simulated.</p><button id="run">Run browser checks</button> <button id="cleanup">Remove test cache</button><pre style="white-space:pre-wrap"></pre><script>'
+offline_qa_html+='globalThis.TEST_ART_PACK='+json.dumps(test_pack,separators=(',',':'))+';\n'+(p/'art-offline.js').read_text()+'\n'+(p/'art-offline-qa.js').read_text()+'</script></html>'
+(offline_qa/'index.html').write_text(offline_qa_html)

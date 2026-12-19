@@ -196,9 +196,53 @@ function whySheet(){
 }
 function settings(){
  const size=storageStatus==='ready'?WardrobeBackup.estimate(record.data):0;
- openSheet('Settings & backup','<p class="sub">Your closet stays in this browser. No wardrobe uploads.</p>'+(document.querySelector('meta[name="wardrobe-release"]')?'<div class="stack"><h3>Offline access</h3><p id="offline-status" role="status" class="sub">'+esc(window.WardrobePWA?.message||'Checking offline access…')+'</p><p class="caption">Private hosting may require sign-in. On iPhone, open directly in Safari and add to Home Screen. Local data remains on this browser or installed app; keep a private backup.</p></div>':'')+btn('Switch workspace','workspace','','btn','arrow')+
+ openSheet('Settings & backup','<p class="sub">Your closet stays in this browser. No wardrobe uploads.</p>'+(document.querySelector('meta[name="wardrobe-release"]')?'<div class="stack"><h3>Offline access</h3><p id="offline-status" role="status" class="sub">'+esc(window.WardrobePWA?.message||'Checking offline access…')+'</p><p class="caption">Private hosting may require sign-in. On iPhone, open directly in Safari and add to Home Screen. Local data remains on this browser or installed app; keep a private backup.</p></div>':'')+btn('Illustration downloads','artDownloads','','btn','down')+btn('Switch workspace','workspace','','btn','arrow')+
  (storageStatus==='ready'?'<p class="caption">Estimated backup size: '+(size/1024/1024).toFixed(1)+' MB of 100 MB'+(size>WardrobeBackup.CAP?' · collection too large to export':'')+'. Export regularly; the browser can erase local records.</p>'+btn('Export private backup','exportBackup','','btn primary','arrow')+btn('Restore backup','chooseFile','backup-input','btn','rotate')+'<input type="file" accept=".json,application/json" class="file-input" tabindex="-1" aria-hidden="true" id="backup-input" aria-label="Choose Wardrobe backup"><p class="caption">Restoring replaces your whole current closet after validation and confirmation. Backup files include original photos and are not encrypted.</p>':'<p class="error" role="alert">'+esc(storageError||'Local storage is loading.')+'</p>')+
  '<div id="backup-status" role="status" aria-live="polite" class="caption"></div><p class="caption">Examples reset on reload. No live retailer data or fit prediction.</p>');
+}
+// Offline illustrations are separate from app-shell readiness and local wardrobe data.
+let artJob=null,artMessage='',artInspectSequence=0;
+const artSheetVisible=()=>!el('overlay').hidden&&modalTitle==='Illustration downloads';
+const mib=n=>(n/1048576).toFixed(1)+' MiB';
+function artDownloads(){
+ openSheet('Illustration downloads','<p class="sub">Save approved mannequin artwork for offline use. This does not download your photos or change your closet, mappings or saved looks.</p><div id="art-download-status" role="status" aria-live="polite" class="caption">'+esc(artMessage)+'</div><div id="art-download-list" class="stack"><p class="caption">Checking saved artwork…</p></div>'+btn('Back to settings','settings','','textbtn','back'));
+ refreshArtDownloads();
+}
+async function refreshArtDownloads(){
+ const seq=++artInspectSequence;
+ try{
+  const status=await artOffline.inspect();
+  if(seq!==artInspectSequence||!artSheetVisible())return;
+  const disabled=artJob||!status.canWrite?'disabled':'';
+  const list=status.current.map(x=>{
+   const p=approvedArtRegistry.get(x.id),progress=x.ready?'Verified · saved on this browser':x.retained?x.count+' of '+x.total+' files verified':'Not downloaded';
+   return '<div class="stack" style="gap:6px"><h3>'+esc(p.exportVersion)+'</h3><p class="caption">Version '+esc(x.id.slice(0,12))+' · '+p.approvedCases.length+' supported compositions</p><p class="sub">'+esc(progress)+(x.retained?' · '+mib(x.bytes):'')+'</p>'+(x.ready?btn('Verify / repair artwork','artDownload',x.id,'btn','rotate',disabled):btn(x.retained?'Resume / repair download':'Download artwork','artDownload',x.id,'btn primary','down',disabled))+(x.retained?btn('Remove offline copy','artRemoveAsk',x.id,'textbtn','',disabled):'')+'</div><div class="rule"></div>';
+  }).join('');
+  const older=status.older.map(id=>'<div class="stack" style="gap:4px"><h3>Older artwork version</h3><p class="caption">'+esc(id.slice(0,12))+' · Not included in this app build. Removing its offline files does not change any saved look.</p>'+btn('Remove offline copy','artRemoveAsk',id,'btn','',disabled)+'</div>').join('');
+  el('art-download-list').innerHTML=(artJob?'<p class="sub">Artwork operation in progress. You can close this sheet; progress may stop if you close the app.</p>':'')+(status.current.length?list:'<p class="sub">No new approved artwork packages are included in this build. Original six equivalents remain bundled.</p>')+older+(!status.canWrite?'<p class="caption">This browser cannot safely manage versioned offline artwork. Use a compatible secure browser; online illustration remains separate.</p>':'')+'<p class="caption">'+status.retained+' of '+status.maxPacks+' saved artwork versions. Up to 32 MiB per version. Browser storage can be evicted; a verified copy is not a permanent backup. The app shell must also be offline-ready.</p>';
+ }catch(e){if(seq===artInspectSequence&&artSheetVisible())el('art-download-list').innerHTML='<p class="error" role="alert">Could not check artwork storage. Your closet is unchanged.</p>'+btn('Retry check','artDownloads','','btn','rotate');}
+}
+function artProgress(message){
+ artMessage=message;if(artSheetVisible())el('art-download-status').textContent=message;
+}
+async function artDownload(id){
+ if(artJob||!approvedArtRegistry.has(id))return;
+ artJob={id,kind:'download'};artProgress('Checking artwork…');refreshArtDownloads();
+ try{const result=await artOffline.download(id,p=>artProgress('Verified '+p.count+' of '+p.total+' files · '+mib(p.bytes)));
+  artPackClient.clearFrames();artPackClient.retryUnavailable(el('main'));artProgress('Artwork verified and saved · '+mib(result.bytes)+'.');
+ }catch(e){artProgress('Download incomplete. '+(e?.message||'Reconnect and repair.')+' Any verified files can be reused.');}
+ finally{artJob=null;refreshArtDownloads();}
+}
+function artRemoveAsk(id){
+ if(artJob)return;
+ openSheet('Remove offline artwork?','<p>This removes only the saved artwork files for version '+esc(id.slice(0,12))+'. Original photos, mappings, saved and worn looks stay unchanged. If this version is no longer included in the app, it cannot be downloaded from this build.</p>'+btn('Keep artwork','artDownloads','','btn')+btn('Remove offline copy','artRemove',id,'btn danger'));
+}
+async function artRemove(id){
+ if(artJob)return;
+ artJob={id,kind:'remove'};artProgress('Removing offline copy…');artDownloads();
+ try{await artOffline.remove(id);artPackClient.clearFrames();artProgress('Offline copy removed. Closet and history are unchanged.');}
+ catch(e){artProgress('Could not remove saved artwork. '+(e?.message||''));}
+ finally{artJob=null;refreshArtDownloads();}
 }
 function workspaceSheet(){openSheet('Choose workspace',btn('Example studio','switch','sample','btn'+(state.mode==='sample'?' primary':''),'shirt')+'<p class="sub">Six fictional garments and eight existing illustrated combinations. Safe to explore.</p>'+btn('My closet','switch','own','btn'+(state.mode==='own'?' primary':''),'photo')+'<p class="sub">Your actual photos, saved outfits and worn history stay in this browser. Examples never enter your wardrobe.</p>')}
 function getLook(id){return (state.looks==='Worn'?work().worn:work().saved).find(x=>x.id===id);}
@@ -285,7 +329,7 @@ function copyPhrase(phrase){
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(phrase).then(()=>toast('Search phrase copied.')).catch(()=>copyFallback(phrase));else copyFallback(phrase)}
 function copyFallback(phrase){openSheet('Copy search phrase','<p class="sub">Select and copy this phrase into your preferred retailer or search app.</p><input class="search" readonly id="copytext" value="'+attr(phrase)+'" aria-label="Search phrase">');el('copytext').focus();el('copytext').select()}
 const actions={
- nav:v=>{if(state.form)return;closeSheet();state.tab=v;hideToast();render({reset:true})},settings,workspace:workspaceSheet,
+ nav:v=>{if(state.form)return;closeSheet();state.tab=v;hideToast();render({reset:true})},settings,artDownloads,artDownload,artRemoveAsk,artRemove,workspace:workspaceSheet,
  switch:v=>{closeSheet();state.mode=v;state.tab='Style';state.form=null;state.editId=null;state.closetView='Active';state.search='';state.filter='All';state.shopExample=false;hideToast();render({reset:true})},
  view:v=>{work().view=v;render()},piece:pieceSheet,anchor:anchorSheet,construction:constructionSheet,
  setTuck:v=>{const w=work(),before=draftCheckpoint(w);if(setTuck(w,v)){closeSheet();render();toast('Top presentation updated.',()=>{if(restoreDraft(w,before))render();});}else constructionSheet()},
@@ -424,7 +468,7 @@ actions.snapshotMannequin=id=>{
 };
 actions.reuseLook=reuseLook;actions.confirmReuse=confirmReuse;
 actions.chooseFile=id=>{if(['photo-input','worn-input','backup-input'].includes(id))el(id)?.click();};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||busy)return;const a=actions[b.dataset.act];if(a){const allowed=['reload','switch','workspace','settings','close','hideToast','cancelAdd','discardAdd'];if(state.mode==='own'&&storageStatus!=='ready'&&!allowed.includes(b.dataset.act))return;a(b.dataset.val||'')}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||busy)return;const a=actions[b.dataset.act];if(a){const allowed=['reload','switch','workspace','settings','artDownloads','artDownload','artRemoveAsk','artRemove','close','hideToast','cancelAdd','discardAdd'];if(state.mode==='own'&&storageStatus!=='ready'&&!allowed.includes(b.dataset.act))return;a(b.dataset.val||'')}});
 document.addEventListener('toggle',e=>{if(e.target.id==='optional-details'&&state.form&&e.target.isConnected)state.form.optionalOpen=e.target.open;},true);
 document.addEventListener('input',e=>{if(e.target.id==='search'&&!busy){const pos=e.target.selectionStart;state.search=e.target.value;render();const s=el('search');s.focus();try{s.setSelectionRange(pos,pos)}catch{}}});
 document.addEventListener('change',e=>{

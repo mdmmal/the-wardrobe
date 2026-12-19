@@ -53,7 +53,7 @@ Export private backups regularly; local browser data is not durable storage and 
 
 ## Expanded art-pack adapter (source only)
 
-See [Gate D checkpoint and reproduction](../docs/37-art-pack-import.md). The default build activates no new art. Only a verified, explicitly owner-approved compiled subset can be opted in via WARDROBE_ART_PACKS. Original photos remain primary; explicit mapping, exact supported cases and base-color matching are required. New art loads on demand online; pack offline readiness, actual browser and iPhone QA are pending.
+See [Gate D checkpoint and reproduction](../docs/37-art-pack-import.md). The default build activates no new art. Only a verified, explicitly owner-approved compiled subset can be opted in via WARDROBE_ART_PACKS. Original photos remain primary; explicit mapping, exact supported cases and base-color matching are required. New art loads on demand online or from an explicit verified offline pack. Actual browser and iPhone QA are pending.
 
 ## Typed style recipes (source only)
 
@@ -62,3 +62,7 @@ See [Gate D checkpoint and reproduction](../docs/37-art-pack-import.md). The def
 ## Expanded Shop (source only)
 
 [Shopping checkpoint](../docs/39-shopping-gap-engine.md). Run `node app/shop-test.cjs` and the generated isolated `shop-qa.html`. No live retailer or checkout, no new art mapping, and all found items remain hypothetical until explicitly added through Closet. Browser and iPhone remain pending.
+
+## Offline artwork management (source only)
+
+See [checkpoint and reproduction](../docs/40-offline-artwork-management.md). Settings → Illustration downloads: opt-in, versioned, integrity-checked static PNG download/resume/repair and explicit removal. Three retained versions; up to 32 MiB each. No write to closet or historical wardrobe mappings. Run `node app/art-offline-test.cjs` after build and the isolated `art-offline-qa/` browser harness via localhost. Actual approved pack/device tests remain pending; default build activates none.

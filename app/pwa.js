@@ -33,7 +33,7 @@ function refresh(repair=false){
    report('Offline cache incomplete. Reopen while connected.');return;
   }
   if(data.build!==build){report('A different app version is active. Close and reopen The Wardrobe while connected.');return;}
-  report(updateReady?'Offline-ready · update available. Close all Wardrobe windows and reopen when ready.':'Ready for offline use on this browser.',true);
+  report(updateReady?'Offline-ready · update available. Close all Wardrobe windows and reopen when ready.':'App shell ready for offline use. Check illustration downloads separately.',true);
  };
  controller.postMessage({type:repair?'WARDROBE_SHELL_REPAIR':'WARDROBE_SHELL_STATUS'},[channel.port2]);
 }
