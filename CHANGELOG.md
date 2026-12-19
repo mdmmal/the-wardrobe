@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## Consolidated application regression (2026-12-18; source only)
+- Harden exact shell cache reads and repair, malformed historical identity/revisions, context-safe Undo, historical-photo fallback, opaque artwork origins and modal background actions.
+- Full npm regression and new cross-feature UI-action VM test pass; four existing QA-only native compositions from simulated cold bytes pass. Current real browser/iPhone and approved-pack acceptance remain pending; no deployment. See docs/42.
+
 ## Offline artwork manager (2026-12-18; source only)
 - Scoped explicit verified pack downloads, per-file progress, partial resume/repair, retained version limit, explicit removal and cache-first renderer. Separate from app shell and owner photo storage.
 - Synthetic simulated cache/transport tests and cold native QA bytes verified for 25 PNGs / four cases. Actual browser/iPhone and visual acceptance pending, no deployment or approved pack activation. See docs/40; art handoff docs/41.

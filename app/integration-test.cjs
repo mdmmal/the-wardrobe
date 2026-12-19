@@ -1,0 +1,128 @@
+/* Cross-feature regression with actual application event handlers, original
+ * synthetic PNG bytes and an in-memory revisioned store. Not a browser test:
+ * DOM rendering/decoding, IndexedDB, service workers and phone remain separate. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const W=require('./wardrobe-core'),C=require('./catalog'),M=require('./matcher'),Shop=require('./shop'),B=require('./backup');
+const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR4nGNkSGn5z8DAwMDEAAUAHCQB65X6AkAAAAAASUVORK5CYII=','base64');
+const nodes=new Map(),listeners={};
+const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,inert:false,textContent:'',innerHTML:'',style:{},focus(){},setAttribute(){},removeAttribute(){},isConnected:true});return nodes.get(id)};
+const document={body:node('body'),activeElement:node('main'),getElementById:node,addEventListener:(type,fn)=>listeners[type]=fn};
+const verify=async blob=>{assert.equal(blob.type,'image/png');assert(Buffer.from(await blob.arrayBuffer()).equals(png));return blob;};
+const context={Wardrobe:W,WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeBackup:B,WardrobeStorage:{verifyPhoto:verify},Blob,URL,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),verify,Buffer};
+const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
+// Keep real UI action registration and rendering helpers; skip only live boot.
+const ui=read('ui.js').split("document.addEventListener('error'")[0];
+const source=['model.js','domain.js'].map(read).join('\n')+'\n'+ui;
+const run=vm.runInNewContext(source+`
+(async()=>{
+ let durable={data:W.empty(),revision:0},writes=0,fail=false;
+ store={load:async()=>structuredClone(durable),save:async(rev,data)=>{
+  if(fail||rev!==durable.revision)throw Error('Closet changed in another tab.');
+  durable={revision:rev+1,data:structuredClone(data)};writes++;return structuredClone(durable);
+ }};
+ record=await store.load();storageStatus='ready';syncOwned(record.data);
+ // Render pages as HTML with real source; no native layout or DOM simulation.
+ let markup='';
+ render=()=>{markup=state.form?addPage():state.tab==='Style'?stylePage():state.tab==='Closet'?closetPage():state.tab==='Shop'?shopPage():looksPage()};
+ // Synthetic photo bytes enter through the same intake validator callback.
+ async function add(role,color,cut,name,details){
+  actions.add();await intakePhoto(image);assert.equal(state.form.photo,image);
+  actions.formRole(role);actions.formColor(color);if(cut)actions.formFit(cut);
+  state.form.name=name;state.form.details=details;state.form.tags=['Everyday','Streetwear','Elevated casual'];await actions.savePiece('');
+  assert.equal(state.form,null);return record.data.items.find(g=>g.name===name).id;
+ }
+ const top=await add('top','White','Regular','White shirt',{subtype:'dress-shirt',collar:'point',length:'regular',material:'cotton'});
+ const bottom=await add('bottom','Navy','Wide','Navy trouser',{subtype:'trousers',front:'pleated',waist:'high',waistband:'belt-loops',hem:'cuffed'});
+ const shoe=await add('shoes','Brown','Regular','Brown penny',{subtype:'loafer',material:'leather'});
+ const belt=await add('accessory','Brown','','Brown belt',{subtype:'belt',material:'leather'});
+ const other=await add('shoes','White','Regular','White sneaker',{subtype:'sneaker',shoeHeight:'low'});
+ assert.equal(record.data.items.length,5);assert.equal(writes,5);
+ actions.nav('Style');actions.setIntent('Elevated casual');actions.anchorChoose(shoe);
+ const w=work();
+ assert.equal(w.outfit.shoes,shoe);assert(w.locked.includes('shoes'));
+ assert.equal(w.match.status,'suggested');assert.equal(w.outfit.top,top);assert.equal(w.outfit.bottom,bottom);
+ assert.match(markup,/Rule-checked|Suggested/);
+ assert.equal(imageKey(w.outfit,'own',w),null);
+ // Unsupported art keeps original-photo Layout, not made-up mannequin.
+ assert.equal(w.view,'Layout');
+ const suggested=draftCheckpoint(w);
+ assert.equal(changePiece(w,'belt',belt),true);assert.equal(setTuck(w,'full'),true);
+ assert.equal(w.match,null);assert.equal(w.manual,true);
+ assert.equal(restoreDraft(w,suggested),true);assert.equal(w.match.status,'suggested');
+ // A recommendation checkpoint from the old occasion must not be restored.
+ actions.setIntent('Everyday');assert.equal(restoreDraft(w,suggested),false);
+ actions.setIntent('Elevated casual');actions.choose('belt|'+belt);actions.setTuck('full');
+ assert.equal(w.outfit.shoes,shoe);assert.equal(w.outfit.belt,belt);assert.equal(w.tuck,'full');
+ assert.equal(w.manual,true);assert.equal(draftIssues(w).hard.length,0);
+ // Modal interaction excludes background Undo; close restores it.
+ openSheet('QA test','<p>Test</p>');assert(el('toast').inert);closeSheet();assert(!el('toast').inert);
+ await actions.save();await actions.wear();
+ assert.equal(record.data.looks.length,1);assert.equal(record.data.worn.length,1);
+ const saved=record.data.looks[0],worn=record.data.worn[0],oldKey=currentLookKey(w);
+ assert.equal(saved.construction.tuck,'full');assert.equal(saved.construction.slots.belt,belt);assert.equal(saved.method,'manual');
+ // Same attachment persistence path used by the real change callback.
+ state.looks='Worn';state.viewLook=worn.id;
+ let pendingPhoto;const realRequestPhoto=requestPhoto;
+ requestPhoto=(...args)=>pendingPhoto=realRequestPhoto(...args);
+ listeners.change({target:{id:'worn-input',files:[image],value:'fixture'}});
+ assert(pendingPhoto);await pendingPhoto;requestPhoto=realRequestPhoto;
+ assert(record.data.worn[0].photo);assert(getWornPhoto(w));actions.view('Worn');assert.equal(w.view,'Worn');
+ const historical=record.data.looks[0].items.find(g=>g.id===top);
+ // Edit real live garment; original saved/worn state must remain unchanged.
+ actions.editPiece(top);state.form.name='Renamed tee';await actions.savePiece('');
+ assert.notEqual(currentLookKey(w),oldKey);assert.equal(getWornPhoto(w),null);assert.equal(w.view,'Layout');
+ assert.equal(record.data.looks[0].items.find(g=>g.id===top).name,historical.name);
+ // Same-intent undo after metadata edit may restore pieces but not stale rules.
+ actions.setIntent('Elevated casual');assert.equal(w.match.status,'suggested');
+ const oldSuggestion=draftCheckpoint(w);
+ actions.editPiece(top);state.form.name='Revised again';await actions.savePiece('');
+ assert.equal(restoreDraft(w,oldSuggestion),true);assert.equal(w.match,null);assert(w.manual);
+ // Historical exact render identity survives backup, but genuine changed item
+ // resolution is disclosed and reusing the current item is manual.
+ state.looks='Saved';assert(resolveSavedLook(w,w.saved[0]).changed.includes('Revised again'));
+ actions.confirmReuse(saved.id);assert(w.manual);assert.equal(w.tuck,'full');
+ assert.equal(w.locked.length,0);
+ const beforeShop=writes;actions.nav('Shop');actions.setShopIntent('Elevated casual');actions.setShopCat('Accessories');
+ const result=shopResult();assert(result.targets.length>0&&result.targets.length<=3);
+ assert.match(markup,/Hypothetical · not owned/);
+ for(const t of result.targets){assert(!record.data.items.some(g=>g.id===t.id));assert.equal(t.target.provenance,'hypothetical');assert(t.complements.every(W.usable));assert.equal(t.example.filter(g=>g.provenance==='hypothetical').length,1);}
+ assert.equal(writes,beforeShop);
+ // The sample workspace cannot write any real owned records.
+ actions.switch('sample');await actions.save();await actions.wear();assert.equal(writes,beforeShop);actions.switch('own');
+ // Quota/conflict simulation: failed form changes do not mutate durable state.
+ actions.add();await intakePhoto(image);actions.formRole('top');actions.formColor('Black');fail=true;
+ const before=record.revision;await actions.savePiece('');
+ assert.equal(record.revision,before);assert(state.form&&state.form.photo===image);assert.match(state.form.error,/Not saved/);
+ fail=false;actions.discardAdd();
+ // Backup contains originals, snapshots, construction and exact bytes.
+ const backup=await WardrobeBackup.encode(record.data),decoded=await WardrobeBackup.decode(backup,{verify});
+ assert.equal(decoded.items.length,5);assert.equal(decoded.looks[0].construction.tuck,'full');
+ assert.equal(decoded.worn[0].photo.size,image.size);
+ const bad=JSON.parse(await backup.text());
+ // Legacy no-construction snapshot cannot reuse one ID across distinct roles.
+ delete bad.state.looks[0].construction;bad.state.looks[0].items=bad.state.looks[0].items.filter(g=>['top','bottom','shoe'].includes(g.role));
+ bad.state.looks[0].items[1].id=bad.state.looks[0].items[0].id;
+ const toBackup=x=>new Blob([JSON.stringify(x)],{type:'application/json'});
+ await assert.rejects(WardrobeBackup.decode(toBackup(bad),{verify:async()=>assert.fail('Must reject before photo decode')}),/duplicate garment ID/);
+  for(const schema of [1,2,3]){
+  const broken=W.empty();broken.schema=schema;
+  const trio=decoded.looks[0].items.filter(g=>['top','bottom','shoe'].includes(g.role)).map(g=>({...g,id:'duplicate'}));
+  broken.looks=[W.snapshot(trio,'everyday','Invalid identity')];
+  assert.throws(()=>W.migrate(broken),/duplicate garment ID/);
+ }
+ const revision=JSON.parse(await backup.text());revision.state.items[0].contentVersion=[];
+ await assert.rejects(WardrobeBackup.decode(toBackup(revision),{verify:async()=>assert.fail('Must reject before photo decode')}),/Invalid garment revision/);
+ // Worn/saved restore is transaction-bound, does not import sample state.
+ pendingRestore=decoded;await actions.confirmRestore();
+ assert.equal(record.data.items.length,5);assert.equal(w.outfit.top,null);
+ assert.equal(record.data.worn[0].items.find(g=>g.id===top).name,historical.name);
+ assert.equal(record.data.items.find(g=>g.id===top).name,'Revised again');
+ assert.equal(record.data.worn[0].photo.size,image.size);
+ // Unavailable owner closet correctly abstains, preserves history.
+ await actions.confirmArchive(shoe);await actions.confirmArchive(other);
+ actions.nav('Style');actions.another();assert.equal(w.match.status,'none');assert(w.requestMissing);
+ assert.equal(record.data.looks.length,1);assert.equal(record.data.worn.length,1);
+ console.log('PASS: integrated action workflow: photo intake, styling/lock/tuck/belt, unsupported art, revision-aware undo, save/wear/photo history, shop/sample isolation, failed save, backup/restore and archive/no-match.');
+})()
+`,{...context,listeners});
+run.catch(e=>{console.error(e);process.exitCode=1;});

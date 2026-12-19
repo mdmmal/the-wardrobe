@@ -66,3 +66,7 @@ See [Gate D checkpoint and reproduction](../docs/37-art-pack-import.md). The def
 ## Offline artwork management (source only)
 
 See [checkpoint and reproduction](../docs/40-offline-artwork-management.md). Settings → Illustration downloads: opt-in, versioned, integrity-checked static PNG download/resume/repair and explicit removal. Three retained versions; up to 32 MiB each. No write to closet or historical wardrobe mappings. Run `node app/art-offline-test.cjs` after build and the isolated `art-offline-qa/` browser harness via localhost. Actual approved pack/device tests remain pending; default build activates none.
+
+## Consolidated regression checkpoint (source only)
+
+[QA report and corrective changes](../docs/42-consolidated-app-regression.md). Run the full `npm test` or `node app/integration-test.cjs` after build. The workflow test executes actual UI handlers, page generation and canonical data functions using synthetic photos and simulated revisions; not actual browser/IndexedDB. Service worker checks exact cached bytes and recovery; actual offline launch on this build is not yet verified. Existing art download/native cases were rerun in the QA channel only.

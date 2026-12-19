@@ -10,8 +10,8 @@ function files(pack){return [{...pack.pose,width:pack.pose.canvas[0],height:pack
 // Storage accessors may throw in private/opaque embedded contexts. Do not block app boot.
 const safely=fn=>{try{return fn();}catch{return undefined;}};
 function manager(index,{base=safely(()=>root.document?.baseURI),cacheStorage=safely(()=>root.caches),locks=safely(()=>root.navigator?.locks),fetcher=safely(()=>root.fetch?.bind(root)),crypto=safely(()=>root.crypto),secure=safely(()=>root.isSecureContext),ResponseClass=safely(()=>root.Response)}={}){
- const scope=new URL('./',base||'https://invalid.invalid/'),prefix='wardrobe-art:v1:'+scope.href+':',lockName=prefix+'mutation';
- const canRead=!!(secure&&cacheStorage&&crypto?.subtle),canWrite=!!(canRead&&locks?.request&&ResponseClass);
+ const resolved=safely(()=>new URL('./',base)),scope=resolved||new URL('https://invalid.invalid/'),supportedOrigin=!!resolved&&['https:','http:'].includes(resolved.protocol),prefix='wardrobe-art:v1:'+scope.href+':',lockName=prefix+'mutation';
+ const canRead=!!(supportedOrigin&&secure&&cacheStorage&&crypto?.subtle),canWrite=!!(canRead&&locks?.request&&ResponseClass);
  const name=id=>prefix+id;
  function pack(id){const p=index.get(id);if(!hash(id)||!p||p.packId!==id)throw Error('Artwork version is not in this app.');return p;}
  function part(p,path){return files(p).find(f=>f.path===path);}
@@ -38,7 +38,7 @@ function manager(index,{base=safely(()=>root.document?.baseURI),cacheStorage=saf
   try{const res=await cache.match(fileURL(p,f));return res?await checked(res,p,f):null;}catch{return null;}
  }
  async function network(p,f){
-  if(!secure||!crypto?.subtle||!fetcher)throw Error('Secure connection required for artwork.');
+  if(!supportedOrigin||!secure||!crypto?.subtle||!fetcher)throw Error('Secure connection required for artwork.');
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000),url=fileURL(p,f);
   try{const res=await fetcher(url,{credentials:'same-origin',redirect:'error',cache:'no-store',signal:controller.signal});
    if(res.url&&res.url!==url)throw Error('Unexpected art response URL.');

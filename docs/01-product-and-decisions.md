@@ -158,3 +158,6 @@ Use an explicit hypothetical target with shared Style recipes, distinguish missi
 
 ### 2026-12-18 — offline artwork management (implementation decision)
 Keep art cache separate from shell and wardrobe database. Owner opts into verified version downloads; preserve partial validated chunks for repair, retain up to three immutable scoped versions (32 MiB each), serialize writes with Web Locks, explicitly remove only artwork bytes. Historical metadata stays intact even when art unavailable. Browser without required APIs may view online instead. Keep old registry entries if historical rendering needed; no implicit migration, no new owner-approved art or deployment. See [checkpoint](40-offline-artwork-management.md) and [art handoff](41-art-session-next-assignment.md).
+
+### 2026-12-18 — consolidated app correctness (implementation decision)
+Reject invalid historical IDs/revisions and damaged or mixed-build cache bytes; do not silently coerce or substitute. Undo respects the current occasion and garment identity, and actual worn photos must match exact current historical identity. Opaque contexts do not attempt art downloads. Preserve manual Layout fallback, genuine photos and old history. Verify at actual browser/device gate before a new private deployment. See [QA checkpoint](42-consolidated-app-regression.md).

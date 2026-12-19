@@ -22,7 +22,7 @@ function canonical(d){
    if(g.reference!==undefined)fields.reference=g.reference===null?null:{...g.reference};
   }
   if(g.artLink!==undefined){if(d.schema!==3||!W.artPack.validLink(g))throw Error('Invalid garment art link.');fields.artLink=g.artLink===null?null:{...g.artLink};}
-  if(typeof g.contentVersion==='string'&&g.contentVersion.length>0&&g.contentVersion.length<=120)fields.contentVersion=g.contentVersion;
+  if(g.contentVersion!==undefined){if(typeof g.contentVersion!=='string'||!g.contentVersion||g.contentVersion.length>120)throw Error('Invalid garment revision.');fields.contentVersion=g.contentVersion;}
   return fields;
  };
  const look=s=>{

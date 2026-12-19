@@ -11,17 +11,24 @@ const FILES=Object.fromEntries(Object.keys(DIGESTS).map(p=>[new URL(p,SCOPE).hre
 const INDEX=new URL('index.html',SCOPE).href;
 const SHELL=new URL('app-shell.txt',SCOPE).href;
 const hex=bytes=>Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
+async function verified(response,name){
+ if(!response||response.status!==200||response.redirected)return false;
+ try{return hex(await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer()))===DIGESTS[name];}
+ catch{return false;}
+}
+async function fetchVerified(url,name){
+ const response=await fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error'});
+ if(!await verified(response,name))throw Error('Shell integrity mismatch: '+name);
+ return response;
+}
 async function populate(repair=false){
  const cache=await caches.open(CACHE);
  try{
   // All assets must match this exact build; a login page or mixed rollout
   // must not become an offline shell. Install atomically before activation.
   for(const [url,name] of Object.entries(FILES)){
-   if(repair&&await cache.match(url))continue;
-   const response=await fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error'});
-   if(response.status!==200||response.redirected)throw Error('Shell fetch failed: '+name);
-   const digest=hex(await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer()));
-   if(digest!==DIGESTS[name])throw Error('Shell integrity mismatch: '+name);
+   if(repair&&await verified(await cache.match(url),name))continue;
+   const response=await fetchVerified(url,name);
    await cache.put(url,response);
   }
  }catch(e){if(!repair)await caches.delete(CACHE);throw e;}
@@ -34,17 +41,19 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
  await self.clients.claim();
 })()));
 async function shell(event,url){
- const cache=await caches.open(CACHE);
- const hit=await cache.match(url);
- if(hit){
-  // Some static hosts decorate HTML responses. The byte-verified text
-  // artifact is the exact original HTML and is served as a document here.
+ // Reject damaged cache entries and mixed-version network bytes alike.
+ // A verified response can still be used if writing to the cache fails.
+ try{
+  let cache,hit;
+  try{cache=await caches.open(CACHE);hit=await cache.match(url);}catch{/* Cache unavailable */}
+  if(!await verified(hit,FILES[url])){
+   hit=await fetchVerified(url,FILES[url]);
+   try{await cache?.put(url,hit.clone());}catch{/* Quota or eviction; response itself is valid */}
+  }
+  // The text artifact is the exact original HTML, not a host-decorated page.
   if(event.request.mode==='navigate')return new Response(hit.body,{status:200,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
   return hit;
  }
- // An evicted cache is not a reset of the wardrobe. Online navigation can
- // still reach the host; offline explain the problem rather than fake data.
- try{return await fetch(event.request);}
  catch(e){
   if(event.request.mode!=='navigate')throw e;
   return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Wardrobe — reconnect</title><main style="font:16px system-ui;max-width:32rem;margin:3rem auto;padding:1rem"><h1>Offline app is not ready</h1><p>Reconnect to open The Wardrobe. No closet records have been changed by this page.</p><p><a href="./">Try again</a></p></main></html>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
@@ -65,7 +74,8 @@ self.addEventListener('message',event=>{
  event.waitUntil((async()=>{
   if(event.data.type==='WARDROBE_SHELL_REPAIR')await populate(true);
   const cache=await caches.open(CACHE);
-  const hits=await Promise.all(Object.keys(FILES).map(url=>cache.match(url)));
-  port.postMessage({type:'WARDROBE_SHELL_STATUS',build:BUILD,complete:hits.every(Boolean)});
+  let complete=true;
+  for(const [url,name] of Object.entries(FILES))if(!await verified(await cache.match(url),name)){complete=false;break;}
+  port.postMessage({type:'WARDROBE_SHELL_STATUS',build:BUILD,complete});
  })().catch(()=>port.postMessage({type:'WARDROBE_SHELL_STATUS',build:BUILD,complete:false})));
 });

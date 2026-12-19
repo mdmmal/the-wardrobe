@@ -45,6 +45,12 @@ const create=(packs=[p,q,r])=>Offline.manager(new Map(packs.map(x=>[x.packId,x])
  await assert.rejects(updated.remove('../private'),/unavailable/);
  const locked=Offline.manager(new Map([[p.packId,p]]),{...options,locks:null});assert((await locked.inspectPack(p.packId)).ready);assert(!locked.canWrite);await assert.rejects(locked.download(p.packId),/unavailable/);
  const insecure=Offline.manager(new Map([[p.packId,p]]),{...options,secure:false});assert(!insecure.canRead);await assert.rejects(insecure.read(p.packId,'master.png'),/Secure connection/);
+ for(const base of ['about:blank','data:text/html,preview','file:///tmp/index.html']){
+  const opaque=Offline.manager(new Map([[p.packId,p]]),{...options,base});
+  assert(!opaque.canRead&&!opaque.canWrite);
+  const before=requests.length;await assert.rejects(opaque.read(p.packId,'master.png'),/Secure connection/);
+  assert.equal(requests.length,before);
+ }
  // Check byte and dimension failures independently of the decoder.
  const bad=make('e');bad.parts.top={...bad.parts.top,width:3};const invalid=Offline.manager(new Map([[bad.packId,bad]]),options);
  net.set(url(bad,bad.parts.top),png);await assert.rejects(invalid.read(bad.packId,bad.parts.top.path),/dimensions mismatch/);

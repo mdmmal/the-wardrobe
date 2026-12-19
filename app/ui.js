@@ -13,11 +13,8 @@ function layout(o,lookup){
  return '<div class="flatlay'+(!o.layer?' no-layer':'')+'">'+roles.map(image).join('')+'</div>';
 }
 function getWornPhoto(w){
- // Legacy photo-bearing records without content stamps cannot prove that a
- // historical mirror photo still matches today's exact garment revision.
- const exact=pieces=>pieces.every(g=>!g.photo||!!g.canonical?.contentVersion);
- if(state.mode==='own'&&!exact(selectedPieces(w)))return null;
- return w.worn.find(x=>x.key===currentLookKey(w)&&x.photo&&(state.mode!=='own'||exact(x.pieces)))?.photo||null;
+ if(state.mode==='own')return matchingOwnedWornPhoto(w);
+ return w.worn.find(x=>x.key===currentLookKey(w)&&x.photo)?.photo||null;
 }
 function labelMode(){return state.mode==='sample'?'Example studio':'My closet'}
 function header(){if(state.form)return '<div class="brand">The Wardrobe<span>.</span></div><span class="workspace">My closet</span>';return '<div class="brand">The Wardrobe<span>.</span></div><div class="row">'+btn(labelMode(),'workspace','','workspace','down','aria-label="Change workspace"')+btn('','settings','','iconbtn','more','aria-label="Settings and backup"')+'</div>'}
@@ -181,8 +178,8 @@ function addPage(){
 }
 function render({reset=false}={}){let y=el('main').scrollTop,active=document.activeElement,focusAct=active?.dataset?.act,focusVal=active?.dataset?.val;el('header').innerHTML=header();el('nav').innerHTML=nav();el('nav').hidden=!!state.form;el('nav').style.display=state.form?'none':'';el('main').innerHTML=state.mode==='own'&&storageStatus!=='ready'&&!state.form?'<section class="empty-page"><h2>'+ (storageStatus==='loading'?'Opening your closet…':'Your closet could not be opened')+'</h2><p role="status" class="sub">'+esc(storageStatus==='loading'?'Checking local browser storage.':storageError)+'</p>'+(storageStatus==='error'?btn('Reload','reload','','btn primary','rotate'):'')+btn('Explore example studio','switch','sample','btn','arrow')+'</section>':state.form?addPage():({Style:stylePage,Closet:closetPage,Shop:shopPage,Looks:looksPage}[state.tab])();releaseUnusedPhotos();mannequinClient.hydrate(el('main'));artPackClient.hydrate(el('main'));el('main').scrollTop=reset?0:y;if(!reset&&el('overlay').hidden&&focusAct){let target=[...document.querySelectorAll('[data-act]')].find(b=>b.dataset.act===focusAct&&b.dataset.val===focusVal&&!b.disabled);if(target)target.focus({preventScroll:true})}}
 let prevFocus=null,modalTitle='',pendingRestore=null;
-function openSheet(title,body,sub=''){if(el('overlay').hidden)prevFocus=document.activeElement;modalTitle=title;el('sheet').setAttribute('aria-label',title);el('sheet').innerHTML='<div class="sheet-head"><div><h2>'+esc(title)+'</h2>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+'</div>'+btn('','close','','iconbtn','close','aria-label="Close dialog"')+'</div>'+body;el('overlay').hidden=false;for(let id of ['header','main','nav'])el(id).inert=true;el('sheet').focus();mannequinClient.hydrate(el('sheet'));artPackClient.hydrate(el('sheet'))}
-function closeSheet(){pendingRestore=null;el('overlay').hidden=true;for(let id of ['header','main','nav'])el(id).inert=false;if(prevFocus&&prevFocus.isConnected)prevFocus.focus();else el('main').focus();prevFocus=null}
+function openSheet(title,body,sub=''){if(el('overlay').hidden)prevFocus=document.activeElement;modalTitle=title;el('sheet').setAttribute('aria-label',title);el('sheet').innerHTML='<div class="sheet-head"><div><h2>'+esc(title)+'</h2>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+'</div>'+btn('','close','','iconbtn','close','aria-label="Close dialog"')+'</div>'+body;el('overlay').hidden=false;for(let id of ['header','main','nav','toast'])el(id).inert=true;el('sheet').focus();mannequinClient.hydrate(el('sheet'));artPackClient.hydrate(el('sheet'))}
+function closeSheet(){pendingRestore=null;el('overlay').hidden=true;for(let id of ['header','main','nav','toast'])el(id).inert=false;if(prevFocus&&prevFocus.isConnected)prevFocus.focus();else el('main').focus();prevFocus=null}
 function pieceSheet(r){const w=work(),g=getItem(w.outfit[r],w),locked=w.locked.includes(r),items=w.items.filter(x=>itemSlot(x)===r&&x.available!==false);state.modal={role:r};openSheet(slotName[r],(w.constructionNotice?'<p class="error" role="alert">'+esc(w.constructionNotice)+'</p>':'')+(g?'<div class="context">'+ico(locked?'lock':'info')+'<span>'+(locked?'Locked · other changes keep this piece':'Change only this piece. The rest stays.')+'</span></div>'+btn(locked?'Unlock this piece':'Lock this piece','lock',r,'btn',locked?'unlock':'lock'):'')+items.map(x=>'<button class="choice '+(g?.id===x.id?'selected':'')+'" data-act="choose" data-val="'+attr(r+'|'+x.id)+'" '+(locked&&g?.id!==x.id?'disabled':'')+'>'+art(x)+'<span><strong>'+esc(x.name)+'</strong><span class="sub" style="display:block">'+esc(x.color+(x.fit?' · '+x.fit:''))+'</span>'+(state.mode==='own'?'<span class="caption" style="display:block">'+esc(assessSwap(w,r,x))+'</span>':'')+'</span>'+(g?.id===x.id?'<span class="check">'+ico('check')+'</span>':'<span>'+ico('arrow')+'</span>')+'</button>').join('')+(!items.length?'<p class="sub">No '+slotName[r].toLowerCase()+' in this workspace yet. Record its garment type in Closet.</p>'+btn('Add a garment','add','','btn primary','plus'):'')+(g&&!locked?btn(!['top','bottom','shoes'].includes(r)?'Remove '+slotName[r].toLowerCase():'Clear this piece','choose',r+'|','btn','',''):'')+'','Choose a piece')
 }
 function anchorSheet(){const w=work(),available=w.items.filter(g=>g.available!==false);openSheet('Start with a piece',available.length?'<p class="sub">Choose something you want to wear. We’ll keep it locked until you unlock it.</p><div class="grid">'+available.map(g=>'<button class="tile" data-act="anchorChoose" data-val="'+attr(g.id)+'" '+(w.locked.includes(itemSlot(g))&&w.outfit[itemSlot(g)]!==g.id?'disabled':'')+'>'+art(g)+'<span class="name">'+esc(g.name)+'</span><span class="caption">'+slotName[itemSlot(g)]+(w.locked.includes(itemSlot(g))&&w.outfit[itemSlot(g)]===g.id?' · locked':'')+'</span></button>').join('')+'</div>':'<p class="sub">No available garments. Add a piece or make an existing garment available.</p>'+btn('Open closet','nav','Closet','btn primary','arrow')+btn('Add a piece','add','','btn','plus'))}
@@ -323,8 +320,8 @@ async function changeStatus(id,action){
 }
 
 function refreshAfterModal(){closeSheet();render()}
-function askManual(){const w=work();w.requestMissing=false;w.match=null;w.manual=true;w.view='Layout';render();const r=roles.slice(0,3).find(r=>!w.outfit[r]);if(r){if(!w.items.length)startAdd();else pieceSheet(r)}}
-function chooseIntent(v){const w=work();w.intent=v;w.requestMissing=false;if(state.mode==='sample'){const a=alternatives(w,state.mode);if(!a.some(o=>keyOf(o)===keyOf(w.outfit))){if(a.length){w.outfit={...a[0]};w.manual=false;}else w.requestMissing=true}}else suggestOwned(w);refreshAfterModal()}
+function askManual(){hideToast();const w=work();w.requestMissing=false;w.match=null;w.manual=true;w.view='Layout';render();const r=roles.slice(0,3).find(r=>!w.outfit[r]);if(r){if(!w.items.length)startAdd();else pieceSheet(r)}}
+function chooseIntent(v){hideToast();const w=work();w.intent=v;w.requestMissing=false;if(state.mode==='sample'){const a=alternatives(w,state.mode);if(!a.some(o=>keyOf(o)===keyOf(w.outfit))){if(a.length){w.outfit={...a[0]};w.manual=false;}else w.requestMissing=true}}else suggestOwned(w);refreshAfterModal()}
 function copyPhrase(phrase){
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(phrase).then(()=>toast('Search phrase copied.')).catch(()=>copyFallback(phrase));else copyFallback(phrase)}
 function copyFallback(phrase){openSheet('Copy search phrase','<p class="sub">Select and copy this phrase into your preferred retailer or search app.</p><input class="search" readonly id="copytext" value="'+attr(phrase)+'" aria-label="Search phrase">');el('copytext').focus();el('copytext').select()}
@@ -332,11 +329,11 @@ const actions={
  nav:v=>{if(state.form)return;closeSheet();state.tab=v;hideToast();render({reset:true})},settings,artDownloads,artDownload,artRemoveAsk,artRemove,workspace:workspaceSheet,
  switch:v=>{closeSheet();state.mode=v;state.tab='Style';state.form=null;state.editId=null;state.closetView='Active';state.search='';state.filter='All';state.shopExample=false;hideToast();render({reset:true})},
  view:v=>{work().view=v;render()},piece:pieceSheet,anchor:anchorSheet,construction:constructionSheet,
- setTuck:v=>{const w=work(),before=draftCheckpoint(w);if(setTuck(w,v)){closeSheet();render();toast('Top presentation updated.',()=>{if(restoreDraft(w,before))render();});}else constructionSheet()},
+ setTuck:v=>{const w=work(),before=draftCheckpoint(w);if(setTuck(w,v)){closeSheet();render();toast('Top presentation updated.',()=>{if(restoreDraft(w,before))render();else toast('Could not undo because the outfit or request changed.');});}else constructionSheet()},
  clearDraft:()=>openSheet('Clear current outfit?','<p class="sub">Remove all selections, locks and styling details from this draft. Your garments and saved history will stay unchanged.</p>'+btn('Cancel','construction','','btn')+btn('Clear draft','confirmClearDraft','','btn danger')),
- confirmClearDraft:()=>{const w=work(),before=draftCheckpoint(w);clearDraft(w);refreshAfterModal();toast('Draft cleared.',()=>{if(restoreDraft(w,before))render();});},
- lock:r=>{const w=work();toggleLock(w,r);if(w.requestMissing&&state.mode==='own'){w.requestMissing=false;w.match=null;w.manual=true;}pieceSheet(r);render()},
- choose:v=>{const sep=v.indexOf('|'),r=v.slice(0,sep),id=v.slice(sep+1),w=work(),before=draftCheckpoint(w);if(changePiece(w,r,id||null)){refreshAfterModal();toast(slotName[r]+' updated. Other pieces unchanged.',()=>{if(restoreDraft(w,before))render();});}else if(w.constructionNotice)pieceSheet(r);},
+ confirmClearDraft:()=>{const w=work(),before=draftCheckpoint(w);clearDraft(w);refreshAfterModal();toast('Draft cleared.',()=>{if(restoreDraft(w,before))render();else toast('Could not undo because the outfit or request changed.');});},
+ lock:r=>{hideToast();const w=work();toggleLock(w,r);if(w.requestMissing&&state.mode==='own'){w.requestMissing=false;w.match=null;w.manual=true;}pieceSheet(r);render()},
+ choose:v=>{const sep=v.indexOf('|'),r=v.slice(0,sep),id=v.slice(sep+1),w=work(),before=draftCheckpoint(w);if(changePiece(w,r,id||null)){refreshAfterModal();toast(slotName[r]+' updated. Other pieces unchanged.',()=>{if(restoreDraft(w,before))render();else toast('Could not undo because the outfit or request changed.');});}else if(w.constructionNotice)pieceSheet(r);},
  anchorChoose:id=>{const w=work(),g=getItem(id);if(g&&changePiece(w,itemSlot(g),id,{anchor:true})){if(state.mode==='own')suggestOwned(w,{quiet:true});refreshAfterModal();toast(g.name+' locked.');}else if(w.constructionNotice&&g)pieceSheet(itemSlot(g));},
  why:whySheet,intent:()=>openSheet('Dress for', ['Everyday','Streetwear','Elevated casual'].map(v=>btn(v,'setIntent',v,'btn'+(work().intent===v?' primary':''),'', 'aria-pressed="'+(work().intent===v)+'"')).join('')+'<p class="sub">Everyday includes comfortable, presentable casual.</p>'),
  setIntent:chooseIntent,another:()=>{let w=work(),result=tryAnother(w,state.mode);if(result==='none'){w.requestMissing=true;render()}else if(result==='same')toast('No other example for these locked pieces.');else{render();toast('Another example · locked pieces kept.')}} ,
@@ -379,6 +376,7 @@ actions.refreshDraft=async()=>{
 
 actions.reload=()=>location.reload();
 actions.another=()=>{
+ hideToast();
  if(state.mode==='sample')return sampleActions.another();
  const w=work(),wasSuggested=w.match?.status==='suggested';
  const result=suggestOwned(w,{another:wasSuggested});render();

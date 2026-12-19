@@ -53,10 +53,19 @@ function setTuck(w,value){
  if(problem){w.constructionNotice=problem;return false;}
  w.tuck=value;w.constructionNotice='';markManual(w);return true;
 }
-function draftCheckpoint(w){return {outfit:{...w.outfit},locked:[...w.locked],tuck:w.tuck,view:w.view,manual:w.manual,match:w.match,requestMissing:w.requestMissing,constructionNotice:w.constructionNotice};}
+function draftCheckpoint(w){return {intent:w.intent,outfit:{...w.outfit},locked:[...w.locked],tuck:w.tuck,view:w.view,manual:w.manual,match:w.match,requestMissing:w.requestMissing,constructionNotice:w.constructionNotice};}
 function restoreDraft(w,previous){
  if(slots.some(r=>previous.outfit[r]&&!w.items.some(g=>g.id===previous.outfit[r]&&itemSlot(g)===r&&g.available!==false)))return false;
- Object.assign(w,previous,{outfit:{...previous.outfit},locked:[...previous.locked]});return true;
+ const own=w===state.spaces.own;
+ if(previous.intent!==undefined&&previous.intent!==w.intent)return false;
+ if(own&&draftIssues(w,previous.outfit,previous.tuck).hard.length)return false;
+ const {intent,...snapshot}=previous;
+ Object.assign(w,snapshot,{outfit:{...previous.outfit},locked:[...previous.locked]});
+ if(own){
+  if(w.match?.status==='suggested'&&(w.match.lane!==lanesByIntent[w.intent]||w.match.lookKey!==ownedLookKey(selectedPieces(w),constructionOf(w))))markManual(w);
+  if(w.view==='Mannequin'&&!imageKey(w.outfit,'own',w)||w.view==='Worn'&&!matchingOwnedWornPhoto(w))w.view='Layout';
+ }
+ return true;
 }
 function clearDraft(w){w.outfit=blank();w.locked=[];w.tuck='unspecified';w.constructionNotice='';w.view='Layout';w.manual=true;w.match=null;w.requestMissing=false;}
 function toggleLock(w,r){if(!w.outfit[r])return false;w.locked=w.locked.includes(r)?w.locked.filter(x=>x!==r):[...w.locked,r];return true}

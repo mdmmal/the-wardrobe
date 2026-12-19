@@ -26,6 +26,7 @@ function validateVersion(d,version){
   if(!r||!Array.isArray(r.items)||r.items.length>O.slots.length)throw Error('Invalid outfit record.');
   if(!validAssessment(r,version))throw Error('Invalid historical style assessment.');
   const checked=r.items.map(check);
+  if(new Set(r.items.map(i=>i.id)).size!==r.items.length)throw Error('Invalid outfit record: duplicate garment ID.');
   if(r.construction===undefined)return {...r,items:checked};
   if(version!==3)throw Error('Unsupported outfit construction in older schema.');
   O.validate(r.items,r.construction);
