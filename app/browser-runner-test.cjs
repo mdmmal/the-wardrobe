@@ -1,0 +1,45 @@
+// The runner's infrastructure is independently tested without any browser.
+// This suite never claims that a browser scenario has passed.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {scenarios,sha,verifyShell,nextShell,loadFixtures,serve}=require('./browser-runner.cjs');
+(async()=>{
+ const fixtures=loadFixtures(),base=fixtures.initial,old=verifyShell(base),next=nextShell(base),newBuild=verifyShell(next);
+ assert.notEqual(old,newBuild);assert.equal(verifyShell(base),old,'The original fixture was not mutated');
+ assert(next['app-shell.txt'].toString().includes('name="wardrobe-qa-update" content="fixture-only"'));
+ assert(next['index.html'].toString().includes("const NAME='wardrobe-v1-pwa-qa'"));
+ assert.throws(()=>verifyShell({...base,'app-shell.txt':Buffer.from('corrupt')}),/shell bytes differ/);
+ assert.throws(()=>verifyShell({...base,'icon-192.png':Buffer.from('corrupt')}),/Invalid QA digest/);
+ const nonQa={...base,'index.html':Buffer.from(base['index.html'].toString().replace('wardrobe-v1-pwa-qa','wardrobe-v1-local'))};
+ assert.throws(()=>verifyShell(nonQa),/Not a QA-only database/);
+ const server=await serve(fixtures);
+ try{
+  // Every scenario and expected completion marker is present in the exact
+  // generated page; no stale/missing path can count as success.
+  for(const [id,file,sentinel] of scenarios){
+   const r=await fetch(server.base+'/'+file);assert.equal(r.status,200,id);
+   assert((await r.text()).includes(sentinel),id+' expected sentinel absent');
+  }
+  const r=await fetch(server.base+'/qa-app.html?run=fixture-123');assert.equal(r.status,200);
+  assert((await r.text()).includes("const NAME='wardrobe-v1-intake-qa-'+"));
+  assert.equal((await fetch(server.base+'/qa-app.html?run=fixture-123&refresh=1234')).status,200);
+  assert.equal((await fetch(server.base+'/qa-app.html?run=fixture&owner=true')).status,404);
+  // No access to production, repository, arbitrary art, or backup paths.
+  for(const p of ['/','/index.html','/release/','/release/index.html','/.git/config','/docs/42-consolidated-app-regression.md','/backup.json','/art-packs/x/master.png','/pwa-qa/foo','/pwa-qa/%2e%2e/index.html','/qa-app.html?run=../secret'])assert.equal((await fetch(server.base+p)).status,404,p);
+  assert.equal((await fetch(server.base+'/qa-app.html',{method:'POST'})).status,404);
+  for(const name of Object.keys(base)){
+   const res=await fetch(server.base+'/pwa-qa/'+name);assert.equal(res.status,200);assert.equal(sha(Buffer.from(await res.arrayBuffer())),sha(base[name]));
+  }
+  assert((await fetch(server.base+'/pwa-qa/sw.js')).headers.get('content-type').includes('javascript'));
+  assert.equal((await fetch(server.base+'/pwa-qa/')).headers.get('cache-control'),'no-store');
+  server.advance();
+  for(const name of Object.keys(next)){
+   const res=await fetch(server.base+'/pwa-qa/'+name);assert.equal(sha(Buffer.from(await res.arrayBuffer())),sha(next[name]));
+  }
+  assert(server.requests.some(r=>r.path==='/pwa-qa/sw.js'&&r.build===old));
+  assert(server.requests.some(r=>r.path==='/pwa-qa/sw.js'&&r.build===newBuild));
+  for(const [route,bytes] of fixtures.staticFiles)if(route.endsWith('.png'))assert.equal(sha(Buffer.from(await (await fetch(server.base+route)).arrayBuffer())),sha(bytes));
+  const production=fs.readFileSync(path.join(__dirname,'dist/release/index.html'),'utf8');
+  assert(!production.includes('wardrobe-qa-update')&&production.includes("const NAME='wardrobe-v1-local'"));
+  console.log('PASS: browser-runner infrastructure — exact QA allowlist, manifest digests, staged QA update bytes, protected production paths, synthetic asset integrity and scenario completion markers. No browser executed.');
+ }finally{await server.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

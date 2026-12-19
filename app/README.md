@@ -70,3 +70,7 @@ See [checkpoint and reproduction](../docs/40-offline-artwork-management.md). Set
 ## Consolidated regression checkpoint (source only)
 
 [QA report and corrective changes](../docs/42-consolidated-app-regression.md). Run the full `npm test` or `node app/integration-test.cjs` after build. The workflow test executes actual UI handlers, page generation and canonical data functions using synthetic photos and simulated revisions; not actual browser/IndexedDB. Service worker checks exact cached bytes and recovery; actual offline launch on this build is not yet verified. Existing art download/native cases were rerun in the QA channel only.
+
+## Browser release-validation runner
+
+See [docs/43](../docs/43-browser-release-validation.md). On a local development machine, after installing the repository dependencies and Pillow: `npx playwright install chromium`, then `npm run test:browser`. Optionally use `npx playwright install webkit` and `npm run test:browser -- --webkit`. This executes ten isolated synthetic browser scenarios, including PWA offline history writes, cache repair and a staged update; JSON evidence is gitignored under `app/qa/local/`. Never deploy QA routes. Current environment preflight was blocked by missing browser executables; actual run and real iPhone trial are pending. The infrastructure self-test in `npm test` is not browser acceptance.

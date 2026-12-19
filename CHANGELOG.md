@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## Browser release-validation runner (2026-12-18; QA tooling only)
+- Added a reproducible local-only browser runner for ten scenarios with disposable contexts, exact QA route allowlist, staged digest-checked QA update, offline history/repair checks and JSON evidence.
+- Full source suite and runner infrastructure checks passed; actual Chromium/WebKit runs blocked by missing executables (0/10 executed). No production app, artwork, data or deployment changes. See docs/43.
+
 ## Consolidated application regression (2026-12-18; source only)
 - Harden exact shell cache reads and repair, malformed historical identity/revisions, context-safe Undo, historical-photo fallback, opaque artwork origins and modal background actions.
 - Full npm regression and new cross-feature UI-action VM test pass; four existing QA-only native compositions from simulated cold bytes pass. Current real browser/iPhone and approved-pack acceptance remain pending; no deployment. See docs/42.

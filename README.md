@@ -8,6 +8,8 @@ A free, private, local-first personal stylist and closet organizer. Help the own
 
 **Latest QA:** [Consolidated app regression](docs/42-consolidated-app-regression.md) — actual application action-path test plus verified shell recovery, history and Undo fixes. Full automated suite passed; current real browser/phone and expanded artwork acceptance remain pending. No new deployment.
 
+**Browser validation:** [Consolidated browser runner](docs/43-browser-release-validation.md). One local command tests ten isolated QA scenarios, including offline restart/update with synthetic data. Runner infrastructure passed; both actual browser engines unavailable here. No new release deployed.
+
 ## Start here
 - **[Master production checklist](docs/34-master-production-checklist.md)** — application and art scope, release gates, next work, and status against actual evidence. [Parallel mannequin integration handoff](docs/33-mannequin-integration-handoff.md).
 - [Run the V1 application](app/README.md) — actual local-first app source, not the design-only mockup. [Foundation checkpoint and QA](docs/24-v1-foundation.md). [Closet intake QA](docs/25-v1-closet-intake.md). [Owned styling QA](docs/26-v1-owned-styling.md). [Owned shopping QA](docs/27-v1-owned-shopping.md). [Looks and backup QA](docs/28-v1-history-and-resilience.md). [Private PWA release and phone trial](docs/29-v1-private-pwa-release.md). [V1.1 mannequin restoration](docs/30-v11-mannequin-restoration.md). [84-cell reference collection](docs/asset-sheets/00-shared-art-direction.md). [Open The Wardrobe (owner only)](https://the-wardrobe-v1.leantrout6.chatgpt.site).

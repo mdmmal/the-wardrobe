@@ -13,6 +13,8 @@
 
 - [x] **Consolidated automated regression** ([docs/42](42-consolidated-app-regression.md)): real UI-action VM workflow across closet, Style, Shop, history and backup; cache corruption, stale Undo and historical identity fixes; full Node/build suite and existing four native art compositions pass. Does not close actual browser/owner gates.
 
+- [x] **Browser release-validation runner** ([docs/43](43-browser-release-validation.md)): one local command for ten isolated browser scenarios, staged PWA update/cold offline checks, machine-readable pass/fail/not-run results. Full source and runner infrastructure tests pass. Actual Chromium/WebKit preflight blocked by missing executables; 0/10 actual scenarios run in this increment.
+
 ## 1. P0 — generalized catalog and domain (application session, implemented; browser gate pending)
 Source checkpoint: [catalog and schema 2](35-catalog-and-schema-v2.md). Full Node/build suite passed; actual IndexedDB/UI browser run blocked by missing Chromium binary. No deployment.
 - [x] Audit existing schema-1 fields, exact legacy asset IDs, five fixed roles and eight-case key; enumerate where hard-coded template logic lives in UI, domain, store, matcher, shop, backup and renderer adapter.
