@@ -209,7 +209,8 @@ const B=require('./backup.js');
  assert.equal(parsed.state.items[0].contentVersion,'test-v1');
  let simultaneous=0,verified=0;
  const got=await B.decode(b,{verify:async blob=>{assert.equal(++simultaneous,1);assert.deepEqual([...new Uint8Array(await blob.arrayBuffer())],[1,2,3,4,5]);verified++;simultaneous--;}});
- assert.equal(verified,10);assert.equal(got.looks[0].method,'rules');assert.equal(got.worn[0].method,'manual');
+ assert.equal(verified,1); // ten identical occurrences, one exact-byte verification
+ assert.equal(got.looks[0].method,'rules');assert.equal(got.worn[0].method,'manual');
  assert.equal(got.items[0].name,name);assert.equal(got.worn[0].photo.type,'image/png');
  await assert.rejects(()=>B.encode(d,{cap:b.size-1}));
  await assert.rejects(()=>B.decode(b,{cap:b.size-1}));

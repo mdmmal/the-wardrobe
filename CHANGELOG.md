@@ -1,5 +1,8 @@
 # Change ledger — The Wardrobe
 
+## Storage and backup resilience (2026-12-19)
+- Compatible chunked JSON export/import, photo contribution budget, exact-byte restore reuse within one validation, cancellable progress and actionable quota/transaction failures. 150/100/100 synthetic fixture and 1,051 exact references pass; near-cap 94.6 MiB export peak Node RSS reduced from 619 to 228 MiB, combined restore still ~585 MiB (not iPhone evidence). Bidirectional prior/current backup compatibility passed. Full source suite passed; native browser NOT RUN. No schema/limit change, data deletion, art import or deployment. See docs/59.
+
 ## Art v0.5 handoff readiness (2026-12-19)
 - Read-only pinned manifest audit: 59 assets, 153 parts, 311 exact cases; previous 61 parts/77 cases retained. 25 selected parts verified, five independent native RGBA cases match exactly; QA channel rejected by production registry. Reusable strict compatibility audit and regression tests. No art merge/import/approval or deployment. Full source suite passes, browser NOT RUN. Next Gate H storage/backup and resilience. See docs/58.
 

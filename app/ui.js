@@ -272,10 +272,11 @@ function whySheet(){
  openSheet('Why this look?',body);
 }
 function settings(){
- const size=storageStatus==='ready'?WardrobeBackup.estimate(record.data):0;
+ const budget=storageStatus==='ready'?WardrobeBackup.budget(record.data):null;
+ const mib=n=>(n/1048576).toFixed(1)+' MiB';
  openSheet('Settings & backup','<p class="sub">Your closet stays in this browser. No wardrobe uploads.</p>'+(document.querySelector('meta[name="wardrobe-release"]')?'<div class="stack"><h3>Offline access</h3><p id="offline-status" role="status" class="sub">'+esc(window.WardrobePWA?.message||'Checking offline access…')+'</p><p class="caption">Private hosting may require sign-in. On iPhone, open directly in Safari and add to Home Screen. Local data remains on this browser or installed app; keep a private backup.</p></div>':'')+btn('Illustration downloads','artDownloads','','btn','down')+btn('Switch workspace','workspace','','btn','arrow')+
- (storageStatus==='ready'?'<p class="caption">Estimated backup size: '+(size/1024/1024).toFixed(1)+' MB of 100 MB'+(size>WardrobeBackup.CAP?' · collection too large to export':'')+'. Export regularly; the browser can erase local records.</p>'+btn('Export private backup','exportBackup','','btn primary','arrow')+btn('Restore backup','chooseFile','backup-input','btn','rotate')+'<input type="file" accept=".json,application/json" class="file-input" tabindex="-1" aria-hidden="true" id="backup-input" aria-label="Choose Wardrobe backup"><p class="caption">Restoring replaces your whole current closet after validation and confirmation. Backup files include original photos and are not encrypted.</p>':'<p class="error" role="alert">'+esc(storageError||'Local storage is loading.')+'</p>')+
- '<div id="backup-status" role="status" aria-live="polite" class="caption"></div><p class="caption">Examples reset on reload. No live retailer data or fit prediction.</p>');
+ (storageStatus==='ready'?'<p class="caption">Estimated backup size: '+mib(budget.size)+' of 100 MiB'+(budget.size>budget.cap?' · collection too large to export':' · '+mib(budget.remaining)+' remaining')+'. Export regularly; the browser can erase local records.</p><p class="caption">Encoded photo data: Closet '+mib(budget.closet)+' · Saved looks '+mib(budget.saved)+' · Worn history '+mib(budget.worn)+'. History preserves its own exact photos; archiving does not reduce the backup. These figures are not browser disk usage.</p>'+btn('Export private backup','exportBackup','','btn primary','arrow')+btn('Restore backup','chooseFile','backup-input','btn','rotate')+'<input type="file" accept=".json,application/json" class="file-input" tabindex="-1" aria-hidden="true" id="backup-input" aria-label="Choose Wardrobe backup">'+btn('Cancel backup validation','cancelRestoreValidation','','btn','','id="backup-validation-cancel" hidden')+'<p class="caption">Restoring replaces your whole current closet after validation and confirmation. Backup files include original photos and are not encrypted.</p>':'<p class="error" role="alert">'+esc(storageError||'Local storage is loading.')+'</p>')+
+ '<div id="backup-status" role="status" aria-live="polite" tabindex="-1" class="caption"></div><p class="caption">Examples reset on reload. No live retailer data or fit prediction.</p>');
 }
 // Offline illustrations are separate from app-shell readiness and local wardrobe data.
 let artJob=null,artMessage='',artInspectSequence=0;
@@ -565,6 +566,7 @@ actions.wear=async()=>{
  }catch(e){saveFailure(e);}
 };
 actions.removeLook=id=>state.mode==='sample'?sampleActions.removeLook(id):removeOwned(state.looks==='Worn'?'worn':'looks',id);
+let restoreValidation=null;
 function backupStatus(message,error=false){const x=el('backup-status');if(x){x.textContent=message;x.className=error?'error':'caption';}else toast(message);}
 actions.exportBackup=async()=>{
  if(busy||storageStatus!=='ready')return;
@@ -581,16 +583,34 @@ actions.exportBackup=async()=>{
 };
 async function prepareRestore(file){
  if(!file||busy||storageStatus!=='ready')return;
- busy=true;document.body.setAttribute('aria-busy','true');pendingRestore=null;backupStatus('Validating backup and photos…');
+ busy=true;document.body.setAttribute('aria-busy','true');pendingRestore=null;
+ const controller=new AbortController();restoreValidation=controller;
+ const cancel=el('backup-validation-cancel');if(cancel){cancel.hidden=false;cancel.disabled=false;cancel.focus();}
+ backupStatus('Validating backup and photos…');
  try{
-  pendingRestore=await WardrobeBackup.decode(file);
-  const d=pendingRestore;
+  const d=await WardrobeBackup.decode(file,{verify:WardrobeStorage.verifyPhoto,signal:controller.signal,onProgress:({completed,total})=>{
+   if(!controller.signal.aborted&&(completed===0||completed===total||completed%10===0))backupStatus(total?'Validating photos: '+completed+' of '+total+'…':'Validating backup records…');
+  }});
+  if(controller.signal.aborted)throw Error('Backup validation cancelled.');
+  pendingRestore=d;
   openSheet('Replace your local closet?','<p>This valid backup contains '+d.items.length+' garments, '+d.looks.length+' saved looks and '+d.worn.length+' worn entries.</p><p class="sub">Your current local data will be replaced. Export your existing closet first if needed.</p>'+btn('Cancel','close','','btn primary')+btn('Replace closet','confirmRestore','','btn danger')+'<div id="backup-status" role="status" class="caption"></div>');
- }catch(e){backupStatus('Backup rejected. No changes made: '+e.message,true);}
- finally{busy=false;document.body.removeAttribute('aria-busy');}
+ }catch(e){
+  pendingRestore=null;
+  if(controller.signal.aborted){backupStatus('Backup validation cancelled. No changes made.');el('backup-status')?.focus();}
+  else backupStatus('Backup rejected. No changes made: '+e.message,true);
+ }
+ finally{
+  restoreValidation=null;if(cancel){cancel.hidden=true;cancel.disabled=false;}
+  busy=false;document.body.removeAttribute('aria-busy');
+ }
 }
+actions.cancelRestoreValidation=()=>{
+ if(!restoreValidation)return;
+ restoreValidation.abort();const cancel=el('backup-validation-cancel');if(cancel)cancel.disabled=true;
+ backupStatus('Cancelling backup validation…');
+};
 actions.confirmRestore=async()=>{
- if(!pendingRestore||state.form)return;
+ if(!pendingRestore||state.form||busy)return;
  const d=pendingRestore;backupStatus('Restoring closet…');
  try{
   await persist(next=>Object.assign(next,{schema:d.schema,items:W.clone(d.items),looks:W.clone(d.looks),worn:W.clone(d.worn)}),{reset:true});pendingRestore=null;
@@ -604,7 +624,7 @@ actions.snapshotMannequin=id=>{
 };
 actions.reuseLook=reuseLook;actions.confirmReuse=confirmReuse;
 actions.chooseFile=id=>{if(['photo-input','worn-input','backup-input'].includes(id))el(id)?.click();};
-document.addEventListener('click',e=>{if(e.target.id==='color-sample-frame'&&currentColorSampler()&&!busy){const r=e.target.getBoundingClientRect();if(r.width&&r.height){moveColorMarker([(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height],false);sampleColorPoint();}return;}const b=e.target.closest('[data-act]');if(!b||b.disabled||busy)return;const a=actions[b.dataset.act];if(a){const allowed=['reload','switch','workspace','settings','artDownloads','artDownload','artRemoveAsk','artRemove','close','hideToast','cancelAdd','discardAdd'];if(state.mode==='own'&&storageStatus!=='ready'&&!allowed.includes(b.dataset.act))return;a(b.dataset.val||'')}});
+document.addEventListener('click',e=>{if(e.target.id==='color-sample-frame'&&currentColorSampler()&&!busy){const r=e.target.getBoundingClientRect();if(r.width&&r.height){moveColorMarker([(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height],false);sampleColorPoint();}return;}const b=e.target.closest('[data-act]');if(!b||b.disabled||busy&&b.dataset.act!=='cancelRestoreValidation')return;const a=actions[b.dataset.act];if(a){const allowed=['reload','switch','workspace','settings','artDownloads','artDownload','artRemoveAsk','artRemove','close','hideToast','cancelAdd','discardAdd','cancelRestoreValidation'];if(state.mode==='own'&&storageStatus!=='ready'&&!allowed.includes(b.dataset.act))return;a(b.dataset.val||'')}});
 document.addEventListener('toggle',e=>{if(e.target.id==='optional-details'&&state.form&&e.target.isConnected)state.form.optionalOpen=e.target.open;},true);
 document.addEventListener('input',e=>{if(e.target.dataset?.samplePos!==undefined&&currentColorSampler()&&!busy){const i=Number(e.target.dataset.samplePos),p=[...colorSampler.point];if(i===0||i===1){p[i]=Number(e.target.value)/100;moveColorMarker(p);}return;}if(e.target.dataset?.photoTrim!==undefined&&photoEditor?.image&&!busy){photoEditor.view=W.photoPrep.trim(photoEditor.view,Number(e.target.dataset.photoTrim),Number(e.target.value));refreshPhotoFrame();return;}if(e.target.id==='search'&&!busy){const pos=e.target.selectionStart;state.search=e.target.value;render();const s=el('search');s.focus();try{s.setSelectionRange(pos,pos)}catch{}}});
 document.addEventListener('change',e=>{
@@ -632,7 +652,7 @@ document.addEventListener('error',e=>{
  if(im.classList.contains('figure')){const stage=im.parentElement;im.remove();stage.insertAdjacentHTML('beforeend','<div class="empty-visual"><h2>Illustration could not load</h2><p class="sub">Your outfit is unchanged.</p>'+btn('See layout','view','Layout','btn primary','arrow')+'</div>');}
  else{const note=document.createElement('span');note.className='caption image-error';note.textContent='Image unavailable';im.replaceWith(note);}
 },true);
-document.addEventListener('keydown',e=>{if(el('overlay').hidden||busy)return;if(e.key==='Escape'){e.preventDefault();closeSheet()}if(e.key==='Tab'){const a=[...el('sheet').querySelectorAll('button:not([disabled]),input:not([disabled]):not([tabindex="-1"]),select:not([disabled]),summary,[tabindex="0"]')].filter(x=>x.offsetWidth||x.offsetHeight);if(!a.length)return;const i=a.indexOf(document.activeElement);if(e.shiftKey&&(i<=0)){e.preventDefault();a[a.length-1].focus()}else if(!e.shiftKey&&(i<0||i===a.length-1)){e.preventDefault();a[0].focus()}}});
+document.addEventListener('keydown',e=>{if(el('overlay').hidden)return;if(busy){if(restoreValidation&&e.key==='Escape'){e.preventDefault();actions.cancelRestoreValidation();}else if(restoreValidation&&e.key==='Tab'){e.preventDefault();const cancel=el('backup-validation-cancel');if(cancel&&!cancel.disabled)cancel.focus();}return;}if(e.key==='Escape'){e.preventDefault();closeSheet()}if(e.key==='Tab'){const a=[...el('sheet').querySelectorAll('button:not([disabled]),input:not([disabled]):not([tabindex="-1"]),select:not([disabled]),summary,[tabindex="0"]')].filter(x=>x.offsetWidth||x.offsetHeight);if(!a.length)return;const i=a.indexOf(document.activeElement);if(e.shiftKey&&(i<=0)){e.preventDefault();a[a.length-1].focus()}else if(!e.shiftKey&&(i<0||i===a.length-1)){e.preventDefault();a[0].focus()}}});
 el('overlay').addEventListener('click',e=>{if(e.target===el('overlay')&&!busy)closeSheet()});
 document.addEventListener('visibilitychange',()=>{if(typeof captureVisibility==='function')captureVisibility();});
 globalThis.addEventListener?.('pagehide',()=>{if(typeof closeCaptureGuide==='function')closeCaptureGuide();});

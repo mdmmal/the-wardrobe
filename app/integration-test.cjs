@@ -8,7 +8,7 @@ const nodes=new Map(),listeners={};
 const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,inert:false,textContent:'',innerHTML:'',style:{},focus(){},setAttribute(){},removeAttribute(){},isConnected:true});return nodes.get(id)};
 const document={body:node('body'),activeElement:node('main'),getElementById:node,addEventListener:(type,fn)=>listeners[type]=fn};
 const verify=async blob=>{assert.equal(blob.type,'image/png');assert(Buffer.from(await blob.arrayBuffer()).equals(png));return blob;};
-const context={Wardrobe:W,WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeOrderPlanner:require('./order-planner'),WardrobeCapture:require('./capture-guide'),WardrobeBackup:B,WardrobeStorage:{verifyPhoto:verify},Blob,URL,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),verify,Buffer};
+const context={Wardrobe:W,WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeOrderPlanner:require('./order-planner'),WardrobeCapture:require('./capture-guide'),WardrobeBackup:B,WardrobeStorage:{verifyPhoto:verify},Blob,URL,AbortController,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),verify,Buffer};
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 // Keep real UI action registration and rendering helpers; skip only live boot.
 const ui=read('ui.js').split("document.addEventListener('error'")[0];
@@ -17,6 +17,7 @@ const run=vm.runInNewContext(source+`
 (async()=>{
  let durable={data:W.empty(),revision:0},writes=0,fail=false;
  store={load:async()=>structuredClone(durable),save:async(rev,data)=>{
+  if(fail==='quota')throw Object.assign(Error('Browser storage is full or its quota was reached.'),{name:'QuotaExceededError'});
   if(fail||rev!==durable.revision)throw Error('Closet changed in another tab.');
   durable={revision:rev+1,data:structuredClone(data)};writes++;return structuredClone(durable);
  }};
@@ -164,9 +165,9 @@ const run=vm.runInNewContext(source+`
  // The sample workspace cannot write any real owned records.
  actions.switch('sample');await actions.save();await actions.wear();assert.equal(writes,beforeShop);actions.switch('own');
  // Quota/conflict simulation: failed form changes do not mutate durable state.
- actions.add();await intakePhoto(image);actions.formRole('top');actions.formColor('Black');fail=true;
+ actions.add();await intakePhoto(image);actions.formRole('top');actions.formColor('Black');fail='quota';
  const before=record.revision;await actions.savePiece('');
- assert.equal(record.revision,before);assert(state.form&&state.form.photo===image);assert.match(state.form.error,/Not saved/);
+ assert.equal(record.revision,before);assert(state.form&&state.form.photo===image);assert.match(state.form.error,/Not saved.*storage is full/);
  fail=false;actions.discardAdd();
  // Backup contains originals, snapshots, construction and exact bytes.
  const backup=await WardrobeBackup.encode(record.data),decoded=await WardrobeBackup.decode(backup,{verify});
@@ -186,8 +187,35 @@ const run=vm.runInNewContext(source+`
  }
  const revision=JSON.parse(await backup.text());revision.state.items[0].contentVersion=[];
  await assert.rejects(WardrobeBackup.decode(toBackup(revision),{verify:async()=>assert.fail('Must reject before photo decode')}),/Invalid garment revision/);
+ // Exercise actual validation, cancel and confirmation actions, not only
+ // direct assignment to the candidate. A paused verifier represents a
+ // single active image decode; no write can happen while it is ongoing.
+ const restoreWrites=writes,restoreRevision=record.revision;
+ let release,entered;const ready=new Promise(r=>entered=r);
+ WardrobeStorage.verifyPhoto=async p=>{entered();await new Promise(r=>release=r);return verify(p)};
+ const validating=prepareRestore(backup);await ready;assert(busy&&restoreValidation);
+ assert.equal(el('backup-validation-cancel').hidden,false);
+ actions.cancelRestoreValidation();assert(restoreValidation.signal.aborted);release();await validating;
+ assert(!busy&&!restoreValidation&&!pendingRestore);assert.equal(writes,restoreWrites);
+ assert.equal(record.revision,restoreRevision);assert.match(el('backup-status').textContent,/cancelled. No changes made/);
+ WardrobeStorage.verifyPhoto=async()=>{throw Error('broken photo')};
+ await prepareRestore(backup);assert(!pendingRestore);assert.equal(writes,restoreWrites);
+ assert.match(el('backup-status').textContent,/Backup rejected. No changes made/);
+ WardrobeStorage.verifyPhoto=verify;
+ await prepareRestore(backup);assert(pendingRestore);assert.equal(writes,restoreWrites);
+ actions.close();assert(!pendingRestore);await actions.confirmRestore();assert.equal(writes,restoreWrites);
+ await prepareRestore(backup);fail='quota';await actions.confirmRestore();
+ assert(pendingRestore&&!busy);assert.equal(record.revision,restoreRevision);assert.equal(writes,restoreWrites);
+ assert.match(el('backup-status').textContent,/Restore failed. No changes made/);fail=false;
+ // A different tab commits during the explicitly confirmed replacement.
+ durable.revision++;durable.data.items[0].name='Concurrent edit';
+ await actions.confirmRestore();assert.equal(writes,restoreWrites);assert.equal(durable.data.items[0].name,'Concurrent edit');
+ assert.match(el('backup-status').textContent,/Closet changed in another tab/);
+ actions.close();record=await store.load();syncOwned(record.data);
+ await prepareRestore(backup);await actions.confirmRestore();
+ assert.equal(writes,restoreWrites+1);assert(!pendingRestore);
+ console.log('PASS: actual restore handlers validate, cancel during image decode, reject invalid image, preview without writes, preserve candidate on quota/conflict, and commit only explicit latest-revision replacement.');
  // Worn/saved restore is transaction-bound, does not import sample state.
- pendingRestore=decoded;await actions.confirmRestore();
  assert.equal(record.data.items.length,5);assert.equal(w.outfit.top,null);
  assert.equal(record.data.worn[0].items.find(g=>g.id===top).name,historical.name);
  assert.equal(record.data.items.find(g=>g.id===top).name,'Revised again');

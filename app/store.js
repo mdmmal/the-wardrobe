@@ -42,6 +42,11 @@ function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=
   };
  });
 }
+function storageFailure(e){
+ if(e?.name==='QuotaExceededError')return Object.assign(Error('Browser storage is full or its quota was reached. Existing data was not overwritten. Keep your originals, export a current private backup if possible, and free storage safely before retrying.'),{name:e.name});
+ if(e?.name==='InvalidStateError')return Object.assign(Error('Local storage connection is closed. Reload before retrying.'),{name:e.name});
+ return e||Error('Local storage transaction was aborted.');
+}
 function transaction(db,mode,change){
  return new Promise((resolve,reject)=>{
   let tx,output,problem;
@@ -53,15 +58,17 @@ function transaction(db,mode,change){
      const current=check(get.result);
      if(change){
       if(current.revision!==change.expected)throw Error('Closet changed in another tab. Reload before retrying; your current draft has not been saved.');
-      store.put(change.next,KEY);
+      const put=store.put(change.next,KEY);
+      put.onerror=()=>{problem=put.error;};
       output=change.next;
      }else output=current;
     }catch(e){problem=e;tx.abort();}
    };
+   get.onerror=()=>{problem=get.error;};
    tx.oncomplete=()=>resolve(output);
-   tx.onabort=()=>reject(problem||tx.error||Error('Local storage transaction was aborted.'));
+   tx.onabort=()=>reject(storageFailure(problem||tx.error));
    tx.onerror=()=>{ /* onabort is the final outcome */ };
-  }catch(e){reject(e);}
+  }catch(e){reject(storageFailure(e));}
  });
 }
 const api={NAME,VERSION,envelope,check,open};

@@ -1,0 +1,113 @@
+/* Synthetic byte fixtures and fault-injected transaction event semantics.
+ * NOT a native IndexedDB implementation or physical browser quota test. */
+const assert=require('node:assert/strict'),crypto=require('node:crypto');
+const W=require('./wardrobe-core'),B=require('./backup'),S=require('./store');
+const {createCanvas}=require('@napi-rs/canvas');
+const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR4nGNkSGn5z8DAwMDEAAUAHCQB65X6AkAAAAAASUVORK5CYII=','base64');
+const original=new Blob([png],{type:'image/png'});
+const sha=async b=>crypto.createHash('sha256').update(Buffer.from(await b.arrayBuffer())).digest('hex');
+const json=d=>new Blob([JSON.stringify(d)],{type:'application/json'});
+function fixture(count,saved,worn){
+ const d=W.empty(),seed=W.demo().slice(0,3);
+ d.items=Array.from({length:count},(_,i)=>({...seed[i%3],id:'g'+i,name:'Synthetic Écru 🧥 '+i,asset:null,provenance:'owned',photo:original,contentVersion:'v'+i}));
+ const c=createCanvas(512,640),ctx=c.getContext('2d');ctx.fillStyle='#4b6654';ctx.fillRect(12,12,450,600);
+ d.items[0].photoView={...W.photoPrep.initial(),image:new Blob([c.toBuffer('image/png')],{type:'image/png'})};
+ const pieces=d.items.slice(0,3),make=(n,wear)=>({...W.snapshot(pieces,'everyday','Historical '+n,wear?original:null),id:(wear?'w':'s')+n,construction:W.construction.infer(pieces),method:'manual'});
+ d.looks=Array.from({length:saved},(_,i)=>make(i,false));
+ d.worn=Array.from({length:worn},(_,i)=>make(i,true));
+ d.items[0].name='Edited current record';d.items[0].contentVersion='edited';d.items[0].archived=true;
+ return d;
+}
+// Minimal deterministic event fixture for the supported storage interactions.
+// Staged put does not become durable until tx.oncomplete. No browser claims.
+function fakeFactory(initial){
+ let durable=structuredClone(initial),fault=null,openFault=null,closes=0;
+ const requests=[];
+ const factory={open(){
+  const req={result:{close(){closes++;},transaction(_name,mode){
+   if(fault==='closed')throw Object.assign(Error('closed'),{name:'InvalidStateError'});
+   const tx={error:null,aborted:false,abort(){if(tx.aborted)return;tx.aborted=true;queueMicrotask(()=>tx.onabort?.());}};
+   let staged;
+   tx.objectStore=()=>({
+    get(){const get={};queueMicrotask(()=>{
+     if(fault==='read-error'){get.error=Error('read failed');get.onerror?.();tx.abort();return;}
+     get.result=structuredClone(durable);get.onsuccess?.();
+     queueMicrotask(()=>{if(tx.aborted)return;if(staged!==undefined)durable=staged;tx.oncomplete?.();});
+    });return get;},
+    put(value){assert.equal(mode,'readwrite');const put={};requests.push(put);
+     if(fault==='quota'){queueMicrotask(()=>{put.error=Object.assign(Error('quota'),{name:'QuotaExceededError'});put.onerror?.();tx.abort();});}
+     else{staged=structuredClone(value);queueMicrotask(()=>{put.onsuccess?.();if(fault==='abort-after-put'){tx.error=Error('interrupted transaction');tx.abort();}});}
+     return put;}
+   });
+   return tx;
+  }}};
+  if(openFault==='blocked')queueMicrotask(()=>req.onblocked?.());
+  else if(openFault==='late')setTimeout(()=>req.onsuccess?.(),20);
+  else queueMicrotask(()=>req.onsuccess?.());
+  return req;
+ }};
+ return {factory,setFault:v=>fault=v,setOpen:v=>openFault=v,read:()=>structuredClone(durable),requests,closes:()=>closes};
+}
+(async()=>{
+ const d=fixture(150,100,100),backup=await B.encode(d),budget=B.budget(d);
+ assert.equal(backup.size,B.estimate(d));assert.equal(budget.size,backup.size);
+ assert.equal(budget.remaining,B.CAP-backup.size);assert(budget.closet+budget.saved+budget.worn<budget.size);
+ assert(budget.saved>budget.closet&&budget.worn>budget.saved);
+ let verified=0,inFlight=0;const ph=await sha(original),view=await sha(d.items[0].photoView.image);
+ const progress=[];
+ const recovered=await B.decode(backup,{verify:async photo=>{
+  assert.equal(++inFlight,1);const hash=await sha(photo);assert([ph,view].includes(hash));verified++;inFlight--;
+ },onProgress:p=>progress.push(p)});
+ assert.equal(verified,2); // two distinct byte/MIME payloads, 1051 logical references
+ assert.equal(progress[0].completed,0);assert.equal(progress.at(-1).completed,1051);
+ const payloads=[];const collect=g=>{if(g.photo)payloads.push(g.photo);if(g.photoView)payloads.push(g.photoView.image);};
+ recovered.items.forEach(collect);for(const h of [...recovered.looks,...recovered.worn]){collect(h);h.items.forEach(collect);}
+ assert.equal(payloads.length,1051);for(const p of payloads)assert([ph,view].includes(await sha(p)));
+ assert.equal(new Set(payloads).size,2);
+ assert.equal(recovered.items.length,150);assert.equal(recovered.looks.length,100);assert.equal(recovered.worn.length,100);
+ assert.equal(recovered.items[0].contentVersion,'edited');assert.equal(recovered.looks[0].items[0].contentVersion,'v0');
+ assert.notEqual(recovered.looks[0].items[0].name,recovered.items[0].name);
+ assert.equal(await sha(recovered.looks[99].items[0].photoView.image),view);
+ assert.equal(await sha(recovered.worn[99].photo),ph);
+ for(const field of ['items','looks','worn']){
+  const over={...d,[field]:[...d[field],{...d[field][0],id:'overflow'}]};
+  assert.throws(()=>B.estimate(over),/record limit/);
+  await assert.rejects(B.encode(over),/record limit/);
+ }
+ await assert.rejects(B.encode(d,{cap:backup.size-1}),/limit/);
+ assert.equal((await B.encode(d,{cap:backup.size})).size,backup.size);
+ assert.throws(()=>B.checkWrite(W.empty(),d,backup.size-1),/backup limit/);
+ assert.equal(B.checkWrite(d,d,backup.size-1),backup.size);
+ const trimmed={...d,worn:d.worn.slice(1)};assert(B.checkWrite(d,trimmed,backup.size-1)<backup.size);
+ // Archived still occupies the same encoded image payload. Original bytes
+ // are immutable even when the historical photo is repeated.
+ const active=W.clone(d);active.items[0].archived=false;assert.equal(B.budget(active).closet,budget.closet);
+ console.log('PASS max record counts 150/100/100, exact estimate, 1051 exact photo references, two unique payload verifications, history versions, derivative, worn image, count/cap/legacy reduction guards.');
+ const raw=JSON.parse(await backup.text());raw.state.worn[99].items[2].photo.data='!!!!';
+ let calls=0;await assert.rejects(B.decode(json(raw),{verify:async()=>{calls++;}}),/encoding/);assert.equal(calls,0);
+ const ac=new AbortController();let decoded=0;
+ await assert.rejects(B.decode(backup,{signal:ac.signal,verify:async()=>{decoded++;ac.abort();}}),/cancelled/);assert.equal(decoded,1);
+ const later=new AbortController();await assert.rejects(B.decode(backup,{signal:later.signal,verify:async()=>{},onProgress:({completed})=>{if(completed===3)later.abort();}}),/cancelled/);
+ const stopped=new AbortController();stopped.abort();
+ await assert.rejects(B.decode(backup,{signal:stopped.signal,verify:async()=>assert.fail()}),/cancelled/);
+ const late=JSON.parse(await backup.text());late.state.worn[99].photo.data=btoa('not an image');
+ let rejected=0;await assert.rejects(B.decode(json(late),{verify:async p=>{if(++rejected===2){assert.equal(await p.text(),'not an image');throw Error('simulated undecodable photo');}}}),/undecodable photo/);assert.equal(rejected,2);
+ console.log('PASS late corrupt base64 rejected before image verification, cancellation before/during sequential validation and failed image validation never return restorable data.');
+ // Exercise store.js with fault events including a requested write that
+ // succeeds before an abort. Use smaller, realistic exact fixtures.
+ const start=fixture(3,1,1),fake=fakeFactory(S.envelope(start,7));
+ const a=await S.open({factory:fake.factory,name:'synthetic-resilience'}),next=W.clone(start);next.items[0].name='Next edit';
+ const before=await a.load();
+ fake.setFault('quota');await assert.rejects(a.save(7,next),e=>e.name==='QuotaExceededError'&&/storage is full/.test(e.message));
+ assert.equal((await fake.read()).revision,7);assert.equal(fake.read().data.items[0].name,before.data.items[0].name);
+ fake.setFault('abort-after-put');await assert.rejects(a.save(7,next),/interrupted transaction/);assert.equal(fake.read().revision,7);
+ fake.setFault(null);const committed=await a.save(7,next);assert.equal(committed.revision,8);assert.equal(fake.read().data.items[0].name,'Next edit');
+ const puts=fake.requests.length;await assert.rejects(a.save(7,start),/another tab/);assert.equal(fake.requests.length,puts);assert.equal(fake.read().revision,8);
+ assert.equal(await sha(fake.read().data.worn[0].photo),ph);assert.equal(await sha(fake.read().data.looks[0].items[0].photoView.image),view);
+ fake.setFault('read-error');await assert.rejects(a.load(),/read failed/);assert.equal(fake.read().revision,8);
+ fake.setFault('closed');await assert.rejects(a.load(),/connection is closed/);a.close();
+ fake.setFault(null);fake.setOpen('blocked');await assert.rejects(S.open({factory:fake.factory}),/Close other/);
+ fake.setOpen('late');const closes=fake.closes();await assert.rejects(S.open({factory:fake.factory,timeout:1}),/timed out/);await new Promise(r=>setTimeout(r,30));assert.equal(fake.closes(),closes+1);
+ const broken=fakeFactory(null),b=await S.open({factory:broken.factory});await assert.rejects(b.load(),/Missing or unsupported/);await assert.rejects(b.save(0,start),/Missing or unsupported/);assert.equal(broken.read(),null);b.close();
+ console.log('PASS fault-injected actual storage adapter: quota request error, post-put abort, commit, stale revision, closed/read failure, blocked/timed-out open and missing-record no reset.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

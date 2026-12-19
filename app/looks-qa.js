@@ -88,6 +88,15 @@
   const bad=JSON.parse(await backup.text());bad.state.worn[0].photo.data=btoa('not an image');
   await file(json(bad),'backup-input','bad-photo.json');
   ok(sheet().includes('Backup rejected. No changes made')&&(await read()).revision===revision,'valid JSON with corrupt photo rejected before write');
+  // Pause one verifier in the disposable app realm so cancellation cannot
+  // race a tiny synthetic image. This does not simulate real camera input.
+  const verifier=frame.contentWindow.WardrobeStorage.verifyPhoto;let releaseValidation;
+  frame.contentWindow.WardrobeStorage.verifyPhoto=async blob=>{await new Promise(r=>releaseValidation=r);return verifier(blob);};
+  try{
+   const pending=file(backup,'backup-input','valid.json');await wait(()=>releaseValidation&&b('cancelRestoreValidation'),'validation started');
+   click('cancelRestoreValidation');releaseValidation();await pending;
+   ok(sheet().includes('Backup validation cancelled. No changes made')&&!b('confirmRestore')&&(await read()).revision===revision,'cancel active validation keeps current data and no restore candidate');
+  }finally{frame.contentWindow.WardrobeStorage.verifyPhoto=verifier;releaseValidation?.();}
   await file(backup,'backup-input','valid.json');ok(sheet().includes('Replace your local closet?')&&sheet().includes('3 garments')&&(await read()).revision===revision,'valid backup previews counts without write');
   escKey();ok(overlay().hidden&&(await read()).revision===revision,'Escape cancels restore without write');
   settings();await file(backup,'backup-input','valid.json');click('close');

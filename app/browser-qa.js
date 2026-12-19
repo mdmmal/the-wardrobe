@@ -31,6 +31,19 @@
   await rejects(()=>WardrobeBackup.decode(new Blob([JSON.stringify(malformed)],{type:'application/json'})),'unknown backup schema rejected');
   await a.save(2,decoded);
   ok((await a.load()).revision===3,'validated restore commits');
+  // Force an actual native transaction abort after a successful put request.
+  // Only this disposable QA realm is patched, never the application database.
+  const originalPut=IDBObjectStore.prototype.put;
+  IDBObjectStore.prototype.put=function(...args){const tx=this.transaction,req=originalPut.apply(this,args);req.addEventListener('success',()=>tx.abort(),{once:true});return req;};
+  const interrupted=W.clone(decoded);interrupted.items[0].name='Must not commit';
+  try{await rejects(()=>a.save(3,interrupted),'native transaction abort after successful put rejects');}
+  finally{IDBObjectStore.prototype.put=originalPut;}
+  const afterAbort=await a.load();
+  ok(afterAbort.revision===3&&afterAbort.data.items[0].name===decoded.items[0].name,'native aborted transaction retains prior revision and bytes');
+  // Concurrent same-revision writes have exactly one winner.
+  const left=W.clone(decoded),right=W.clone(decoded);left.items[0].name='Writer A';right.items[0].name='Writer B';
+  const racing=await Promise.allSettled([a.save(3,left),b.save(3,right)]);
+  ok(racing.filter(r=>r.status==='fulfilled').length===1&&racing.filter(r=>r.status==='rejected').length===1&&(await a.load()).revision===4,'native same-revision concurrent writers cannot both commit');
   // Simulate missing record in an established store, not a fresh database.
   a.close();b.close();a=b=null;
   const raw=await new Promise((resolve,reject)=>{let r=indexedDB.open(name,1);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
