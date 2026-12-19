@@ -8,11 +8,11 @@ const nodes=new Map(),listeners={};
 const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,inert:false,textContent:'',innerHTML:'',style:{},focus(){},setAttribute(){},removeAttribute(){},isConnected:true});return nodes.get(id)};
 const document={body:node('body'),activeElement:node('main'),getElementById:node,addEventListener:(type,fn)=>listeners[type]=fn};
 const verify=async blob=>{assert.equal(blob.type,'image/png');assert(Buffer.from(await blob.arrayBuffer()).equals(png));return blob;};
-const context={Wardrobe:W,WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeOrderPlanner:require('./order-planner'),WardrobeBackup:B,WardrobeStorage:{verifyPhoto:verify},Blob,URL,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),verify,Buffer};
+const context={Wardrobe:W,WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeOrderPlanner:require('./order-planner'),WardrobeCapture:require('./capture-guide'),WardrobeBackup:B,WardrobeStorage:{verifyPhoto:verify},Blob,URL,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),verify,Buffer};
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 // Keep real UI action registration and rendering helpers; skip only live boot.
 const ui=read('ui.js').split("document.addEventListener('error'")[0];
-const source=['model.js','domain.js','order-ui.js'].map(read).join('\n')+'\n'+ui;
+const source=['model.js','domain.js','order-ui.js','capture-ui.js'].map(read).join('\n')+'\n'+ui;
 const run=vm.runInNewContext(source+`
 (async()=>{
  let durable={data:W.empty(),revision:0},writes=0,fail=false;
@@ -31,6 +31,44 @@ const run=vm.runInNewContext(source+`
   state.form.name=name;state.form.details=details;state.form.tags=['Everyday','Streetwear','Elevated casual'];await actions.savePiece('');
   assert.equal(state.form,null);return record.data.items.find(g=>g.name===name).id;
  }
+ actions.add();assert(!markup.includes('openCaptureGuide'));
+ actions.formRole('top');assert(markup.includes('openCaptureGuide'));
+ state.form.details={sleeves:'long'};actions.openCaptureGuide();
+ assert(el('sheet').innerHTML.includes('Long-sleeve top or knit')&&captureGuideSession.key==='long-top');
+ assert(el('capture-controls').innerHTML.includes('Choose photo instead'));
+ assert(!el('capture-controls').innerHTML.includes('Start camera'));
+ await actions.captureStart();assert.equal(captureGuideSession.camera.status().phase,'idle');
+ setCaptureGuide('sleeveless');assert(captureGuideSession.key==='sleeveless');
+ setCaptureGuide('belt');assert(captureGuideSession.key==='sleeveless');
+ assert.equal(state.form.details.sleeves,'long');assert.equal(state.form.photo,null);
+ actions.close();assert(!captureGuideSession);actions.discardAdd();assert.equal(writes,0);
+ console.log('PASS: guided intake is optional, metadata-guided but nonmutating, unavailable camera fallback, category-scoped guide choice and cancellation.');
+ // A granted synthetic stream invokes the real review/accept action. The
+ // native canvas encoder itself is exercised in capture-guide-test.cjs.
+ globalThis.isSecureContext=true;const cameraPhoto=new Blob(['fixture'],{type:'image/jpeg'}),tracks=[];
+ globalThis.navigator={mediaDevices:{getUserMedia:async c=>{
+  assert.equal(c.audio,false);assert.equal(c.video.facingMode.ideal,'environment');
+  const track={stop(){this.stopped=true},addEventListener(){},removeEventListener(){}};
+  tracks.push(track);return {getTracks:()=>[track],getVideoTracks:()=>[track]};
+ }}};
+ Object.assign(el('capture-video'),{videoWidth:640,videoHeight:480,readyState:2,play:async()=>{},pause(){}});
+ document.createElement=()=>({getContext:()=>({drawImage(){}}),toBlob:cb=>cb(cameraPhoto)});
+ actions.add();await intakePhoto(image);actions.formRole('top');actions.formColor('Cream');
+ actions.openCaptureGuide();assert.equal(tracks.length,0);
+ await actions.captureStart();assert.equal(captureGuideSession.camera.status().phase,'live');
+ await actions.captureTake();assert.equal(captureGuideSession.camera.status().phase,'review');
+ assert(tracks[0].stopped);assert.equal(state.form.photo,image);
+ actions.close();assert.equal(state.form.photo,image);assert.equal(writes,0);
+ actions.openCaptureGuide();await actions.captureStart();await actions.captureTake();
+ await actions.captureStart();assert(tracks[1].stopped);assert.equal(state.form.photo,image);
+ await actions.captureTake();assert(tracks[2].stopped);
+ WardrobeStorage.verifyPhoto=async p=>{assert.equal(p,cameraPhoto);return p};
+ await actions.captureUse();assert(!captureGuideSession);assert.equal(state.form.photo,cameraPhoto);
+ assert.equal(state.form.color,'Cream');assert.equal(writes,0);
+ WardrobeStorage.verifyPhoto=verify;delete globalThis.navigator;delete globalThis.isSecureContext;
+ actions.discardAdd();
+ console.log('PASS: guided capture review, cancel, retake and explicit intake acceptance; no automatic persistence.');
+
  const top=await add('top','White','Regular','White shirt',{subtype:'dress-shirt',collar:'point',length:'regular',material:'cotton'});
  const bottom=await add('bottom','Navy','Wide','Navy trouser',{subtype:'trousers',front:'pleated',waist:'high',waistband:'belt-loops',hem:'cuffed'});
  const shoe=await add('shoes','Brown','Regular','Brown penny',{subtype:'loafer',material:'leather'});

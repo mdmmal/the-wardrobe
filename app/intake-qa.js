@@ -52,6 +52,47 @@
   ok(doc().getElementById('form-error').textContent.includes('could not be decoded')&&main().includes('QA cream tee')&&button('savePiece').disabled,'decode failure retains draft metadata and blocks empty photo save');
   await input(fixture);
   ok(!button('savePiece').disabled&&doc().querySelector('.photo-box img'),'valid PNG previews and enables save');
+  // Inject disposable streams, never prompt for or read a physical camera.
+  const beforeGuided=doc().querySelector('.photo-box img').src;
+  const md=frame.contentWindow.navigator.mediaDevices;
+  if(md&&frame.contentWindow.isSecureContext){
+   const prior=Object.getOwnPropertyDescriptor(md,'getUserMedia');
+   let requested=0,stream=null,timer=null;
+   const replace=fn=>Object.defineProperty(md,'getUserMedia',{value:fn,configurable:true});
+   try{
+    replace(async()=>{requested++;throw Object.assign(new Error('Synthetic permission rejection'),{name:'NotAllowedError'});});
+    click('openCaptureGuide');
+    ok(requested===0&&doc().querySelector('#capture-outline svg')&&button('capturePicker'),'guides visible with native picker and no implicit camera request');
+    const guide=doc().getElementById('capture-guide-choice');guide.value='long-top';guide.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));
+    ok(doc().getElementById('capture-guide-tip').textContent.length>0&&guide.value==='long-top','category-specific outline selectable');
+    click('captureStart');await wait(()=>doc().getElementById('capture-status').textContent.includes('permission was not granted'),'synthetic denial');
+    ok(requested===1&&button('capturePicker'),'denied permission offers native fallback');click('close');
+    ok(doc().querySelector('.photo-box img').src===beforeGuided,'cancel preserves accepted original');
+    const src=doc().createElement('canvas');src.width=320;src.height=240;
+    const ctx=src.getContext('2d');const paint=()=>{ctx.fillStyle='#3e526d';ctx.fillRect(0,0,320,240);ctx.fillStyle='#c23c27';ctx.fillRect(0,0,40,40);};
+    if(typeof src.captureStream==='function'){
+     let track;
+     replace(async constraints=>{
+      requested++;if(constraints.audio!==false||constraints.video.facingMode.ideal!=='environment')throw Error('Unexpected camera constraints');
+      paint();stream=src.captureStream(12);track=stream.getVideoTracks()[0];clearInterval(timer);timer=setInterval(paint,80);return stream;
+     });
+     const take=async()=>{click('openCaptureGuide');click('captureStart');await wait(()=>button('captureTake'),'synthetic stream live');
+      const stage=doc().getElementById('capture-stage').getBoundingClientRect();
+      ok(Math.abs(stage.width/stage.height-4/3)<.04,'preview retains full synthetic camera aspect');
+      click('captureTake');await wait(()=>button('captureUse'),'synthetic review');
+      const img=doc().getElementById('capture-review');await img.decode();
+      ok(track.readyState==='ended'&&doc().getElementById('capture-outline').hidden&&img.naturalWidth===320&&img.naturalHeight===240,'review preserves full frame and stops camera');
+      const verify=doc().createElement('canvas');verify.width=320;verify.height=240;const v=verify.getContext('2d');v.drawImage(img,0,0);const pixel=v.getImageData(5,5,1,1).data;const center=v.getImageData(160,120,1,1).data;
+      ok(pixel[0]>150&&pixel[2]<80&&center[2]>80&&center[0]<100,'clean JPEG review includes corners and center without guide');
+     };
+     await take();click('close');ok(doc().querySelector('.photo-box img').src===beforeGuided,'cancel captured review leaves draft original');
+     await take();click('captureUse');await idle();
+     ok(!button('savePiece').disabled&&doc().querySelector('.photo-box img').src!==beforeGuided&&(await read()).data.items.length===0,'explicit capture acceptance changes draft only');
+     await input(fixture);
+    }else log('NOT RUN synthetic live stream: canvas.captureStream unavailable');
+   }finally{clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());if(prior)Object.defineProperty(md,'getUserMedia',prior);else delete md.getUserMedia;}
+  }else log('NOT RUN guided camera scenario: secure camera API unavailable');
+
   click('openColorSampler');await wait(()=>button('sampleColorPoint')&&doc().getElementById('color-sample-frame')?.width===512,'sampling photo loaded');
   doc().querySelector('.sample-position').open=true;click('sampleColorPoint');
   ok(doc().getElementById('sample-color-result').textContent.includes('#3E526D')&&sheet().includes('Closest wardrobe colors')&&doc().querySelector('#sample-color-result [data-act="formColor"][data-val="Navy"]'),'center photo sample offers actual swatch and close navy family');

@@ -1,5 +1,9 @@
 # Change ledger — The Wardrobe
 
+## Guided garment capture (2026-12-19)
+- Optional category-first outlines, explicit local rear-camera request, full-aspect clean JPEG review, native picker fallback and explicit acceptance. Stop streams on cancel, capture, background and stale permission results. No changes to schema, artwork, ownership or release.
+- Full source suite passes, synthetic camera lifecycle and UI-action regressions; native current browser NOT RUN (missing executable / download rejected); actual iPhone and owner capture quality deferred. See docs/56. Next: representative photo-quality diagnostics.
+
 ## Initially unavailable variant replacement guard (2026-12-19)
 - Initial unavailable/mismatched offers for unfilled needs retain the original retailer constraint, with explicit same-store replacement review; preserve previous request and selected offer. Added action regression.
 
