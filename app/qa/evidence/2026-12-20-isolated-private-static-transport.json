@@ -1,0 +1,206 @@
+{
+  "scope": "Official authenticated Sites service access; synthetic static assets only; no browser session or owner data",
+  "date": "2026-12-20T21:35:07.809109+00:00",
+  "checks": [
+    {
+      "file": "app-shell.txt",
+      "status": 200,
+      "bytes": 6588648,
+      "expectedBytes": 6588648,
+      "sha256": "4e98a1dbe0502b628b242688c0707d21aeb7c265876bd6f2dc0f8162b2f5225e",
+      "expectedSha256": "4e98a1dbe0502b628b242688c0707d21aeb7c265876bd6f2dc0f8162b2f5225e",
+      "exact": true,
+      "mime": "text/plain"
+    },
+    {
+      "file": "icon-180.png",
+      "status": 200,
+      "bytes": 2887,
+      "expectedBytes": 2887,
+      "sha256": "2a65ebc730109113491a7b88bdcf2fede72698eed576788f6934d01000eb80bd",
+      "expectedSha256": "2a65ebc730109113491a7b88bdcf2fede72698eed576788f6934d01000eb80bd",
+      "exact": true,
+      "mime": "image/png"
+    },
+    {
+      "file": "icon-192.png",
+      "status": 200,
+      "bytes": 3136,
+      "expectedBytes": 3136,
+      "sha256": "1a19864d51564ed113084b5c46f202427ea94dce9c7f312666bdc50365b1b48b",
+      "expectedSha256": "1a19864d51564ed113084b5c46f202427ea94dce9c7f312666bdc50365b1b48b",
+      "exact": true,
+      "mime": "image/png"
+    },
+    {
+      "file": "icon-512.png",
+      "status": 200,
+      "bytes": 9161,
+      "expectedBytes": 9161,
+      "sha256": "7984b8edd494d197f8bcf262bd68984253afb7d1d95ad0a0d6fd4e5338db92d1",
+      "expectedSha256": "7984b8edd494d197f8bcf262bd68984253afb7d1d95ad0a0d6fd4e5338db92d1",
+      "exact": true,
+      "mime": "image/png"
+    },
+    {
+      "file": "manifest.webmanifest",
+      "status": 200,
+      "bytes": 378,
+      "expectedBytes": 378,
+      "sha256": "e78ae369b4f319a27624c8457f0d8cb3c156ecce5b75071423cf40c2af6fd6a3",
+      "expectedSha256": "e78ae369b4f319a27624c8457f0d8cb3c156ecce5b75071423cf40c2af6fd6a3",
+      "exact": true,
+      "mime": "application/manifest+json"
+    },
+    {
+      "file": "sw.js",
+      "status": 200,
+      "bytes": 10611,
+      "expectedBytes": 10611,
+      "sha256": "f0ee1fa38bc5d8c220f1d45c3c57ba7eba064f8353b3448abbdd9a24bdba49ff",
+      "expectedSha256": "f0ee1fa38bc5d8c220f1d45c3c57ba7eba064f8353b3448abbdd9a24bdba49ff",
+      "exact": true,
+      "mime": "text/javascript"
+    },
+    {
+      "file": "vision/9c35b0c073ab9fd304ec24c05877b2cfc7ad5aca8ffd6cc1b920d7467ee8b449/NOTICE.txt",
+      "status": 200,
+      "bytes": 353799,
+      "expectedBytes": 353799,
+      "sha256": "4dd43df3b24455a129fafb4cbe848d26a6ff24e794fcbe0cf7c4f50c1512e335",
+      "expectedSha256": "4dd43df3b24455a129fafb4cbe848d26a6ff24e794fcbe0cf7c4f50c1512e335",
+      "exact": true,
+      "mime": "text/plain"
+    },
+    {
+      "file": "vision/9c35b0c073ab9fd304ec24c05877b2cfc7ad5aca8ffd6cc1b920d7467ee8b449/client.mjs",
+      "status": 200,
+      "bytes": 1288,
+      "expectedBytes": 1288,
+      "sha256": "7ea4338fee16af798df6fcf356803903608e079895ca6d581ecebe7eb40ea04e",
+      "expectedSha256": "7ea4338fee16af798df6fcf356803903608e079895ca6d581ecebe7eb40ea04e",
+      "exact": true,
+      "mime": "text/javascript"
+    },
+    {
+      "file": "vision/9c35b0c073ab9fd304ec24c05877b2cfc7ad5aca8ffd6cc1b920d7467ee8b449/foreground.mjs",
+      "status": 200,
+      "bytes": 5939,
+      "expectedBytes": 5939,
+      "sha256": "2f2c6b816e3446627fd8ff703566ee1a0784ac274d5e762d1502ed94e2e27036",
+      "expectedSha256": "2f2c6b816e3446627fd8ff703566ee1a0784ac274d5e762d1502ed94e2e27036",
+      "exact": true,
+      "mime": "text/javascript"
+    },
+    {
+      "file": "vision/9c35b0c073ab9fd304ec24c05877b2cfc7ad5aca8ffd6cc1b920d7467ee8b449/models/synthetic.onnx",
+      "status": 200,
+      "bytes": 4574861,
+      "expectedBytes": 4574861,
+      "sha256": "beaab4a2790fa8239b80001280cadca695b406b286772304101c80c638203c76",
+      "expectedSha256": "beaab4a2790fa8239b80001280cadca695b406b286772304101c80c638203c76",
+      "exact": true,
+      "mime": "application/octet-stream"
+    },
+    {
+      "file": "vision/9c35b0c073ab9fd304ec24c05877b2cfc7ad5aca8ffd6cc1b920d7467ee8b449/pin.mjs",
+      "status": 200,
+      "bytes": 595,
+      "expectedBytes": 595,
+      "sha256": "e2ae3351e083009911e297b81aa20fb2b8955961611a2cf2f14639ffb143dc64",
+      "expectedSha256": "e2ae3351e083009911e297b81aa20fb2b8955961611a2cf2f14639ffb143dc64",
+      "exact": true,
+      "mime": "text/javascript"
+    },
+    {
+      "file": "vision/9c35b0c073ab9fd304ec24c05877b2cfc7ad5aca8ffd6cc1b920d7467ee8b449/preview.mjs",
+      "status": 200,
+      "bytes": 2265,
+      "expectedBytes": 2265,
+      "sha256": "53d02ebc1906d2d28943cb06af99ff147f2dd55486ab0f3a395e03b27571790b",
+      "expectedSha256": "53d02ebc1906d2d28943cb06af99ff147f2dd55486ab0f3a395e03b27571790b",
+      "exact": true,
+      "mime": "text/javascript"
+    },
+    {
+      "file": "vision/9c35b0c073ab9fd304ec24c05877b2cfc7ad5aca8ffd6cc1b920d7467ee8b449/runtime/inner.mjs",
+      "status": 200,
+      "bytes": 24738,
+      "expectedBytes": 24738,
+      "sha256": "8f2c8b5348a764702f85c5014c8e8f4fa33b2f9dd60db8187772bc02d9259218",
+      "expectedSha256": "8f2c8b5348a764702f85c5014c8e8f4fa33b2f9dd60db8187772bc02d9259218",
+      "exact": true,
+      "mime": "text/javascript"
+    },
+    {
+      "file": "vision/9c35b0c073ab9fd304ec24c05877b2cfc7ad5aca8ffd6cc1b920d7467ee8b449/runtime/outer.mjs",
+      "status": 200,
+      "bytes": 53725,
+      "expectedBytes": 53725,
+      "sha256": "3af1797b27ebbcd2b4943b3f2c1cf83eff033c728bb3c8eec234cb79f2d5986d",
+      "expectedSha256": "3af1797b27ebbcd2b4943b3f2c1cf83eff033c728bb3c8eec234cb79f2d5986d",
+      "exact": true,
+      "mime": "text/javascript"
+    },
+    {
+      "file": "vision/9c35b0c073ab9fd304ec24c05877b2cfc7ad5aca8ffd6cc1b920d7467ee8b449/runtime/test.wasm",
+      "status": 200,
+      "bytes": 14848852,
+      "expectedBytes": 14848852,
+      "sha256": "f2531351efa3b927a1333afaa1d983ca38e72375a07622f35bfd011349d62ca7",
+      "expectedSha256": "f2531351efa3b927a1333afaa1d983ca38e72375a07622f35bfd011349d62ca7",
+      "exact": true,
+      "mime": "application/wasm"
+    },
+    {
+      "file": "vision/9c35b0c073ab9fd304ec24c05877b2cfc7ad5aca8ffd6cc1b920d7467ee8b449/worker.mjs",
+      "status": 200,
+      "bytes": 1832,
+      "expectedBytes": 1832,
+      "sha256": "868402660899928648741a71b840f58571ca4a2839421e585626a2eb9aa01635",
+      "expectedSha256": "868402660899928648741a71b840f58571ca4a2839421e585626a2eb9aa01635",
+      "exact": true,
+      "mime": "text/javascript"
+    },
+    {
+      "file": "index.html",
+      "status": 307,
+      "exact": false,
+      "mime": ""
+    }
+  ],
+  "htmlNavigation": [
+    {
+      "path": "/index.html",
+      "status": 307,
+      "redirectLocation": "/"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 6588648,
+      "mime": "text/html",
+      "sha256": "ae9646e59b843dfe25f6122ac0726f22873b648942c0d023756a1722a10f422c",
+      "exactUnmodifiedHTML": true,
+      "diagnosticControlsPresent": true
+    }
+  ],
+  "probe": "Separate owner-only synthetic Site (Cloudflare); no wardrobe code, data, model weights or QA app artifacts",
+  "archiveBytes": 17620612,
+  "staticBytes": 33071363,
+  "archiveMembers": 18,
+  "staticAssets": 17,
+  "exactCanonicalAssets": 17,
+  "privatePolicy": {
+    "role": "owner",
+    "mode": "custom",
+    "allowedUsers": 1,
+    "allowedGroups": 0
+  },
+  "anonymousBrowser": "Actual private sign-in gate observed; continued to ChatGPT login; signed-in visitor checks NOT RUN",
+  "localSyntheticWasm": "Valid module executed in Node, answer 42; not ONNX inference",
+  "existingWardrobeSite": "Version 5; no app modifications; no migration or owner data touched",
+  "sourceCommit": "803a71e8d7a9a9c71d22e715a89acb4b990c9454",
+  "signedInBrowserChecks": "NOT RUN \u2014 requires owner session",
+  "notes": "index.html 307 canonical redirect to /; / returns exact expected HTML. Other 16 static assets HTTP 200 and exact. Service token was used only for official service access and not persisted or returned."
+}

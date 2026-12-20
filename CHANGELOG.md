@@ -1,3 +1,7 @@
+# Phase 8 isolated private static transport validation (December 20, 2026)
+- Independent owner-private synthetic diagnostic published with same 17 static asset sizes (33,071,363 raw bytes); 18 archive members hash-verified, compressed archive larger than candidate. Actual authenticated service transport delivered all 17 canonical assets exactly, including correct JS/WASM/text MIME, nested paths and canonical HTML redirect. No Wardrobe QA, model binaries, user data or live Site changes.
+- Docs/83 and HTTP evidence; signed-in Chrome/iPhone worker/cache suite NOT RUN (cloud browser reached ChatGPT login). No app source change, no new app regression claimed. Next: owner iPhone browser diagnostic (20 checks), then release decision and real garment testing.
+
 # Phase 2 / 8 model distribution notices and static preflight (December 20, 2026)
 - Pinned exact upstream U2NET, rembg and ORT 1.31.1 licenses/full third-party notices; reproduce and present the integrity-verified combined notice offline. Unmodified runtime/model bytes, optional download and original protections unchanged. Explicit model-conversion/training-data qualification; no commercial clearance claim.
 - New candidate 6d9f207d644d79948b73 / 19.9 MB pack reproduced byte-identically; 18 local archive member hashes verified, max file below documented Cloudflare limit. Source 35/35 / 142 lines; alternate Chromium 11/11 / 389 checks, native optional candidate 10/10, exact v5 upgrade/recovery 4/4. Docs/82; actual private-host MIME/delivery, iPhone and owner acceptance remain pending. Live v5 untouched.
