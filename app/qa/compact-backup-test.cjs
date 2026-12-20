@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),{createHash}=require('node:crypto'),{createCanvas,loadImage}=require('@napi-rs/canvas');
-const W=require('../wardrobe-core'),B=require('../backup'),Q=require('./compact-backup.cjs');
+const W=require('../wardrobe-core'),B=require('../backup'),Q=process.argv.includes('--runtime')?require('../compact-backup'):require('./compact-backup.cjs');
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const sha=async b=>hash(Buffer.from(await b.arrayBuffer()));
 function image(seed,w=32,h=32,format='image/png'){

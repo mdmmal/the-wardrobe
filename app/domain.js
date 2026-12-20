@@ -115,8 +115,8 @@ async function persist(change,{reset=false}={}){
  busy=true;document.body.setAttribute('aria-busy','true');
  try{
   const data=W.clone(record.data);
-  change(data);W.validate(data);WardrobeBackup.checkWrite(record.data,data);
-  const committed=await store.save(record.revision,data);
+  change(data);W.validate(data);const capacity=await WardrobeCompactBackup.checkWrite(record.data,data);
+  const committed=await store.save(record.revision,data,{requiresCompact:capacity.requiresCompact});
   record=committed;syncOwned(record.data,{reset});
   return true;
  }finally{busy=false;document.body.removeAttribute('aria-busy');}

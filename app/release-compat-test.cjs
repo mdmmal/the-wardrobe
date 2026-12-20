@@ -74,7 +74,7 @@ async function exact(a,b){
  raw.format='wardrobe-local-backup';await exact(await B.decode(pack(raw),{verify}),prepared);
  // Unknown wrappers/record compatibility versions are not silently accepted.
  raw.format='unknown-future-format';await assert.rejects(B.decode(pack(raw),{verify}),/Wardrobe backup/i);
- assert.throws(()=>S.check({...richRecord,version:3}),/unsupported/i);
+ assert.throws(()=>S.check({...richRecord,version:4}),/unsupported/i);
  const sim=storage(cleanRecord),current=await S.open({factory:sim.factory,name:'synthetic-upgrade'});
  await exact((await current.load()).data,base);assert.equal(sim.read().version,1);assert.equal(sim.puts(),0);
  sim.fail(true);await assert.rejects(current.save(7,prepared),/interrupted write/);assert.equal(sim.read().version,1);assert.equal(sim.read().revision,7);
@@ -109,6 +109,14 @@ async function exact(a,b){
  // downgrading its record marker even if photos are explicitly removed.
  const reduced=await current.save(8,base);
  assert.equal(reduced.version,2);assert.equal(sim.read().revision,9);
+ await exact(sim.read().data,base);
+ sim.fail(true);await assert.rejects(current.save(9,prepared,{requiresCompact:true}),/interrupted write/);
+ assert.equal(sim.read().version,2);assert.equal(sim.read().revision,9);
+ sim.fail(false);const compact=await current.save(9,prepared,{requiresCompact:true});
+ assert.equal(compact.version,3);assert.equal(sim.read().revision,10);await exact(sim.read().data,prepared);
+ await assert.rejects(current.save(9,base),/another tab/);
+ assert.equal((await current.save(10,base)).version,3);assert.equal(sim.read().version,3);
  await exact(sim.read().data,base);current.close();
+ console.log('PASS compact-only compatibility marker commits atomically, refuses stale writes, sticks after reducing capacity.');
  console.log('PASS release compatibility: no automatic migration write, failed update preserves v1, atomic v2 fence, history-only detection, exact original/prepared bytes, previous JSON import and sticky compatibility marker.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

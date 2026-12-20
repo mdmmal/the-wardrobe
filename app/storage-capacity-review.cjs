@@ -1,6 +1,6 @@
 /* Opt-in desktop capacity review. Synthetic distinct JPEGs only; no device,
  * private photos, IndexedDB, output backup files or production changes.
- * Run: node app/storage-capacity-review.cjs [--restore] */
+ * Run: node app/storage-capacity-review.cjs [--restore|--compact] */
 'use strict';
 const assert=require('node:assert/strict'),crypto=require('node:crypto');
 const {createCanvas,loadImage}=require('@napi-rs/canvas');
@@ -27,6 +27,38 @@ async function main(){
   const next={...state,items:[...state.items,g]};B.checkWrite(state,next);state.items.push(g);byId.set(id,sha);
  }
  W.validate(state);
+ if(process.argv.includes('--compact')){
+  const C=require('./compact-backup'),closet=await C.encode(state),closetJSON=B.estimate(state);
+  // 20 saved and 20 worn snapshots exercise the exact same original 20
+  // JPEGs. Every worn photo is an existing distinct byte payload.
+  for(let i=0;i<40;i++){
+   const wear=i%2===1,selected=state.items.slice((i*3)%18,(i*3)%18+3);
+   const s={...W.snapshot(selected,'everyday','Synthetic compact capacity '+i,wear?state.items[(i+5)%COUNT].photo:null),id:(wear?'w':'s')+i};
+   state[wear?'worn':'looks'].push(s);
+  }
+  const start=performance.now(),guard=await C.checkWrite(W.empty(),state);
+  const guardMs=Math.round(performance.now()-start);assert(guard.requiresCompact);
+  const encodedStart=performance.now(),file=await C.encode(state),encodeMs=Math.round(performance.now()-encodedStart);
+  assert.equal(file.size,guard.compactBytes);assert(file.size<=B.CAP);
+  assert(B.estimate(state)>B.CAP);
+  let decodes=0;const decodeStart=performance.now();
+  const restored=await C.decode(file,{verify:async blob=>{
+   const result=await P.verifyPhoto(blob,{decode:async b=>{const im=await loadImage(Buffer.from(await b.arrayBuffer()));return {width:im.width,height:im.height}}});
+   assert(hashes.has(await digest(result)));decodes++;return result;
+  }});
+  const decodeMs=Math.round(performance.now()-decodeStart);
+  let references=0;for(const g of [...restored.items,...restored.looks.flatMap(s=>s.items),...restored.worn.flatMap(s=>s.items)]){
+   assert.equal(await digest(g.photo),byId.get(g.id));references++;
+  }
+  for(const slot of ['looks','worn'])for(let i=0;i<state[slot].length;i++){
+   const entry=state[slot][i],back=restored[slot][i];assert.equal(entry.id,back.id);
+   if(entry.photo){assert.equal(await digest(entry.photo),await digest(back.photo));references++;}
+  }
+  assert.equal(decodes,COUNT);assert.equal(references,160);
+  console.log(JSON.stringify({source:'synthetic distinct JPEGs (noise textures, not phone photos)',dimensions:[WIDTH,HEIGHT],garments:COUNT,uniqueHashes:hashes.size,minBytes:Math.min(...sizes),maxBytes:Math.max(...sizes),saved:state.looks.length,worn:state.worn.length,closetOnlyJSONBytes:closetJSON,closetOnlyCompactBytes:closet.size,logicalJSONBytes:guard.legacyBytes,compactBytes:file.size,guardMs,encodeMs,decodeMs,uniqueNativeDecodes:decodes,exactPhotoReferences:references,peakRSSMiB:Math.round(process.resourceUsage().maxRSS/1024)},null,2));
+  console.log('PASS: compact guard and full native-decoded hash-checked restore beyond legacy JSON capacity.');
+  return;
+ }
  const closetBudget=B.budget(state),raw=sizes.reduce((a,b)=>a+b,0);
  const archived={...state,items:state.items.map(g=>({...g,archived:true}))};
  assert.equal(B.budget(archived).closet,closetBudget.closet);

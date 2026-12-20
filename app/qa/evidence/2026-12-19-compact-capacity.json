@@ -1,0 +1,26 @@
+{
+  "source": "synthetic distinct JPEGs (noise textures, not phone photos)",
+  "dimensions": [
+    2048,
+    1536
+  ],
+  "garments": 20,
+  "uniqueHashes": 20,
+  "minBytes": 2588005,
+  "maxBytes": 2589493,
+  "saved": 20,
+  "worn": 20,
+  "closetOnlyJSONBytes": 69041147,
+  "closetOnlyCompactBytes": 51783850,
+  "logicalJSONBytes": 552333261,
+  "compactBytes": 51816268,
+  "guardMs": 3031,
+  "encodeMs": 2756,
+  "decodeMs": 1178,
+  "uniqueNativeDecodes": 20,
+  "exactPhotoReferences": 160,
+  "peakRSSMiB": 389,
+  "codec": "production compact v1",
+  "browserEvidence": "app/qa/evidence/2026-12-19-compact-chromium152.json",
+  "scope": "desktop Node/Canvas native image decode; no browser quota, iPhone, or real garment validation"
+}

@@ -314,7 +314,7 @@ function settings(){
  const budget=storageStatus==='ready'?WardrobeBackup.budget(record.data):null;
  const mib=n=>(n/1048576).toFixed(1)+' MiB';
  openSheet('Settings & backup','<p class="sub">Your closet stays in this browser. No wardrobe uploads.</p>'+(document.querySelector('meta[name="wardrobe-release"]')?'<div class="stack"><h3>Offline access</h3><p id="offline-status" role="status" class="sub">'+esc(window.WardrobePWA?.message||'Checking offline access…')+'</p><p class="caption">Private hosting may require sign-in. On iPhone, open directly in Safari and add to Home Screen. Local data remains on this browser or installed app; keep a private backup.</p></div>':'')+btn('Illustration downloads','artDownloads','','btn','down')+btn('Switch workspace','workspace','','btn','arrow')+storageHealthMarkup()+
- (storageStatus==='ready'?'<p class="caption">Estimated backup size: '+mib(budget.size)+' of 100 MiB'+(budget.size>budget.cap?' · collection too large to export':' · '+mib(budget.remaining)+' remaining')+'. Export regularly; the browser can erase local records.</p>'+(budget.remaining<16*1048576?'<p class="error">Backup capacity is low. Saving and wearing looks preserves photo snapshots and can increase the backup size. Export the current closet if it fits; no photos or history will be removed automatically.</p>':'')+'<p class="caption">Encoded photo data: Closet '+mib(budget.closet)+' · Saved looks '+mib(budget.saved)+' · Worn history '+mib(budget.worn)+'. History preserves its own exact photos; archiving does not reduce the backup. These figures are not browser disk usage.</p>'+btn('Export private backup','exportBackup','','btn primary','arrow')+btn('Restore backup','chooseFile','backup-input','btn','rotate')+'<input type="file" accept=".json,application/json" class="file-input" tabindex="-1" aria-hidden="true" id="backup-input" aria-label="Choose Wardrobe backup">'+btn('Cancel backup validation','cancelRestoreValidation','','btn','','id="backup-validation-cancel" hidden')+'<p class="caption">Restoring replaces your whole current closet after validation and confirmation. Backup files include original photos and are not encrypted. Backups with prepared photos require the updated app; do not downgrade after saving prepared views.</p>':'<p class="error" role="alert">'+esc(storageError||'Local storage is loading.')+'</p>')+
+ (storageStatus==='ready'?'<p class="caption">Estimated backup size (JSON): '+mib(budget.size)+' of 100 MiB'+(budget.size>budget.cap?' · compact backup required':' · '+mib(budget.remaining)+' remaining')+'. Export regularly; the browser can erase local records.</p>'+(budget.remaining<16*1048576?'<p class="error">JSON backup capacity is low. Compact backups store repeated exact photos once. New unique photos still use capacity; no photos or history will be removed automatically.</p>':'')+'<p class="caption">Encoded photo data: Closet '+mib(budget.closet)+' · Saved looks '+mib(budget.saved)+' · Worn history '+mib(budget.worn)+'. History preserves its own exact photos; archiving does not reduce the backup. These figures are not browser disk usage.</p>'+btn('Export private backup','exportBackup','','btn primary','arrow')+btn('Export compact backup','exportCompact','','btn','arrow')+'<p class="caption">The standard export uses JSON when it fits, otherwise compact. Compact stores each exact photo once, with no resizing. Compact files require this updated app.</p>'+btn('Restore backup','chooseFile','backup-input','btn','rotate')+'<input type="file" accept=".json,.wardrobe-backup,application/json,application/octet-stream" class="file-input" tabindex="-1" aria-hidden="true" id="backup-input" aria-label="Choose Wardrobe backup">'+btn('Cancel backup validation','cancelRestoreValidation','','btn','','id="backup-validation-cancel" hidden')+'<p class="caption">Restoring replaces your whole current closet after validation and confirmation. Backup files include original photos and are not encrypted. Backups with prepared photos require the updated app; do not downgrade after saving prepared views or exceeding the JSON capacity.</p>':'<p class="error" role="alert">'+esc(storageError||'Local storage is loading.')+'</p>')+
  '<div id="backup-status" role="status" aria-live="polite" tabindex="-1" class="caption"></div><p class="caption">Examples reset on reload. No live retailer data or fit prediction.</p>'); void refreshStorageHealth();
 }
 // Offline illustrations are separate from app-shell readiness and local wardrobe data.
@@ -640,19 +640,22 @@ actions.wear=async()=>{
 actions.removeLook=id=>state.mode==='sample'?sampleActions.removeLook(id):removeOwned(state.looks==='Worn'?'worn':'looks',id);
 let restoreValidation=null;
 function backupStatus(message,error=false){const x=el('backup-status');if(x){x.textContent=message;x.className=error?'error':'caption';}else toast(message);}
-actions.exportBackup=async()=>{
+async function exportPrivateBackup(forceCompact=false){
  if(busy||storageStatus!=='ready')return;
  busy=true;document.body.setAttribute('aria-busy','true');backupStatus('Preparing backup…');
  try{
   // Read the latest committed revision, not a potentially stale tab projection.
-  const latest=await store.load(),blob=await WardrobeBackup.encode(latest.data);
+  const latest=await store.load(),compact=forceCompact||WardrobeBackup.estimate(latest.data)>WardrobeBackup.CAP;
+  const blob=await (compact?WardrobeCompactBackup:WardrobeBackup).encode(latest.data);
   const url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download='wardrobe-'+new Date().toISOString().slice(0,10)+'.wardrobe-backup.json';
+  a.href=url;a.download='wardrobe-'+new Date().toISOString().slice(0,10)+(compact?'.wardrobe-backup':'.wardrobe-backup.json');
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
-  backupStatus('Private backup prepared. Check your downloads and keep the file safe.'+(W.requiresPreparedReader(latest.data)?' Restore this backup only in the updated app; older versions cannot preserve prepared photos.':''));
+  backupStatus('Private backup prepared. Check your downloads and keep the file safe.'+(compact?' Compact backup size: '+mib(blob.size)+'. Restore only in the updated app.':W.requiresPreparedReader(latest.data)?' Restore this backup only in the updated app; older versions cannot preserve prepared photos.':''));
  }catch(e){backupStatus('Backup failed: '+e.message,true);}
  finally{busy=false;document.body.removeAttribute('aria-busy');}
-};
+}
+actions.exportBackup=()=>exportPrivateBackup();
+actions.exportCompact=()=>exportPrivateBackup(true);
 async function prepareRestore(file){
  if(!file||busy||storageStatus!=='ready')return;
  busy=true;document.body.setAttribute('aria-busy','true');pendingRestore=null;
@@ -660,7 +663,7 @@ async function prepareRestore(file){
  const cancel=el('backup-validation-cancel');if(cancel){cancel.hidden=false;cancel.disabled=false;cancel.focus();}
  backupStatus('Validating backup and photos…');
  try{
-  const d=await WardrobeBackup.decode(file,{verify:WardrobeStorage.verifyPhoto,signal:controller.signal,onProgress:({completed,total})=>{
+  const d=await WardrobeCompactBackup.decode(file,{verify:WardrobeStorage.verifyPhoto,signal:controller.signal,onProgress:({completed,total})=>{
    if(!controller.signal.aborted&&(completed===0||completed===total||completed%10===0))backupStatus(total?'Validating photos: '+completed+' of '+total+'…':'Validating backup records…');
   }});
   if(controller.signal.aborted)throw Error('Backup validation cancelled.');

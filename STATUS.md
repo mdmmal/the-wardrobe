@@ -28,9 +28,8 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 ## Next up (by priority)
 
 1. **x.1** [SRC] CI on every push: Node suite, Chromium and WebKit browser runner — Workflow active; first run 50578103759 triggered all three jobs, none started because GitHub account locked due to billing. Owner directed workaround: run full local alternate Chromium regression on each increment; hosted CI and WebKit remain blocked
-3. **8.10** [PART] Regression on current HEAD — 30 source commands / 126 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 273 checks, 11 PWA checks (app/qa/evidence/2026-12-19-storage-chromium152.json); hosted CI, exact pinned browser/WebKit and owner/device still pending
-4. **8.3** [PART] Capacity against real photos — 20 distinct 2.47 MiB synthetic JPEGs: 65.84 MiB closet-only JSON; two saved + one worn = 98.76 MiB, next worn refused safely. 20 native decodes/30 exact references, 710 MiB desktop restore peak; real iPhone remains unverified. Priority: validate deduplicated compact backup and compatible write guard before adopting or raising limits (app/qa/evidence/2026-12-19-storage-capacity.json)
-5. **2.5** [PART] Phone photos and HEIC — docs/71: actual still JPEG/PNG/WebP header/size before required decode; generic MIME byte-preserved; HEIC/animation fallback; no native picker
+3. **8.10** [PART] Regression on current HEAD — 31 source commands / 130 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 284 checks incl. 61 Looks and 11 PWA (app/qa/evidence/2026-12-19-compact-chromium152.json); hosted CI, exact pinned browser/WebKit and owner/device still pending
+5. **2.5** [PART] Phone photos and HEIC — docs/71: actual still JPEG/PNG/WebP header/size before required decode; generic MIME byte-preserved; HEIC/animation fallback; no native picker. Next independent work: preparation reopen/retry and image-resource lifetime audit.
 6. **5.5** [OPEN] Sparse user feedback log (wore, disliked, avoid, favorite anchors) — no code exists; also the instrument Gate E needs
 7. **2.11** [OPEN] Test 5-10 real garments; record intake time and corrections
 8. **8.6** [OPEN] Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes
@@ -53,7 +52,7 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 - [ ] **SRC** 2.2 Quick add adapted to catalog (photo, type, color, optional reference) `V` — owner acceptance pending
 - [ ] **PART** 2.3 Search/browse facets `V` — text search and one chip filter only; no subtype/cut/material/model/mapped facets
 - [ ] **SRC** 2.4 Correction, unlink, reconfirm without duplicating items `V`
-- [ ] **PART** 2.5 Phone photos and HEIC `V` @0aa7e7d — docs/71: actual still JPEG/PNG/WebP header/size before required decode; generic MIME byte-preserved; HEIC/animation fallback; no native picker
+- [ ] **PART** 2.5 Phone photos and HEIC `V` @0aa7e7d — docs/71: actual still JPEG/PNG/WebP header/size before required decode; generic MIME byte-preserved; HEIC/animation fallback; no native picker. Next independent work: preparation reopen/retry and image-resource lifetime audit.
 - [x] 2.6 Visual swatch palette (quick and extended) `V` — canonical color keys unchanged
 - [ ] **PART** 2.7 Reversible framing and local plain-background cutout `R` — cutout: 7 exact / 7 declined / 2 wrong of 16 synthetic scenes; hard segmentation unsolved
 - [ ] **SRC** 2.8 Suggested crop with undo and explicit apply `V` — 20 suggestions, 8 refusals synthetic; real-photo accuracy unknown
@@ -123,14 +122,14 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 
 - [x] 8.1 IndexedDB store, backup/restore, snapshots, conflict and quota guards, PWA, cold offline `V+O` — prior desktop owner run plus current synthetic Chromium 152 (offline/PWA passes); actual iPhone deferred
 - [ ] **PART** 8.2 Expanded metadata/snapshots/art versions survive migration and backup `V` — source-verified at 150/100/100 caps; no native quota test
-- [ ] **PART** 8.3 Capacity against real photos `V` — 20 distinct 2.47 MiB synthetic JPEGs: 65.84 MiB closet-only JSON; two saved + one worn = 98.76 MiB, next worn refused safely. 20 native decodes/30 exact references, 710 MiB desktop restore peak; real iPhone remains unverified. Priority: validate deduplicated compact backup and compatible write guard before adopting or raising limits (app/qa/evidence/2026-12-19-storage-capacity.json)
-- [x] 8.4 Compact backup feasibility `R` — 90.8 to 29.3 MiB; QA-only, not adopted
-- [x] 8.5 Release-boundary protection (sticky record marker, prepared-JSON wrapper) `V` @81e46bd — Sticky v2 and conditional JSON wrapper source-tested; native Chromium 152 real IndexedDB marker, exact original/derivative and history pass; old-reader boundary simulated, no actual rollback; prior source SHA resolves via API
+- [ ] **PART** 8.3 Capacity against real photos `V` — Compact v1 adopted in current source; 20 distinct 2.47 MiB synthetic JPEGs + 20 saved/20 worn: repeated JSON would require 526.75 MiB, compact 49.42 MiB; 20 native decodes/160 exact references, desktop 389 MiB peak RSS. Actual Chromium crossing/auto-export/restore/restart passes; no actual iPhone Files, quota, camera memory or real garment evidence (app/qa/evidence/2026-12-19-compact-capacity.json). Device capacity remains deferred.
+- [x] 8.4 Compact backup feasibility `V` — Prior QA prototype retained; separate production compact v1 passes full codec regression, guarded capacity, native restore and exact original/history bytes; docs/72
+- [x] 8.5 Release-boundary protection (sticky record marker, prepared-JSON wrapper) `V` — Sticky v2 prepared-photo fence retained; sticky v3 compact-only capacity marker committed atomically, verified in actual Chromium IndexedDB and prior main v2 reader refusal; previous JSON wrappers retained. No actual deployed rollback; docs/70 and docs/72
 - [ ] **OPEN** 8.6 Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes `N`
 - [ ] **OPEN** 8.7 Performance on target iPhone `N`
-- [ ] **PART** 8.8 Accessibility `V` — focus policy and 5 contrast pairs source-level; no VoiceOver, 320 px, zoom
+- [ ] **PART** 8.8 Accessibility `V` — focus policy and 5 contrast pairs source-level; native Chromium 320px style/settings and focus checks pass; VoiceOver, zoom and target iPhone still unverified
 - [ ] **PART** 8.9 Release inputs reproducible `V` — Pillow 13.0.0 and npm lock pinned; sorted build inputs; release 86e2962ba49e45b6c677 byte-identical twice on one host; cross-machine equality unproven
-- [ ] **PART** 8.10 Regression on current HEAD `V+O` — 30 source commands / 126 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 273 checks, 11 PWA checks (app/qa/evidence/2026-12-19-storage-chromium152.json); hosted CI, exact pinned browser/WebKit and owner/device still pending
+- [ ] **PART** 8.10 Regression on current HEAD `V+O` — 31 source commands / 130 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 284 checks incl. 61 Looks and 11 PWA (app/qa/evidence/2026-12-19-compact-chromium152.json); hosted CI, exact pinned browser/WebKit and owner/device still pending
 - [ ] **OPEN** 8.11 Owner end-to-end trial `N`
 - [ ] **OPEN** 8.12 Final review against Design 03 with a11y evidence `N`
 

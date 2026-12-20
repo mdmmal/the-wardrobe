@@ -180,6 +180,56 @@
   ok(fits(doc().getElementById('header'))&&fits(doc().getElementById('main'))&&fits(doc().querySelector('.stage-head'))&&fits(doc().querySelector('.actionline')),'320px style controls fit their horizontal scroll region');
   settings();ok(fits(doc().getElementById('sheet')),'320px backup settings sheet has no horizontal overflow');click('close');
   frame.style.width='390px';
+  // Native compact file path, actual IndexedDB capacity crossing and restart.
+  // Distinct deterministic noise JPEGs, never real wardrobe photographs.
+  const sha=async blob=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('');
+  const currentSmall=await read();settings();downloaded=null;doc().addEventListener('click',capture,true);
+  click('exportCompact');await idle();await wait(()=>downloaded,'compact download initiated');const smallCompact=await downloaded;
+  doc().removeEventListener('click',capture,true);
+  const smallBack=await WardrobeCompactBackup.decode(smallCompact);
+  ok(downloadName.endsWith('.wardrobe-backup')&&smallCompact.size<WardrobeBackup.estimate(currentSmall.data)&&smallBack.worn[0].id===wid&&await sha(smallBack.worn[0].photo)===await sha(wornImg),'optional compact export deduplicates exact history bytes and uses distinct extension');
+  const damage=new Uint8Array([255]);await file(new Blob([smallCompact.slice(0,-1),damage]),'backup-input','damaged.wardrobe-backup');
+  ok(sheet().includes('Backup rejected. No changes made')&&(await read()).revision===currentSmall.revision&&!b('confirmRestore'),'corrupt compact bytes rejected without a restore candidate or write');
+  click('close');
+  const canvas=document.createElement('canvas');canvas.width=2048;canvas.height=1536;
+  const ctx=canvas.getContext('2d'),pixels=ctx.createImageData(canvas.width,canvas.height);let seed=0x74b21fa;
+  const large=Wardrobe.empty();
+  for(let i=0;i<decoded.items.length;i++){
+   for(let j=0;j<pixels.data.length;j+=4){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    pixels.data[j]=seed>>>24;pixels.data[j+1]=seed>>>16&255;pixels.data[j+2]=seed>>>8&255;pixels.data[j+3]=255;
+   }
+   ctx.putImageData(pixels,0,0);
+   const photo=await new Promise(r=>canvas.toBlob(r,'image/jpeg',0.94));
+   large.items.push({...decoded.items[i],photo});
+  }
+  const expectedHashes=new Map(await Promise.all(large.items.map(async g=>[g.id,await sha(g.photo)])));
+  ok(new Set(expectedHashes.values()).size===3&&large.items.every(g=>g.photo.size>1048576),'three distinct multi-megabyte native JPEGs used for capacity test');
+  for(let i=0;i<100;i++){
+   const snap={...Wardrobe.snapshot(large.items,'everyday','Synthetic capacity look'),id:'capacity-worn-'+i};
+   if(WardrobeBackup.estimate({...large,worn:[...large.worn,snap]})>WardrobeBackup.CAP)break;
+   large.worn.push(snap);
+  }
+  ok(large.worn.length>0&&large.worn.length<99&&WardrobeBackup.estimate(large)<=WardrobeBackup.CAP,'fixture approaches old JSON cap without exceeding it');
+  await mutate(d=>Object.assign(d,large));await open();
+  const beforeCapacity=await read();click('wear');await idle();const crossed=await read();
+  ok(crossed.revision===beforeCapacity.revision+1&&crossed.data.worn.length===large.worn.length+1&&crossed.version===3&&WardrobeBackup.estimate(crossed.data)>WardrobeBackup.CAP,'actual wear crosses legacy capacity only with sticky v3 record and compact guard');
+  settings();ok(sheet().includes('compact backup required'),'settings discloses when the legacy JSON budget is exceeded');
+  downloaded=null;doc().addEventListener('click',capture,true);click('exportBackup');await idle();await wait(()=>downloaded,'automatic compact download');
+  const automatic=await downloaded;doc().removeEventListener('click',capture,true);
+  ok(downloadName.endsWith('.wardrobe-backup')&&automatic.size<WardrobeBackup.CAP,'standard backup automatically selects compact when JSON no longer fits');
+  const roundtrip=await WardrobeCompactBackup.decode(automatic);
+  let exactCount=0;
+  for(const g of [...roundtrip.items,...roundtrip.worn.flatMap(w=>w.items)]){
+   if(await sha(g.photo)!==expectedHashes.get(g.id))throw Error('Compact photo bytes changed');exactCount++;
+  }
+  ok(roundtrip.worn.length===crossed.data.worn.length&&exactCount===3*(1+crossed.data.worn.length),'native compact import preserves all '+exactCount+' exact original and historical photo positions');
+  log('CAPACITY JSON '+WardrobeBackup.estimate(crossed.data)+' bytes; compact '+automatic.size+' bytes; worn '+crossed.data.worn.length);
+  await file(automatic,'backup-input','capacity.wardrobe-backup');
+  ok(sheet().includes('Replace your local closet?')&&(await read()).revision===crossed.revision,'compact restore validates before replacement');
+  click('confirmRestore');await idle();await open();const restored=await read();
+  ok(restored.version===3&&restored.data.worn.length===crossed.data.worn.length&&restored.data.worn[0].id===crossed.data.worn[0].id,'actual compact restore persists full history and v3 fence through restart');
+  await mutate(d=>Object.assign(d,Wardrobe.empty()));await open();ok((await read()).version===3,'native IndexedDB never demotes v3 even after reducing collection');
   log('ALL LOOKS & BACKUP UI CHECKS PASSED');
  }catch(e){log('FAIL '+e.stack);}
  finally{log(navigator.userAgent);document.querySelector('#cleanup').onclick=()=>{frame.src='about:blank';setTimeout(()=>{indexedDB.deleteDatabase(name);log('Disposed synthetic QA workspace.');},300);};}
