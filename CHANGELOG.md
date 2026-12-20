@@ -1,3 +1,7 @@
+# Phase 8 owner iPhone synthetic transport acceptance (December 20, 2026)
+- Owner screenshot reports 20/20 complete on iPhone for separate private transport probe (16 static checks, nested imports, module worker and trivial WASM, CacheStorage and scoped cache-only fetch). Not actual ONNX model inference or confirmed installed/standalone Safari.
+- Latest main opt-in candidate rebuild matches exact prior 17 files; reverified 18-member candidate archive and 8-member exact v5 recovery archive. Live v5 and owner-only policy unchanged. Docs/84; fresh private closet backup and explicit owner-authorized deployment required before real intake retest. No app source or screenshot committed.
+
 # Phase 8 isolated private static transport validation (December 20, 2026)
 - Independent owner-private synthetic diagnostic published with same 17 static asset sizes (33,071,363 raw bytes); 18 archive members hash-verified, compressed archive larger than candidate. Actual authenticated service transport delivered all 17 canonical assets exactly, including correct JS/WASM/text MIME, nested paths and canonical HTML redirect. No Wardrobe QA, model binaries, user data or live Site changes.
 - Docs/83 and HTTP evidence; signed-in Chrome/iPhone worker/cache suite NOT RUN (cloud browser reached ChatGPT login). No app source change, no new app regression claimed. Next: owner iPhone browser diagnostic (20 checks), then release decision and real garment testing.
