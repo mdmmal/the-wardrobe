@@ -10,7 +10,7 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 
 | DONE | SRC | PART | OPEN | EXT | Total |
 |---:|---:|---:|---:|---:|---:|
-| 30 | 15 | 14 | 12 | 2 | 73 |
+| 30 | 16 | 13 | 12 | 2 | 73 |
 
 ## By gate
 
@@ -18,7 +18,7 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 |---|---:|---:|---:|---:|---:|---:|
 | A | 5 | 1 | 1 | 0 | 0 | 7 |
 | B | 3 | 5 | 2 | 1 | 0 | 11 |
-| C | 5 | 0 | 2 | 0 | 0 | 7 |
+| C | 5 | 1 | 1 | 0 | 0 | 7 |
 | D | 3 | 3 | 1 | 1 | 2 | 10 |
 | E | 3 | 3 | 1 | 1 | 0 | 8 |
 | F | 8 | 2 | 2 | 1 | 0 | 13 |
@@ -28,8 +28,8 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 ## Next up (by priority)
 
 1. **x.1** [SRC] CI on every push: Node suite, Chromium and WebKit browser runner — Workflow active; first run 50578103759 triggered all three jobs, none started because GitHub account locked due to billing. Owner directed workaround: run full local alternate Chromium regression on each increment; hosted CI and WebKit remain blocked
-3. **8.10** [PART] Regression on current HEAD — Current art-QA increment: 34 source commands / 136 PASS lines; full local alternate Chromium 152.0.7977.0 11/11, 372 checks (app/qa/evidence/2026-12-20-art-review-regression-chromium152.json), plus 29 native and 64 phone-sized art golden comparisons (docs/76). Production release and QA shell identical to docs/75; prior exact old/current release rehearsal 8/8 on isolated rerun retained, initial concurrent timeout retained. Exact release not rerun this test-only increment; hosted CI, exact pinned browser/WebKit and owner/device still pending.
-6. **3.6** [PART] Snapshot persistence of art-pack/pose/version links — Next independent QA: actual browser saved/worn snapshot replay across two pinned QA-only pack versions, refusal when exact historical version is absent; production approved-pack and owner acceptance remain pending.
+3. **8.10** [PART] Regression on current HEAD — Current art-history increment: 34 source commands / 136 PASS lines; full local alternate Chromium 152.0.7977.0 11/11, 372 checks (app/qa/evidence/2026-12-20-art-history-regression-chromium152.json); six targeted history check groups/10 golden image comparisons, three independent native case-version comparisons, exact v3/current release rehearsal 8/8 (docs/77). Release ca66f422e74fd23cf72e, QA 4800a8a5b7c2e93721d8. Hosted CI, exact pinned browser/WebKit and owner/device still pending.
+6. **8.9** [PART] Release inputs reproducible — Pillow 13.0.0 and npm lock pinned; prior archived fb893a7e2b9ab1dc6672 seven-file release byte-identical twice, exact prior v3 hash reproduced. Current ca66f422e74fd23cf72e exact-release rehearsal 8/8 (docs/77); refresh verified private candidate/recovery archive before any owner-authorized release. Cross-machine equality/authenticated deployment unproven.
 7. **2.11** [OPEN] Test 5-10 real garments; record intake time and corrections
 8. **8.6** [OPEN] Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes
 9. **4.10** [OPEN] Owner reviews and promotes a bounded art subset — start with footwear 16/16, bottoms 16/16, supplement 20/20; zero packs promoted today
@@ -65,7 +65,7 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 - [ ] **PART** 3.3 Presentation state `V` — unspecified/untucked/full tuck done; partial tuck, collar, sleeve, hem deferred
 - [x] 3.4 Independent accessory add/remove; belt only on belt-loop waistbands `V`
 - [x] 3.5 Swap one piece preserving locks and compatible state; undo; manual assembly `V`
-- [ ] **PART** 3.6 Snapshot persistence of art-pack/pose/version links `V` — Next independent QA: actual browser saved/worn snapshot replay across two pinned QA-only pack versions, refusal when exact historical version is absent; production approved-pack and owner acceptance remain pending.
+- [ ] **SRC** 3.6 Snapshot persistence of art-pack/pose/version links `V` — Docs/77: actual isolated Chromium old/new QA-only pinned packs, same retained recipe, two saved and two worn snapshots; explicit current mapping edits and reuse preserve historical links/pose/tuck and original photos. Ten exact-version image comparisons, cold artwork replay, JSON and compact native restore, missing-version refusal and explicit caption pass. Approved-pack and owner acceptance remain pending.
 - [x] 3.7 Original photos in Layout; no fake fit when mannequin unavailable `V`
 
 ## Gate D
@@ -76,7 +76,7 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 - [x] 4.4 Importer accepts only approved manifests/parts; quarantines QA approvals `V`
 - [x] 4.5 Versioned exact asset/presentation resolver with Layout fallback `V`
 - [ ] **SRC** 4.6 Browser renderer: lazy decode, cancel stale renders, bounded caches `V` — actual pinned QA-only v0.6 pack: 29 cases rendered at 320/390px, repeat swaps, explicit missing-art fallback (docs/76); approved pack/device acceptance pending
-- [ ] **SRC** 4.7 Opt-in verified download, resume, repair, version retention `V+R` — 38 versioned PNG entries, 18/18 cold-offline compositions simulated; docs/76 actual Chromium verified download of 91 real QA-only PNGs (13,333,016 bytes), cold-page art-transport-blocked replay of two cases and removed-cache refusal. Historical cross-version browser replay and device acceptance pending.
+- [ ] **SRC** 4.7 Opt-in verified download, resume, repair, version retention `V+R` — 38 versioned PNG entries, 18/18 cold-offline compositions simulated; docs/76 actual Chromium downloaded 91 real QA-only PNGs. Docs/77 two pinned packs (16 entries, 4,348,495 bytes), exact cold old/new saved and worn replay, retained old metadata/cache isolation and explicit old-cache removal with current replay. Approved-pack/device acceptance pending.
 - [ ] **SRC** 4.8 Browser run against golden composites at phone scale `V` — Docs/76: 29 exact app cases, 58 comparison frames at 320/390px plus six repeated-swap/cold-cache frames; all whole and collar/waist/foot crops within declared tolerance. QA-only, no approved pack, actual phone or owner visual acceptance.
 - [ ] **EXT** 4.9 Art lead remaining work `V` — 57/84 reviewed; tops 5/16, layers 0/16; T07 and T14 blocked
 - [ ] **OPEN** 4.10 Owner reviews and promotes a bounded art subset `N` — start with footwear 16/16, bottoms 16/16, supplement 20/20; zero packs promoted today
@@ -119,15 +119,15 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 ## Gate H
 
 - [x] 8.1 IndexedDB store, backup/restore, snapshots, conflict and quota guards, PWA, cold offline `V+O` — prior desktop owner run plus current synthetic Chromium 152 (offline/PWA passes); actual iPhone deferred
-- [ ] **PART** 8.2 Expanded metadata/snapshots/art versions survive migration and backup `V` — source-verified at 150/100/100 caps; actual Chromium JSON/compact feedback restore preserves canonical history and photo bytes; no native quota limit test
+- [ ] **PART** 8.2 Expanded metadata/snapshots/art versions survive migration and backup `V` — Source-verified at 150/100/100 caps; actual Chromium JSON/compact feedback and two pinned QA-only art versions restore every exact canonical field and original/history photo digest (docs/77); native quota limit, approved pack/colorways and device pending.
 - [ ] **PART** 8.3 Capacity against real photos `V` — Compact v1 adopted in current source; 20 distinct 2.47 MiB synthetic JPEGs + 20 saved/20 worn: repeated JSON would require 526.75 MiB, compact 49.42 MiB; 20 native decodes/160 exact references, desktop 389 MiB peak RSS. Actual Chromium crossing/auto-export/restore/restart passes; no actual iPhone Files, quota, camera memory or real garment evidence (app/qa/evidence/2026-12-19-compact-capacity.json). Device capacity remains deferred.
 - [x] 8.4 Compact backup feasibility `V` — Prior QA prototype retained; separate production compact v1 passes full codec regression, guarded capacity, native restore and exact original/history bytes; docs/72
 - [x] 8.5 Release-boundary protection (sticky record marker, prepared-JSON wrapper) `V` — Sticky v2 prepared-photo fence retained; sticky v3 compact-only capacity marker committed atomically, verified in actual Chromium IndexedDB and prior main v2 reader refusal; sticky v4 for feedback and new protected JSON/compact markers verified natively and with exact ca7b271 prior readers; feedback-free formats retained. Exact v3/current native rollback refusal and forward recovery on isolated synthetic origin passed; no actual deployed rollback; docs/70, docs/72–74
 - [ ] **OPEN** 8.6 Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes `N`
 - [ ] **OPEN** 8.7 Performance on target iPhone `N`
 - [ ] **PART** 8.8 Accessibility `V` — 27 native Chromium checks: real keyboard tab navigation/search/dialog trap and Escape return; catalog subtype and optional select retain focus (queued toggle race corrected); enlarged computed text 200% at 320/390px on four tabs, intake, filter and settings; corrected header clipping and Style view overflow; empty/sample and storage/image failure states, visible morning primary action; exact synthetic record unchanged. Five source-level contrast pairs. Synthetic CSS stress is not native browser zoom/VoiceOver/iPhone; device and screen reader acceptance still pending.
-- [ ] **PART** 8.9 Release inputs reproducible `V` — Pillow 13.0.0 and npm lock pinned; sorted build inputs; prior archived release fb893a7e2b9ab1dc6672 all seven files byte-identical twice; exact prior v3 index hash reproduced; private archive byte-identical twice on one host. Latest source build 68e3cbe0aa30da25b64c exact-release native rehearsal passes; regenerate candidate archive before authorized publication. Cross-machine equality and authenticated deployment unproven
-- [ ] **PART** 8.10 Regression on current HEAD `V+O` — Current art-QA increment: 34 source commands / 136 PASS lines; full local alternate Chromium 152.0.7977.0 11/11, 372 checks (app/qa/evidence/2026-12-20-art-review-regression-chromium152.json), plus 29 native and 64 phone-sized art golden comparisons (docs/76). Production release and QA shell identical to docs/75; prior exact old/current release rehearsal 8/8 on isolated rerun retained, initial concurrent timeout retained. Exact release not rerun this test-only increment; hosted CI, exact pinned browser/WebKit and owner/device still pending.
+- [ ] **PART** 8.9 Release inputs reproducible `V` — Pillow 13.0.0 and npm lock pinned; prior archived fb893a7e2b9ab1dc6672 seven-file release byte-identical twice, exact prior v3 hash reproduced. Current ca66f422e74fd23cf72e exact-release rehearsal 8/8 (docs/77); refresh verified private candidate/recovery archive before any owner-authorized release. Cross-machine equality/authenticated deployment unproven.
+- [ ] **PART** 8.10 Regression on current HEAD `V+O` — Current art-history increment: 34 source commands / 136 PASS lines; full local alternate Chromium 152.0.7977.0 11/11, 372 checks (app/qa/evidence/2026-12-20-art-history-regression-chromium152.json); six targeted history check groups/10 golden image comparisons, three independent native case-version comparisons, exact v3/current release rehearsal 8/8 (docs/77). Release ca66f422e74fd23cf72e, QA 4800a8a5b7c2e93721d8. Hosted CI, exact pinned browser/WebKit and owner/device still pending.
 - [ ] **OPEN** 8.11 Owner end-to-end trial `N`
 - [ ] **SRC** 8.12 Final review against Design 03 with a11y evidence `V` — Docs/75: 25 local-only visual states compared at 390x844; fixed history image clipping, metadata readability, morning action hierarchy and optional details toggle race; current native UI and prior a11y evidence. Independent review complete; real owner/device visual acceptance still pending.
 

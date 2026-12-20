@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-20T12:28:46.138Z",
+  "sourceBuild": "4800a8a5b7c2e93721d8",
+  "packs": [
+    {
+      "id": "59b7e1dfc2a08d5fde53e908cea1bafca4b55219e55c7eacac394346233429e4",
+      "sourceCommit": "5b2a196ca271356bfd7d98258812c131156a1268",
+      "manifestSha256": "03c2d6c0d18ae4276e6860b70ae04245ae3ad039ab8cad717bdf1523e06123e3",
+      "cases": {
+        "bottom-b09-f09-tuck-linen": "5d52b338583da1069e569de2bbb8b8506540678d3d62fe138008d551f131caa4"
+      },
+      "files": 7,
+      "bytes": 1995399
+    },
+    {
+      "id": "7f460b103328657d807a8e6a571881753ccc444c751ec527583b1a7071a275e2",
+      "sourceCommit": "b9971eab16dd079289d3e738f19f732c716f8e3f",
+      "manifestSha256": "dc4c0c8ba75f474cef9308f8d9a112291a9c72fe0853269456f8f6f2ba5b900b",
+      "cases": {
+        "bottom-b09-f09-tuck-linen": "5d52b338583da1069e569de2bbb8b8506540678d3d62fe138008d551f131caa4",
+        "top-t02-b09-f09-full_tuck": "59b28d866933bf135f7cbf2fa60b1d4e9c6ec61a1c279332de7b2b6db0b71293"
+      },
+      "files": 9,
+      "bytes": 2353096
+    }
+  ],
+  "scope": "Actual isolated browser QA, pinned internally reviewed art only; programmatic synthetic fixture/draft setup, real Save/Wear, edit, history, reuse and restore controls. No production approvals or device acceptance.",
+  "checks": [
+    "actual Save and Wear preserve old pack/asset/pose/full tuck, distinct original photos and optional actual worn photo; independent golden and old cache verified",
+    "explicit current equivalent edits and Use these pieces again select newer version without modifying old saved/worn records; same recipe stays two distinct saved histories",
+    "fresh browser page with both pinned packs cached and art transport blocked replays four exact historical golden frames without network or writes",
+    "native JSON and compact restores through actual controls preserve every exact canonical field and photo digest; old and current historical golden replay after restart",
+    "missing historical registry explicitly refuses illustration even with old PNG cache and identical current recipe; original layout/worn photo and data remain intact",
+    "old cached bytes removed while metadata exists: exact old composition refuses when transport fails, current cached history still renders, no record changes or page errors"
+  ],
+  "frames": [
+    {
+      "collection": "Saved",
+      "pack": "59b7e1dfc2a08d5fde53e908cea1bafca4b55219e55c7eacac394346233429e4",
+      "natural": [
+        660,
+        1055
+      ],
+      "mean": 0.11712240892335679,
+      "overPercent": 0
+    },
+    {
+      "collection": "Worn",
+      "pack": "59b7e1dfc2a08d5fde53e908cea1bafca4b55219e55c7eacac394346233429e4",
+      "natural": [
+        660,
+        1055
+      ],
+      "mean": 0.11712240892335679,
+      "overPercent": 0
+    },
+    {
+      "collection": "Saved",
+      "pack": "59b7e1dfc2a08d5fde53e908cea1bafca4b55219e55c7eacac394346233429e4",
+      "natural": [
+        660,
+        1055
+      ],
+      "mean": 0.11712240892335679,
+      "overPercent": 0
+    },
+    {
+      "collection": "Worn",
+      "pack": "59b7e1dfc2a08d5fde53e908cea1bafca4b55219e55c7eacac394346233429e4",
+      "natural": [
+        660,
+        1055
+      ],
+      "mean": 0.11712240892335679,
+      "overPercent": 0
+    },
+    {
+      "collection": "Saved",
+      "pack": "7f460b103328657d807a8e6a571881753ccc444c751ec527583b1a7071a275e2",
+      "natural": [
+        660,
+        1055
+      ],
+      "mean": 0.11712240892335679,
+      "overPercent": 0
+    },
+    {
+      "collection": "Worn",
+      "pack": "7f460b103328657d807a8e6a571881753ccc444c751ec527583b1a7071a275e2",
+      "natural": [
+        660,
+        1055
+      ],
+      "mean": 0.11712240892335679,
+      "overPercent": 0
+    },
+    {
+      "collection": "Worn",
+      "pack": "59b7e1dfc2a08d5fde53e908cea1bafca4b55219e55c7eacac394346233429e4",
+      "natural": [
+        660,
+        1055
+      ],
+      "mean": 0.11712240892335679,
+      "overPercent": 0
+    },
+    {
+      "collection": "Saved",
+      "pack": "7f460b103328657d807a8e6a571881753ccc444c751ec527583b1a7071a275e2",
+      "natural": [
+        660,
+        1055
+      ],
+      "mean": 0.11712240892335679,
+      "overPercent": 0
+    },
+    {
+      "collection": "Saved",
+      "pack": "7f460b103328657d807a8e6a571881753ccc444c751ec527583b1a7071a275e2",
+      "natural": [
+        660,
+        1055
+      ],
+      "mean": 0.11712240892335679,
+      "overPercent": 0
+    },
+    {
+      "collection": "Saved",
+      "pack": "7f460b103328657d807a8e6a571881753ccc444c751ec527583b1a7071a275e2",
+      "natural": [
+        660,
+        1055
+      ],
+      "mean": 0.11712240892335679,
+      "overPercent": 0
+    }
+  ],
+  "pageErrors": [],
+  "status": "pass",
+  "browserVersion": "152.0.7977.0",
+  "binary": "explicit Chromium override",
+  "backups": [
+    {
+      "type": "application/json",
+      "size": 19168
+    },
+    {
+      "type": "application/octet-stream",
+      "size": 12593
+    }
+  ],
+  "transport": {
+    "requests": 25,
+    "refused": 2
+  }
+}
