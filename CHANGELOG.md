@@ -1,3 +1,7 @@
+# Phase 2 / 8 owner-authorized optional local model private release (December 20, 2026)
+- Owner confirmed fresh private backup and authorized update. Exact v5 hosted source and unchanged manifest checked; exact new 18-member archive reverified then published at same private origin as version 6 (build 6d9f207d644d79948b73). Owner-only access preserved; no closet data or source/art behavior changes.
+- Official service-access delivery: all 17 canonical responses HTTP 200/correct MIME; all 16 non-HTML assets exact, root retained original bytes plus host augmentation. Docs/85. Actual iPhone activation, learned model download/inference and real garment acceptance pending. No downgrade after protected learned writes.
+
 # Phase 8 owner iPhone synthetic transport acceptance (December 20, 2026)
 - Owner screenshot reports 20/20 complete on iPhone for separate private transport probe (16 static checks, nested imports, module worker and trivial WASM, CacheStorage and scoped cache-only fetch). Not actual ONNX model inference or confirmed installed/standalone Safari.
 - Latest main opt-in candidate rebuild matches exact prior 17 files; reverified 18-member candidate archive and 8-member exact v5 recovery archive. Live v5 and owner-only policy unchanged. Docs/84; fresh private closet backup and explicit owner-authorized deployment required before real intake retest. No app source or screenshot committed.
