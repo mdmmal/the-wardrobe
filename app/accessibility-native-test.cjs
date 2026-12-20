@@ -64,6 +64,25 @@ async function runAccessibility(browser,server){
  let stage='seed';
  try{
   await page.goto(server.base+'/qa-app.html?run=a11y-'+crypto.randomUUID());await ready();
+  stage='empty and example states';
+  const empty=await snapshot();
+  assert.equal(empty.hashes.length,0);
+  for(const [tab,label] of [['Style','Your closet starts here.'],['Closet','Nothing in your active closet yet.'],['Shop','No justified target'],['Looks','Nothing saved yet.']]){
+   await action('nav',tab).click();assert((await page.locator('#main').innerText()).includes(label),tab+' empty state');
+   assert.equal(await page.locator('#main img').count(),0,tab+' used imagery as if owned');
+   assert.equal(await action('nav',tab).getAttribute('aria-current'),'page');
+  }
+  pass('all four empty owned destinations retain honest action states and selected navigation');
+  await action('workspace').click();await action('switch','sample').click();
+  await action('nav','Style').click();await page.locator('.visual img.figure').evaluate(i=>i.decode());
+  assert((await page.locator('.visual').innerText()).includes('Illustrated approximation'));
+  await action('nav','Closet').click();assert.equal(await page.locator('.tile').count(),6);
+  await action('workspace').click();await action('switch','own').click();
+  assert((await page.locator('#main').innerText()).includes('Your closet starts here.'));
+  assert.deepEqual(await snapshot(),empty);
+  pass('sample artwork renders, six example pieces stay isolated, return to empty owned closet without record changes');
+  stage='seed';
+
   await page.evaluate(async()=>{
    const s=await LocalStore.open();try{
     const r=await s.load(),c=document.createElement('canvas');c.width=64;c.height=96;
@@ -75,6 +94,26 @@ async function runAccessibility(browser,server){
   });
   await page.reload();await ready();const initial=await snapshot();
   assert.equal(initial.hashes.length,3);
+  stage='morning action hierarchy';
+  await page.evaluate(()=>document.fonts.ready);
+  await action('nav','Style').click();
+  const morning=await page.evaluate(()=>{
+   const main=document.getElementById('main'),wear=document.querySelector('[data-act="wear"]'),details=document.querySelector('[data-act="construction"]');
+   const r=wear.getBoundingClientRect(),m=main.getBoundingClientRect();
+   return {scrollTop:main.scrollTop,enabled:!wear.disabled,wearTop:r.top,wearBottom:r.bottom,mainTop:m.top,mainBottom:m.bottom,detailsTop:details.getBoundingClientRect().top};
+  });
+  assert(morning.scrollTop===0&&morning.enabled&&morning.wearTop>=morning.mainTop&&morning.wearBottom<=morning.mainBottom+1&&morning.wearBottom<=morning.detailsTop,'Morning action is clipped or obscured by optional details: '+JSON.stringify(morning));
+  pass('default populated 390x844 Style exposes Wear this before optional details, without scrolling');
+  stage='layout image failure';
+  const firstPhoto=page.locator('.visual .flatlay img').first();
+  await firstPhoto.evaluate(i=>i.src='data:image/png;base64,AA==');
+  await page.locator('.visual .image-error').waitFor({state:'visible'});
+  assert((await page.locator('.visual .image-error').innerText()).includes('Image unavailable'));
+  await action('view','Mannequin').click();assert((await page.locator('.visual').innerText()).includes('Illustration unavailable'));
+  await action('view','Layout').click();await page.locator('.visual .flatlay img').first().evaluate(i=>i.decode());
+  assert.deepEqual(await snapshot(),initial);
+  pass('fault-injected photo load failure and unsupported mannequin display honest fallback; returning to Layout restores decoded photos and unchanged record');
+
   stage='navigation and search';
   for(const tab of ['Style','Closet','Shop','Looks','Closet']){
    const nav=action('nav',tab);await activate(nav);assert(await focused(nav));assert.equal(await nav.getAttribute('aria-current'),'page');
@@ -101,6 +140,22 @@ async function runAccessibility(browser,server){
   const optional=page.locator('#optional-details [data-catalog-field]:visible').first();await optional.focus();
   await optional.selectOption({index:1});assert.notEqual(await optional.inputValue(),'');assert(await focused(optional),'Optional garment field lost focus');
   pass('optional catalog select retains focus after rerender');
+  // Native details queues the toggle event asynchronously. Reproduce a change
+  // within the same task as expansion, before that queued event can update
+  // form state. This tests the timing boundary deterministically.
+  const changed=await page.evaluate(async()=>{
+   const details=document.getElementById('optional-details');
+   await new Promise(resolve=>{details.addEventListener('toggle',resolve,{once:true});details.open=false;});
+   details.open=true;
+   const field=details.querySelector('[data-catalog-field]');
+   field.focus();field.selectedIndex=field.selectedIndex===1?0:1;
+   const value=field.value;field.dispatchEvent(new Event('change',{bubbles:true}));
+   return {value,id:field.id};
+  });
+  const reopened=page.locator('#'+changed.id);
+  assert(await page.locator('#optional-details').evaluate(n=>n.open),'Immediate change closed newly expanded details');
+  assert.equal(await reopened.inputValue(),changed.value);assert(await focused(reopened));
+  pass('queued native details toggle cannot close or steal focus after immediate catalog change');
   stage='intake enlarged text';
   await inspect('garment intake',390);await page.setViewportSize({width:320,height:844});await inspect('garment intake',320);
   await activate(action('cancelAdd'));await activate(action('discardAdd'));assert(await page.locator('#search:visible').isVisible());
@@ -115,6 +170,19 @@ async function runAccessibility(browser,server){
     await activate(action(act));await inspect(label,width);await page.keyboard.press('Escape');assert(await focused(action(act)));
    }
   }
+  stage='storage error';
+  const failPage=await context.newPage();
+  try{
+   await failPage.addInitScript(()=>{IDBFactory.prototype.open=function(){throw new DOMException('Synthetic storage refusal','SecurityError');};});
+   failPage.on('pageerror',e=>errors.push(e.message));
+   await failPage.goto(server.base+'/qa-app.html?run=a11y-failure-'+crypto.randomUUID());
+   await failPage.getByText('Your closet could not be opened').waitFor();
+   assert.equal(await failPage.locator('#main [data-act="reload"]').count(),1);
+   assert.equal(await failPage.locator('#main [data-act="add"],#main [data-act="wear"],#main .tile').count(),0);
+   await failPage.locator('#main [data-act="switch"][data-val="sample"]').click();
+   assert((await failPage.locator('#header').innerText()).includes('Example studio'));
+   pass('fault-injected storage refusal gives explicit reload and isolated sample instead of misleading empty owned closet');
+  }finally{await failPage.close();}
   stage='record preservation';assert.deepEqual(await snapshot(),initial);assert.deepEqual(errors,[]);pass('no record revision, metadata or original photo-byte changes; no page errors');
   return {id:'accessibility',status:'pass',checks:steps.length,log:steps.join('\n'),measurements,limitations:'Synthetic desktop browser; CSS text enlargement, not native browser zoom, VoiceOver, or iPhone.'};
  }catch(e){return {id:'accessibility',status:'fail',checks:steps.length,log:steps.join('\n'),measurements,error:stage+': '+e.message,pageErrors:errors};}

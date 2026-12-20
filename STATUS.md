@@ -10,7 +10,7 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 
 | DONE | SRC | PART | OPEN | EXT | Total |
 |---:|---:|---:|---:|---:|---:|
-| 30 | 13 | 14 | 14 | 2 | 73 |
+| 30 | 14 | 14 | 13 | 2 | 73 |
 
 ## By gate
 
@@ -23,13 +23,13 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 | E | 3 | 3 | 1 | 1 | 0 | 8 |
 | F | 8 | 2 | 2 | 1 | 0 | 13 |
 | G | 0 | 0 | 0 | 5 | 0 | 5 |
-| H | 3 | 0 | 5 | 4 | 0 | 12 |
+| H | 3 | 1 | 5 | 3 | 0 | 12 |
 
 ## Next up (by priority)
 
 1. **x.1** [SRC] CI on every push: Node suite, Chromium and WebKit browser runner — Workflow active; first run 50578103759 triggered all three jobs, none started because GitHub account locked due to billing. Owner directed workaround: run full local alternate Chromium regression on each increment; hosted CI and WebKit remain blocked
-3. **8.10** [PART] Regression on current HEAD — 34 source commands / 136 PASS lines; local explicit alternate Chromium 152.0.7977.0 11/11, 361 checks incl. 21 Accessibility, 38 Catalog, 39 Matcher, 93 Intake, 61 Looks and 11 PWA (app/qa/evidence/2026-12-20-accessibility-chromium152.json); additional exact old/current release native rehearsal 8/8 (app/qa/evidence/2026-12-20-accessibility-release-native-chromium152.json); hosted CI, exact pinned browser/WebKit and owner/device still pending
-6. **8.12** [OPEN] Final review against Design 03 with a11y evidence — Next independent assignment: native visual and interaction consistency review against the approved Design 03, using synthetic/empty states; owner/device acceptance remains separate.
+3. **8.10** [PART] Regression on current HEAD — 34 source commands / 136 PASS lines; local explicit alternate Chromium 152.0.7977.0 11/11, 372 checks incl. 27 Accessibility, 38 Catalog, 39 Matcher, 93 Intake, 66 Looks and 11 PWA (app/qa/evidence/2026-12-20-design-review-chromium152.json); additional exact old/current release native rehearsal 8/8 on isolated rerun (app/qa/evidence/2026-12-20-design-review-release-native-chromium152.json); initial concurrent run timed out at forward recovery after 6 checks, retained as design-review-release-timeout evidence; hosted CI, exact pinned browser/WebKit and owner/device still pending
+6. **4.8** [OPEN] Browser run against golden composites at phone scale — Next independent QA with 4.3: pin current art export read-only, compare mechanically valid selected cases in isolated phone-sized browser; no production art promotion or actual phone/owner acceptance.
 7. **2.11** [OPEN] Test 5-10 real garments; record intake time and corrections
 8. **8.6** [OPEN] Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes
 9. **4.10** [OPEN] Owner reviews and promotes a bounded art subset — start with footwear 16/16, bottoms 16/16, supplement 20/20; zero packs promoted today
@@ -77,7 +77,7 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 - [x] 4.5 Versioned exact asset/presentation resolver with Layout fallback `V`
 - [ ] **SRC** 4.6 Browser renderer: lazy decode, cancel stale renders, bounded caches `V` — current synthetic Chromium 152 test passes; approved pack/device acceptance pending
 - [ ] **SRC** 4.7 Opt-in verified download, resume, repair, version retention `V+R` — 38 versioned PNG entries, 18/18 cold-offline compositions simulated; current Chromium 152 art-offline synthetic browser passes
-- [ ] **OPEN** 4.8 Browser run against golden composites at phone scale `N`
+- [ ] **OPEN** 4.8 Browser run against golden composites at phone scale `N` — Next independent QA with 4.3: pin current art export read-only, compare mechanically valid selected cases in isolated phone-sized browser; no production art promotion or actual phone/owner acceptance.
 - [ ] **EXT** 4.9 Art lead remaining work `V` — 57/84 reviewed; tops 5/16, layers 0/16; T07 and T14 blocked
 - [ ] **OPEN** 4.10 Owner reviews and promotes a bounded art subset `N` — start with footwear 16/16, bottoms 16/16, supplement 20/20; zero packs promoted today
 
@@ -86,7 +86,7 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 - [x] 5.1 Deterministic adapter with abstention and up to three alternatives `V`
 - [x] 5.2 Style recipes encoded `V` — 10 synthetic inspiration cases pass
 - [ ] **PART** 5.3 Expand rules (silhouette, formality, texture, pattern, palette) `V` — colorways and fit unverified; explicit optional preferences implemented, no owner ratings yet
-- [ ] **SRC** 5.4 Morning flow `V` — device untested
+- [ ] **SRC** 5.4 Morning flow `V` — Native 390x844 simple complete owned look exposes Wear this before optional style details; data/anchor behavior unchanged. Device and ten real morning choices untested.
 - [ ] **SRC** 5.5 Sparse user feedback log (wore, disliked, avoid, favorite anchors) `V` — Explicit private Wearable/Not for me ratings, optional reasons, same-day correction, favorites and opt-in exact avoidance; separate actual worn history. Native Chromium rating, restart and both backup formats pass; real ten-choice ratings and device timing pending (docs/73)
 - [ ] **SRC** 5.6 Rules versus own wardrobe `V` — synthetic passes; owner closet absent
 - [x] 5.7 Independent audit `V` — 240 drafts, 2,683 combinations, 588 negative mutations
@@ -125,11 +125,11 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 - [x] 8.5 Release-boundary protection (sticky record marker, prepared-JSON wrapper) `V` — Sticky v2 prepared-photo fence retained; sticky v3 compact-only capacity marker committed atomically, verified in actual Chromium IndexedDB and prior main v2 reader refusal; sticky v4 for feedback and new protected JSON/compact markers verified natively and with exact ca7b271 prior readers; feedback-free formats retained. Exact v3/current native rollback refusal and forward recovery on isolated synthetic origin passed; no actual deployed rollback; docs/70, docs/72–74
 - [ ] **OPEN** 8.6 Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes `N`
 - [ ] **OPEN** 8.7 Performance on target iPhone `N`
-- [ ] **PART** 8.8 Accessibility `V` — 21 native Chromium checks: real keyboard tab navigation/search/dialog trap and Escape return; catalog subtype and optional select retain focus; enlarged computed text 200% at 320/390px on four tabs, intake, filter and settings; corrected header clipping and Style view overflow; exact synthetic record unchanged. Five source-level contrast pairs. Synthetic CSS stress is not native browser zoom/VoiceOver/iPhone; device and screen reader acceptance still pending.
-- [ ] **PART** 8.9 Release inputs reproducible `V` — Pillow 13.0.0 and npm lock pinned; sorted build inputs; prior archived release fb893a7e2b9ab1dc6672 all seven files byte-identical twice; exact prior v3 index hash reproduced; private archive byte-identical twice on one host. Latest source build 2406a63d3a82b59685e8 exact-release native rehearsal passes; regenerate candidate archive before authorized publication. Cross-machine equality and authenticated deployment unproven
-- [ ] **PART** 8.10 Regression on current HEAD `V+O` — 34 source commands / 136 PASS lines; local explicit alternate Chromium 152.0.7977.0 11/11, 361 checks incl. 21 Accessibility, 38 Catalog, 39 Matcher, 93 Intake, 61 Looks and 11 PWA (app/qa/evidence/2026-12-20-accessibility-chromium152.json); additional exact old/current release native rehearsal 8/8 (app/qa/evidence/2026-12-20-accessibility-release-native-chromium152.json); hosted CI, exact pinned browser/WebKit and owner/device still pending
+- [ ] **PART** 8.8 Accessibility `V` — 27 native Chromium checks: real keyboard tab navigation/search/dialog trap and Escape return; catalog subtype and optional select retain focus (queued toggle race corrected); enlarged computed text 200% at 320/390px on four tabs, intake, filter and settings; corrected header clipping and Style view overflow; empty/sample and storage/image failure states, visible morning primary action; exact synthetic record unchanged. Five source-level contrast pairs. Synthetic CSS stress is not native browser zoom/VoiceOver/iPhone; device and screen reader acceptance still pending.
+- [ ] **PART** 8.9 Release inputs reproducible `V` — Pillow 13.0.0 and npm lock pinned; sorted build inputs; prior archived release fb893a7e2b9ab1dc6672 all seven files byte-identical twice; exact prior v3 index hash reproduced; private archive byte-identical twice on one host. Latest source build 68e3cbe0aa30da25b64c exact-release native rehearsal passes; regenerate candidate archive before authorized publication. Cross-machine equality and authenticated deployment unproven
+- [ ] **PART** 8.10 Regression on current HEAD `V+O` — 34 source commands / 136 PASS lines; local explicit alternate Chromium 152.0.7977.0 11/11, 372 checks incl. 27 Accessibility, 38 Catalog, 39 Matcher, 93 Intake, 66 Looks and 11 PWA (app/qa/evidence/2026-12-20-design-review-chromium152.json); additional exact old/current release native rehearsal 8/8 on isolated rerun (app/qa/evidence/2026-12-20-design-review-release-native-chromium152.json); initial concurrent run timed out at forward recovery after 6 checks, retained as design-review-release-timeout evidence; hosted CI, exact pinned browser/WebKit and owner/device still pending
 - [ ] **OPEN** 8.11 Owner end-to-end trial `N`
-- [ ] **OPEN** 8.12 Final review against Design 03 with a11y evidence `N` — Next independent assignment: native visual and interaction consistency review against the approved Design 03, using synthetic/empty states; owner/device acceptance remains separate.
+- [ ] **SRC** 8.12 Final review against Design 03 with a11y evidence `V` — Docs/75: 25 local-only visual states compared at 390x844; fixed history image clipping, metadata readability, morning action hierarchy and optional details toggle race; current native UI and prior a11y evidence. Independent review complete; real owner/device visual acceptance still pending.
 
 ## Process and audit additions (x.*)
 

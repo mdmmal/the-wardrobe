@@ -26,6 +26,17 @@
  const lookTab=v=>{click('nav','Looks');click('lookTab',v);};
  const settings=()=>click('settings');
  const escKey=()=>doc().dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+ const previewFits=async root=>{
+  const outer=doc().querySelector(root),layout=outer?.querySelector('.flatlay'),imgs=[...layout?.querySelectorAll('.art:not(.none) img')||[]];
+  if(!outer||!layout||imgs.length!==3)return false;
+  await Promise.all(imgs.map(i=>i.decode()));
+  const bounds=outer.getBoundingClientRect(),within=r=>r.width>0&&r.height>0&&r.left>=bounds.left-1&&r.top>=bounds.top-1&&r.right<=bounds.right+1&&r.bottom<=bounds.bottom+1;
+  return within(layout.getBoundingClientRect())&&imgs.every(i=>i.naturalWidth>0&&within(i.getBoundingClientRect())&&frame.contentWindow.getComputedStyle(i).objectFit==='contain');
+ };
+ const separatedMeta=()=>{
+  const spans=[...doc().querySelectorAll('.look-tile > .meta')];if(spans.length!==2)return false;
+  return spans[1].getBoundingClientRect().top>=spans[0].getBoundingClientRect().bottom-1;
+ };
  const json=x=>new Blob([JSON.stringify(x)],{type:'application/json'});
  try{
   const img=await png('#52694d'),wornImg=await png('#5a365b'),replacement=await png('#293a54');
@@ -35,10 +46,19 @@
   click('save');await idle();let now=await read();
   ok(now.data.looks.length===1&&now.data.worn.length===0,'save distinct from worn');
   const sid=now.data.looks[0].id,oldName=now.data.looks[0].items.find(g=>g.role==='top').name;
+  lookTab('Saved');
+  ok(await previewFits('.look-tile > .art'),'saved thumbnail contains all three decoded original photos, including shoes');
+  ok(separatedMeta(),'look date and representation have separate readable lines');
+  click('look',sid);
+  ok(await previewFits('#sheet .look-detail-art'),'saved detail contains all three original photos');
+  click('close');click('nav','Style');
   click('wear');await idle();ok((await read()).data.worn.length===1&&b('undo'),'wear persisted and undo reachable');
   click('undo');await idle();ok((await read()).data.worn.length===0&&(await read()).data.looks.length===1,'undo wear leaves saved look');
   click('wear');await idle();const wid=(await read()).data.worn[0].id;
-  lookTab('Worn');click('look',wid);
+  lookTab('Worn');
+  ok(await previewFits('.look-tile > .art')&&separatedMeta(),'worn thumbnail before photo attachment contains complete layout and readable metadata');
+  click('look',wid);
+  ok(await previewFits('#sheet .look-detail-art'),'worn detail before photo attachment contains all original photos');
   ok(sheet().includes('Historical pieces stay unchanged')&&b('chooseFile','worn-input')&&doc().getElementById('worn-input').tabIndex===-1,'worn photo has visible keyboard button, historical context');
   await file(new Blob(['invalid png'],{type:'image/png'}),'worn-input');
   ok(doc().getElementById('worn-error').textContent.includes('Photo not accepted')&&!(await read()).data.worn[0].photo,'invalid worn photo does not mutate snapshot');
