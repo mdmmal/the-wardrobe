@@ -2,6 +2,7 @@ from pathlib import Path
 import base64,json,hashlib,shutil,subprocess,tempfile,os
 from PIL import Image,ImageDraw,ImageFont
 from io import BytesIO
+from importlib.util import spec_from_file_location,module_from_spec
 p=Path(__file__).parent
 root=p.parent/'prototype'
 ref=p.parent/'design/approved-v1'
@@ -91,7 +92,7 @@ with tempfile.TemporaryDirectory() as tmp:
  pack_path=Path(tmp)/'layers.json'
  subprocess.run(['node',str(p/'prepare-mannequin.cjs'),str(pack_path)],check=True)
  pack=pack_path.read_text()
-model='\n'.join((p/f).read_text() for f in ['store.js','backup.js','compact-backup.js','storage-health.js','focus-policy.js','style-rules.js','matcher.js','shop.js','order-planner.js','model.js','domain.js','order-ui.js','capture-ui.js','feedback-ui.js'])
+model='\n'.join((p/f).read_text() for f in ['store.js','backup.js','compact-backup.js','storage-health.js','focus-policy.js','style-rules.js','matcher.js','shop.js','order-planner.js','model.js','domain.js','order-ui.js','capture-ui.js','feedback-ui.js','vision-app.js'])
 tpl=tpl.replace('@@ART@@',json.dumps(art,separators=(',',':'))).replace('@@MODEL@@',core+'\n'+model+'\n'+(p/'mannequin.js').read_text()+'\nconst MANNEQUIN_PACK='+pack+';\nconst mannequinClient=WardrobeMannequin.browserClient(MANNEQUIN_PACK);\n'+(p/'art-offline.js').read_text()+'\nconst artOffline=WardrobeArtOffline.manager(approvedArtRegistry);\n'+(p/'art-pack-client.js').read_text()+'\nconst artPackClient=WardrobeArtPackClient.browserClient(approvedArtRegistry,artOffline);\n').replace('@@VIEW@@',(p/'ui.js').read_text())
 dist=p/'dist'
 dist.mkdir(exist_ok=True)
@@ -145,13 +146,21 @@ def app_icon(size):
  dot=round(size*.035)
  draw.ellipse((round(size*.73)-dot,round(size*.69)-dot,round(size*.73)+dot,round(size*.69)+dot),fill='#f8f6f1')
  out=BytesIO();im.save(out,format='PNG',optimize=True);return out.getvalue()
+# Default CI/release without optional binaries; explicit local candidate only.
+vision=None
+vision_files={}
+if os.environ.get('WARDROBE_VISION_PACK')=='1':
+ spec=spec_from_file_location('vision_pack',p/'vision-pack.py')
+ vp=module_from_spec(spec);spec.loader.exec_module(vp)
+ vision,vision_files=vp.pack()
 def pwa_release(folder,html,qa=False):
  # Recreate generated directory so obsolete assets cannot be deployed.
  if folder.exists():shutil.rmtree(folder)
  folder.mkdir()
  manifest={'id':'./','name':'The Wardrobe'+(' QA' if qa else ''),'short_name':'Wardrobe'+(' QA' if qa else ''),'description':'Private personal closet and stylist','start_url':'./','scope':'./','display':'standalone','theme_color':'#f8f6f1','background_color':'#f8f6f1','icons':[{'src':f'icon-{size}.png','sizes':f'{size}x{size}','type':'image/png','purpose':'any'} for size in (192,512)]}
  files={'manifest.webmanifest':(json.dumps(manifest,separators=(',',':'))+'\n').encode(),**{f'icon-{n}.png':app_icon(n) for n in (180,192,512)}}
- worker=(p/'service-worker.js').read_text()
+ worker=(p/'service-worker.js').read_text().replace('@@VISION@@',json.dumps(vision,separators=(',',':')))
+ if vision:html=html.replace('</head>','<script>globalThis.WardrobeVisionPack='+json.dumps({k:v for k,v in vision.items() if k!='digests'},separators=(',',':'))+';</script></head>',1)
  client=(p/'pwa.js').read_text()
  version=hashlib.sha256(html.encode()+worker.encode()+client.encode()+b''.join(files.values())).hexdigest()[:20]
  head='<meta name="wardrobe-release" content="'+version+'"><meta name="theme-color" content="#f8f6f1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">'
@@ -162,7 +171,8 @@ def pwa_release(folder,html,qa=False):
  digests={k:hashlib.sha256(v).hexdigest() for k,v in files.items()}
  files['index.html']=files['app-shell.txt']
  files['sw.js']=worker.replace('@@BUILD@@',version).replace('@@DIGESTS@@',json.dumps(digests,separators=(',',':'))).encode()
- for k,v in files.items():(folder/k).write_bytes(v)
+ for k,v in {**files,**vision_files}.items():
+  (folder/k).parent.mkdir(parents=True,exist_ok=True);(folder/k).write_bytes(v)
  copy_packs(folder)
  print('PWA',folder.name,version,len(files),'shell files')
 pwa_release(dist/'release',tpl)

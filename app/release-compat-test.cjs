@@ -74,7 +74,7 @@ async function exact(a,b){
  raw.format='wardrobe-local-backup';await exact(await B.decode(pack(raw),{verify}),prepared);
  // Unknown wrappers/record compatibility versions are not silently accepted.
  raw.format='unknown-future-format';await assert.rejects(B.decode(pack(raw),{verify}),/Wardrobe backup/i);
- assert.throws(()=>S.check({...richRecord,version:5}),/unsupported/i);
+ assert.throws(()=>S.check({...richRecord,version:6}),/unsupported/i);
  const sim=storage(cleanRecord),current=await S.open({factory:sim.factory,name:'synthetic-upgrade'});
  await exact((await current.load()).data,base);assert.equal(sim.read().version,1);assert.equal(sim.puts(),0);
  sim.fail(true);await assert.rejects(current.save(7,prepared),/interrupted write/);assert.equal(sim.read().version,1);assert.equal(sim.read().revision,7);

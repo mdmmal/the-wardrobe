@@ -64,6 +64,7 @@ function combinations(items,lane,anchorId=null,options={}){return P.combinations
 // A prepared view is an independent saved derivative, including in
 // historical snapshots. Older release readers silently omit this field.
 const requiresPreparedReader=d=>d.items.some(g=>g.photoView!==undefined)||[...d.looks,...d.worn].some(s=>s.items.some(g=>g.photoView!==undefined));
-const api={...P,palette,cuts,empty,validate,migrate,evaluate,assetState,assessable,combinations,matchesSpec:C.matchesLegacy,construction:O,artPack:A,photoPrep:F,colorSample:S,validAssessment,requiresPreparedReader,requiresFeedbackReader:d=>d.feedback!==undefined,feedback:FB,schema:3};
+const requiresVisionReader=d=>[...d.items,...[...d.looks,...d.worn].flatMap(s=>s.items)].some(g=>g.photoView?.background===F.LEARNED);
+const api={...P,palette,cuts,empty,validate,migrate,evaluate,assetState,assessable,combinations,matchesSpec:C.matchesLegacy,construction:O,artPack:A,photoPrep:F,colorSample:S,validAssessment,requiresPreparedReader,requiresVisionReader,requiresFeedbackReader:d=>d.feedback!==undefined,feedback:FB,schema:3};
 if(typeof module!=='undefined')module.exports=api;else root.Wardrobe=api;
 })(globalThis);

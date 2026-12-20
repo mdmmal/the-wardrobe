@@ -62,6 +62,7 @@ async function shell(event,url){
  }
 }
 self.addEventListener('fetch',event=>{
+ if(visionFetch(event))return;
  const r=event.request;
  if(r.method!=='GET')return;
  const url=new URL(r.url);
@@ -71,6 +72,7 @@ self.addEventListener('fetch',event=>{
  if(r.mode!=='navigate'&&Object.hasOwn(FILES,url.href))event.respondWith(shell(event,url.href));
 });
 self.addEventListener('message',event=>{
+ if(visionMessage(event))return;
  if(!['WARDROBE_SHELL_STATUS','WARDROBE_SHELL_REPAIR'].includes(event.data?.type)||!event.ports?.[0])return;
  const port=event.ports[0];
  event.waitUntil((async()=>{
@@ -85,3 +87,59 @@ self.addEventListener('message',event=>{
   port.postMessage({type:'WARDROBE_SHELL_STATUS',build:BUILD,complete:missing.length===0,missing,error});
  })().catch(()=>port.postMessage({type:'WARDROBE_SHELL_STATUS',build:BUILD,complete:false,missing:null,error:'Cache inspection failed'})));
 });
+
+// Optional vision pack. Shell install never downloads this resource set;
+// only an explicit message from the matching app build can download it.
+const VISION=@@VISION@@;
+const VISION_CACHE=VISION?'wardrobe-vision:'+SCOPE+':'+VISION.id:null;
+const VISION_FILES=VISION?Object.fromEntries(Object.keys(VISION.digests).map(p=>[new URL(p,SCOPE).href,p])):{};
+let visionJob=null;
+async function visionValid(response,name){
+ if(!response||response.status!==200||response.redirected)return false;
+ try{return hex(await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer()))===VISION.digests[name];}catch{return false;}
+}
+async function visionStatus(){
+ if(!VISION)return false;
+ if(!(await caches.keys()).includes(VISION_CACHE))return false;
+ const cache=await caches.open(VISION_CACHE);
+ for(const [url,name] of Object.entries(VISION_FILES))if(!await visionValid(await cache.match(url),name))return false;
+ return true;
+}
+async function downloadVision(){
+ if(visionJob)throw Error('A model download is already running.');
+ const controller=new AbortController();visionJob=controller;
+ const timer=setTimeout(()=>controller.abort(),90000);
+ try{
+  const cache=await caches.open(VISION_CACHE);
+  for(const [url,name] of Object.entries(VISION_FILES)){
+   if(controller.signal.aborted)throw Error('Model download cancelled.');
+   if(await visionValid(await cache.match(url),name))continue;
+   const response=await fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error',signal:controller.signal});
+   if(!await visionValid(response,name))throw Error('Model download failed integrity check.');
+   await cache.put(url,response);
+  }
+  if(!await visionStatus())throw Error('Model download incomplete.');
+ }catch(e){await caches.delete(VISION_CACHE);throw e;}
+ finally{clearTimeout(timer);visionJob=null;}
+}
+function visionFetch(event){
+ const r=event.request;
+ if(r.method!=='GET'||r.mode==='navigate'||!Object.hasOwn(VISION_FILES,r.url))return;
+ event.respondWith((async()=>{
+  // Cache only! No silent network retry if a model is missing or corrupted.
+  const cache=await caches.open(VISION_CACHE),hit=await cache.match(r.url);
+  if(!await visionValid(hit,VISION_FILES[r.url]))return new Response('Model pack missing or damaged',{status:503});
+  return hit;
+ })());return true;
+}
+function visionMessage(event){
+ const op=event.data?.type,port=event.ports?.[0];
+ if(!['WARDROBE_VISION_STATUS','WARDROBE_VISION_DOWNLOAD','WARDROBE_VISION_REMOVE','WARDROBE_VISION_CANCEL'].includes(op)||!port)return;
+ event.waitUntil((async()=>{
+  if(!VISION||event.data.build!==BUILD||event.data.pack!==VISION.id)throw Error('Model unavailable in this active app version.');
+  if(op==='WARDROBE_VISION_DOWNLOAD')await downloadVision();
+  if(op==='WARDROBE_VISION_CANCEL')visionJob?.abort();
+  if(op==='WARDROBE_VISION_REMOVE'){if(visionJob)throw Error('Wait for the model download to finish.');await caches.delete(VISION_CACHE);}
+  port.postMessage({type:'WARDROBE_VISION_RESULT',ready:await visionStatus(),build:BUILD,pack:VISION.id});
+ })().catch(()=>port.postMessage({type:'WARDROBE_VISION_RESULT',ready:false,build:BUILD,pack:VISION?.id,error:'Model unavailable or download failed. Manual tools remain available.'})));return true;
+}

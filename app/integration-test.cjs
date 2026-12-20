@@ -14,7 +14,7 @@ const context={inputVerifier,Wardrobe:W,WardrobeFocus:require('./focus-policy'),
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 // Keep real UI action registration and rendering helpers; skip only live boot.
 const ui=read('ui.js').split("document.addEventListener('error'")[0];
-const source=['model.js','domain.js','order-ui.js','capture-ui.js','feedback-ui.js'].map(read).join('\n')+'\n'+ui;
+const source=['model.js','domain.js','order-ui.js','capture-ui.js','feedback-ui.js','vision-app.js'].map(read).join('\n')+'\n'+ui;
 const run=vm.runInNewContext(source+`
 (async()=>{
  let durable={data:W.empty(),revision:0},writes=0,fail=false;

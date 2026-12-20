@@ -1,3 +1,7 @@
+# Phase 2 optional local smart preparation candidate (December 20, 2026)
+- Integrated pinned local foreground model as explicit 19.5 MB download, independent integrity-checked offline cache, full-original crop/undo and reviewed smart cutout. Distinct learned provenance and sticky record marker 5 / JSON wrapper / compact v3; manual controls, originals and snapshots retained. No model binaries, private photos or release publication.
+- Exact candidate f1a41d542338dc53486f repeated byte-for-byte; 35/35 source commands / 142 PASS lines, alternate Chromium 11/11 / 389 checks, optional model native 9/9, exact published-v5 migration/rollback-refusal/forward recovery 4/4. Docs/81; distribution notices, hosted static compatibility and real iPhone acceptance remain pending.
+
 # Phase 2 learned foreground feasibility (December 20, 2026)
 - Owner v5 recovery and color sampling work; tag-based suggestions are not photo recognition. Local U2NETP WASM research isolates private screenshot excerpt qualitatively; five synthetic masks 98.0–99.6% IoU, crop containment, two refusal cases, warm offline/cancellable worker. No owner photos or model/runtime binaries committed.
 - Tag-free silhouette retrieval indexes 20/21 padded trusted cells, correct top broad role 3/5, both shoe cases confused with an accessory; not ready for automatic recognition. Unchanged production: 34/34 source commands / 141 PASS lines, Chromium 11/11 / 389 checks. Docs/80; no deploy/schema/art changes or iPhone model acceptance.

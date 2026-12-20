@@ -3,14 +3,15 @@
 (function(root){
 'use strict';
 const Input=root.WardrobePhotoInput||(typeof require==='function'?require('./photo-input.js'):null);
-const WIDTH=512,HEIGHT=640,PAD=26,CAP=2*1024*1024,BACKGROUND='plain-border-v1';
+const WIDTH=512,HEIGHT=640,PAD=26,CAP=2*1024*1024,BACKGROUND='plain-border-v1',LEARNED='u2netp-309c8469-v1';
+const backgrounds=[BACKGROUND,LEARNED];
 const initial=()=>({version:1,turn:0,edges:[0,0,0,0]}); // left, top, right, bottom, %
 function validGeometry(v){
- return !!v&&v.version===1&&Number.isInteger(v.turn)&&v.turn>=0&&v.turn<4&&Array.isArray(v.edges)&&v.edges.length===4&&v.edges.every(n=>Number.isInteger(n)&&n>=0&&n<=90)&&v.edges[0]+v.edges[2]<=90&&v.edges[1]+v.edges[3]<=90&&(v.background===undefined||v.background===BACKGROUND);
+ return !!v&&v.version===1&&Number.isInteger(v.turn)&&v.turn>=0&&v.turn<4&&Array.isArray(v.edges)&&v.edges.length===4&&v.edges.every(n=>Number.isInteger(n)&&n>=0&&n<=90)&&v.edges[0]+v.edges[2]<=90&&v.edges[1]+v.edges[3]<=90&&(v.background===undefined||backgrounds.includes(v.background));
 }
-const geometry=v=>({version:1,turn:v.turn,edges:[...v.edges],...(v.background===BACKGROUND?{background:BACKGROUND}:{})});
+const geometry=v=>({version:1,turn:v.turn,edges:[...v.edges],...(backgrounds.includes(v.background)?{background:v.background}:{})});
 const plainGeometry=v=>{const g=geometry(v);delete g.background;return g;};
-const validViewShape=v=>validGeometry(v)&&Object.keys(v).sort().join(',')===(v.background===BACKGROUND?'background,edges,image,turn,version':'edges,image,turn,version');
+const validViewShape=v=>validGeometry(v)&&Object.keys(v).sort().join(',')===(backgrounds.includes(v.background)?'background,edges,image,turn,version':'edges,image,turn,version');
 function validView(v,original){
  return v===undefined||validViewShape(v)&&original instanceof Blob&&original.size>0&&v.image instanceof Blob&&v.image.type==='image/png'&&v.image.size>0&&v.image.size<=CAP;
 }
@@ -268,6 +269,6 @@ async function verifyImage(blob){
  if(info.mime!=='image/png'||info.width!==WIDTH||info.height!==HEIGHT)throw Error('Invalid prepared photo dimensions.');
  return blob;
 }
-const api={WIDTH,HEIGHT,CAP,BACKGROUND,initial,validGeometry,geometry,plainGeometry,validViewShape,validView,rotate,trim,draw,suggestCrop,suggestContrastCrop,isolatePixels,isolateContrastPixels,isolate,verifyImage};
+const api={WIDTH,HEIGHT,CAP,BACKGROUND,LEARNED,initial,validGeometry,geometry,plainGeometry,validViewShape,validView,rotate,trim,draw,suggestCrop,suggestContrastCrop,isolatePixels,isolateContrastPixels,isolate,verifyImage};
 if(typeof module!=='undefined')module.exports=api;else root.WardrobePhotoPrep=api;
 })(globalThis);
