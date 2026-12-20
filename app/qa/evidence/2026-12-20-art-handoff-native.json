@@ -1,0 +1,203 @@
+{
+  "sourceCommit": "b9971eab16dd079289d3e738f19f732c716f8e3f",
+  "exportVersion": "art-pack-0.6.0",
+  "manifestSha256": "dc4c0c8ba75f474cef9308f8d9a112291a9c72fe0853269456f8f6f2ba5b900b",
+  "counts": {
+    "assets": 65,
+    "parts": 169,
+    "cases": {
+      "legacy-candidate": 8,
+      "reviewed": 191,
+      "candidate": 136
+    }
+  },
+  "compatibility": {
+    "retainedParts": 153,
+    "retainedCases": 311,
+    "retainedAssets": 59,
+    "additive": []
+  },
+  "ownerApproved": 0,
+  "mechanical": {
+    "qaPackId": "61b46831bc5c00fffbfe84261522cfa0c13808bca097995775e06583f8c4a1ff",
+    "parts": 90,
+    "sourceBytes": 13333016,
+    "cases": [
+      {
+        "id": "top-t02-b01-f05-untucked",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "8068789e1ec06520a68265529112151dab51bef1ea38bfdd9c518811c4842149",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "top-t02-b02-f01-untucked",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "34fabbca81f4c0dfebcfb847a7db9694798534cbd0030687d3c6c60c8f4a24ce",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "top-t02-b09-f05-untucked",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "1f1851b1c459cb60bd75fe183996018fdf0ad0da5318572fcac399ebcf44c08f",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "top-t02-b09-f09-full_tuck",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "59b28d866933bf135f7cbf2fa60b1d4e9c6ec61a1c279332de7b2b6db0b71293",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "top-t02-b16-f05-untucked",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "c839534fda2eb4d7da6930042732122e41879d6f73741ca39ea205dc05743d0c",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "top-t09-b01-f05-untucked",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "3ff45b1d78d7dd2d8f0e3f95785f2112607a16b6b603dc54d0b583d830367892",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "top-t09-b09-f05-untucked",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "19219a6ce176379a0fcdbadcf97b4eff3d491f8cccff0446da92b21a5a1f1b78",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "top-t09-b09-f09-full_tuck",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "7a63101e2924dc8350a7acaca24d8b886f113a04f1ffb389c8bc07d7b55a1754",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "top-t09-b10-f09-full_tuck",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "b5d821eb379b1ea81e7076186a226417409a9fff3792d0be4ef94b8621a747f7",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "top-t12-b01-f05-untucked",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "e72992ea1c6f1f1f3c5874bb5f48291c2f73f1c8b3fc134fcd656e31fe68c715",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "top-t12-b09-f05-untucked",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "d6e443509a7931cb38036aa278e128b6dd24fde8afb2834c983eec003d4fe8fa",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "top-t12-b09-f09-full_tuck",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "d35a601712e5b6508dfa501bf4414e85283479841f971528abb17c0dcc8104d3",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "top-t12-b10-f09-full_tuck",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "b03ee81b2e503b7ad7ed076e7b803f1d38cd2dbd385a1e37638d5037b21df7c8",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "top-t13-b01-f05-untucked",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "c6a800e5da93090cf42a305cca2514332d8fa69e7e196dad003bfd7d0a1ff326",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "top-t13-b09-f05-untucked",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "ee92547dd6bda3c58c3ab202e9e28af67026c6d9251ef02e639141b7a9f0dbba",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "top-t13-b09-f09-full_tuck",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "349fa26e4eb35c9c3dc5f39a6b27780f032894547d2441d4707e5dd60773d9b4",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "top-t13-b10-f09-full_tuck",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "1876c602ccd6ae0a88db63f453fb81e336cf61c4f29f2baf7a5fee39189bcca9",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "s07-belt-f09-black-penny",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "49799b70cde66391badb3e74eba9369230d6c68de92776b706b834df067dad85",
+        "resolver": "not-run-legacy"
+      },
+      {
+        "id": "s07-belt-f05-af1-white",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "ba5be2afb730691614fc16d1514b3cc6c789b1531646934e7f1d9081ea32fd21",
+        "resolver": "not-run-legacy"
+      },
+      {
+        "id": "s02-tie-vneck-f09-black-penny",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "29fd4d96f7c339323ce4d393891e7868eca8aa024449b8e7dd4d3be5b033eb2b",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "s08-socks-black-belt-f09-black-penny",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "48c0195a60343a472f6fdd7a14e7f3adfbcc8cae839144b64fe21550e1007e05",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "s08-bare-f09-black-penny",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "a2ecff69c130a2f92580dd066e795d9c31f0c261600ac4ce968feba5ca0f53ee",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "accessory-optical-watch-tote",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "99fd085abc7ddb88eaf223fe6c04dae08275496d94c6056e528f59211ce5572f",
+        "resolver": "not-run-legacy"
+      },
+      {
+        "id": "contact-f01-elastic",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "c6c9c7b971c7511695f5681ad0d70eb3426ce043d37adbdc8c62dd8a4a1d26a2",
+        "resolver": "not-run-legacy"
+      },
+      {
+        "id": "contact-f06-wide",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "c4f97e135dd505c0f967e603d80308f93542f1f4b9154f6367ca637bcfa29c11",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "contact-f14-gathered",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "9d1e3f72797cdb83f18aa980508ee5a48c2685641f2fc6650cf28da55cbb2fad",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "contact-f15-wide",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "fcc114efa727bd02f3bffe097423618aa1e6fafe16593eae7d386aded50c4d2b",
+        "resolver": "exact-synthetic-owned"
+      },
+      {
+        "id": "contact-f16-shorts",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "7eca363268469a415255a6fb0d0bf36a1f501d1a6853782e3ea0c6d32904390f",
+        "resolver": "not-run-legacy"
+      },
+      {
+        "id": "bottom-b09-f09-tuck-linen",
+        "status": "exact-native-rgba",
+        "rgbaSha256": "5d52b338583da1069e569de2bbb8b8506540678d3d62fe138008d551f131caa4",
+        "resolver": "exact-synthetic-owned"
+      }
+    ],
+    "productionRejected": true
+  }
+}
