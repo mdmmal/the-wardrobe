@@ -2,6 +2,7 @@
  * Uses only a fresh Playwright browser/context, random loopback origin, and
  * synthetic records. Never connect to a deployed app or persistent profile.
  * Usage: node app/release-native-test.cjs <pinned-v3-checkout> [--chromium-executable=/absolute/path]
+ * Or: node app/release-native-test.cjs <exact-v4-release-directory> --prior-v4 [--chromium-executable=/absolute/path]
  */
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
@@ -40,11 +41,17 @@ async function serve(prior,current){
  return {base:'http://127.0.0.1:'+server.address().port,select:(release,bad=false)=>{served=release;mixed=bad;},block:x=>{blocked=x;},counts:()=>({requests,denied}),close:()=>new Promise(resolve=>server.close(resolve))};
 }
 async function main(){
- const [oldDir,flag,...extra]=process.argv.slice(2);
- if(!oldDir||oldDir.startsWith('-')||extra.length||flag&&(!flag.startsWith('--chromium-executable=')||!path.isAbsolute(flag.slice(22))))throw Error('Supply pinned v3 checkout and optional absolute Chromium executable.');
- const override=flag?.slice('--chromium-executable='.length);
- const prior=load(path.join(path.resolve(oldDir),'app/dist/release')),current=load(path.join(__dirname,'dist/release'));
- assert.equal(prior.build,'41741e1e150cfb7ebd54');assert.equal(prior.hashes['index.html'],'7073392ebb5475bcd8a0f7bbe9197eb3548eab8a3be9801ef5d15663464f4b49');
+ const [oldDir,...flags]=process.argv.slice(2),v4=flags.includes('--prior-v4'),overrideFlag=flags.find(x=>x.startsWith('--chromium-executable='));
+ if(!oldDir||oldDir.startsWith('-')||flags.some(x=>x!=='--prior-v4'&&x!==overrideFlag)||new Set(flags).size!==flags.length||overrideFlag&&!path.isAbsolute(overrideFlag.slice('--chromium-executable='.length)))throw Error('Supply pinned v3 checkout or exact v4 directory with --prior-v4 and optional absolute Chromium executable.');
+ const override=overrideFlag?.slice('--chromium-executable='.length);
+ const prior=load(v4?path.resolve(oldDir):path.join(path.resolve(oldDir),'app/dist/release')),current=load(path.join(__dirname,'dist/release'));
+ if(v4){
+  const pinned=require('./qa/evidence/2026-12-20-recovery-refresh-native-chromium152.json').current;
+  assert.deepEqual({build:prior.build,hashes:prior.hashes},pinned,'Previously published v4 must match every pinned file');
+  assert.equal(prior.build,'ca66f422e74fd23cf72e');
+ }else{
+  assert.equal(prior.build,'41741e1e150cfb7ebd54');assert.equal(prior.hashes['index.html'],'7073392ebb5475bcd8a0f7bbe9197eb3548eab8a3be9801ef5d15663464f4b49');
+ }
  assert.notEqual(current.build,prior.build);
  const report={date:new Date().toISOString(),scope:'Exact seven-file production bundles; synthetic disposable localhost browser only; not release publication or target phone',browserVersion:null,binary:override?'explicit Chromium override':'Playwright-managed',prior:{build:prior.build,hashes:prior.hashes},current:{build:current.build,hashes:current.hashes},checks:[],errors:[]};
  const pass=s=>{report.checks.push(s);console.log('PASS '+s);};
@@ -110,8 +117,22 @@ async function main(){
   await app.reload();await ready(prior.build);await idle();
   await click('save');await app.waitForFunction(()=>document.getElementById('toast').textContent.includes('Look saved.'));
   await click('wear');await app.waitForFunction(()=>document.getElementById('toast').textContent.includes('Marked worn'));
-  const baseline=await raw();assert.equal(baseline.version,1);assert.equal(baseline.data.items.length,3);assert.equal(baseline.data.looks.length,1);assert.equal(baseline.data.worn.length,1);await exactCache(prior);
-  pass('exact pinned v3 shell installed; three distinct synthetic photos and UI-created saved/worn history committed in native IndexedDB');
+  let baseline=await raw();assert.equal(baseline.version,1);assert.equal(baseline.data.items.length,3);assert.equal(baseline.data.looks.length,1);assert.equal(baseline.data.worn.length,1);await exactCache(prior);
+  if(v4){
+   pass('exact v4 shell installed; three synthetic photos and actual UI-created saved/worn history committed in native IndexedDB');
+   stage='v4 edit and persist actual prepared garment';
+   const original=baseline.data.items.find(g=>g.id==='release-qa-tee').photo;
+   await click('nav','Closet');await click('item','release-qa-tee');await click('editPiece','release-qa-tee');
+   await click('preparePhoto');await app.waitForFunction(()=>document.getElementById('photo-frame')?.width===512);
+   await app.locator('#photo-trim-2').evaluate(e=>{e.value='8';e.dispatchEvent(new Event('input',{bubbles:true}));});
+   await click('applyPhotoFrame');await action('useOriginalPhoto').waitFor();await click('savePiece');await idle();await app.locator('.tile:visible').first().waitFor();
+   const prepared=await raw(),item=prepared.data.items.find(g=>g.id==='release-qa-tee');
+   assert.deepEqual(item.photo,original);assert.equal(item.photoView.edges[2],8);assert.equal(item.photoView.image.blobType,'image/png');assert.notEqual(item.photoView.image.sha256,original.sha256);
+   assert.equal(prepared.version,2);assert.equal(prepared.data.items.length,3);
+   assert.deepEqual(prepared.data.looks,baseline.data.looks);assert.deepEqual(prepared.data.worn,baseline.data.worn);
+   pass('exact v4 used actual edit UI to save prepared synthetic garment while preserving original and snapshot hashes');
+   baseline=prepared;
+  }else pass('exact pinned v3 shell installed; three distinct synthetic photos and UI-created saved/worn history committed in native IndexedDB');
   stage='mixed release fails without replacing active prior';
   server.select(current,true);await update('redundant');assert((await cachesNow()).includes(cacheKey(prior.build)));assert(!(await cachesNow()).includes(cacheKey(current.build)));await exactCache(prior);assert.deepEqual(await raw(),baseline);
   pass('mixed old/new network bundle rejected by real worker; prior verified cache and exact record preserved');
@@ -124,6 +145,25 @@ async function main(){
   stage='activate actual current release and verify migration';
   await switchAfterClose(current.build);await idle();assert.deepEqual(await raw(),baseline);await click('nav','Closet');assert.equal(await app.locator('.tile:visible').count(),3);await click('nav','Looks');await click('lookTab','Saved');assert.equal(await app.locator('[data-act="look"]:visible').count(),1);await click('lookTab','Worn');assert.equal(await app.locator('[data-act="look"]:visible').count(),1);
   assert(!(await cachesNow()).includes(cacheKey(prior.build)));pass('actual current release activates, reads the prior native record without writing and renders intact saved/worn history');
+  if(v4){
+   stage='v4 forward update edit and native touch sample';
+   const item=baseline.data.items.find(g=>g.id==='release-qa-tee');
+   await click('nav','Closet');await click('item',item.id);await click('editPiece',item.id);
+   const preview=app.locator('.photo-box img');await preview.waitFor();assert.equal(await preview.evaluate(e=>getComputedStyle(e).objectFit),'contain');
+   await click('preparePhoto');await app.waitForFunction(()=>document.getElementById('photo-frame')?.width===512);
+   await click('applyPhotoFrame');await action('useOriginalPhoto').waitFor();assert.deepEqual(await raw(),baseline);
+   await click('openColorSampler');const canvas=app.locator('#color-sample-frame');await app.waitForFunction(()=>document.getElementById('color-sample-frame')?.width===512);
+   await canvas.scrollIntoViewIfNeeded();const bounds=await canvas.boundingBox();await canvas.tap({position:{x:bounds.width/2,y:bounds.height/2}});
+   await app.waitForFunction(()=>document.getElementById('sample-color-result')?.textContent.includes('#BFC5B4'));
+   await click('close');await click('cancelAdd');assert.deepEqual(await raw(),baseline);
+   pass('candidate reopens old derivative, samples it via native mobile-context tap and cancels without a record write');
+   stage='v4 forward update cold offline persistence';
+   await close();server.block(true);await context.setOffline(true);await open(current.build,true);await idle();
+   const transport=await probe.evaluate(async()=>{try{await fetch('/probe',{cache:'no-store',signal:AbortSignal.timeout(4000)});return true;}catch{return false;}});assert(!transport);
+   assert.deepEqual(await raw(),baseline);await click('nav','Closet');assert.equal(await app.locator('.tile:visible').count(),3);
+   pass('cold offline activation renders all old v4 garments; full protected record and original/derivative hashes unchanged');
+   assert.equal(report.errors.length,0,report.errors.join('; '));report.status='pass';return;
+  }
   stage='protected write offline';
   await close();server.block(true);await context.setOffline(true);
   const transport=await probe.evaluate(async()=>{try{await fetch('/probe',{cache:'no-store',signal:AbortSignal.timeout(4000)});return true;}catch{return false;}});assert(!transport);
@@ -156,7 +196,7 @@ async function main(){
   assert.equal(report.errors.length,0,report.errors.join('; '));pass('explicit clear and cold reopen retain marker 4 and all original bytes/history; no uncaught page errors');
   report.status='pass';
  }catch(e){report.status='fail';report.stage=stage;report.failure=String(e.stack||e);console.error('FAIL '+stage+': '+e.message);process.exitCode=1;}
- finally{if(server){server.block(false);report.transport=server.counts();}await context?.close();await browser?.close();await server?.close();const dest=path.join(__dirname,'qa/local/release-native.json');fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,JSON.stringify(report,null,2)+'\n');console.log('Evidence: '+dest);}
+ finally{if(server){server.block(false);report.transport=server.counts();}await context?.close();await browser?.close();await server?.close();const dest=path.join(__dirname,v4?'qa/local/release-native-v4-upgrade.json':'qa/local/release-native.json');fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,JSON.stringify(report,null,2)+'\n');console.log('Evidence: '+dest);}
 }
 if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1;});
 module.exports={load};

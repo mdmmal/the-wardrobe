@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-20T17:38:59.702Z",
+  "scope": "Exact seven-file production bundles; synthetic disposable localhost browser only; not release publication or target phone",
+  "browserVersion": "152.0.7977.0",
+  "binary": "explicit Chromium override",
+  "prior": {
+    "build": "ca66f422e74fd23cf72e",
+    "hashes": {
+      "app-shell.txt": "aa1bd6cd1df4d4529411ca00a3f9e6c09b88980ba9fcb951e3a8f48f2d32b1cf",
+      "icon-180.png": "b4637b347d49280c46b9ac214831df503c55c7116244beeaae8805a879f94ff2",
+      "icon-192.png": "2823c9fbb5f001ffae38d8dba3e6a724de62d7f88b6bf39937104d4a6f466349",
+      "icon-512.png": "49f71d0d56bcaefc7f9b834418cb36f3a040151429ebec848567a3206c710ce2",
+      "index.html": "aa1bd6cd1df4d4529411ca00a3f9e6c09b88980ba9fcb951e3a8f48f2d32b1cf",
+      "manifest.webmanifest": "f06f3b0e9ae09b4b8699c0cfa658e9b46648b89b418f42b92b0b3deaefbd8561",
+      "sw.js": "262055ddf433fcdf5204b8f9952b62ecf3689ba5d4b8de2c9be804f96c0cf247"
+    }
+  },
+  "current": {
+    "build": "befdda3a25abdce9827e",
+    "hashes": {
+      "app-shell.txt": "9d91d97ee15e59b69f14b32d30be012f49564d9077a6741b0ec3e03988f16559",
+      "icon-180.png": "b4637b347d49280c46b9ac214831df503c55c7116244beeaae8805a879f94ff2",
+      "icon-192.png": "2823c9fbb5f001ffae38d8dba3e6a724de62d7f88b6bf39937104d4a6f466349",
+      "icon-512.png": "49f71d0d56bcaefc7f9b834418cb36f3a040151429ebec848567a3206c710ce2",
+      "index.html": "9d91d97ee15e59b69f14b32d30be012f49564d9077a6741b0ec3e03988f16559",
+      "manifest.webmanifest": "f06f3b0e9ae09b4b8699c0cfa658e9b46648b89b418f42b92b0b3deaefbd8561",
+      "sw.js": "92502d629ead20505dbc804a2e48efe31238d1a84116493cd986d8dc998fbf35"
+    }
+  },
+  "checks": [
+    "exact v4 shell installed; three synthetic photos and actual UI-created saved/worn history committed in native IndexedDB",
+    "exact v4 used actual edit UI to save prepared synthetic garment while preserving original and snapshot hashes",
+    "mixed old/new network bundle rejected by real worker; prior verified cache and exact record preserved",
+    "full current bundle waits; prior controlled clients retain old exact build and unchanged storage",
+    "actual current release activates, reads the prior native record without writing and renders intact saved/worn history",
+    "candidate reopens old derivative, samples it via native mobile-context tap and cancels without a record write",
+    "cold offline activation renders all old v4 garments; full protected record and original/derivative hashes unchanged"
+  ],
+  "errors": [],
+  "status": "pass",
+  "transport": {
+    "requests": 23,
+    "denied": 2
+  }
+}

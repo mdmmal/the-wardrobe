@@ -1,3 +1,7 @@
+# Phase 8 owner-authorized corrected private v5 release (December 20, 2026)
+- Owner confirmed backup and update. Exact previously published v4-to-v5 synthetic migration 7/7, v3-to-v5 recovery rerun 8/8. Original, prepared and snapshot byte hashes unchanged; native mobile-context touch on the existing prepared photo verified.
+- Private recovery archive saved and 7 candidate files plus unchanged Site manifest byte-verified. Native owner-only v5 publication succeeded at unchanged origin, build befdda3a25abdce9827e. Actual iPhone activation and Stage 3 acceptance pending.
+
 # Phase 2 / 8 first iPhone intake corrective candidate (December 20, 2026)
 - First owner garment save passed; crop, overlay, removal, sampler and reference acceptance not met. Fixed clipped preview, added boxy guide, direct touch/visible sampling, explicit reversible contrast crop/removal and bounded type-only reference options. No schema, original-photo, art or live release changes.
 - Source 34/34 / 141 PASS lines, alternate Chromium 11/11 / 389 checks, exact v3/candidate native rehearsal 8/8. Docs/79 documents evidence and limitations. Candidate befdda3a25abdce9827e unpublished; backup/authorized update and owner retest required.
