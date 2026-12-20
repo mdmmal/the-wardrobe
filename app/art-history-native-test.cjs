@@ -163,10 +163,52 @@ async function run(){
   assert.equal(requests.length,absentBefore);assert.deepEqual(await read(),stable);
   check('missing historical registry explicitly refuses illustration even with old PNG cache and identical current recipe; original layout/worn photo and data remain intact');
   await frame('Saved',savedNew,np);
-  await open('both');await page.evaluate(async pid=>{await artOffline.remove(pid);artPackClient.clearFrames();},op.packId);
+  await open('both');
+  // Native Cache Storage corruption of a shared, byte-identical master must
+  // never fall through to another pack's cache. Damage only the old entry.
+  await page.evaluate(async pid=>{
+   const names=(await caches.keys()).filter(k=>k.startsWith('wardrobe-art:v1:')&&k.endsWith(':'+pid));
+   if(names.length!==1)throw Error('Expected exactly one old cache');
+   const cache=await caches.open(names[0]),uri=new URL('art-packs/'+pid+'/master.png',document.baseURI).href;
+   const response=await cache.match(uri);if(!response)throw Error('Old master absent');
+   const bytes=new Uint8Array(await response.arrayBuffer());bytes[bytes.length-1]^=1;
+   await cache.put(uri,new Response(bytes,{headers:{'Content-Type':'image/png'}}));
+  },op.packId);
+  const broken=await page.evaluate(pid=>artOffline.inspectPack(pid),op.packId);
+  assert.equal(broken.count,broken.total-1);assert(!broken.ready);
+  assert((await page.evaluate(pid=>artOffline.inspectPack(pid),np.packId)).ready);
+  const beforeCorrupt=requests.length,badFrame=await openSnapshot('Saved',savedOld,op);
+  assert.equal(await badFrame.getAttribute('data-render-mode'),'unavailable');
+  assert(requests.slice(beforeCorrupt).length>0&&requests.slice(beforeCorrupt).every(id=>id===op.packId));
+  await click('close');await frame('Saved',savedNew,np);
+  blocked=false;const repairOne=requests.length;await click('settings');await click('artDownloads');await click('artDownload',op.packId);
+  await page.waitForFunction(()=>!artJob&&document.querySelector('#art-download-status')?.textContent.includes('Artwork verified and saved'),null,{timeout:deadline});
+  assert.deepEqual(requests.slice(repairOne),[op.packId]);assert((await page.evaluate(pid=>artOffline.inspectPack(pid),op.packId)).ready);
+  await click('close');await open('both');blocked=true;const healedStart=requests.length;
+  await frame('Saved',savedOld,op);assert.equal(requests.length,healedStart);assert.deepEqual(await read(),stable);
+  check('native cache checksum corruption in shared old master cannot substitute a newer cached byte; actual Settings repair downloads one old file and restores offline golden');
+  // Exercise the real owner-facing removal and confirmation; do not bypass the UI.
+  await click('settings');await click('artDownloads');await click('artRemoveAsk',op.packId);
+  assert((await page.locator('#sheet').innerText()).includes(op.packId.slice(0,12)));
+  await click('artRemove',op.packId);await page.waitForFunction(()=>!artJob&&document.querySelector('#art-download-status')?.textContent.includes('Offline copy removed.'),null,{timeout:deadline});
+  assert(!(await page.evaluate(pid=>artOffline.inspectPack(pid),op.packId)).retained);
+  assert((await page.evaluate(pid=>artOffline.inspectPack(pid),np.packId)).ready);
+  await click('close');
   const box=await openSnapshot('Saved',savedOld,op);assert.equal(await box.getAttribute('data-render-mode'),'unavailable');assert((await box.innerText()).includes('Original-photo layout is unchanged'));assert(refused>0);
   await click('close');await frame('Saved',savedNew,np);assert.deepEqual(await read(),stable);assert.deepEqual(report.pageErrors,[]);
   check('old cached bytes removed while metadata exists: exact old composition refuses when transport fails, current cached history still renders, no record changes or page errors');
+  // Restore the exact historical pack via the public Settings action.
+  // With both caches warm, only the explicitly restored old version may fetch.
+  blocked=false;const repairStart=requests.length;
+  await click('settings');await click('artDownloads');await click('artDownload',op.packId);
+  await page.waitForFunction(()=>!artJob&&document.querySelector('#art-download-status')?.textContent.includes('Artwork verified and saved'),null,{timeout:deadline});
+  assert.deepEqual(requests.slice(repairStart),Array(Object.keys(op.parts).length+1).fill(op.packId));
+  assert((await page.evaluate(pid=>artOffline.inspectPack(pid),op.packId)).ready);
+  assert((await page.evaluate(pid=>artOffline.inspectPack(pid),np.packId)).ready);
+  await click('close');await open('both');blocked=true;const recoveredStart=requests.length;
+  await frame('Saved',savedOld,op);await frame('Worn',wornOld,op);await frame('Saved',savedNew,np);
+  assert.equal(requests.length,recoveredStart);assert.deepEqual(await read(),stable);assert.deepEqual(report.pageErrors,[]);
+  check('actual Settings removal and re-download recover exact old version only; fresh offline page renders historical and current records without requests or writes');
   report.status='pass';
  }catch(e){report.error=String(e.stack||e);console.error(report.error);process.exitCode=1;}
  finally{report.transport={requests:requests.length,refused};await context?.close();await browser?.close();await new Promise(r=>server.close(r));fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log('Evidence: '+out);}
