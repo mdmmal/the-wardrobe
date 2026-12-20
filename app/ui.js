@@ -276,12 +276,46 @@ function whySheet(){
  else body='<p>This outfit is a manual draft, not a rule-checked recommendation.</p><p class="sub">You can still choose to wear it. Find outfit checks the limited styling rules and keeps locked pieces.</p>';
  openSheet('Why this look?',body);
 }
+// StorageManager estimates cover this whole origin (including app caches).
+// They are not the backup budget and never gate or mutate wardrobe records.
+let storageHealthSequence=0,storageProtectionPending=false;
+const storageHealthVisible=()=>!el('overlay').hidden&&modalTitle==='Settings & backup'&&!!el('storage-durability');
+const storageManager=()=>WardrobeStorageHealth.manager(typeof navigator==='undefined'?null:navigator);
+function storageHealthMarkup(){return '<div class="stack"><h3>Browser storage</h3><p id="storage-durability" role="status" class="caption">Checking storage protection…</p><p id="storage-quota" class="caption">Checking browser capacity…</p><p id="storage-low" class="error" hidden></p>'+btn('Request storage protection','protectStorage','','btn','','id="storage-protect" disabled')+btn('Refresh storage information','refreshStorage','','textbtn','rotate')+'<p id="storage-request-status" role="status" aria-live="polite" class="caption"></p><p class="caption">Storage protection can reduce automatic eviction, but cannot prevent clearing browser data. Keep your original photos and private backups.</p></div>';}
+async function refreshStorageHealth(message=''){
+ if(!storageHealthVisible())return;
+ const seq=++storageHealthSequence,view=el('storage-durability'),button=el('storage-protect');
+ button.disabled=true;
+ view.textContent='Checking storage protection…';el('storage-quota').textContent='Checking browser capacity…';
+ el('storage-low').hidden=true;
+ el('storage-request-status').textContent=storageProtectionPending?'Waiting for the browser to respond…':message;
+ const health=await WardrobeStorageHealth.inspect(storageManager());
+ if(!storageHealthVisible()||storageHealthSequence!==seq||el('storage-durability')!==view)return;
+ const status=health.persistence.status,q=health.quota;
+ view.textContent=status==='granted'?'Persistent storage is granted.':status==='not-granted'?'Persistent storage is not granted. Browser data may be evicted.':status==='unsupported'?'This browser does not report persistent storage.':'Storage protection status is unavailable. You can check again.';
+ el('storage-quota').textContent=q.status==='ok'?'Estimated browser capacity for this site: '+mib(q.usage)+' used of '+mib(q.limit)+' · '+mib(q.remaining)+' estimated remaining. Includes app caches; not the backup size or guaranteed free space.':'Browser capacity estimate unavailable. Backup limits and save errors still apply.';
+ if(q.status==='ok'&&q.low){const warning=el('storage-low');warning.hidden=false;warning.textContent='Browser storage may be running low. Export a current private backup if possible and keep the original photos. No data will be removed automatically.';}
+ button.hidden=!health.canRequest||status==='granted';
+ button.disabled=storageProtectionPending||button.hidden;
+ if(storageProtectionPending)el('storage-request-status').textContent='Waiting for the browser to respond…';
+}
+async function requestStorageProtection(){
+ if(!storageHealthVisible()||storageProtectionPending||el('storage-protect').disabled)return;
+ storageProtectionPending=true;el('storage-protect').disabled=true;
+ el('storage-request-status').textContent='Waiting for the browser to respond…';
+ // No await before the actual browser permission request. Do not set global
+ // busy or write to the closet; other actions remain available.
+ const result=await WardrobeStorageHealth.request(storageManager());
+ storageProtectionPending=false;
+ const message=result.status==='granted'?'Browser reported that storage protection was granted.':result.status==='not-granted'?'The browser did not grant storage protection. You can continue using your closet; keep a private backup.':result.status==='timeout'?'Browser did not respond in time. Refresh storage information to check the current status.':'Storage protection could not be requested in this browser. Keep a private backup.';
+ if(storageHealthVisible())await refreshStorageHealth(message);
+}
 function settings(){
  const budget=storageStatus==='ready'?WardrobeBackup.budget(record.data):null;
  const mib=n=>(n/1048576).toFixed(1)+' MiB';
- openSheet('Settings & backup','<p class="sub">Your closet stays in this browser. No wardrobe uploads.</p>'+(document.querySelector('meta[name="wardrobe-release"]')?'<div class="stack"><h3>Offline access</h3><p id="offline-status" role="status" class="sub">'+esc(window.WardrobePWA?.message||'Checking offline access…')+'</p><p class="caption">Private hosting may require sign-in. On iPhone, open directly in Safari and add to Home Screen. Local data remains on this browser or installed app; keep a private backup.</p></div>':'')+btn('Illustration downloads','artDownloads','','btn','down')+btn('Switch workspace','workspace','','btn','arrow')+
- (storageStatus==='ready'?'<p class="caption">Estimated backup size: '+mib(budget.size)+' of 100 MiB'+(budget.size>budget.cap?' · collection too large to export':' · '+mib(budget.remaining)+' remaining')+'. Export regularly; the browser can erase local records.</p><p class="caption">Encoded photo data: Closet '+mib(budget.closet)+' · Saved looks '+mib(budget.saved)+' · Worn history '+mib(budget.worn)+'. History preserves its own exact photos; archiving does not reduce the backup. These figures are not browser disk usage.</p>'+btn('Export private backup','exportBackup','','btn primary','arrow')+btn('Restore backup','chooseFile','backup-input','btn','rotate')+'<input type="file" accept=".json,application/json" class="file-input" tabindex="-1" aria-hidden="true" id="backup-input" aria-label="Choose Wardrobe backup">'+btn('Cancel backup validation','cancelRestoreValidation','','btn','','id="backup-validation-cancel" hidden')+'<p class="caption">Restoring replaces your whole current closet after validation and confirmation. Backup files include original photos and are not encrypted. Backups with prepared photos require the updated app; do not downgrade after saving prepared views.</p>':'<p class="error" role="alert">'+esc(storageError||'Local storage is loading.')+'</p>')+
- '<div id="backup-status" role="status" aria-live="polite" tabindex="-1" class="caption"></div><p class="caption">Examples reset on reload. No live retailer data or fit prediction.</p>');
+ openSheet('Settings & backup','<p class="sub">Your closet stays in this browser. No wardrobe uploads.</p>'+(document.querySelector('meta[name="wardrobe-release"]')?'<div class="stack"><h3>Offline access</h3><p id="offline-status" role="status" class="sub">'+esc(window.WardrobePWA?.message||'Checking offline access…')+'</p><p class="caption">Private hosting may require sign-in. On iPhone, open directly in Safari and add to Home Screen. Local data remains on this browser or installed app; keep a private backup.</p></div>':'')+btn('Illustration downloads','artDownloads','','btn','down')+btn('Switch workspace','workspace','','btn','arrow')+storageHealthMarkup()+
+ (storageStatus==='ready'?'<p class="caption">Estimated backup size: '+mib(budget.size)+' of 100 MiB'+(budget.size>budget.cap?' · collection too large to export':' · '+mib(budget.remaining)+' remaining')+'. Export regularly; the browser can erase local records.</p>'+(budget.remaining<16*1048576?'<p class="error">Backup capacity is low. Saving and wearing looks preserves photo snapshots and can increase the backup size. Export the current closet if it fits; no photos or history will be removed automatically.</p>':'')+'<p class="caption">Encoded photo data: Closet '+mib(budget.closet)+' · Saved looks '+mib(budget.saved)+' · Worn history '+mib(budget.worn)+'. History preserves its own exact photos; archiving does not reduce the backup. These figures are not browser disk usage.</p>'+btn('Export private backup','exportBackup','','btn primary','arrow')+btn('Restore backup','chooseFile','backup-input','btn','rotate')+'<input type="file" accept=".json,application/json" class="file-input" tabindex="-1" aria-hidden="true" id="backup-input" aria-label="Choose Wardrobe backup">'+btn('Cancel backup validation','cancelRestoreValidation','','btn','','id="backup-validation-cancel" hidden')+'<p class="caption">Restoring replaces your whole current closet after validation and confirmation. Backup files include original photos and are not encrypted. Backups with prepared photos require the updated app; do not downgrade after saving prepared views.</p>':'<p class="error" role="alert">'+esc(storageError||'Local storage is loading.')+'</p>')+
+ '<div id="backup-status" role="status" aria-live="polite" tabindex="-1" class="caption"></div><p class="caption">Examples reset on reload. No live retailer data or fit prediction.</p>'); void refreshStorageHealth();
 }
 // Offline illustrations are separate from app-shell readiness and local wardrobe data.
 let artJob=null,artMessage='',artInspectSequence=0;
@@ -502,7 +536,7 @@ function copyFallback(phrase){openSheet('Copy search phrase','<p class="sub">Sel
 const actions={
  ...(typeof orderActions!=='undefined'?orderActions:{}),
  ...(typeof captureActions!=='undefined'?captureActions:{}),
- nav:v=>{if(state.form)return;closeSheet();state.tab=v;hideToast();render({reset:true})},settings,artDownloads,artDownload,artRemoveAsk,artRemove,workspace:workspaceSheet,
+ nav:v=>{if(state.form)return;closeSheet();state.tab=v;hideToast();render({reset:true})},settings,protectStorage:requestStorageProtection,refreshStorage:()=>refreshStorageHealth(),artDownloads,artDownload,artRemoveAsk,artRemove,workspace:workspaceSheet,
  switch:v=>{closeSheet();state.mode=v;state.orderPlanOpen=false;state.tab='Style';state.form=null;state.editId=null;state.closetView='Active';state.search='';state.filter='All';state.shopExample=false;hideToast();render({reset:true})},
  view:v=>{work().view=v;render()},piece:pieceSheet,anchor:anchorSheet,construction:constructionSheet,
  setTuck:v=>{const w=work(),before=draftCheckpoint(w);if(setTuck(w,v)){closeSheet();render();toast('Top presentation updated.',()=>{if(restoreDraft(w,before))render();else toast('Could not undo because the outfit or request changed.');});}else constructionSheet()},

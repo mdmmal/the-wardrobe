@@ -70,6 +70,51 @@
   ok(sheet().includes('Actual photo')&&await bytes((await read()).data.worn[0].photo)===await bytes(wornImg),'worn photo persists across application restart');
   click('close');settings();
   ok(sheet().includes('Estimated backup size')&&sheet().includes('not encrypted')&&sheet().includes('Backups with prepared photos require the updated app')&&b('chooseFile','backup-input'),'settings shows backup budget/privacy and keyboard-accessible restore');
+  // Native read-only StorageManager check on the disposable QA origin.
+  // Never request real persistence or use a user's actual closet.
+  await wait(()=>!doc().getElementById('storage-durability').textContent.includes('Checking'),'storage probe finished');
+  const quotaText=()=>doc().getElementById('storage-quota').textContent,protection=()=>doc().getElementById('storage-durability').textContent,requestText=()=>doc().getElementById('storage-request-status').textContent;
+  const nav=frame.contentWindow.navigator,priorStorage=Object.getOwnPropertyDescriptor(nav,'storage');
+  const nativeStorage=frame.contentWindow.WardrobeStorageHealth.manager(nav);
+  const native=await frame.contentWindow.WardrobeStorageHealth.inspect(nativeStorage);
+  ok(native.quota.status==='ok'?quotaText().includes('Estimated browser capacity for this site')&&quotaText().includes('not the backup size'):quotaText().includes('estimate unavailable'),'native browser storage estimate shown honestly and separate from backup capacity');
+  const storageRevision=(await read()).revision,MiB=1048576;
+  let requests=0,granted=false,low=true,releaseRequest,releaseOldEstimate;
+  const fake={
+   persisted:async()=>granted,
+   estimate:async()=>({usage:(low?95:10)*MiB,quota:100*MiB}),
+   persist:()=>{requests++;return new Promise(resolve=>releaseRequest=resolve);}
+  };
+  const useStorage=value=>Object.defineProperty(nav,'storage',{value,configurable:true});
+  try{
+   useStorage(fake);click('close');settings();
+   await wait(()=>b('protectStorage')&&!b('protectStorage').disabled,'read-only storage info ready');
+   ok(requests===0&&protection().includes('not granted')&&quotaText().includes('5.0 MiB estimated remaining')&&!doc().getElementById('storage-low').hidden,'opening settings never requests protection; low browser quota only warns');
+   click('protectStorage');await wait(()=>releaseRequest,'explicit request initiated');
+   ok(requests===1&&b('protectStorage').disabled&&!busy()&&requestText().includes('Waiting'),'request uses explicit action, does not block unrelated application actions');
+   click('close');settings();await wait(()=>protection().includes('not granted'),'reopened while request pending');
+   ok(b('protectStorage').disabled&&requests===1,'pending request cannot duplicate on settings reopen');
+   releaseRequest(false);await wait(()=>requestText().includes('did not grant')&&b('protectStorage')&&!b('protectStorage').disabled,'denied result');
+   ok(protection().includes('not granted')&&(await read()).revision===storageRevision,'persistence refusal leaves closet untouched and retry available');
+   releaseRequest=null;click('protectStorage');await wait(()=>releaseRequest,'retry initiated');
+   granted=true;low=false;releaseRequest(true);await wait(()=>protection()==='Persistent storage is granted.'&&requestText().includes('was granted'),'grant result');
+   ok(!b('protectStorage')&&doc().getElementById('storage-low').hidden&&quotaText().includes('90.0 MiB estimated remaining'),'granted protection and updated quota shown; obsolete low-storage warning cleared');
+   // Two overlapping status refreshes: the slow earlier estimate cannot
+   // overwrite newer values when it eventually resolves.
+   useStorage({persisted:()=>false,estimate:()=>new Promise(resolve=>releaseOldEstimate=resolve),persist:()=>false});
+   click('refreshStorage');await wait(()=>releaseOldEstimate,'held stale estimate');
+   useStorage({persisted:()=>false,estimate:()=>({usage:25*MiB,quota:100*MiB}),persist:()=>false});
+   click('refreshStorage');await wait(()=>quotaText().includes('75.0 MiB estimated remaining'),'fresh estimate');
+   releaseOldEstimate({usage:99*MiB,quota:100*MiB});await pause(50);
+   ok(quotaText().includes('75.0 MiB estimated remaining')&&doc().getElementById('storage-low').hidden,'stale estimate cannot overwrite newer health status');
+   useStorage({persisted:()=>Promise.reject(Error('fixture unavailable')),estimate:()=>({usage:NaN,quota:0})});
+   click('refreshStorage');await wait(()=>quotaText().includes('estimate unavailable'),'unsupported estimate');
+   ok(protection().includes('unavailable')&&!b('protectStorage')&&doc().getElementById('storage-low').hidden&&(await read()).revision===storageRevision,'unsupported/rejected APIs remain honest; storage check performs no wardrobe writes');
+  }finally{
+   releaseRequest?.(false);releaseOldEstimate?.({usage:0,quota:100*MiB});
+   if(priorStorage)Object.defineProperty(nav,'storage',priorStorage);else delete nav.storage;
+   click('close');settings();
+  }
   // A concurrent write must be included in the export, even though the
   // current view is stale. Capture only the synthetic download artifact.
   await mutate(data=>{data.items.find(g=>g.id==='qa-denim').name='QA latest other-tab denim';});

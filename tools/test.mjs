@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const app = [
-  'test.cjs', 'storage-resilience-test.cjs', 'release-compat-test.cjs',
+  'test.cjs', 'storage-resilience-test.cjs', 'storage-health-test.cjs', 'release-compat-test.cjs',
   'qa/compact-backup-test.cjs', 'focus-policy-test.cjs', 'photo-input-test.cjs',
   'photo-prep-test.cjs', 'photo-crop-test.cjs', 'capture-guide-test.cjs',
   'photo-isolation-test.cjs', 'photo-quality-review.cjs', 'color-sample-test.cjs',

@@ -88,7 +88,7 @@ with tempfile.TemporaryDirectory() as tmp:
  pack_path=Path(tmp)/'layers.json'
  subprocess.run(['node',str(p/'prepare-mannequin.cjs'),str(pack_path)],check=True)
  pack=pack_path.read_text()
-model='\n'.join((p/f).read_text() for f in ['store.js','backup.js','focus-policy.js','style-rules.js','matcher.js','shop.js','order-planner.js','model.js','domain.js','order-ui.js','capture-ui.js'])
+model='\n'.join((p/f).read_text() for f in ['store.js','backup.js','storage-health.js','focus-policy.js','style-rules.js','matcher.js','shop.js','order-planner.js','model.js','domain.js','order-ui.js','capture-ui.js'])
 tpl=tpl.replace('@@ART@@',json.dumps(art,separators=(',',':'))).replace('@@MODEL@@',core+'\n'+model+'\n'+(p/'mannequin.js').read_text()+'\nconst MANNEQUIN_PACK='+pack+';\nconst mannequinClient=WardrobeMannequin.browserClient(MANNEQUIN_PACK);\n'+(p/'art-offline.js').read_text()+'\nconst artOffline=WardrobeArtOffline.manager(approvedArtRegistry);\n'+(p/'art-pack-client.js').read_text()+'\nconst artPackClient=WardrobeArtPackClient.browserClient(approvedArtRegistry,artOffline);\n').replace('@@VIEW@@',(p/'ui.js').read_text())
 dist=p/'dist'
 dist.mkdir(exist_ok=True)

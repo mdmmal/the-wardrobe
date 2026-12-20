@@ -1,0 +1,33 @@
+{
+  "source": "synthetic distinct JPEGs (noise textures, not phone photos)",
+  "dimensions": [
+    2048,
+    1536
+  ],
+  "garments": 20,
+  "uniqueHashes": 20,
+  "minBytes": 2588005,
+  "maxBytes": 2589493,
+  "originalBytes": 51776881,
+  "closetOnlyBackupBytes": 69041147,
+  "saved": 2,
+  "worn": 1,
+  "nearLimitBackupBytes": 103560734,
+  "remainingBytes": 1296866,
+  "rejected": {
+    "slot": "worn",
+    "candidateBytes": 117370405,
+    "priorBytes": 103560734
+  },
+  "encodeMs": 2761,
+  "encodePeakRSSMiB": 344,
+  "archivePhotoBytesUnchanged": true,
+  "restore": {
+    "uniqueNativeDecodes": 20,
+    "exactPhotoReferences": 30,
+    "decodeVerifyMs": 2207,
+    "peakRSSMiB": 710
+  },
+  "scope": "Desktop Node + native Canvas, exact current JSON wrapper. No real photos, device, quota, production records or backup file retained.",
+  "baseCommit": "8e962043a0903713754c3a94eb1779a5e012392c"
+}

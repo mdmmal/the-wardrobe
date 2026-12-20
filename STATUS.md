@@ -27,15 +27,14 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 
 ## Next up (by priority)
 
-1. **x.1** [SRC] CI on every push: Node suite, Chromium and WebKit browser runner — Workflow active; first run 50578103759 triggered all three jobs, none started because GitHub account locked due to billing. Local alternative Chromium 152 passed; hosted CI and WebKit remain blocked
-3. **8.10** [PART] Regression on current HEAD — 29 source commands / 123 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 265 checks, 11 PWA checks (app/qa/evidence/2026-12-19-chromium152.json); exact pinned browser/WebKit and owner/device still pending
-4. **x.4** [OPEN] Request persistent storage and show a quota estimate — navigator.storage.persist() and estimate() are never called
+1. **x.1** [SRC] CI on every push: Node suite, Chromium and WebKit browser runner — Workflow active; first run 50578103759 triggered all three jobs, none started because GitHub account locked due to billing. Owner directed workaround: run full local alternate Chromium regression on each increment; hosted CI and WebKit remain blocked
+3. **8.10** [PART] Regression on current HEAD — 30 source commands / 126 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 273 checks, 11 PWA checks (app/qa/evidence/2026-12-19-storage-chromium152.json); hosted CI, exact pinned browser/WebKit and owner/device still pending
+4. **8.3** [PART] Capacity against real photos — 20 distinct 2.47 MiB synthetic JPEGs: 65.84 MiB closet-only JSON; two saved + one worn = 98.76 MiB, next worn refused safely. 20 native decodes/30 exact references, 710 MiB desktop restore peak; real iPhone remains unverified. Priority: validate deduplicated compact backup and compatible write guard before adopting or raising limits (app/qa/evidence/2026-12-19-storage-capacity.json)
 5. **2.5** [PART] Phone photos and HEIC — docs/71: actual still JPEG/PNG/WebP header/size before required decode; generic MIME byte-preserved; HEIC/animation fallback; no native picker
 6. **5.5** [OPEN] Sparse user feedback log (wore, disliked, avoid, favorite anchors) — no code exists; also the instrument Gate E needs
 7. **2.11** [OPEN] Test 5-10 real garments; record intake time and corrections
 8. **8.6** [OPEN] Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes
 9. **4.10** [OPEN] Owner reviews and promotes a bounded art subset — start with footwear 16/16, bottoms 16/16, supplement 20/20; zero packs promoted today
-10. **8.3** [PART] Capacity against real photos — measured 94.6 MiB JSON with ~0.85 MB synthetic photos; restore peak near 585 MiB unverified on phone
 11. **x.3** [PART] Tag releases or archive the deployed v3 release directory — GitHub commit API resolves 665496c; durable release ref or private archive still needed; current repo public
 
 ## Gate A
@@ -124,20 +123,20 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 
 - [x] 8.1 IndexedDB store, backup/restore, snapshots, conflict and quota guards, PWA, cold offline `V+O` — prior desktop owner run plus current synthetic Chromium 152 (offline/PWA passes); actual iPhone deferred
 - [ ] **PART** 8.2 Expanded metadata/snapshots/art versions survive migration and backup `V` — source-verified at 150/100/100 caps; no native quota test
-- [ ] **PART** 8.3 Capacity against real photos `V` — measured 94.6 MiB JSON with ~0.85 MB synthetic photos; restore peak near 585 MiB unverified on phone
+- [ ] **PART** 8.3 Capacity against real photos `V` — 20 distinct 2.47 MiB synthetic JPEGs: 65.84 MiB closet-only JSON; two saved + one worn = 98.76 MiB, next worn refused safely. 20 native decodes/30 exact references, 710 MiB desktop restore peak; real iPhone remains unverified. Priority: validate deduplicated compact backup and compatible write guard before adopting or raising limits (app/qa/evidence/2026-12-19-storage-capacity.json)
 - [x] 8.4 Compact backup feasibility `R` — 90.8 to 29.3 MiB; QA-only, not adopted
 - [x] 8.5 Release-boundary protection (sticky record marker, prepared-JSON wrapper) `V` @81e46bd — Sticky v2 and conditional JSON wrapper source-tested; native Chromium 152 real IndexedDB marker, exact original/derivative and history pass; old-reader boundary simulated, no actual rollback; prior source SHA resolves via API
 - [ ] **OPEN** 8.6 Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes `N`
 - [ ] **OPEN** 8.7 Performance on target iPhone `N`
 - [ ] **PART** 8.8 Accessibility `V` — focus policy and 5 contrast pairs source-level; no VoiceOver, 320 px, zoom
 - [ ] **PART** 8.9 Release inputs reproducible `V` — Pillow 13.0.0 and npm lock pinned; sorted build inputs; release 86e2962ba49e45b6c677 byte-identical twice on one host; cross-machine equality unproven
-- [ ] **PART** 8.10 Regression on current HEAD `V+O` @81e46bd — 29 source commands / 123 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 265 checks, 11 PWA checks (app/qa/evidence/2026-12-19-chromium152.json); exact pinned browser/WebKit and owner/device still pending
+- [ ] **PART** 8.10 Regression on current HEAD `V+O` — 30 source commands / 126 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 273 checks, 11 PWA checks (app/qa/evidence/2026-12-19-storage-chromium152.json); hosted CI, exact pinned browser/WebKit and owner/device still pending
 - [ ] **OPEN** 8.11 Owner end-to-end trial `N`
 - [ ] **OPEN** 8.12 Final review against Design 03 with a11y evidence `N`
 
 ## Process and audit additions (x.*)
 
-- [ ] **SRC** x.1 CI on every push: Node suite, Chromium and WebKit browser runner `V` — Workflow active; first run 50578103759 triggered all three jobs, none started because GitHub account locked due to billing. Local alternative Chromium 152 passed; hosted CI and WebKit remain blocked
+- [ ] **SRC** x.1 CI on every push: Node suite, Chromium and WebKit browser runner `V` — Workflow active; first run 50578103759 triggered all three jobs, none started because GitHub account locked due to billing. Owner directed workaround: run full local alternate Chromium regression on each increment; hosted CI and WebKit remain blocked
 - [x] x.2 Pin Pillow exactly and commit package-lock.json `V` — Pillow 13.0.0 already used by verified current host; npm lock generated from registry and npm ci passed; no cross-platform byte-equality claim
 - [ ] **PART** x.3 Tag releases or archive the deployed v3 release directory `V` — GitHub commit API resolves 665496c; durable release ref or private archive still needed; current repo public
-- [ ] **OPEN** x.4 Request persistent storage and show a quota estimate `N` — navigator.storage.persist() and estimate() are never called
+- [x] x.4 Request persistent storage and show a quota estimate `V` — Settings reads native origin quota/persisted status, explicit user-click request, low-quota advisory, timeout/denial/unsupported and stale read protection. Chromium native read and injected grant/refusal/no-write tests pass; real persistence is browser-dependent and never guaranteed
