@@ -16,7 +16,7 @@ npm run build:app
 python3 -m http.server 8765 --bind 127.0.0.1 --directory app/dist/release
 ```
 
-Open http://127.0.0.1:8765/ on the same computer. The installable PWA is not the archived mockup. The earlier [owner-only deployment](https://the-wardrobe-v1.leantrout6.chatgpt.site) is private v3, not automatically updated from main. See [app run/phone instructions](app/README.md).
+Open http://127.0.0.1:8765/ on the same computer. The installable PWA is not the archived mockup. The [owner-only deployment](https://the-wardrobe-v1.leantrout6.chatgpt.site) is not automatically updated from main; see the current tracker and change history for the validated release. See [app run/phone instructions](app/README.md).
 
 ## Test and track
 

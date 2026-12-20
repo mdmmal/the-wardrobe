@@ -10,7 +10,7 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 
 | DONE | SRC | PART | OPEN | EXT | Total |
 |---:|---:|---:|---:|---:|---:|
-| 30 | 16 | 13 | 12 | 2 | 73 |
+| 30 | 16 | 14 | 11 | 2 | 73 |
 
 ## By gate
 
@@ -23,14 +23,14 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 | E | 3 | 3 | 1 | 1 | 0 | 8 |
 | F | 8 | 2 | 2 | 1 | 0 | 13 |
 | G | 0 | 0 | 0 | 5 | 0 | 5 |
-| H | 3 | 1 | 5 | 3 | 0 | 12 |
+| H | 3 | 1 | 6 | 2 | 0 | 12 |
 
 ## Next up (by priority)
 
 1. **x.1** [SRC] CI on every push: Node suite, Chromium and WebKit browser runner — Workflow active; first run 50578103759 none started due to billing. Current app-source run 50625583119 failed for all three jobs; no steps/logs returned, account blocker not shown resolved. Owner-directed local alternate Chromium workaround retained; managed browsers/WebKit and hosted CI not passed.
 3. **8.10** [PART] Regression on current HEAD — Docs/78 current recovery refresh on app source 2fb4d24: 34 source commands / 136 PASS lines, local alternate Chromium 152.0.7977.0 11/11 / 372 checks, exact v3/current production rehearsal 8/8; test-only 57d03e8 concurrent cache-recovery follow-up adds eight check groups/15 golden comparisons (docs/77); 57d03e8 independently rebuilt byte-identically and reran 34/34 / 136 and Chromium 11/11 / 372 (docs/78). Current release ca66f422e74fd23cf72e, QA 4800a8a5b7c2e93721d8. Hosted run 50625583119 failure/no steps or logs; WebKit and owner/device pending.
 7. **2.11** [OPEN] Test 5-10 real garments; record intake time and corrections
-8. **8.6** [OPEN] Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes
+8. **8.6** [PART] Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes — Owner reported initial iPhone launch checklist passed on prior release. Owner authorized the current private deployment. Confirm new shell activation on iPhone, native picker, Files restore and airplane-mode writes; not accepted yet.
 9. **4.10** [OPEN] Owner reviews and promotes a bounded art subset — start with footwear 16/16, bottoms 16/16, supplement 20/20; zero packs promoted today
 
 ## Gate A
@@ -122,10 +122,10 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 - [ ] **PART** 8.3 Capacity against real photos `V` — Compact v1 adopted in current source; 20 distinct 2.47 MiB synthetic JPEGs + 20 saved/20 worn: repeated JSON would require 526.75 MiB, compact 49.42 MiB; 20 native decodes/160 exact references, desktop 389 MiB peak RSS. Actual Chromium crossing/auto-export/restore/restart passes; no actual iPhone Files, quota, camera memory or real garment evidence (app/qa/evidence/2026-12-19-compact-capacity.json). Device capacity remains deferred.
 - [x] 8.4 Compact backup feasibility `V` — Prior QA prototype retained; separate production compact v1 passes full codec regression, guarded capacity, native restore and exact original/history bytes; docs/72
 - [x] 8.5 Release-boundary protection (sticky record marker, prepared-JSON wrapper) `V` — Sticky v2 prepared-photo fence retained; sticky v3 compact-only capacity marker committed atomically, verified in actual Chromium IndexedDB and prior main v2 reader refusal; sticky v4 for feedback and new protected JSON/compact markers verified natively and with exact ca7b271 prior readers; feedback-free formats retained. Exact v3/current native rollback refusal and forward recovery on isolated synthetic origin passed; no actual deployed rollback; docs/70, docs/72–74
-- [ ] **OPEN** 8.6 Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes `N`
+- [ ] **PART** 8.6 Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes `O` — Owner reported initial iPhone launch checklist passed on prior release. Owner authorized the current private deployment. Confirm new shell activation on iPhone, native picker, Files restore and airplane-mode writes; not accepted yet.
 - [ ] **OPEN** 8.7 Performance on target iPhone `N`
 - [ ] **PART** 8.8 Accessibility `V` — 27 native Chromium checks: real keyboard tab navigation/search/dialog trap and Escape return; catalog subtype and optional select retain focus (queued toggle race corrected); enlarged computed text 200% at 320/390px on four tabs, intake, filter and settings; corrected header clipping and Style view overflow; empty/sample and storage/image failure states, visible morning primary action; exact synthetic record unchanged. Five source-level contrast pairs. Synthetic CSS stress is not native browser zoom/VoiceOver/iPhone; device and screen reader acceptance still pending.
-- [ ] **PART** 8.9 Release inputs reproducible `V` — Docs/78: freshly rebuilt pinned v3 and current ca66f422e74fd23cf72e; clean checkout and current source builds all seven production files byte-identical. Verified private current recovery archive saved (17/17 members, 14 exact shell files, 18,616,397 bytes, deterministic repeat; six invalid packager input refusals). Exact v3/current rehearsal 8/8. Independent local checkpoint complete; cross-machine equality, authenticated owner-only deployment/device acceptance unproven.
+- [ ] **PART** 8.9 Release inputs reproducible `V` — Docs/78: freshly rebuilt pinned v3 and current ca66f422e74fd23cf72e; clean checkout and current source builds all seven production files byte-identical. Verified private current recovery archive saved (17/17 members, 14 exact shell files, 18,616,397 bytes, deterministic repeat; six invalid packager input refusals). Exact v3/current rehearsal 8/8. Exact seven release files and hosting manifest checked in the Site archive; owner-only policy reconfirmed and private current release published successfully after owner authorization. Cross-machine equality, authenticated new-shell activation and device acceptance pending.
 - [ ] **PART** 8.10 Regression on current HEAD `V+O` — Docs/78 current recovery refresh on app source 2fb4d24: 34 source commands / 136 PASS lines, local alternate Chromium 152.0.7977.0 11/11 / 372 checks, exact v3/current production rehearsal 8/8; test-only 57d03e8 concurrent cache-recovery follow-up adds eight check groups/15 golden comparisons (docs/77); 57d03e8 independently rebuilt byte-identically and reran 34/34 / 136 and Chromium 11/11 / 372 (docs/78). Current release ca66f422e74fd23cf72e, QA 4800a8a5b7c2e93721d8. Hosted run 50625583119 failure/no steps or logs; WebKit and owner/device pending.
 - [ ] **OPEN** 8.11 Owner end-to-end trial `N`
 - [ ] **SRC** 8.12 Final review against Design 03 with a11y evidence `V` — Docs/75: 25 local-only visual states compared at 390x844; fixed history image clipping, metadata readability, morning action hierarchy and optional details toggle race; current native UI and prior a11y evidence. Independent review complete; real owner/device visual acceptance still pending.
