@@ -19,7 +19,7 @@ const sample=[
 const blank=()=>Object.fromEntries(slots.map(r=>[r,null]));
 const initialSample={top:'tee',bottom:'denim',shoes:'runner',layer:'jacket',accessory:null};
 const createWork=(demo=false)=>({items:demo?sample.map(x=>({...x})):[],outfit:demo?{...initialSample}:blank(),locked:[],tuck:'unspecified',constructionNotice:'',intent:'Everyday',view:demo?'Mannequin':'Layout',saved:[],worn:[],archived:[],manual:false,match:null,requestMissing:false});
-const state={mode:'own',spaces:{sample:createWork(true),own:createWork()},tab:'Style',looks:'Saved',search:'',filter:'All',closetView:'Active',shopCat:'Footwear',shopIntent:'Everyday',shopExample:false,form:null,editId:null,viewLook:null,notice:null,modal:null};
+const state={mode:'own',spaces:{sample:createWork(true),own:createWork()},tab:'Style',looks:'Saved',search:'',filter:'All',closetFacets:{},closetView:'Active',shopCat:'Footwear',shopIntent:'Everyday',shopExample:false,form:null,editId:null,viewLook:null,notice:null,modal:null};
 const work=()=>state.spaces[state.mode];
 const getItem=(id,w=work())=>w.items.find(x=>x.id===id)||null;
 const complete=(o)=>!!(o.top&&o.bottom&&o.shoes);
@@ -95,7 +95,77 @@ function formDirty(f){
  const initial=formFromItem(old);
  return ['photo','photoView','role','color','fit','name'].some(k=>f[k]!==initial[k])||formAsset(f)!==old.asset||C.detailKey(f.details)!==C.detailKey(old.details)||C.referenceKey(formReference(f))!==C.referenceKey(old.reference)||A.linkKey(formArtLink(f))!==A.linkKey(old.artLink)||JSON.stringify([...f.tags].sort())!==JSON.stringify([...initial.tags].sort());
 }
-function closetItems(w,view,category,search){const q=search.trim().toLowerCase();return (view==='Archived'?w.archived:w.items).filter(g=>(category==='All'||g.role===category)&&[g.name,g.color,g.fit,roleName[g.role],...g.tags||[],...Object.values(g.canonical?.details||{}),C.find(g.canonical?.reference?.id)?.name].join(' ').toLowerCase().includes(q));}
+// Facets are projections of actually recorded metadata, never guesses from a
+// reference/model name or from the original photo. Session-only, no writes.
+const closetFacetFields=['subtype','cut','material','color','availability','model','mapping'];
+const missingFacet='not-recorded';
+const normalizeClosetText=v=>String(v??'').trim().replace(/\s+/g,' ').toLowerCase();
+const closetMappingLabels={mapped:'Any confirmed equivalent','not-mapped':'No confirmed equivalent',legacy:'Legacy equivalent',registered:'Registered equivalent',review:'Equivalent needs review',reference:'Reference only',unmapped:'No reference or equivalent'};
+function closetMapping(g,index=approvedArtRegistry){
+ const i=g.canonical;if(!i)return 'unmapped';
+ if(i.asset!==null&&i.asset!==undefined)return Wardrobe.specs.some(s=>s.id===i.asset&&Wardrobe.matchesSpec(i,s))?'legacy':'review';
+ if(i.artLink)return A.validLink(i)&&A.candidates(index,i).some(link=>A.linkKey(link)===A.linkKey(i.artLink))?'registered':'review';
+ return i.reference?'reference':'unmapped';
+}
+function closetFacetValue(g,key){
+ const i=g.canonical,d=i?.details||{};
+ switch(key){
+  case 'subtype':return d.subtype||missingFacet;
+  case 'cut':return i?.cut&&i.cut!=='unknown'?i.cut:missingFacet;
+  case 'material':return d.material||missingFacet;
+  case 'color':return i?.color||missingFacet;
+  case 'availability':return g.archived?'archived':g.available===false?'unavailable':'available';
+  case 'model':return g.role!=='shoes'?null:d.model?'model:'+normalizeClosetText(d.model):missingFacet;
+  case 'mapping':return closetMapping(g);
+  default:return null;
+ }
+}
+function closetFacetLabel(key,value,g){
+ if(value===missingFacet)return 'Not recorded';
+ if(key==='mapping')return closetMappingLabels[value]||'Needs review';
+ if(key==='model')return g?.canonical?.details?.model||value.slice(6);
+ if(key==='availability')return value==='available'?'Available':value==='unavailable'?'Unavailable':'Archived';
+ return C.label(value);
+}
+function closetCollection(w,view,category){return (view==='Archived'?w.archived:w.items).filter(g=>category==='All'||g.role===category);}
+function closetFacetOptions(w,view,category,facets={}){
+ const list=closetCollection(w,view,category),out={};
+ for(const key of closetFacetFields){
+  if(key==='availability'&&view==='Archived'||key==='model'&&category!=='All'&&category!=='shoes')continue;
+  const choices=new Map();
+  for(const g of list){const v=closetFacetValue(g,key);if(v!==null&&!choices.has(v))choices.set(v,closetFacetLabel(key,v,g));}
+  if(key==='mapping'){
+   if(choices.has('legacy')||choices.has('registered')||facets[key]==='mapped')choices.set('mapped',closetMappingLabels.mapped);
+   if(['reference','unmapped','review'].some(v=>choices.has(v))||facets[key]==='not-mapped')choices.set('not-mapped',closetMappingLabels['not-mapped']);
+  }
+  // Preserve an applied choice after edit/archive/category changes even if
+  // its current matching set is now empty. The explicit reset stays available.
+  if(facets[key]&&!choices.has(facets[key]))choices.set(facets[key],closetFacetLabel(key,facets[key]));
+  if(key==='model'&&!choices.size)continue;
+  out[key]=[...choices].sort((a,b)=>a[0]===missingFacet?1:b[0]===missingFacet?-1:a[1].localeCompare(b[1]));
+ }
+ return out;
+}
+function closetItems(w,view,category,search,facets={}){
+ const q=normalizeClosetText(search);
+ return closetCollection(w,view,category).filter(g=>{
+  const d=g.canonical?.details||{},ref=C.find(g.canonical?.reference?.id),words=[g.name,g.color,g.fit,roleName[g.role],...g.tags||[],...Object.entries(d).flatMap(([k,v])=>[v,k==='model'||k==='colorway'?v:C.label(v)]),ref?.name,ref?.id];
+  if(!normalizeClosetText(words.join(' ')).includes(q))return false;
+  return closetFacetFields.every(key=>{
+   const want=facets[key];if(!want)return true;
+   if(key==='availability'&&view==='Archived'||key==='model'&&category!=='All'&&category!=='shoes')return true;
+   const got=closetFacetValue(g,key);
+   if(key==='mapping'&&want==='mapped')return ['legacy','registered'].includes(got);
+   if(key==='mapping'&&want==='not-mapped')return ['reference','unmapped','review'].includes(got);
+   return got===want;
+  });
+ });
+}
+function resetClosetFilters(){state.filter='All';state.search='';state.closetFacets={};}
+function chooseClosetCategory(v){
+ if(v!==state.filter){state.closetFacets={...state.closetFacets};delete state.closetFacets.subtype;delete state.closetFacets.model;}
+ state.filter=v;
+}
 
 function formSpecs(f){
  if(!f)return [];

@@ -57,6 +57,58 @@
   click('cancelAdd');if(button('discardAdd'))click('discardAdd');
   ok((await read()).data.items.length===7,'conflicting-reference draft did not write closet data');
   ok(doc().documentElement.scrollWidth<=390,'390px viewport no document overflow');
+  // Seed a deliberately varied synthetic collection only after the original
+  // intake/migration checks, then exercise actual facet controls and storage.
+  const seedStore=await LocalStore.open({name});
+  try{
+   const r=await seedStore.load(),fixture=Wardrobe.clone(r.data),demo=Wardrobe.demo();
+   const piece=(asset,id,patch)=>({...demo.find(g=>g.asset===asset),id,name:id,asset:null,provenance:'owned',photo:png,contentVersion:'facet-'+id,...patch});
+   fixture.items.push(
+    piece('tee','qa-linen-tee',{color:'white',cut:'regular',details:{subtype:'tee',material:'linen'}}),
+    piece('tee','qa-cotton-polo',{color:'navy',cut:'relaxed',details:{subtype:'polo',material:'cotton'},available:false}),
+    piece('runner','qa-reference-shoe',{color:'white',cut:'regular',details:{subtype:'sneaker',material:'leather'},reference:{id:'F05',version:'reference-1'}}),
+    piece('runner','qa-historical-link',{color:'white',cut:'regular',details:{subtype:'sneaker',model:'  NIKE  AIR FORCE 1 LOW  '},reference:{id:'F05',version:'reference-1'},artLink:{packId:'a'.repeat(64),assetId:'f05-af1-white',assetVersion:1,poseId:Wardrobe.artPack.POSE.id,referenceId:'F05',color:'white'}}),
+    piece('runner','qa-archived-shoe',{color:'white',cut:'regular',archived:true,details:{subtype:'sneaker',model:'Archived synthetic model'}})
+   );await seedStore.save(r.revision,fixture);
+  }finally{seedStore.close()}
+  frame.contentWindow.location.reload();await pause(350);await ready();click('nav','Closet');
+  const before=await read(),tileIds=()=>[...doc().querySelectorAll('#main [data-act="item"]')].map(g=>g.dataset.val);
+  const facet=(key,val)=>{const e=doc().getElementById('closet-facet-'+key);if(!e||![...e.options].some(o=>o.value===val))throw Error('Missing facet option '+key+' '+val);e.value=val;e.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));};
+  const exact=ids=>JSON.stringify(tileIds())===JSON.stringify(ids);
+  ok(tileIds().length===11&&button('closetFilters'),'facets available in owned active closet without changing original category grid');
+  button('closetFilters').focus();click('closetFilters');facet('subtype','tee');facet('material','linen');facet('cut','regular');facet('color','white');facet('availability','available');
+  ok(doc().querySelector('#closet-facet-color-preview .palette-swatch')&&tileIds().length===11,'draft color swatch and combined controls do not apply before confirmation');
+  click('applyClosetFacets');
+  ok(exact(['qa-linen-tee'])&&button('closetFilters').textContent.includes('(5)'),'five intersecting recorded facets filter exact garment');
+  ok(doc().activeElement?.dataset.act==='closetFilters','focus returns to the filter control after apply');
+  click('closetFilters');facet('availability','unavailable');click('close');
+  ok(exact(['qa-linen-tee']),'cancelling facet draft preserves applied results');
+  click('closetFilters');facet('availability','unavailable');click('applyClosetFacets');
+  ok(tileIds().length===0&&main().includes('No pieces match')&&button('clearClosetFilters'),'contradictory filters show honest empty result with clear action');
+  click('clearClosetFilters');ok(tileIds().length===11&&!button('closetFilters').textContent.includes('('),'clear resets search, category and advanced facets');
+  click('filter','shoes');click('closetFilters');
+  const models=doc().getElementById('closet-facet-model');
+  ok([...models.options].filter(o=>o.value==='model:nike air force 1 low').length===1&&![...models.options].some(o=>o.value==='model:archived synthetic model'),'recorded model choices normalize casing and space and exclude archived collection');
+  facet('model','model:nike air force 1 low');click('applyClosetFacets');
+  ok(tileIds().length===2&&tileIds().includes(item.id)&&tileIds().includes('qa-historical-link')&&!tileIds().includes('qa-reference-shoe'),'model facet never infers actual model from reference-only shoe');
+  click('closetFilters');click('resetClosetFacetDraft');facet('mapping','reference');click('applyClosetFacets');
+  ok(exact(['qa-reference-shoe'])&&main().includes('Reference only'),'reference-only filter distinct from registered or legacy equivalent');
+  click('item','qa-reference-shoe');ok(sheet().includes('Original photo')&&sheet().includes('Reference only')&&sheet().includes('not mannequin-ready'),'details distinguish original photo and non-renderable reference');click('close');
+  click('closetFilters');facet('mapping','review');click('applyClosetFacets');ok(exact(['qa-historical-link'])&&main().includes('Equivalent needs review'),'historical unavailable artwork link never marked confirmed');
+  click('closetFilters');facet('mapping','mapped');click('applyClosetFacets');ok(tileIds().length===2&&tileIds().every(id=>id.startsWith('old-')),'confirmed mapping filter includes only explicit legacy equivalents in default build');
+  click('filter','top');ok(tileIds().length===1&&tileIds()[0]==='old-tee','category change recomputes result while retaining mapping filter');
+  click('clearClosetFilters');click('closetFilters');facet('availability','unavailable');click('applyClosetFacets');ok(exact(['qa-cotton-polo']),'availability facet excludes archived and available records');
+  click('closetView','Archived');ok(exact(['qa-archived-shoe'])&&button('closetFilters').textContent==='Filters','archived collection clears active filters');
+  click('closetFilters');ok(!doc().getElementById('closet-facet-availability'),'archived collection has no misleading availability choice');
+  facet('model','model:archived synthetic model');frame.style.width='320px';await pause(100);
+  const dialog=doc().getElementById('sheet');ok(dialog.scrollWidth<=dialog.clientWidth+2&&doc().documentElement.scrollWidth<=320,'filter dialog reflows at 320 CSS pixels');
+  frame.style.width='390px';click('applyClosetFacets');ok(exact(['qa-archived-shoe']),'archive model filter uses archived records only');
+  click('closetView','Active');const q=doc().getElementById('search');q.value='linen';q.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));click('closetFilters');facet('subtype','tee');click('applyClosetFacets');ok(exact(['qa-linen-tee']),'text search intersects recorded type facet');
+  click('workspace');click('switch','sample');click('nav','Closet');ok(!button('closetFilters')&&tileIds().length===6,'sample closet remains isolated and retains original browse controls');
+  click('workspace');click('switch','own');click('nav','Closet');ok(tileIds().length===11&&!button('closetFilters').textContent.includes('('),'workspace switch clears private session facets');
+  const after=await read();
+  const fp=async data=>{const out=[];const walk=async x=>{if(x instanceof Blob){out.push(await bytes(x));return;}if(x&&typeof x==='object')for(const k of Object.keys(x).sort())await walk(x[k]);};await walk(data);return JSON.stringify([data,out]);};
+  ok(before.revision===after.revision&&await fp(before.data)===await fp(after.data),'all browse actions leave native record revision, metadata, original and historical bytes unchanged');
   log('ALL CATALOG UI CHECKS PASSED');
  }catch(e){log('FAIL '+e.stack)}
  finally{log(navigator.userAgent);document.querySelector('#cleanup').onclick=()=>{frame.src='about:blank';setTimeout(()=>indexedDB.deleteDatabase(name),300)}}

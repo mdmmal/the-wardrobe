@@ -10,14 +10,14 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 
 | DONE | SRC | PART | OPEN | EXT | Total |
 |---:|---:|---:|---:|---:|---:|
-| 29 | 13 | 15 | 14 | 2 | 73 |
+| 30 | 13 | 14 | 14 | 2 | 73 |
 
 ## By gate
 
 | Gate | DONE | SRC | PART | OPEN | EXT | Total |
 |---|---:|---:|---:|---:|---:|---:|
 | A | 5 | 1 | 1 | 0 | 0 | 7 |
-| B | 2 | 5 | 3 | 1 | 0 | 11 |
+| B | 3 | 5 | 2 | 1 | 0 | 11 |
 | C | 5 | 0 | 2 | 0 | 0 | 7 |
 | D | 3 | 2 | 1 | 2 | 2 | 10 |
 | E | 3 | 3 | 1 | 1 | 0 | 8 |
@@ -28,8 +28,8 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 ## Next up (by priority)
 
 1. **x.1** [SRC] CI on every push: Node suite, Chromium and WebKit browser runner — Workflow active; first run 50578103759 triggered all three jobs, none started because GitHub account locked due to billing. Owner directed workaround: run full local alternate Chromium regression on each increment; hosted CI and WebKit remain blocked
-3. **8.10** [PART] Regression on current HEAD — 33 source commands / 135 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 317 checks incl. 39 Matcher, 93 Intake, 61 Looks and 11 PWA (app/qa/evidence/2026-12-19-release-regression-chromium152.json); additional exact old/current release native rehearsal 8/8 (app/qa/evidence/2026-12-19-release-native-chromium152.json); hosted CI, exact pinned browser/WebKit and owner/device still pending
-6. **2.3** [PART] Search/browse facets — text search and one chip filter only; no subtype/cut/material/model/mapped facets
+3. **8.10** [PART] Regression on current HEAD — 34 source commands / 136 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 340 checks incl. 38 Catalog, 39 Matcher, 93 Intake, 61 Looks and 11 PWA (app/qa/evidence/2026-12-19-closet-facets-chromium152.json); additional exact old/current release native rehearsal 8/8 (app/qa/evidence/2026-12-19-closet-facets-release-native-chromium152.json); hosted CI, exact pinned browser/WebKit and owner/device still pending
+6. **8.8** [PART] Accessibility — focus policy and 5 contrast pairs source-level; native Chromium 320px style/settings/filter sheet and focus checks pass; targeted actual keyboard/text-scale audit next, VoiceOver and target iPhone still unverified
 7. **2.11** [OPEN] Test 5-10 real garments; record intake time and corrections
 8. **8.6** [OPEN] Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes
 9. **4.10** [OPEN] Owner reviews and promotes a bounded art subset — start with footwear 16/16, bottoms 16/16, supplement 20/20; zero packs promoted today
@@ -48,7 +48,7 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 
 - [x] 2.1 Photo/category/color intake, edit, archive, availability, search `V`
 - [ ] **SRC** 2.2 Quick add adapted to catalog (photo, type, color, optional reference) `V` — owner acceptance pending
-- [ ] **PART** 2.3 Search/browse facets `V` — text search and one chip filter only; no subtype/cut/material/model/mapped facets
+- [x] 2.3 Search/browse facets `V` — Category and text intersect recorded subtype, cut, material, color, availability, exact normalized model and reference/equivalent status; unrecorded distinct from Other, active/archive isolation, explicit apply/reset/cancel. Actual Chromium 320/390px and native record/byte no-write checks pass. Real device/closet usability still Gate B/H.
 - [ ] **SRC** 2.4 Correction, unlink, reconfirm without duplicating items `V`
 - [ ] **PART** 2.5 Phone photos and HEIC `V` @0aa7e7d — docs/71: actual still JPEG/PNG/WebP header/size before required decode; generic MIME byte-preserved; HEIC/animation fallback; bounded native decode and resource cleanup reverified in Chromium; real phone picker/HEIC conversion and actual camera photos remain unverified.
 - [x] 2.6 Visual swatch palette (quick and extended) `V` — canonical color keys unchanged
@@ -125,9 +125,9 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 - [x] 8.5 Release-boundary protection (sticky record marker, prepared-JSON wrapper) `V` — Sticky v2 prepared-photo fence retained; sticky v3 compact-only capacity marker committed atomically, verified in actual Chromium IndexedDB and prior main v2 reader refusal; sticky v4 for feedback and new protected JSON/compact markers verified natively and with exact ca7b271 prior readers; feedback-free formats retained. Exact v3/current native rollback refusal and forward recovery on isolated synthetic origin passed; no actual deployed rollback; docs/70, docs/72–74
 - [ ] **OPEN** 8.6 Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes `N`
 - [ ] **OPEN** 8.7 Performance on target iPhone `N`
-- [ ] **PART** 8.8 Accessibility `V` — focus policy and 5 contrast pairs source-level; native Chromium 320px style/settings and focus checks pass; VoiceOver, zoom and target iPhone still unverified
-- [ ] **PART** 8.9 Release inputs reproducible `V` — Pillow 13.0.0 and npm lock pinned; sorted build inputs; current release fb893a7e2b9ab1dc6672 all seven files byte-identical twice; exact prior v3 index hash reproduced; private archive byte-identical twice on one host; cross-machine equality and authenticated deployment unproven
-- [ ] **PART** 8.10 Regression on current HEAD `V+O` — 33 source commands / 135 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 317 checks incl. 39 Matcher, 93 Intake, 61 Looks and 11 PWA (app/qa/evidence/2026-12-19-release-regression-chromium152.json); additional exact old/current release native rehearsal 8/8 (app/qa/evidence/2026-12-19-release-native-chromium152.json); hosted CI, exact pinned browser/WebKit and owner/device still pending
+- [ ] **PART** 8.8 Accessibility `V` — focus policy and 5 contrast pairs source-level; native Chromium 320px style/settings/filter sheet and focus checks pass; targeted actual keyboard/text-scale audit next, VoiceOver and target iPhone still unverified
+- [ ] **PART** 8.9 Release inputs reproducible `V` — Pillow 13.0.0 and npm lock pinned; sorted build inputs; prior archived release fb893a7e2b9ab1dc6672 all seven files byte-identical twice; exact prior v3 index hash reproduced; private archive byte-identical twice on one host. Latest source build 07c354ff893ec42318f0 exact-release native rehearsal passes; regenerate candidate archive before authorized publication. Cross-machine equality and authenticated deployment unproven
+- [ ] **PART** 8.10 Regression on current HEAD `V+O` — 34 source commands / 136 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 340 checks incl. 38 Catalog, 39 Matcher, 93 Intake, 61 Looks and 11 PWA (app/qa/evidence/2026-12-19-closet-facets-chromium152.json); additional exact old/current release native rehearsal 8/8 (app/qa/evidence/2026-12-19-closet-facets-release-native-chromium152.json); hosted CI, exact pinned browser/WebKit and owner/device still pending
 - [ ] **OPEN** 8.11 Owner end-to-end trial `N`
 - [ ] **OPEN** 8.12 Final review against Design 03 with a11y evidence `N`
 

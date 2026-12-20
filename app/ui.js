@@ -58,10 +58,29 @@ function constructionSheet(){
  (w.constructionNotice?'<p class="error" role="status">'+esc(w.constructionNotice)+'</p>':'')+[...issues.hard,...issues.notes].map(x=>'<p class="caption">'+esc(x)+'</p>').join('')+btn('Clear outfit','clearDraft','','btn danger','rotate')+btn('Done','close','','btn primary','check'));
 }
 function closetPage(){
- const w=work(),own=state.mode==='own',archived=own&&state.closetView==='Archived',list=archived?w.archived:w.items,items=closetItems(w,archived?'Archived':'Active',state.filter,state.search);
+ const w=work(),own=state.mode==='own',archived=own&&state.closetView==='Archived',list=archived?w.archived:w.items,facets=own?state.closetFacets:{},count=Object.keys(facets).length,items=closetItems(w,archived?'Archived':'Active',state.filter,state.search,facets);
  return '<section class="page"><div class="page-head"><div class="row between"><h1 class="serif">Closet</h1>'+btn('Add piece','add','','btn primary','plus')+'</div><p class="sub">'+(own?w.items.length+' active · '+w.items.filter(g=>g.available).length+' available':w.items.length+' illustrated sample pieces · not owned')+'</p></div>'+
  (own?'<div class="pad"><div class="segment" role="group" aria-label="Closet collection">'+btn('Active','closetView','Active','','','aria-pressed="'+!archived+'"')+btn('Archived ('+w.archived.length+')','closetView','Archived','','','aria-pressed="'+archived+'"')+'</div></div>':'')+
- (list.length?'<div class="pad stack"><input class="search" id="search" type="search" aria-label="Search closet" placeholder="Search closet" value="'+attr(state.search)+'"><div class="chips" role="group" aria-label="Garment categories">'+['All',...roles].map(r=>btn(r==='All'?'All':roleName[r],'filter',r,'chip','', 'aria-pressed="'+(state.filter===r)+'"')).join('')+'</div><div class="grid">'+items.map(g=>'<button class="tile" data-act="item" data-val="'+attr(g.id)+'">'+art(g)+'<span class="name">'+esc(g.name)+'</span><span class="sub">'+esc(g.color+(g.fit?' · '+g.fit:''))+'</span>'+(own&&(!g.available||g.archived)?'<span class="caption">'+(g.archived?'Archived':'Unavailable')+'</span>':'')+'</button>').join('')+'</div>'+(!items.length?'<p class="sub">No pieces match. Try another category or search.</p>'+btn('Clear filters','clearClosetFilters','','btn'):'')+'</div>':'<div class="empty-page">'+ico('shirt')+'<h2>'+(archived?'Nothing archived.':'Nothing in your active closet yet.')+'</h2><p class="sub">'+(archived?'Archived garments can be restored at any time.':'Start with a few pieces you actually wear. Their original photos stay the focus.')+'</p>'+ (archived?btn('Back to active closet','closetView','Active','btn primary','arrow'):btn('Add your first piece','add','','btn primary','plus'))+'</div>')+'</section>';
+ (list.length?'<div class="pad stack"><input class="search" id="search" type="search" aria-label="Search closet" placeholder="Search closet" value="'+attr(state.search)+'"><div class="chips" role="group" aria-label="Garment categories">'+['All',...roles].map(r=>btn(r==='All'?'All':roleName[r],'filter',r,'chip','', 'aria-pressed="'+(state.filter===r)+'"')).join('')+'</div>'+(own?'<div class="row between wrap">'+btn('Filters'+(count?' ('+count+')':''),'closetFilters','','btn','down','aria-haspopup="dialog"')+'<span class="caption" role="status">'+items.length+' '+(items.length===1?'piece':'pieces')+'</span></div>'+(count?'<div class="row between wrap"><span class="caption">'+esc(Object.entries(facets).map(([k,v])=>closetFacetLabel(k,v,items.find(g=>closetFacetValue(g,k)===v))).join(' · '))+'</span>'+btn('Clear filters','clearClosetFilters','','textbtn')+'</div>':''):'')+'<div class="grid">'+items.map(g=>'<button class="tile" data-act="item" data-val="'+attr(g.id)+'">'+art(g)+'<span class="name">'+esc(g.name)+'</span><span class="sub">'+esc(g.color+(g.fit?' · '+g.fit:''))+'</span>'+(own&&(!g.available||g.archived)?'<span class="caption">'+(g.archived?'Archived':'Unavailable')+'</span>':'')+(own&&facets.mapping?'<span class="caption">'+esc(closetMappingLabels[closetMapping(g)])+'</span>':'')+'</button>').join('')+'</div>'+(!items.length?'<p class="sub">No pieces match. Adjust your search or filters.</p>'+(count?'':btn('Clear filters','clearClosetFilters','','btn')):'')+'</div>':'<div class="empty-page">'+ico('shirt')+'<h2>'+(archived?'Nothing archived.':'Nothing in your active closet yet.')+'</h2><p class="sub">'+(archived?'Archived garments can be restored at any time.':'Start with a few pieces you actually wear. Their original photos stay the focus.')+'</p>'+ (archived?btn('Back to active closet','closetView','Active','btn primary','arrow'):btn('Add your first piece','add','','btn primary','plus'))+'</div>')+'</section>';
+}
+const closetFacetNames={subtype:'Garment type',cut:'Cut / fit',material:'Material',color:'Color family',availability:'Availability',model:'Recorded shoe model',mapping:'Reference / illustration'};
+function showClosetFilterSheet(draft=state.closetFacets){
+ if(state.mode!=='own'||state.tab!=='Closet'||state.form)return;
+ const options=closetFacetOptions(work(),state.closetView,state.filter,draft);
+ const controls=Object.entries(options).map(([key,choices])=>{
+  const value=draft[key]||'',id='closet-facet-'+key;
+  return '<label class="catalog-option" for="'+id+'"><strong>'+esc(closetFacetNames[key])+'</strong><select id="'+id+'" class="search" data-closet-facet="'+key+'"><option value="">Any</option>'+choices.map(([v,label])=>'<option value="'+attr(v)+'"'+(v===value?' selected':'')+'>'+esc(label)+'</option>').join('')+'</select>'+(key==='color'?'<span id="closet-facet-color-preview">'+(value&&colors[titleCase(value)]?colorSwatch(titleCase(value)):'')+'</span>':'')+'</label>';
+ }).join('');
+ openSheet('Filter closet',controls+'<p class="caption">Model and material use your recorded details only. An illustrated equivalent supports only specific outfits, not a fit prediction.</p>'+btn('Apply filters','applyClosetFacets','','btn primary','check')+btn('Reset filters','resetClosetFacetDraft','','btn')+btn('Cancel','close','','btn'));
+}
+function applyClosetFacets(){
+ if(state.mode!=='own'||state.tab!=='Closet'||state.form||modalTitle!=='Filter closet'||el('overlay').hidden)return;
+ const available=closetFacetOptions(work(),state.closetView,state.filter,state.closetFacets),next={};
+ for(const select of el('sheet').querySelectorAll('[data-closet-facet]')){
+  const key=select.dataset.closetFacet,v=select.value;
+  if(v&&available[key]?.some(([value])=>value===v))next[key]=v;
+ }
+ state.closetFacets=next;closeSheet();render({reset:true});
 }
 const shopRoles={'Footwear':'shoe','Tops':'top','Bottoms':'bottom','Layers':'layer','Accessories':'accessory'};
 let shopCache=null;
@@ -394,7 +413,7 @@ let toastTimer;
 function toast(message,undo=null){clearTimeout(toastTimer);state.notice=undo;el('toast').innerHTML='<span>'+esc(message)+'</span>'+btn(undo?'Undo':'Dismiss',undo?'undo':'hideToast','','','', 'aria-label="'+(undo?'Undo last action':'Dismiss notification')+'"');el('toast').hidden=false;if(!undo)toastTimer=setTimeout(expireToast,4500)}
 function expireToast(){if(el('toast').contains?.(document.activeElement)){toastTimer=setTimeout(expireToast,4500);return;}hideToast();}
 function hideToast(){clearTimeout(toastTimer);const focused=el('toast').contains?.(document.activeElement);el('toast').hidden=true;state.notice=null;if(focused&&el('overlay').hidden)WardrobeFocus.restore(document,null,null);}
-function startAdd(){if(storageStatus!=='ready'){toast('Local storage is not ready. No garment added.');return;}closeSheet();if(state.mode==='sample'){state.mode='own';state.search='';state.filter='All';state.shopExample=false;}state.tab='Closet';state.closetView='Active';state.filter='All';state.search='';state.editId=null;state.form=blankForm();render({reset:true})}
+function startAdd(){if(storageStatus!=='ready'){toast('Local storage is not ready. No garment added.');return;}closeSheet();if(state.mode==='sample'){state.mode='own';resetClosetFilters();state.shopExample=false;}state.tab='Closet';state.closetView='Active';resetClosetFilters();state.editId=null;state.form=blankForm();render({reset:true})}
 const photoFailure=e=>typeof e?.code==='string'&&e.code.startsWith('photo-')?e.message:'This photo could not be decoded. Try a compatible JPEG, PNG or WebP copy.';
 async function requestPhoto(file,commit,err){
  if(!file||busy)return;
@@ -539,11 +558,11 @@ function itemSheet(id){
  const g=closetItem(id);if(!g)return;
  const isOwned=state.mode==='own',live=isOwned&&g.available&&!g.archived;
  const status=g.archived?'Archived':g.available?'Available':'Unavailable';
- const ref=C.find(g.canonical?.reference?.id),details=g.canonical?.details||{};
+ const ref=C.find(g.canonical?.reference?.id),details=g.canonical?.details||{},mapping=isOwned?closetMapping(g):null;
  openSheet(g.name,art(g).replace('class="art"','class="art" style="height:230px"')+
  (g.photoView?'<p class="caption">'+(g.photoView.background?'Prepared cutout':'Framed original photo')+' · original retained.</p>'+btn('View original','viewOriginal',g.id,'btn','photo'):'')+'<p>'+esc(g.color+(g.fit?' · '+g.fit:''))+'</p><p class="caption">'+(isOwned?'Owned garment · '+status:'Illustrated sample, not owned')+'</p>'+
- (isOwned?favoriteControl(g)+'<p class="sub">'+(g.tags.length?esc(g.tags.join(' · ')):'No occasion tags yet.')+'</p>'+((g.art||g.canonical?.artLink)?'<p class="caption">Explicit illustrated equivalent · not a fit prediction.</p>':'<p class="caption">'+(g.photo?(g.photoView?'Framed original photo':'Original photo'):'No original photo')+' · no illustrated equivalent assigned.</p>')+
- (Object.keys(details).length?'<p class="caption">'+esc(Object.entries(details).map(([key,value])=>(key==='subtype'?'Type':C.fieldLabels[key]||key)+': '+(key==='model'||key==='colorway'?value:C.label(value))).join(' · '))+'</p>':'')+(ref?'<div class="choice reference-summary">'+art({name:ref.name,art:'reference-'+ref.id})+'<span><strong>'+esc(ref.name)+'</strong><span class="caption" style="display:block">'+(g.canonical?.artLink?(approvedArtRegistry.has(g.canonical.artLink.packId)?'Explicit equivalent · exact supported looks only':'Historical equivalent · art version unavailable'):'Selected shape reference · not mannequin-ready')+'</span></span></div>':'')+
+ (isOwned?favoriteControl(g)+'<p class="sub">'+(g.tags.length?esc(g.tags.join(' · ')):'No occasion tags yet.')+'</p>'+('<p class="caption">'+(g.photo?(g.photoView?'Prepared original photo':'Original photo'):'No original photo')+' · '+esc(closetMappingLabels[mapping])+(mapping==='legacy'||mapping==='registered'?' · supported looks only, not a fit prediction.':'.')+'</p>')+
+ (Object.keys(details).length?'<p class="caption">'+esc(Object.entries(details).map(([key,value])=>(key==='subtype'?'Type':C.fieldLabels[key]||key)+': '+(key==='model'||key==='colorway'?value:C.label(value))).join(' · '))+'</p>':'')+(ref?'<div class="choice reference-summary">'+art({name:ref.name,art:'reference-'+ref.id})+'<span><strong>'+esc(ref.name)+'</strong><span class="caption" style="display:block">'+(mapping==='registered'?(ref.modelTarget?'Named-model approximation · exact supported looks only':'Explicit equivalent · exact supported looks only'):mapping==='review'?'Historical equivalent · requires review or art version unavailable':'Selected shape reference · not mannequin-ready')+'</span></span></div>':'')+
  (live?btn('Style with this piece','styleItem',g.id,'btn primary','lock'):'')+
  btn('Edit piece','editPiece',g.id,'btn','')+
  (g.archived?btn('Restore to active closet','restorePiece',g.id,'btn primary','rotate'):btn(g.available?'Mark unavailable':'Mark available','toggleAvailability',g.id,'btn','')+btn('Archive piece','archivePiece',g.id,'btn','')):btn('Style with this piece','styleItem',g.id,'btn primary','lock')));
@@ -575,7 +594,7 @@ const actions={...feedbackActions,
  ...(typeof orderActions!=='undefined'?orderActions:{}),
  ...(typeof captureActions!=='undefined'?captureActions:{}),
  nav:v=>{if(state.form)return;if(v!=='Style')stopSuggestionClock();closeSheet();state.tab=v;hideToast();render({reset:true})},settings,protectStorage:requestStorageProtection,refreshStorage:()=>refreshStorageHealth(),artDownloads,artDownload,artRemoveAsk,artRemove,workspace:workspaceSheet,
- switch:v=>{stopSuggestionClock();closeSheet();state.mode=v;state.orderPlanOpen=false;state.tab='Style';state.form=null;state.editId=null;state.closetView='Active';state.search='';state.filter='All';state.shopExample=false;hideToast();render({reset:true})},
+ switch:v=>{stopSuggestionClock();closeSheet();state.mode=v;state.orderPlanOpen=false;state.tab='Style';state.form=null;state.editId=null;state.closetView='Active';resetClosetFilters();state.shopExample=false;hideToast();render({reset:true})},
  view:v=>{work().view=v;render()},piece:pieceSheet,anchor:anchorSheet,construction:constructionSheet,
  setTuck:v=>{const w=work(),before=draftCheckpoint(w);if(setTuck(w,v)){closeSheet();render();toast('Top presentation updated.',()=>{if(restoreDraft(w,before))render();else toast('Could not undo because the outfit or request changed.');});}else constructionSheet()},
  clearDraft:()=>openSheet('Clear current outfit?','<p class="sub">Remove all selections, locks and styling details from this draft. Your garments and saved history will stay unchanged.</p>'+btn('Cancel','construction','','btn')+btn('Clear draft','confirmClearDraft','','btn danger')),
@@ -588,7 +607,7 @@ const actions={...feedbackActions,
  manual:askManual,save:()=>{let w=work(),s=saveLook(w,state.mode);if(!s)return;render();if(s.added)toast(state.mode==='sample'?'Example look saved.':'Look saved for this session.',()=>{w.saved=w.saved.filter(x=>x.id!==s.added.id);render()});else toast('Saved look removed.',()=>{w.saved.unshift(s.removed);render()})},
  wear:()=>{let w=work(),s=wearLook(w,state.mode);if(s){render();toast(state.mode==='sample'?'Example marked worn.':'Marked worn · photo optional.',()=>{w.worn=w.worn.filter(x=>x.id!==s.id);render()});}},
  hideToast,undo:()=>{const fn=state.notice;hideToast();if(fn)fn()},
- filter:v=>{state.filter=v;render()},closetView:v=>{state.closetView=v;state.filter='All';state.search='';render({reset:true})},clearClosetFilters:()=>{state.filter='All';state.search='';render()},item:itemSheet,editPiece:startEdit,
+ filter:v=>{chooseClosetCategory(v);render()},closetView:v=>{state.closetView=v;resetClosetFilters();render({reset:true})},closetFilters:()=>showClosetFilterSheet(),resetClosetFacetDraft:()=>showClosetFilterSheet({}),applyClosetFacets,clearClosetFilters:()=>{resetClosetFilters();render()},item:itemSheet,editPiece:startEdit,
  archivePiece:id=>{const g=closetItem(id);if(!g||state.mode!=='own')return;openSheet('Archive this piece?','<p class="sub">'+esc(g.name)+' will be hidden from the active closet and excluded from styling. Saved and worn outfits remain unchanged.</p>'+btn('Keep piece','item',id,'btn primary')+btn('Archive piece','confirmArchive',id,'btn danger'));},
  confirmArchive:id=>changeStatus(id,'archive'),restorePiece:id=>changeStatus(id,'restore'),toggleAvailability:id=>changeStatus(id,'toggleAvailability'),
  styleItem:id=>{const w=work(),g=getItem(id);if(!g)return;if(g.available===false){toast('This piece is unavailable.');return;}if(w.locked.includes(itemSlot(g))&&w.outfit[itemSlot(g)]!==id){closeSheet();state.tab='Style';render({reset:true});pieceSheet(itemSlot(g));toast('Unlock the current piece first.');return}if(!changePiece(w,itemSlot(g),id,{anchor:true})){toast(w.constructionNotice||'This piece cannot be selected in the current outfit.');return;}state.tab='Style';w.view=state.mode==='own'?'Layout':w.view;if(state.mode==='own')suggestOwned(w,{quiet:true});refreshAfterModal();toast(g.name+' locked.')},
@@ -643,7 +662,7 @@ actions.savePiece=async v=>{
   const save=persist(d=>editing?updateGarment(d,existing.id,()=>g):d.items.unshift(g));
   render();await save;
   state.editId=null;state.form=!editing&&v==='again'?blankForm():null;
-  if(!editing){state.closetView='Active';state.filter='All';state.search='';}
+  if(!editing){state.closetView='Active';resetClosetFilters();}
   render({reset:true});toast(g.name+(editing?' updated.':' saved to your closet.'));
  }catch(e){f.pending='';f.error='Not saved: '+e.message+(editing&&e.message.includes('Closet changed in another tab')?' To avoid overwriting a newer edit, reopen the piece after reloading.':'');render();saveFailure(e);}
 };
@@ -727,7 +746,7 @@ actions.confirmRestore=async()=>{
  const d=pendingRestore;backupStatus('Restoring closet…');
  try{
   await persist(next=>{Object.assign(next,{schema:d.schema,items:W.clone(d.items),looks:W.clone(d.looks),worn:W.clone(d.worn)});if(d.feedback!==undefined)next.feedback=W.clone(d.feedback);else delete next.feedback;},{reset:true});pendingRestore=null;
-  state.mode='own';state.tab='Closet';state.closetView='Active';state.filter='All';state.search='';state.shopExample=false;
+  state.mode='own';state.tab='Closet';state.closetView='Active';resetClosetFilters();state.shopExample=false;
   closeSheet();render({reset:true});toast('Backup restored.');
  }catch(e){backupStatus('Restore failed. No changes made: '+e.message,true);}
 };
@@ -741,6 +760,7 @@ document.addEventListener('click',e=>{if(e.target.id==='color-sample-frame'&&cur
 document.addEventListener('toggle',e=>{if(e.target.id==='optional-details'&&state.form&&e.target.isConnected)state.form.optionalOpen=e.target.open;},true);
 document.addEventListener('input',e=>{if(e.target.dataset?.samplePos!==undefined&&currentColorSampler()&&!busy){const i=Number(e.target.dataset.samplePos),p=[...colorSampler.point];if(i===0||i===1){p[i]=Number(e.target.value)/100;moveColorMarker(p);}return;}if(e.target.dataset?.photoTrim!==undefined&&photoEditor?.image&&!busy){clearCropSuggestion(photoEditor);forgetPreserved(photoEditor);photoEditor.view=W.photoPrep.trim(photoEditor.view,Number(e.target.dataset.photoTrim),Number(e.target.value));refreshPhotoFrame();return;}if(e.target.id==='search'&&!busy){const pos=e.target.selectionStart;state.search=e.target.value;render();const s=el('search');s.focus();try{s.setSelectionRange(pos,pos)}catch{}}});
 document.addEventListener('change',e=>{
+ if(e.target.id==='closet-facet-color'){const v=e.target.value,preview=el('closet-facet-color-preview');if(preview)preview.innerHTML=v&&colors[titleCase(v)]?colorSwatch(titleCase(v)):'';}
  const file=e.target.files?.[0];
  if(['backup-input','photo-input','worn-input'].includes(e.target.id))e.target.value='';
  if(e.target.id==='backup-input')prepareRestore(file);
