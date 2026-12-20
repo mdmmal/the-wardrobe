@@ -1,3 +1,6 @@
+# Phase 2 still-photo format and decode boundary (December 19, 2026)
+- App-only JPEG/PNG/WebP actual container type, dimensions and bounds before mandatory native decode; generic MIME normalized byte-exactly; conservative still-only fallback, timeout cleanup, failed replacement retains accepted framing/original and other details, complete prepared PNG check. 25 valid cases, 20 pre-decode refusals, 1,500 bounded mutations, native Canvas EXIF dimensions, exact backup and full source suite passed; current native Chromium 0/10 NOT RUN. Docs/71. Existing records and historical pilot unchanged; no schema, art or live release changes.
+
 # Phase 8 release compatibility and rollback boundary (December 19, 2026)
 - Reproduced exact deployed v3; older backup reader silently drops prepared photo views. Fence new prepared data via sticky envelope version 2 (IndexedDB version and state schema unchanged), prepared JSON wrapper refused by v3; updated reader accepts prior variants, plain backup remains compatible on verified fixture. Exact history/original/derivative bytes, staged writes, dual-release worker simulation and reproducible seven-file build passed; native 0/10 NOT RUN. Docs/70. Forward-compatible recovery required after protected writes, no publication/art merge.
 

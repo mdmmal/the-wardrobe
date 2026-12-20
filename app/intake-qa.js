@@ -106,6 +106,23 @@
   ok(doc().getElementById('form-error').textContent.includes('8 MB')&&doc().querySelector('.photo-box img')&&!button('savePiece').disabled,'oversized replacement retains accepted original');
   await input(new File(['fake'],'test.heic',{type:'image/heic'}));
   ok(doc().getElementById('form-error').textContent.includes('HEIC')&&doc().querySelector('.photo-box img'),'unsupported HEIC is explained without losing accepted original');
+  await input(new File([fixture],'wrong.jpeg',{type:'image/jpeg'}));
+  ok(doc().getElementById('form-error').textContent.includes('does not match')&&doc().querySelector('.photo-box img'),'mismatched container/declared type refuses replacement');
+  const bigHeader=new Uint8Array(await fixture.arrayBuffer()),header=new DataView(bigHeader.buffer);header.setUint32(16,8000);header.setUint32(20,8000);
+  await input(new File([bigHeader],'large-dimensions.png',{type:'image/png'}));
+  ok(doc().getElementById('form-error').textContent.includes('36 MP')&&doc().querySelector('.photo-box img'),'large dimensions refused before native decoder');
+  await input(new File([fixture],'generic-photo',{type:''}));
+  ok(doc().querySelector('.photo-box img')&&!button('savePiece').disabled,'missing MIME accepted for verified PNG bytes');
+  // Synthetic EXIF orientation 6 JPEG. Real browser natural dimensions and
+  // Canvas framing must agree; the decoder, not a second EXIF transform,
+  // determines visual coordinates. Not an actual phone-camera fixture.
+  const orientCanvas=document.createElement('canvas');orientCanvas.width=60;orientCanvas.height=40;
+  const oc=orientCanvas.getContext('2d');oc.fillStyle='#e52214';oc.fillRect(0,0,30,20);oc.fillStyle='#24c335';oc.fillRect(30,0,30,20);oc.fillStyle='#2258da';oc.fillRect(0,20,30,20);oc.fillStyle='#e4d32c';oc.fillRect(30,20,30,20);
+  const rawJpeg=new Uint8Array(await (await new Promise(r=>orientCanvas.toBlob(r,'image/jpeg',.95))).arrayBuffer());
+  const exif=new Uint8Array(36),ed=new DataView(exif.buffer);exif.set([255,225,0,34,69,120,105,102,0,0,73,73]);ed.setUint16(12,42,true);ed.setUint32(14,8,true);ed.setUint16(18,1,true);ed.setUint16(20,0x0112,true);ed.setUint16(22,3,true);ed.setUint32(24,1,true);ed.setUint16(28,6,true);
+  const oriented=new Blob([rawJpeg.subarray(0,2),exif,rawJpeg.subarray(2)],{type:'image/jpeg'}),info=await WardrobePhotoInput.inspect(oriented),u=URL.createObjectURL(oriented);
+  try{const im=new Image();im.src=u;await im.decode();ok(info.width===60&&info.height===40&&im.naturalWidth===40&&im.naturalHeight===60,'EXIF orientation decoded once in actual browser');const prepared=document.createElement('canvas');Wardrobe.photoPrep.draw(prepared,im,Wardrobe.photoPrep.initial());const [r,g,b]=prepared.getContext('2d').getImageData(345,172,1,1).data;ok(r>g+60&&r>b+60,'prepared preview retains visually oriented red quadrant');}finally{URL.revokeObjectURL(u);}
+ 
   click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-frame')?.width===512,'framing preview ready');
   const initialTrim=[...doc().querySelectorAll('[data-photo-trim]')].map(i=>Number(i.value));
   click('suggestPhotoCrop');ok(button('suggestPhotoCrop').textContent==='Undo suggested crop'&&[...doc().querySelectorAll('[data-photo-trim]')].some(i=>Number(i.value)>0)&&doc().getElementById('photo-crop-status').textContent.includes('Suggested crop'),'suggested crop changes only preview edges');
@@ -123,6 +140,10 @@
   const edge=doc().getElementById('photo-trim-2');edge.value='8';edge.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));
   click('togglePhotoBackground');ok(button('togglePhotoBackground').getAttribute('aria-pressed')==='true','cutout can be created after safe crop');
   click('applyPhotoFrame');await wait(()=>!busy()&&button('useOriginalPhoto'),'apply framed preview');
+  const previousFrameSrc=doc().querySelector('.photo-box img').src;
+  await input(new File([fixture],'incorrect.png',{type:'image/webp'}));
+  ok(doc().querySelector('.photo-box img').src===previousFrameSrc&&doc().querySelector('.photo-box img').alt.includes('Prepared'),'failed replacement retains the accepted prepared preview');
+ 
   ok(doc().querySelector('.photo-box img').alt==='Prepared garment cutout','framed preview is labeled separately');
   click('openColorSampler');await wait(()=>button('choosePhotoTone','0'),'reviewed cutout offers visible tones');
   click('choosePhotoTone','0');ok(doc().getElementById('sample-color-result').textContent.includes('Visible cutout tone')&&doc().querySelector('#sample-color-result [data-act="formColor"][data-val="Navy"]'),'cutout tone can be compared and confirmed');

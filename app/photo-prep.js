@@ -2,6 +2,7 @@
  * keeps the verified original blob, including its original encoding. */
 (function(root){
 'use strict';
+const Input=root.WardrobePhotoInput||(typeof require==='function'?require('./photo-input.js'):null);
 const WIDTH=512,HEIGHT=640,PAD=26,CAP=2*1024*1024,BACKGROUND='plain-border-v1';
 const initial=()=>({version:1,turn:0,edges:[0,0,0,0]}); // left, top, right, bottom, %
 function validGeometry(v){
@@ -182,8 +183,8 @@ function isolate(canvas,scratch,review=null){
 }
 async function verifyImage(blob){
  if(!(blob instanceof Blob)||blob.type!=='image/png'||blob.size<24||blob.size>CAP)throw Error('Invalid prepared photo.');
- const b=new Uint8Array(await blob.slice(0,24).arrayBuffer()),d=new DataView(b.buffer);
- if(![137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82].every((n,i)=>b[i]===n)||d.getUint32(16)!==WIDTH||d.getUint32(20)!==HEIGHT)throw Error('Invalid prepared photo dimensions.');
+ let info;try{info=await Input.inspect(blob);}catch{throw Error('Invalid prepared photo data.');}
+ if(info.mime!=='image/png'||info.width!==WIDTH||info.height!==HEIGHT)throw Error('Invalid prepared photo dimensions.');
  return blob;
 }
 const api={WIDTH,HEIGHT,CAP,BACKGROUND,initial,validGeometry,geometry,plainGeometry,validViewShape,validView,rotate,trim,draw,suggestCrop,isolatePixels,isolate,verifyImage};

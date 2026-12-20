@@ -3,13 +3,14 @@
  * DOM rendering/decoding, IndexedDB, service workers and phone remain separate. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const W=require('./wardrobe-core'),C=require('./catalog'),M=require('./matcher'),Shop=require('./shop'),B=require('./backup');
-const {createCanvas}=require('@napi-rs/canvas'),preparedFixture=new Blob([createCanvas(512,640).toBuffer('image/png')],{type:'image/png'});
+const {createCanvas,loadImage}=require('@napi-rs/canvas'),preparedFixture=new Blob([createCanvas(512,640).toBuffer('image/png')],{type:'image/png'});
 const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR4nGNkSGn5z8DAwMDEAAUAHCQB65X6AkAAAAAASUVORK5CYII=','base64');
 const nodes=new Map(),listeners={};
 const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,inert:false,textContent:'',innerHTML:'',style:{},focusCount:0,focus(){this.focusCount++;},setAttribute(){},removeAttribute(){},isConnected:true});return nodes.get(id)};
 const document={body:node('body'),activeElement:node('main'),getElementById:node,addEventListener:(type,fn)=>listeners[type]=fn};
 const verify=async blob=>{assert.equal(blob.type,'image/png');assert(Buffer.from(await blob.arrayBuffer()).equals(png));return blob;};
-const context={Wardrobe:W,WardrobeFocus:require('./focus-policy'),WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeOrderPlanner:require('./order-planner'),WardrobeCapture:require('./capture-guide'),WardrobeBackup:B,WardrobeStorage:{verifyPhoto:verify},Blob,URL,AbortController,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),preparedFixture,verify,Buffer};
+const inputVerifier=blob=>require('./photo-input').verifyPhoto(blob,{decode:async p=>{const im=await loadImage(Buffer.from(await p.arrayBuffer()));return {width:im.width,height:im.height}}});
+const context={inputVerifier,Wardrobe:W,WardrobeFocus:require('./focus-policy'),WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeOrderPlanner:require('./order-planner'),WardrobeCapture:require('./capture-guide'),WardrobeBackup:B,WardrobeStorage:{verifyPhoto:verify},Blob,URL,AbortController,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),preparedFixture,verify,Buffer};
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 // Keep real UI action registration and rendering helpers; skip only live boot.
 const ui=read('ui.js').split("document.addEventListener('error'")[0];
@@ -78,6 +79,20 @@ const run=vm.runInNewContext(source+`
  WardrobeStorage.verifyPhoto=verify;delete globalThis.navigator;delete globalThis.isSecureContext;
  actions.discardAdd();
  console.log('PASS: guided capture review, cancel, retake and explicit intake acceptance; no automatic persistence.');
+ // Actual intake handler uses the canonical verified Blob, not the picker
+ // wrapper when MIME metadata is absent. Rejected replacements preserve
+ // the exact old original and accepted view without storage writes.
+ actions.add();WardrobeStorage.verifyPhoto=inputVerifier;
+ try{
+  await intakePhoto(image);actions.formRole('top');actions.formColor('Cream');state.form.details={subtype:'tee'};
+  const oldPhoto=state.form.photo,oldView={...W.photoPrep.initial(),image:preparedFixture};state.form.photoView=oldView;
+  await intakePhoto(new Blob([image],{type:'image/jpeg'}));
+  assert.equal(state.form.photo,oldPhoto);assert.equal(state.form.photoView,oldView);assert(state.form.error.includes('does not match'));assert.equal(state.form.details.subtype,'tee');
+  await intakePhoto(new Blob([image],{type:''}));
+  assert.equal(state.form.photo.type,'image/png');assert.equal(state.form.photoView,null);assert.equal(state.form.details.subtype,'tee');assert.equal(state.form.color,'Cream');assert(Buffer.from(await state.form.photo.arrayBuffer()).equals(Buffer.from(await oldPhoto.arrayBuffer())));assert.equal(writes,0);
+ }finally{WardrobeStorage.verifyPhoto=verify;actions.discardAdd();}
+ console.log('PASS: actual intake handler preserves accepted original/framing on failed replacement; empty MIME normalized without changing source bytes or other metadata.');
+ 
  // Actual photo editor actions: inspect is a separate view, cannot be saved;
  // accepted prior derivative is never reconstructed if Apply is unchanged.
  actions.add();await intakePhoto(image);actions.formRole('top');actions.formColor('Cream');

@@ -353,12 +353,13 @@ function toast(message,undo=null){clearTimeout(toastTimer);state.notice=undo;el(
 function expireToast(){if(el('toast').contains?.(document.activeElement)){toastTimer=setTimeout(expireToast,4500);return;}hideToast();}
 function hideToast(){clearTimeout(toastTimer);const focused=el('toast').contains?.(document.activeElement);el('toast').hidden=true;state.notice=null;if(focused&&el('overlay').hidden)WardrobeFocus.restore(document,null,null);}
 function startAdd(){if(storageStatus!=='ready'){toast('Local storage is not ready. No garment added.');return;}closeSheet();if(state.mode==='sample'){state.mode='own';state.search='';state.filter='All';state.shopExample=false;}state.tab='Closet';state.closetView='Active';state.filter='All';state.search='';state.editId=null;state.form=blankForm();render({reset:true})}
+const photoFailure=e=>typeof e?.code==='string'&&e.code.startsWith('photo-')?e.message:'This photo could not be decoded. Try a compatible JPEG, PNG or WebP copy.';
 async function requestPhoto(file,commit,err){
  if(!file||busy)return;
  busy=true;document.body.setAttribute('aria-busy','true');
  let photo;
  try{photo=await WardrobeStorage.verifyPhoto(file);}
- catch(e){err('Photo not accepted. Choose JPEG, PNG or WebP, up to 8 MB and 36 MP.');return;}
+ catch(e){err('Photo not accepted. '+photoFailure(e));return;}
  finally{busy=false;document.body.removeAttribute('aria-busy');}
  await commit(photo);
 }
@@ -368,11 +369,9 @@ async function intakePhoto(file){
  if(!f||!file||busy)return;
  busy=true;document.body.setAttribute('aria-busy','true');f.error='';f.pending='Checking photo…';render();
  try{
-  if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Choose JPEG, PNG or WebP. HEIC is not supported in this build.');
-  if(!file.size||file.size>8*1024*1024)throw Error('Choose a non-empty photo no larger than 8 MB.');
-  try{await WardrobeStorage.verifyPhoto(file);}catch(e){throw Error(e.message.includes('36 MP')?e.message:'This photo could not be decoded. Try a compatible JPEG or PNG copy.');}
-  if(state.form===f){f.photo=file;f.photoView=null;clearFormMapping(f);}
- }catch(e){f.error=e.message+' Your other details are unchanged.';}
+  const verified=await WardrobeStorage.verifyPhoto(file);
+  if(state.form===f){f.photo=verified;f.photoView=null;clearFormMapping(f);}
+ }catch(e){if(state.form===f)f.error=photoFailure(e)+' Your original photo, previous framing and other details are unchanged.';}
  finally{busy=false;document.body.removeAttribute('aria-busy');f.pending='';render();}
 }
 // Optional editor. The only source is the already verified original. Draft
