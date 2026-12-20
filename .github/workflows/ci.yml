@@ -1,0 +1,76 @@
+name: Wardrobe regression
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Synthetic, isolated localhost QA only. Never upload the app, artwork,
+# private profiles, backups, screenshots or deploy anything.
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: npm ci
+      - run: python3 -m pip install -r requirements.txt
+      - run: node tools/status.mjs --check
+      - run: npm test
+
+  browser:
+    name: Browser (${{ matrix.engine }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: npm ci
+      - run: python3 -m pip install -r requirements.txt
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: npm run build:app
+      - name: Run exact current browser suite
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          if [ "$ENGINE" = webkit ]; then
+            node app/browser-runner.cjs --webkit
+          else
+            node app/browser-runner.cjs
+          fi
+      - name: Retain synthetic JSON evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-${{ matrix.engine }}-${{ github.sha }}
+          path: app/qa/local/browser-${{ matrix.engine }}.json
+          if-no-files-found: warn
+          retention-days: 7

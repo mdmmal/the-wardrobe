@@ -8,8 +8,8 @@ ref=p.parent/'design/approved-v1'
 folder=root/'closet-v0101'
 def url(data,mime):
  return 'data:'+mime+';base64,'+base64.b64encode(data).decode()
-art={f.stem:url(f.read_bytes(),'image/jpeg') for f in (folder/'previews').glob('*.jpg')}
-for f in (folder/'thumbs').glob('*.png'):
+art={f.stem:url(f.read_bytes(),'image/jpeg') for f in sorted((folder/'previews').glob('*.jpg'))}
+for f in sorted((folder/'thumbs').glob('*.png')):
  im=Image.open(f).convert('RGBA'); bbox=im.getbbox()
  if bbox: im=im.crop(bbox)
  im.thumbnail((500,500))

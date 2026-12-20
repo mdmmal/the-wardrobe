@@ -4,6 +4,8 @@
 
 The purpose is a free personal utility, not a general consumer app. Avoid redesigning, speculative features, new paid services, and mass artwork generation until a real outfit journey works.
 
+**Scope reconciliation (Dec 19, 2026):** Subsequent owner-directed decisions authorized the 84 reference cells and targeted art supplement (docs/30–32), independently managed asset preparation (docs/33), assisted intake and local consolidated shopping (docs/52). These bounded exceptions supersede the earlier sequencing restriction, not the real-outfit acceptance criteria or ban on speculative expansion. The independent audit identified stale browser evidence after the v3 release; current priority is green source/Chromium/WebKit regression and safe baseline trial readiness (Layout fallback is sufficient to begin). Continue only useful non-device work, primarily observed defects, storage durability and minimal trial measurement, while actual owner/iPhone validation is deferred. No further broad scope or public deployment; see [live status](../STATUS.md).
+
 ## Current sources of truth
 - `docs/21-design-handoff-03.md`: final MVP UI/UX design. Earlier design decisions remain history.
 - `prototype/closet-v0101/core.js`, `storage.js`, `app.js`: pilot behavior and data contracts. Reuse and adapt, not replace indiscriminately.
@@ -45,7 +47,7 @@ Save and mark worn are distinct reversible operations. Preserve immutable snapsh
 - Keep design approval distinct from engineering release readiness. Unverified features remain marked unverified.
 
 ## Explicitly out of scope
-New backend/accounts/analytics/payments, expanded style AI, live retailer integrations, automated stock/prices, broad mannequin catalog, recommendation confidence scores, body measurement/fit prediction, social features and speculative redesign.
+New backend/accounts/analytics/payments, expanded style AI, live retailer integrations, automated stock/prices, further broad mannequin catalog beyond the owner-authorized references, recommendation confidence scores, body measurement/fit prediction, social features and speculative redesign.
 
 ## Work order
 P0: data contract + storage; garment intake; canonical outfit/lock/swap + honest recommendations; supported projection; save/worn.

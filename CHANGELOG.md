@@ -1,3 +1,7 @@
+# Validation workflow and status consolidation (December 19, 2026)
+- Independent audit adopted: main push/PR CI for all source tests and isolated Chromium/WebKit, synthetic JSON only; pinned Pillow and generated npm lock; sorted filesystem-derived build inputs. Local locked install and all 29 source commands (123 PASS lines) passed; seven-file release 86e2962ba49e45b6c677 repeated byte-identical on this host. Local Playwright download blocked; hosted CI results pending, no device claim.
+- One status source plus generated checklist retains 73 requirements and four process items; mark rollback fence SRC until actual current IndexedDB; aggregate source failures and stop on stale build. Owner-approved scope reconciled; repo observed public, no visibility change/publication.
+
 # Phase 2 still-photo format and decode boundary (December 19, 2026)
 - App-only JPEG/PNG/WebP actual container type, dimensions and bounds before mandatory native decode; generic MIME normalized byte-exactly; conservative still-only fallback, timeout cleanup, failed replacement retains accepted framing/original and other details, complete prepared PNG check. 25 valid cases, 20 pre-decode refusals, 1,500 bounded mutations, native Canvas EXIF dimensions, exact backup and full source suite passed; current native Chromium 0/10 NOT RUN. Docs/71. Existing records and historical pilot unchanged; no schema, art or live release changes.
 

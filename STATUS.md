@@ -1,0 +1,143 @@
+# Status
+
+> Generated from `status.yml` by `tools/status.mjs`. Do not edit by hand. Scope and acceptance: [master checklist](docs/34-master-production-checklist.md).
+
+DONE = verified item acceptance; SRC = source-complete, acceptance pending; PART = partial; OPEN = not started; EXT = art branch. V = verified code/test; R = repo-reported; O = owner-run; N = not run.
+
+Counts are **unweighted work items, not product completion**. Baseline audit: b2ffd09; art: b9971ea. No gate is passed by counting checkboxes.
+
+## Totals (work items only)
+
+| DONE | SRC | PART | OPEN | EXT | Total |
+|---:|---:|---:|---:|---:|---:|
+| 28 | 13 | 14 | 16 | 2 | 73 |
+
+## By gate
+
+| Gate | DONE | SRC | PART | OPEN | EXT | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 5 | 1 | 1 | 0 | 0 | 7 |
+| B | 2 | 5 | 3 | 1 | 0 | 11 |
+| C | 5 | 0 | 2 | 0 | 0 | 7 |
+| D | 3 | 2 | 1 | 2 | 2 | 10 |
+| E | 3 | 2 | 1 | 2 | 0 | 8 |
+| F | 8 | 2 | 1 | 2 | 0 | 13 |
+| G | 0 | 0 | 0 | 5 | 0 | 5 |
+| H | 2 | 1 | 5 | 4 | 0 | 12 |
+
+## Next up (by priority)
+
+1. **x.1** [SRC] CI on every push: Node suite, Chromium and WebKit browser runner — Workflow configured for main push/PR and manual dispatch; Chromium and WebKit isolated synthetic runs; hosted pass not yet observed
+3. **8.10** [PART] Regression on current HEAD — Full source suite passed on 0aa7e7d and after CI setup (29 commands, 123 PASS lines); historic owner Chromium 665496c; hosted CI pending; local browser download blocked
+4. **x.4** [OPEN] Request persistent storage and show a quota estimate — navigator.storage.persist() and estimate() are never called
+5. **2.5** [PART] Phone photos and HEIC — docs/71: actual still JPEG/PNG/WebP header/size before required decode; generic MIME byte-preserved; HEIC/animation fallback; no native picker
+6. **5.5** [OPEN] Sparse user feedback log (wore, disliked, avoid, favorite anchors) — no code exists; also the instrument Gate E needs
+7. **2.11** [OPEN] Test 5-10 real garments; record intake time and corrections
+8. **8.6** [OPEN] Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes
+9. **4.10** [OPEN] Owner reviews and promotes a bounded art subset — start with footwear 16/16, bottoms 16/16, supplement 20/20; zero packs promoted today
+10. **8.3** [PART] Capacity against real photos — measured 94.6 MiB JSON with ~0.85 MB synthetic photos; restore peak near 585 MiB unverified on phone
+11. **x.3** [PART] Tag releases or archive the deployed v3 release directory — GitHub commit API resolves 665496c; durable release ref or private archive still needed; current repo public
+
+## Gate A
+
+- [x] 1.1 Audit schema-1 fields, legacy asset IDs, five roles, eight-case key `V`
+- [x] 1.2 Versioned reference/illustration registry `V` — 84 entries; stable IDs; six legacy IDs preserved
+- [x] 1.3 Practical taxonomy (type separate from cut, fabric, color) `V` — 37 subtypes across 5 roles
+- [x] 1.4 Optional garment attributes; unknown stays unknown `V` — neckline, sleeves, length, rise, pattern, material, shoe model, colorway label
+- [ ] **PART** 1.5 Explicit reference + immutable art link `V` — link schema and conflict guard work; no approved pack exists to exercise it
+- [ ] **SRC** 1.6 Backward-compatible migrations and rollback `V+O` — schema 1/2/3 import verified; legacy IDB fixture passed on Mac; re-run needed after record-envelope change (docs/70)
+- [x] 1.7 Taxonomy and reference selection tested independent of art `V` — samples never enter owned space
+
+## Gate B
+
+- [x] 2.1 Photo/category/color intake, edit, archive, availability, search `V`
+- [ ] **SRC** 2.2 Quick add adapted to catalog (photo, type, color, optional reference) `V` — owner acceptance pending
+- [ ] **PART** 2.3 Search/browse facets `V` — text search and one chip filter only; no subtype/cut/material/model/mapped facets
+- [ ] **SRC** 2.4 Correction, unlink, reconfirm without duplicating items `V`
+- [ ] **PART** 2.5 Phone photos and HEIC `V` @0aa7e7d — docs/71: actual still JPEG/PNG/WebP header/size before required decode; generic MIME byte-preserved; HEIC/animation fallback; no native picker
+- [x] 2.6 Visual swatch palette (quick and extended) `V` — canonical color keys unchanged
+- [ ] **PART** 2.7 Reversible framing and local plain-background cutout `R` — cutout: 7 exact / 7 declined / 2 wrong of 16 synthetic scenes; hard segmentation unsolved
+- [ ] **SRC** 2.8 Suggested crop with undo and explicit apply `V` — 20 suggestions, 8 refusals synthetic; real-photo accuracy unknown
+- [ ] **SRC** 2.9 Guided garment capture (16 category overlays) `V` — physical device untested
+- [ ] **SRC** 2.10 Assisted color and metadata-first reference matching `V` — visual similarity intentionally absent
+- [ ] **OPEN** 2.11 Test 5-10 real garments; record intake time and corrections `N`
+
+## Gate C
+
+- [x] 3.1 Five-role outfit, locks, stable alternatives, Layout/Mannequin/Worn `V`
+- [x] 3.2 13 explicit slots with required core and legacy migration `V`
+- [ ] **PART** 3.3 Presentation state `V` — unspecified/untucked/full tuck done; partial tuck, collar, sleeve, hem deferred
+- [x] 3.4 Independent accessory add/remove; belt only on belt-loop waistbands `V`
+- [x] 3.5 Swap one piece preserving locks and compatible state; undo; manual assembly `V`
+- [ ] **PART** 3.6 Snapshot persistence of art-pack/pose/version links `V` — schema supports it; untested against any approved pack
+- [x] 3.7 Original photos in Layout; no fake fit when mannequin unavailable `V`
+
+## Gate D
+
+- [ ] **EXT** 4.1 Art pack 0.3.0 `R` — superseded by 0.6.0; only the 0.3.0 manifest fixture lives on main
+- [x] 4.2 Manifest structure, ownership, dimensions, checksums, status semantics reviewed `V`
+- [ ] **PART** 4.3 Re-run selected native art cases `R` — 4 (v0.3), 5 (v0.5), 17 (v0.6) reported reproduced; needs art-branch checkout; not re-run in audit
+- [x] 4.4 Importer accepts only approved manifests/parts; quarantines QA approvals `V`
+- [x] 4.5 Versioned exact asset/presentation resolver with Layout fallback `V`
+- [ ] **SRC** 4.6 Browser renderer: lazy decode, cancel stale renders, bounded caches `V` — not run in a browser
+- [ ] **SRC** 4.7 Opt-in verified download, resume, repair, version retention `R` — 38 versioned PNG entries, 18/18 cold-offline compositions under simulated transport
+- [ ] **OPEN** 4.8 Browser run against golden composites at phone scale `N`
+- [ ] **EXT** 4.9 Art lead remaining work `V` — 57/84 reviewed; tops 5/16, layers 0/16; T07 and T14 blocked
+- [ ] **OPEN** 4.10 Owner reviews and promotes a bounded art subset `N` — start with footwear 16/16, bottoms 16/16, supplement 20/20; zero packs promoted today
+
+## Gate E
+
+- [x] 5.1 Deterministic adapter with abstention and up to three alternatives `V`
+- [x] 5.2 Style recipes encoded `V` — 10 synthetic inspiration cases pass
+- [ ] **PART** 5.3 Expand rules (silhouette, formality, texture, pattern, palette) `V` — colorways, fit, owner ratings absent
+- [ ] **SRC** 5.4 Morning flow `V` — device untested
+- [ ] **OPEN** 5.5 Sparse user feedback log (wore, disliked, avoid, favorite anchors) `V` — no code exists; also the instrument Gate E needs
+- [ ] **SRC** 5.6 Rules versus own wardrobe `V` — synthetic passes; owner closet absent
+- [x] 5.7 Independent audit `V` — 240 drafts, 2,683 combinations, 588 negative mutations
+- [ ] **OPEN** 5.8 Owner rates ten real morning choices (target at least 8/10 wearable) `N`
+
+## Gate F
+
+- [x] 6.1 Zero-to-three category targets with owned-complement evidence `V`
+- [ ] **SRC** 6.2 76 reference-based specifications with gap/expansion ranking `V` — specCount() = 76
+- [ ] **SRC** 6.3 1-3 justified targets with imagery, cues, owned complements `V` — phone UI untested
+- [ ] **PART** 6.4 Found-piece check `V` — exact-model verification and store test pending
+- [ ] **OPEN** 6.5 Owner tests a real shopping decision `N`
+- [x] 6.6 Consolidated (max 2 retailers) and single-store modes `V`
+- [x] 6.7 Manual variant-specific offers with availability and provenance `V`
+- [x] 6.8 Whole-basket cost (discounts, thresholds, shipping, tax known/unknown) `V`
+- [x] 6.9 Existing targets, abstention, owned/hypothetical boundary preserved `V`
+- [x] 6.10 Pure offline planner with UI-action tests; no retailer data or checkout `V`
+- [x] 6.11 Gap-evidence audit `V` — 750 queries, 372 targets, 200 repair groups
+- [x] 6.12 Order-planner audit `V` — 3,000 priced costs, 4,260 partial completions, 601 drafts over 203,310 subsets
+- [ ] **OPEN** 6.13 Native browser run (390 px, modal input, reload, PWA) and a real online order `N`
+
+## Gate G
+
+- [ ] **OPEN** 7.1 Region masks and material policy per asset `R` — art side reports 0/90
+- [ ] **OPEN** 7.2 Art handoff of masks, palettes, fidelity examples `N`
+- [ ] **OPEN** 7.3 App color editor and deterministic mask-blend renderer `V` — only a free-text colorway label exists
+- [ ] **OPEN** 7.4 Mask isolation, mixed color, versioning, backup tests `N`
+- [ ] **OPEN** 7.5 Owner compares recolor to real photos `N`
+
+## Gate H
+
+- [x] 8.1 IndexedDB store, backup/restore, snapshots, conflict and quota guards, PWA, cold offline `V+O` — desktop Chromium results are owner-run
+- [ ] **PART** 8.2 Expanded metadata/snapshots/art versions survive migration and backup `V` — source-verified at 150/100/100 caps; no native quota test
+- [ ] **PART** 8.3 Capacity against real photos `V` — measured 94.6 MiB JSON with ~0.85 MB synthetic photos; restore peak near 585 MiB unverified on phone
+- [x] 8.4 Compact backup feasibility `R` — 90.8 to 29.3 MiB; QA-only, not adopted
+- [ ] **SRC** 8.5 Release-boundary protection (sticky record marker, prepared-JSON wrapper) `V` @0aa7e7d — Sticky v2 marker and conditional JSON wrapper source-tested; actual IndexedDB check in intake harness awaits real browser; prior release source SHA resolves via GitHub API
+- [ ] **OPEN** 8.6 Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes `N`
+- [ ] **OPEN** 8.7 Performance on target iPhone `N`
+- [ ] **PART** 8.8 Accessibility `V` — focus policy and 5 contrast pairs source-level; no VoiceOver, 320 px, zoom
+- [ ] **PART** 8.9 Release inputs reproducible `V` — Pillow 13.0.0 and npm lock pinned; sorted build inputs; release 86e2962ba49e45b6c677 byte-identical twice on one host; cross-machine equality unproven
+- [ ] **PART** 8.10 Regression on current HEAD `V+O` @0aa7e7d — Full source suite passed on 0aa7e7d and after CI setup (29 commands, 123 PASS lines); historic owner Chromium 665496c; hosted CI pending; local browser download blocked
+- [ ] **OPEN** 8.11 Owner end-to-end trial `N`
+- [ ] **OPEN** 8.12 Final review against Design 03 with a11y evidence `N`
+
+## Process and audit additions (x.*)
+
+- [ ] **SRC** x.1 CI on every push: Node suite, Chromium and WebKit browser runner `V` — Workflow configured for main push/PR and manual dispatch; Chromium and WebKit isolated synthetic runs; hosted pass not yet observed
+- [x] x.2 Pin Pillow exactly and commit package-lock.json `V` — Pillow 13.0.0 already used by verified current host; npm lock generated from registry and npm ci passed; no cross-platform byte-equality claim
+- [ ] **PART** x.3 Tag releases or archive the deployed v3 release directory `V` — GitHub commit API resolves 665496c; durable release ref or private archive still needed; current repo public
+- [ ] **OPEN** x.4 Request persistent storage and show a quota estimate `N` — navigator.storage.persist() and estimate() are never called

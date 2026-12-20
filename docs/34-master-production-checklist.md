@@ -1,6 +1,8 @@
 # The Wardrobe — master production checklist
 **Baseline:** December 18, 2026. Application lead owns main; technical art lead owns art/mannequin-integration. This is the shared production tracker, not a claim of shipping functionality. Remain a free, private, local-first personal utility. Preserve Design 03 and the existing mannequin.
 
+> **Tracking update (Dec 19, 2026):** All 73 items in §1–§8 retain their original acceptance scope. Current per-item status and evidence now live in [STATUS.md](../STATUS.md), generated from `status.yml`; do not maintain a second live census here. The checkbox/evidence ledger below is historical through docs/71. CI and the independent audit change the priority to current browser verification before additional features. Owner/device/art acceptance remains deferred, not waived.
+
 ## 0. Evidence and status vocabulary
 - [x] Owner approved the V1 MVP visual design (docs/21).
 - [x] Core private V1/V1.1 application, local closet, basic rule matcher and shopping, Looks, backup, PWA, six explicitly mapped assets and eight composed cases implemented; desktop Chromium/Node evidence in docs/24–30.

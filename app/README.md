@@ -1,11 +1,13 @@
 # Wardrobe V1 — integrated MVP candidate
 This is the new application source, not the historical Design 03 mockup or v0.10.1 pilot. The approved four-tab design is reused without changing existing artwork. The app starts in My closet.
 
+Current work/verification is tracked in [STATUS.md](../STATUS.md); dated feature checkpoints below retain their original evidence scope.
+
 ## Run privately
 From the repository root, with Python 3, Pillow, and Node 22+:
 ```sh
 python3 -m pip install -r requirements.txt
-npm install
+npm ci
 npm run build:app
 npm test
 python3 -m http.server 8765 --bind 127.0.0.1 --directory app/dist/release
