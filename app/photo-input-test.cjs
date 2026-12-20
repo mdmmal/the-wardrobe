@@ -89,6 +89,7 @@ function wwebp(w,h){const b=Buffer.from(webp);assert.equal(b.subarray(12,16).toS
  const checkCount=decoded;await assert.rejects(P.verifyPhoto(blob(corrupt,'image/png'),{decode}),e=>e.code==='photo-damaged');assert.equal(decoded,checkCount);
  await assert.rejects(P.verifyPhoto(blob(png,'image/png'),{decode:async()=>{throw Error('decode rejected')}}),e=>e.code==='photo-damaged');
  await assert.rejects(P.verifyPhoto(blob(png,'image/png'),{decode:async()=>({width:6001,height:6000})}),e=>e.code==='photo-resolution');
+ await assert.rejects(P.verifyPhoto(blob(png,'image/png'),{decode:async()=>{throw Object.assign(Error('large native decode'),{code:'photo-resolution'});}}),e=>e.code==='photo-resolution');
  // Verify an actual full prepared PNG, not just a plausible 24-byte header.
  const canvas=createCanvas(1,1);F.draw(canvas,original,F.initial());const prepared=canvas.toBuffer('image/png');
  await F.verifyImage(blob(prepared,'image/png'));

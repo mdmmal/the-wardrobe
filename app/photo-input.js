@@ -100,28 +100,52 @@ async function inspect(file){
  if(supported.includes(alias)&&info.mime!==alias)throw fail('mismatch','The photo format does not match its actual image data. Choose a correctly exported JPEG, PNG or WebP.');
  return info;
 }
-// Browser's decoded, visually oriented dimensions are authoritative for
-// preparation. Never apply EXIF rotation a second time. A slow decoder is
-// abandoned without accepting the draft; release the object URL either way.
-async function browserDecode(blob,{timeout=30000}={}){
+// Bound native operations independently of a decoder/encoder that never
+// settles. A late native completion is observed but cannot change the result.
+const cancelled=()=>fail('cancelled','Photo preparation cancelled.');
+function runPhotoTask(action,{signal,timeout=30000}={}){
+ return new Promise((resolve,reject)=>{
+  if(signal?.aborted){reject(cancelled());return;}
+  let done=false,timer;
+  const finish=(fn,value)=>{if(done)return;done=true;clearTimeout(timer);signal?.removeEventListener('abort',abort);fn(value);};
+  const abort=()=>finish(reject,cancelled());
+  signal?.addEventListener('abort',abort,{once:true});
+  timer=setTimeout(()=>finish(reject,fail('timeout','Photo processing took too long. Try again with a smaller compatible copy.')),timeout);
+  Promise.resolve().then(()=>{if(signal?.aborted)throw cancelled();if(done)return;return action();}).then(v=>finish(resolve,v),e=>finish(reject,e));
+ });
+}
+// Own the decoder URL separately from the visible garment's cached preview.
+// On success the caller holds an explicit lease while drawing; cancel/error
+// removes the decoder source and revokes only that lease's URL.
+async function openDecoded(blob,{signal,timeout=30000}={}){
+ if(signal?.aborted)throw cancelled();
  const image=new root.Image(),url=root.URL.createObjectURL(blob);
- let timer;
+ let released=false;
+ const release=()=>{if(released)return;released=true;try{image.removeAttribute('src');}finally{root.URL.revokeObjectURL(url);}};
  try{
   image.src=url;
-  await Promise.race([image.decode(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(fail('timeout','Photo decoding took too long. Try again with a smaller compatible copy.')),timeout);})]);
-  return {width:image.naturalWidth||image.width,height:image.naturalHeight||image.height};
- }finally{clearTimeout(timer);try{image.removeAttribute('src');}finally{root.URL.revokeObjectURL(url);}}
+  await runPhotoTask(()=>image.decode(),{signal,timeout});
+  if(signal?.aborted)throw cancelled();
+  const size=dimensions(image.naturalWidth||image.width,image.naturalHeight||image.height);
+  return {...size,image,release};
+ }catch(e){release();throw e;}
+}
+// Browser's decoded, visually oriented dimensions are authoritative for
+// preparation. Never apply EXIF rotation a second time.
+async function browserDecode(blob,options={}){
+ const lease=await openDecoded(blob,options);
+ try{return {width:lease.width,height:lease.height};}finally{lease.release();}
 }
 async function verifyPhoto(file,{decode=browserDecode}={}){
  const info=await inspect(file);
  // Generic MIME from a file picker is not identity evidence. Normalize only
  // the MIME wrapper after identifying supported bytes; never re-encode.
  const original=file.type===info.mime?file:file.slice(0,file.size,info.mime);
- let decoded;try{decoded=await decode(original);}catch(e){if(e?.code==='photo-timeout')throw e;throw damaged();}
+ let decoded;try{decoded=await decode(original);}catch(e){if(['photo-timeout','photo-resolution','photo-cancelled'].includes(e?.code))throw e;throw damaged();}
  dimensions(decoded?.width,decoded?.height);
  return original;
 }
-const api={CAP,MAX_PIXELS,inspectBytes,inspect,verifyPhoto,browserDecode};
+const api={CAP,MAX_PIXELS,inspectBytes,inspect,verifyPhoto,browserDecode,openDecoded,runPhotoTask};
 if(typeof module!=='undefined')module.exports=api;
 else{root.WardrobePhotoInput=api;root.WardrobeStorage.verifyPhoto=verifyPhoto;}
 })(globalThis);

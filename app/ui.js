@@ -177,19 +177,26 @@ function intakeColorControl(f,disabled){
  return '<div class="field"><div class="row between"><strong>Color</strong>'+(f.color?'<span class="palette-current">'+colorSwatch(f.color)+'<span>'+esc(colorLabel(f.color))+'</span></span>':'')+'</div><div class="palette-buttons palette-quick" role="group" aria-label="Common color families">'+keys.slice(0,7).map(c=>colorChoice(c,f,disabled)).join('')+btn('More colors','moreColors','','btn palette-more','down',disabled)+'</div>'+(f.photo?btn('Sample color from photo','openColorSampler','','btn','photo',disabled):'')+'</div>';
 }
 function allColorsSheet(){
- colorSampler=null;
+ disposeColorSampler();
  const f=state.form;if(!f)return;
  openSheet('Choose color','<p class="sub">Choose the closest color family. These swatches are approximate, not exact fabric colors or shoe colorways.</p><div class="palette-buttons palette-full" role="group" aria-label="All color families">'+Object.keys(colors).filter(c=>c!=='Ivory').map(c=>colorChoice(c,f,busy?' disabled':'')).join('')+'</div>');
 }
 // Session-only sample suggestions. Only a confirmed existing color-family
 // choice is persisted using the ordinary form color action.
 let colorSampler=null;
+function shrinkPhotoCanvas(id){const c=el(id);if(c?.tagName==='CANVAS')c.width=c.height=1;}
+function disposeColorSampler(){
+ const s=colorSampler;colorSampler=null;
+ if(s){s.controller?.abort();s.pixels=null;s.tones=[];shrinkPhotoCanvas('color-sample-frame');}
+}
 async function openColorSampler(){
  const f=state.form;if(!f?.photo||busy)return;
- const prepared=f.photoView,source=prepared?.image||f.photo,session={form:f,source,prepared,point:[.5,.5],pixels:null,tones:[]};
+ disposeColorSampler();
+ const prepared=f.photoView,source=prepared?.image||f.photo,session={form:f,source,prepared,point:[.5,.5],pixels:null,tones:[],controller:new AbortController()};
  colorSampler=session;openSheet('Sample garment color','<p role="status">Reading the photo locally…</p>');
+ let lease;
  try{
-  const img=new Image();img.src=photoUrl(source);await img.decode();
+  lease=await WardrobePhotoInput.openDecoded(source,{signal:session.controller.signal});const img=lease.image;
   if(colorSampler!==session||state.form!==f||f.photoView!==prepared||(f.photoView?.image||f.photo)!==source)return;
   openSheet('Sample garment color','<p class="sub">Tap a patch of fabric away from glare, shadows and background. Choose the closest color family; nothing is assigned automatically.</p><div class="color-sample-stage"><canvas id="color-sample-frame" role="img" aria-label="Garment photo for color sampling"></canvas><span id="color-sample-marker" aria-hidden="true"></span></div><div id="sample-visible-tones"></div><details class="sample-position"><summary>Position sample without tapping</summary><div class="sample-position-controls">'+['Horizontal','Vertical'].map((label,i)=>'<label for="sample-pos-'+i+'">'+label+'<input id="sample-pos-'+i+'" data-sample-pos="'+i+'" aria-label="'+label+' sample position (percent)" type="range" min="0" max="100" value="50" step="1"></label>').join('')+'</div>'+btn('Sample at marker','sampleColorPoint','','btn')+'</details><div id="sample-color-result" class="stack" aria-live="polite"><p class="caption" role="status">Tap the garment to take a color sample.</p></div>'+btn('Choose a color manually','moreColors','','btn','arrow')+btn('Cancel','close','','textbtn'));
   const canvas=el('color-sample-frame'),F=W.photoPrep;
@@ -201,7 +208,8 @@ async function openColorSampler(){
    if(session.tones.length)el('sample-visible-tones').innerHTML='<div class="field"><strong>Visible colors in cutout</strong><div class="sample-tone-grid" role="group" aria-label="Visible photo tones">'+session.tones.map((t,i)=>'<button type="button" class="sample-tone" data-act="choosePhotoTone" data-val="'+i+'" aria-label="Review photo color '+attr(t.hex.toUpperCase())+'"><span style="background-color:'+attr(t.hex)+'" aria-hidden="true"></span><span>'+esc(t.hex.toUpperCase())+'</span></button>').join('')+'</div><p class="caption">These are visible pixels, not measured fabric colors. Retained background or shadows may appear.</p></div>';
   }
   moveColorMarker(session.point,false);
- }catch(e){if(colorSampler===session){colorSampler=null;openSheet('Color sampling unavailable','<p class="error" role="alert">Could not read pixels on this device. Choose a color manually; your photo is unchanged.</p>'+btn('Choose color','moreColors','','btn primary'));}}
+ }catch(e){if(colorSampler===session){disposeColorSampler();openSheet('Color sampling unavailable','<p class="error" role="alert">Could not read pixels on this device. Your photo is unchanged.</p>'+btn('Try again','openColorSampler','','btn primary')+btn('Choose color manually','moreColors','','btn'));}}
+ finally{lease?.release();}
 }
 function currentColorSampler(){
  const s=colorSampler,f=state.form;return s?.pixels&&s.form===f&&f.photoView===s.prepared&&(f.photoView?.image||f.photo)===s.source?s:null;
@@ -263,8 +271,8 @@ function addPage(){
 }
 function render({reset=false}={}){let y=el('main').scrollTop,active=document.activeElement,focusKey=WardrobeFocus.key(active),restore=WardrobeFocus.allowed(document,active);el('header').innerHTML=header();el('nav').innerHTML=nav();el('nav').hidden=!!state.form;el('nav').style.display=state.form?'none':'';el('main').setAttribute('aria-label',state.form?(state.form.original?'Edit piece':'Add a piece'):state.tab);el('main').innerHTML=state.mode==='own'&&storageStatus!=='ready'&&!state.form?'<section class="empty-page"><h2>'+ (storageStatus==='loading'?'Opening your closet…':'Your closet could not be opened')+'</h2><p role="status" class="sub">'+esc(storageStatus==='loading'?'Checking local browser storage.':storageError)+'</p>'+(storageStatus==='error'?btn('Reload','reload','','btn primary','rotate'):'')+btn('Explore example studio','switch','sample','btn','arrow')+'</section>':state.form?addPage():({Style:stylePage,Closet:closetPage,Shop:shopPage,Looks:looksPage}[state.tab])();releaseUnusedPhotos();mannequinClient.hydrate(el('main'));artPackClient.hydrate(el('main'));el('main').scrollTop=reset?0:y;if(el('overlay').hidden&&restore&&!WardrobeFocus.allowed(document,active))WardrobeFocus.restore(document,active,focusKey);}
 let prevFocus=null,prevFocusKey=null,modalTitle='',pendingRestore=null;
-function openSheet(title,body,sub=''){if(title!=='Guided photo'&&typeof closeCaptureGuide==='function')closeCaptureGuide();if(el('overlay').hidden){prevFocus=document.activeElement;prevFocusKey=WardrobeFocus.key(prevFocus);}modalTitle=title;el('sheet').setAttribute('aria-label',title);el('sheet').innerHTML='<div class="sheet-head"><div><h2>'+esc(title)+'</h2>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+'</div>'+btn('','close','','iconbtn','close','aria-label="Close dialog"')+'</div>'+body;el('overlay').hidden=false;for(let id of ['header','main','nav','toast'])el(id).inert=true;el('sheet').focus();mannequinClient.hydrate(el('sheet'));artPackClient.hydrate(el('sheet'))}
-function closeSheet(){const wasOpen=!el('overlay').hidden;if(typeof closeCaptureGuide==='function')closeCaptureGuide();colorSampler=null;if(photoEditor)for(const id of ['photo-frame','photo-removal-review']){const c=el(id);if(c?.tagName==='CANVAS'){c.width=1;c.height=1;}}photoEditor=null;pendingRestore=null;el('overlay').hidden=true;for(let id of ['header','main','nav','toast'])el(id).inert=false;if(wasOpen)WardrobeFocus.restore(document,prevFocus,prevFocusKey);prevFocus=null;prevFocusKey=null}
+function openSheet(title,body,sub=''){if(title!=='Prepare photo')disposePhotoEditor();if(title!=='Sample garment color')disposeColorSampler();if(title!=='Guided photo'&&typeof closeCaptureGuide==='function')closeCaptureGuide();if(el('overlay').hidden){prevFocus=document.activeElement;prevFocusKey=WardrobeFocus.key(prevFocus);}modalTitle=title;el('sheet').setAttribute('aria-label',title);el('sheet').innerHTML='<div class="sheet-head"><div><h2>'+esc(title)+'</h2>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+'</div>'+btn('','close','','iconbtn','close','aria-label="Close dialog"')+'</div>'+body;el('overlay').hidden=false;for(let id of ['header','main','nav','toast'])el(id).inert=true;el('sheet').focus();mannequinClient.hydrate(el('sheet'));artPackClient.hydrate(el('sheet'))}
+function closeSheet(){const wasOpen=!el('overlay').hidden;if(typeof closeCaptureGuide==='function')closeCaptureGuide();disposeColorSampler();disposePhotoEditor();pendingRestore=null;el('overlay').hidden=true;for(let id of ['header','main','nav','toast'])el(id).inert=false;if(wasOpen)WardrobeFocus.restore(document,prevFocus,prevFocusKey);prevFocus=null;prevFocusKey=null}
 function pieceSheet(r){const w=work(),g=getItem(w.outfit[r],w),locked=w.locked.includes(r),items=w.items.filter(x=>itemSlot(x)===r&&x.available!==false);state.modal={role:r};openSheet(slotName[r],(w.constructionNotice?'<p class="error" role="alert">'+esc(w.constructionNotice)+'</p>':'')+(g?'<div class="context">'+ico(locked?'lock':'info')+'<span>'+(locked?'Locked · other changes keep this piece':'Change only this piece. The rest stays.')+'</span></div>'+btn(locked?'Unlock this piece':'Lock this piece','lock',r,'btn',locked?'unlock':'lock'):'')+items.map(x=>'<button class="choice '+(g?.id===x.id?'selected':'')+'" data-act="choose" data-val="'+attr(r+'|'+x.id)+'" aria-pressed="'+(g?.id===x.id)+'" '+(locked&&g?.id!==x.id?'disabled':'')+'>'+art(x)+'<span><strong>'+esc(x.name)+'</strong><span class="sub" style="display:block">'+esc(x.color+(x.fit?' · '+x.fit:''))+'</span>'+(state.mode==='own'?'<span class="caption" style="display:block">'+esc(assessSwap(w,r,x))+'</span>':'')+'</span>'+(g?.id===x.id?'<span class="check">'+ico('check')+'</span>':'<span>'+ico('arrow')+'</span>')+'</button>').join('')+(!items.length?'<p class="sub">No '+slotName[r].toLowerCase()+' in this workspace yet. Record its garment type in Closet.</p>'+btn('Add a garment','add','','btn primary','plus'):'')+(g&&!locked?btn(!['top','bottom','shoes'].includes(r)?'Remove '+slotName[r].toLowerCase():'Clear this piece','choose',r+'|','btn','',''):'')+'','Choose a piece')
 }
 function anchorSheet(){const w=work(),available=w.items.filter(g=>g.available!==false);openSheet('Start with a piece',available.length?'<p class="sub">Choose something you want to wear. We’ll keep it locked until you unlock it.</p><div class="grid">'+available.map(g=>'<button class="tile" data-act="anchorChoose" data-val="'+attr(g.id)+'" '+(w.locked.includes(itemSlot(g))&&w.outfit[itemSlot(g)]!==g.id?'disabled':'')+'>'+art(g)+'<span class="name">'+esc(g.name)+'</span><span class="caption">'+slotName[itemSlot(g)]+(w.locked.includes(itemSlot(g))&&w.outfit[itemSlot(g)]===g.id?' · locked':'')+'</span></button>').join('')+'</div>':'<p class="sub">No available garments. Add a piece or make an existing garment available.</p>'+btn('Open closet','nav','Closet','btn primary','arrow')+btn('Add a piece','add','','btn','plus'))}
@@ -411,26 +419,41 @@ async function intakePhoto(file){
 // Optional editor. The only source is the already verified original. Draft
 // changes do not persist until the garment itself is saved.
 let photoEditor=null;
+function disposePhotoEditor(){
+ const e=photoEditor;photoEditor=null;
+ if(!e)return;
+ e.controller?.abort();e.applyController?.abort();
+ for(const lease of e.leases||[])lease.release();
+ e.leases=[];e.image=null;e.savedImage=null;e.cropUndo=null;
+ shrinkPhotoCanvas('photo-frame');shrinkPhotoCanvas('photo-removal-review');
+ el('photo-original-preview')?.removeAttribute('src');
+}
+const currentPhotoEditor=e=>photoEditor===e&&state.form===e.form&&e.form.photo===e.source;
 async function preparePhoto(){
  const f=state.form;if(!f?.photo||busy)return;
- const editor={form:f,source:f.photo,view:f.photoView?W.photoPrep.geometry(f.photoView):W.photoPrep.initial(),image:null,preserved:f.photoView||null,savedImage:null,reviewAvailable:false,inspecting:false,cropUndo:null,cropMessage:''};
+ disposePhotoEditor();
+ const editor={form:f,source:f.photo,view:f.photoView?W.photoPrep.geometry(f.photoView):W.photoPrep.initial(),image:null,preserved:f.photoView||null,savedImage:null,reviewAvailable:false,inspecting:false,cropUndo:null,cropMessage:'',controller:new AbortController(),leases:[]};
  photoEditor=editor;openSheet('Prepare photo','<p role="status">Opening original photo…</p>');
  try{
-  const img=new Image();img.src=photoUrl(editor.source);await img.decode();
-  if(photoEditor!==editor||state.form!==f||f.photo!==editor.source)return;
-  if(editor.preserved){const saved=new Image();saved.src=photoUrl(editor.preserved.image);await saved.decode();editor.savedImage=saved;}
-  if(photoEditor!==editor||state.form!==f||f.photo!==editor.source)return;
-  editor.image=img;
-  openSheet('Prepare photo','<div class="photo-compare"><figure><img src="'+attr(photoUrl(editor.source))+'" alt="Unchanged original garment photo"><figcaption>Original</figcaption></figure><figure><canvas id="photo-frame" role="img" aria-label="Cropped and rotated photo preview"></canvas><canvas id="photo-removal-review" role="img" aria-label="Prepared frame with removed pixels highlighted in pink" hidden></canvas><figcaption id="photo-frame-caption">Prepared</figcaption></figure></div><p class="caption">Suggest a crop or trim and rotate manually. Review the whole garment before applying. Your original stays intact.</p>'+btn('Suggest crop','suggestPhotoCrop','','btn','','id="photo-suggest-crop"')+'<p id="photo-crop-status" class="caption" role="status" aria-live="polite" hidden></p><div class="row photo-prep-actions">'+btn('Rotate left','rotatePhoto','left','btn')+btn('Rotate right','rotatePhoto','right','btn')+'</div><div class="photo-trims">'+['Left','Top','Right','Bottom'].map((label,i)=>'<label class="photo-trim" for="photo-trim-'+i+'"><span>'+label+' <output id="photo-trim-value-'+i+'"></output></span><input id="photo-trim-'+i+'" data-photo-trim="'+i+'" type="range" min="0" max="90" step="1" aria-label="Trim '+label.toLowerCase()+' edge"></label>').join('')+'</div>'+btn('Try plain background removal','togglePhotoBackground','','btn','photo','id="photo-background" aria-pressed="false"')+btn('Inspect removed area','inspectPhotoRemoval','','btn','','id="photo-removal-toggle" aria-pressed="false" hidden')+'<p id="photo-background-status" class="caption" role="status" aria-live="polite">Optional · best on a plain, contrasting background with the garment in frame.</p><p id="photo-frame-error" class="error" role="alert" hidden></p>'+btn('Use framing','applyPhotoFrame','','btn primary','check','id="apply-photo-frame"')+'<div class="row photo-prep-actions">'+btn('Reset frame','resetPhotoFrame','','btn')+btn('Cancel','close','','btn')+'</div>');
+  const open=async source=>{
+   const lease=await WardrobePhotoInput.openDecoded(source,{signal:editor.controller.signal});
+   if(!currentPhotoEditor(editor)){lease.release();return null;}
+   editor.leases.push(lease);return lease.image;
+  };
+  editor.image=await open(editor.source);
+  if(!currentPhotoEditor(editor)||!editor.image)return;
+  if(editor.preserved){editor.savedImage=await open(editor.preserved.image);if(!currentPhotoEditor(editor)||!editor.savedImage)return;}
+
+  openSheet('Prepare photo','<div class="photo-compare"><figure><img id="photo-original-preview" src="'+attr(photoUrl(editor.source))+'" alt="Unchanged original garment photo"><figcaption>Original</figcaption></figure><figure><canvas id="photo-frame" role="img" aria-label="Cropped and rotated photo preview"></canvas><canvas id="photo-removal-review" role="img" aria-label="Prepared frame with removed pixels highlighted in pink" hidden></canvas><figcaption id="photo-frame-caption">Prepared</figcaption></figure></div><p class="caption">Suggest a crop or trim and rotate manually. Review the whole garment before applying. Your original stays intact.</p>'+btn('Suggest crop','suggestPhotoCrop','','btn','','id="photo-suggest-crop"')+'<p id="photo-crop-status" class="caption" role="status" aria-live="polite" hidden></p><div class="row photo-prep-actions">'+btn('Rotate left','rotatePhoto','left','btn')+btn('Rotate right','rotatePhoto','right','btn')+'</div><div class="photo-trims">'+['Left','Top','Right','Bottom'].map((label,i)=>'<label class="photo-trim" for="photo-trim-'+i+'"><span>'+label+' <output id="photo-trim-value-'+i+'"></output></span><input id="photo-trim-'+i+'" data-photo-trim="'+i+'" type="range" min="0" max="90" step="1" aria-label="Trim '+label.toLowerCase()+' edge"></label>').join('')+'</div>'+btn('Try plain background removal','togglePhotoBackground','','btn','photo','id="photo-background" aria-pressed="false"')+btn('Inspect removed area','inspectPhotoRemoval','','btn','','id="photo-removal-toggle" aria-pressed="false" hidden')+'<p id="photo-background-status" class="caption" role="status" aria-live="polite">Optional · best on a plain, contrasting background with the garment in frame.</p><p id="photo-frame-error" class="error" role="alert" hidden></p><p id="photo-apply-status" class="caption" role="status" hidden></p>'+btn('Use framing','applyPhotoFrame','','btn primary','check','id="apply-photo-frame"')+'<div class="row photo-prep-actions">'+btn('Reset frame','resetPhotoFrame','','btn')+btn('Cancel','close','','btn','','id="cancel-photo-frame"')+'</div>');
   refreshPhotoFrame();
- }catch(e){if(photoEditor===editor){photoEditor=null;openSheet('Photo preparation unavailable','<p class="error" role="alert">Could not open the photo for framing. Your original remains available.</p>'+btn('Continue with original','close','','btn primary'));}}
+ }catch(e){if(currentPhotoEditor(editor)){disposePhotoEditor();openSheet('Photo preparation unavailable','<p class="error" role="alert">'+esc(e?.code==='photo-timeout'?e.message:'Could not open the photo for framing.')+' Your original and previously accepted framing are unchanged.</p>'+btn('Try again','preparePhoto','','btn primary')+btn('Return to garment','close','','btn'));}}
 }
 function refreshPhotoFrame(){
  const e=photoEditor;if(!e?.image)return;
  const edges=e.view.edges;
  for(let i=0;i<4;i++){const x=el('photo-trim-'+i);x.max=90-edges[(i+2)%4];x.value=edges[i];x.setAttribute('aria-valuetext',edges[i]+' percent trimmed');el('photo-trim-value-'+i).textContent=edges[i]+'%';}
  try{drawEditorFrame(e);e.ready=true;e.reviewAvailable=false;e.inspecting=false;const review=el('photo-removal-review');if(review){review.width=1;review.height=1;}updateBackgroundStatus(e.preserved?'Previously accepted framing · kept exactly unless you change it.':undefined);el('apply-photo-frame')?.removeAttribute('disabled');el('photo-frame-error').hidden=true;}
- catch{e.ready=false;updateCropStatus();el('apply-photo-frame')?.setAttribute('disabled','');errMsg('photo-frame-error','Preview could not be drawn. Cancel to keep your original.');}
+ catch{e.ready=false;e.reviewAvailable=false;e.inspecting=false;shrinkPhotoCanvas('photo-removal-review');updateBackgroundStatus();el('apply-photo-frame')?.setAttribute('disabled','');errMsg('photo-frame-error','Preview could not be drawn. Reset frame to retry, or cancel to keep the previous photo.');}
 }
 function drawEditorFrame(e){
  const canvas=el('photo-frame');
@@ -470,7 +493,7 @@ function tryPhotoBackground(){
  const e=photoEditor;if(!e?.ready||busy)return;
  const canvas=el('photo-frame');let result;
  try{result=W.photoPrep.isolate(canvas,document.createElement('canvas'),el('photo-removal-review'));}
- catch{try{drawEditorFrame(e);}catch{e.ready=false;}result={ok:false,reason:'Could not produce a cutout on this device.'};}
+ catch{shrinkPhotoCanvas('photo-removal-review');e.reviewAvailable=false;e.inspecting=false;try{drawEditorFrame(e);}catch{e.ready=false;}result={ok:false,reason:'Could not produce a cutout on this device.'};}
  if(!result.ok){updateBackgroundStatus(result.reason+(e.ready?' Current framing kept.':' Cancel to keep the previous photo.'));if(!e.ready)el('apply-photo-frame')?.setAttribute('disabled','');return;}
  clearCropSuggestion(e);forgetPreserved(e);e.reviewAvailable=true;e.inspecting=false;e.view={...e.view,background:W.photoPrep.BACKGROUND};
  updateBackgroundStatus('Cutout preview · inspect removed area for missing fabric, then show cutout to check shadows or objects. Keep the background if unsure.');
@@ -483,16 +506,31 @@ function togglePhotoBackground(){
 function rotatePhoto(direction){if(photoEditor?.image&&!busy){clearCropSuggestion(photoEditor);forgetPreserved(photoEditor);photoEditor.view=W.photoPrep.rotate(photoEditor.view,direction==='right');refreshPhotoFrame();}}
 function resetPhotoFrame(){if(photoEditor?.image&&!busy){clearCropSuggestion(photoEditor);forgetPreserved(photoEditor);photoEditor.view=W.photoPrep.initial();refreshPhotoFrame();}}
 async function applyPhotoFrame(){
- const e=photoEditor;if(!e?.ready||e.inspecting||busy||state.form!==e.form||e.form.photo!==e.source)return;
+ const e=photoEditor;if(!e?.ready||e.inspecting||busy||!currentPhotoEditor(e))return;
  if(e.preserved){closeSheet();return;} // exact accepted derivative remains untouched
- busy=true;document.body.setAttribute('aria-busy','true');
+ const job=new AbortController(),canvas=el('photo-frame'),geometry=W.photoPrep.geometry(e.view);
+ e.applyController=job;e.applying=true;busy=true;document.body.setAttribute('aria-busy','true');
+ const status=el('photo-apply-status'),apply=el('apply-photo-frame');
+ if(status){status.hidden=false;status.textContent='Preparing framing… Cancel to keep your previous photo.';}
+ if(apply)apply.disabled=true;
+ el('photo-frame-error').hidden=true;el('cancel-photo-frame')?.focus();
  try{
-  const image=await new Promise((resolve,reject)=>{el('photo-frame').toBlob(b=>b?resolve(b):reject(Error('Could not prepare image.')),'image/png');});
-  await W.photoPrep.verifyImage(image);
-  const view={...W.photoPrep.geometry(e.view),image};
-  if(photoEditor===e&&state.form===e.form&&e.form.photo===e.source&&W.photoPrep.validView(view,e.source)){e.form.photoView=view;closeSheet();}
- }catch{if(photoEditor===e)errMsg('photo-frame-error','Could not prepare photo. Your original and previous framing are unchanged.');}
- finally{busy=false;document.body.removeAttribute('aria-busy');if(photoEditor!==e)render();}
+  const image=await WardrobePhotoInput.runPhotoTask(async()=>{
+   const blob=await new Promise((resolve,reject)=>{canvas.toBlob(b=>b?resolve(b):reject(Error('Could not prepare image.')),'image/png');});
+   if(job.signal.aborted)throw Error('Photo preparation cancelled.');
+   await W.photoPrep.verifyImage(blob);return blob;
+  },{signal:job.signal});
+  const view={...geometry,image};
+  if(currentPhotoEditor(e)){
+   if(!W.photoPrep.validView(view,e.source))throw Error('Invalid prepared photo.');
+   e.form.photoView=view;closeSheet();
+  }
+ }catch(error){if(currentPhotoEditor(e)){errMsg('photo-frame-error',(error?.code==='photo-timeout'?'Preparing the photo took too long. Try again.':'Could not prepare photo. Try again.')+' Your original and previous framing are unchanged.');}}
+ finally{
+  job.abort();e.applying=false;e.applyController=null;busy=false;document.body.removeAttribute('aria-busy');
+  if(currentPhotoEditor(e)){if(status)status.hidden=true;if(apply)apply.disabled=!e.ready||e.inspecting;}
+  else render();
+ }
 }
 function useOriginalPhoto(){if(state.form?.photoView&&!busy){state.form.photoView=null;render();}}
 function viewOriginal(id){const g=closetItem(id);if(g?.photo)openSheet('Original photo','<div class="art" style="height:320px"><img class="photo full-photo" src="'+attr(photoUrl(g.photo))+'" alt="Original photo of '+attr(g.name)+'"></div>'+btn('Back to piece','item',id,'btn','back'));}
@@ -699,7 +737,7 @@ actions.snapshotMannequin=id=>{
 };
 actions.reuseLook=reuseLook;actions.confirmReuse=confirmReuse;
 actions.chooseFile=id=>{if(['photo-input','worn-input','backup-input'].includes(id))el(id)?.click();};
-document.addEventListener('click',e=>{if(e.target.id==='color-sample-frame'&&currentColorSampler()&&!busy){const r=e.target.getBoundingClientRect();if(r.width&&r.height){moveColorMarker([(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height],false);sampleColorPoint();}return;}const b=e.target.closest('[data-act]');if(!b||b.disabled||busy&&b.dataset.act!=='cancelRestoreValidation')return;const a=actions[b.dataset.act];if(a){const allowed=['reload','switch','workspace','settings','artDownloads','artDownload','artRemoveAsk','artRemove','close','hideToast','cancelAdd','discardAdd','cancelRestoreValidation'];if(state.mode==='own'&&storageStatus!=='ready'&&!allowed.includes(b.dataset.act))return;a(b.dataset.val||'')}});
+document.addEventListener('click',e=>{if(e.target.id==='color-sample-frame'&&currentColorSampler()&&!busy){const r=e.target.getBoundingClientRect();if(r.width&&r.height){moveColorMarker([(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height],false);sampleColorPoint();}return;}const b=e.target.closest('[data-act]');if(!b||b.disabled||busy&&b.dataset.act!=='cancelRestoreValidation'&&!(photoEditor?.applying&&b.dataset.act==='close'))return;const a=actions[b.dataset.act];if(a){const allowed=['reload','switch','workspace','settings','artDownloads','artDownload','artRemoveAsk','artRemove','close','hideToast','cancelAdd','discardAdd','cancelRestoreValidation'];if(state.mode==='own'&&storageStatus!=='ready'&&!allowed.includes(b.dataset.act))return;a(b.dataset.val||'')}});
 document.addEventListener('toggle',e=>{if(e.target.id==='optional-details'&&state.form&&e.target.isConnected)state.form.optionalOpen=e.target.open;},true);
 document.addEventListener('input',e=>{if(e.target.dataset?.samplePos!==undefined&&currentColorSampler()&&!busy){const i=Number(e.target.dataset.samplePos),p=[...colorSampler.point];if(i===0||i===1){p[i]=Number(e.target.value)/100;moveColorMarker(p);}return;}if(e.target.dataset?.photoTrim!==undefined&&photoEditor?.image&&!busy){clearCropSuggestion(photoEditor);forgetPreserved(photoEditor);photoEditor.view=W.photoPrep.trim(photoEditor.view,Number(e.target.dataset.photoTrim),Number(e.target.value));refreshPhotoFrame();return;}if(e.target.id==='search'&&!busy){const pos=e.target.selectionStart;state.search=e.target.value;render();const s=el('search');s.focus();try{s.setSelectionRange(pos,pos)}catch{}}});
 document.addEventListener('change',e=>{
@@ -731,15 +769,16 @@ document.addEventListener('keydown',e=>{
  if(el('overlay').hidden)return;
  if(busy){
   if(restoreValidation&&e.key==='Escape'){e.preventDefault();actions.cancelRestoreValidation();}
-  else if(e.key==='Tab'){e.preventDefault();const cancel=restoreValidation?el('backup-validation-cancel'):null;if(cancel&&!cancel.disabled)cancel.focus();else el('sheet').focus();}
+  else if(photoEditor?.applying&&e.key==='Escape'){e.preventDefault();closeSheet();}
+  else if(e.key==='Tab'){e.preventDefault();const cancel=restoreValidation?el('backup-validation-cancel'):photoEditor?.applying?el('cancel-photo-frame'):null;if(cancel&&!cancel.disabled)cancel.focus();else el('sheet').focus();}
   return;
  }
  if(e.key==='Escape'){e.preventDefault();closeSheet();return;}
  if(e.key==='Tab'){const target=WardrobeFocus.trap(el('sheet'),document.activeElement,e.shiftKey);if(target){e.preventDefault();target.focus();}}
 });
-el('overlay').addEventListener('click',e=>{if(e.target===el('overlay')&&!busy)closeSheet()});
+el('overlay').addEventListener('click',e=>{if(e.target===el('overlay')&&(!busy||photoEditor?.applying))closeSheet()});
 document.addEventListener('visibilitychange',()=>{if(typeof captureVisibility==='function')captureVisibility();});
-globalThis.addEventListener?.('pagehide',()=>{if(typeof closeCaptureGuide==='function')closeCaptureGuide();});
+globalThis.addEventListener?.('pagehide',()=>{if(typeof closeCaptureGuide==='function')closeCaptureGuide();if(photoEditor||colorSampler)closeSheet();});
 render({reset:true});boot();
 
 document.addEventListener('change',e=>{if(e.target.id==='capture-guide-choice'&&typeof setCaptureGuide==='function')setCaptureGuide(e.target.value);if(e.target.id==='offer-target'&&typeof orderTargetChanged==='function')orderTargetChanged();const key=e.target.dataset?.catalogField;if(key&&state.form&&!busy&&setFormDetail(state.form,key,e.target.value))render();});

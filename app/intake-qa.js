@@ -54,6 +54,27 @@
   ok(doc().getElementById('form-error').textContent.includes('could not be decoded')&&main().includes('QA cream tee')&&button('savePiece').disabled,'damaged PNG refusal retains draft metadata and blocks empty photo save');
   await input(fixture);
   ok(!button('savePiece').disabled&&doc().querySelector('.photo-box img'),'valid PNG previews and enables save');
+  // Regress the actual stalled decoder: close must release its private Image
+  // promptly, not wait for the browser's unresolved decode or revoke the
+  // independently retained garment preview.
+  const imageProto=frame.contentWindow.HTMLImageElement.prototype,nativeDecode=imageProto.decode;
+  const originalPreview=doc().querySelector('.photo-box img').src;
+  let blockedImage,unblockDecode;
+  try{
+   imageProto.decode=function(){blockedImage=this;return new Promise(r=>unblockDecode=r);};
+   click('preparePhoto');await wait(()=>blockedImage&&button('close'),'stalled editor decode');
+   click('close');await pause(50);
+   ok(!blockedImage.getAttribute('src')&&doc().querySelector('.photo-box img').src===originalPreview,'cancel stalled preparation releases decoder without changing retained preview');
+   unblockDecode();await pause(50);
+   ok(doc().getElementById('overlay').hidden&&(await read()).data.items.length===0,'late original decode cannot reopen cancelled editor or write');
+  }finally{imageProto.decode=nativeDecode;unblockDecode?.();}
+  blockedImage=null;let rejectSample;
+  try{
+   imageProto.decode=function(){blockedImage=this;return new Promise((_,reject)=>rejectSample=reject);};
+   click('openColorSampler');await wait(()=>blockedImage&&button('close'),'stalled sampler decode');
+   click('close');await pause(50);rejectSample(Error('late sampler failure'));await pause(50);
+   ok(!blockedImage.getAttribute('src')&&doc().getElementById('overlay').hidden&&doc().querySelector('.photo-box img').src===originalPreview,'cancel stalled color sampler releases decoder and ignores late failure');
+  }finally{imageProto.decode=nativeDecode;rejectSample?.(Error('test cleanup'));}
   // Inject disposable streams, never prompt for or read a physical camera.
   const beforeGuided=doc().querySelector('.photo-box img').src;
   const md=frame.contentWindow.navigator.mediaDevices;
@@ -98,7 +119,9 @@
   click('openColorSampler');await wait(()=>button('sampleColorPoint')&&doc().getElementById('color-sample-frame')?.width===512,'sampling photo loaded');
   doc().querySelector('.sample-position').open=true;click('sampleColorPoint');
   ok(doc().getElementById('sample-color-result').textContent.includes('#3E526D')&&sheet().includes('Closest wardrobe colors')&&doc().querySelector('#sample-color-result [data-act="formColor"][data-val="Navy"]'),'center photo sample offers actual swatch and close navy family');
+  const sampleCanvas=doc().getElementById('color-sample-frame');
   click('close');ok(doc().querySelector('#main .palette-current').textContent.includes('Cream'),'cancel photo sampling does not assign a color');
+  ok(sampleCanvas.width===1&&sampleCanvas.height===1,'closed sampler releases its pixel canvas');
   click('openColorSampler');await wait(()=>button('sampleColorPoint')&&doc().getElementById('color-sample-frame')?.width===512,'reopen photo sample');
   const canvas=doc().getElementById('color-sample-frame'),rect=canvas.getBoundingClientRect();canvas.dispatchEvent(new frame.contentWindow.MouseEvent('click',{bubbles:true,clientX:rect.left+rect.width/2,clientY:rect.top+rect.height/2}));
   doc().querySelector('#sample-color-result [data-act="formColor"][data-val="Navy"]').click();ok(doc().querySelector('#main .palette-current').textContent.includes('Navy'),'only explicit suggestion confirmation changes existing color');
@@ -126,6 +149,34 @@
   try{const im=new Image();im.src=u;await im.decode();ok(info.width===60&&info.height===40&&im.naturalWidth===40&&im.naturalHeight===60,'EXIF orientation decoded once in actual browser');const prepared=document.createElement('canvas');Wardrobe.photoPrep.draw(prepared,im,Wardrobe.photoPrep.initial());const [r,g,b]=prepared.getContext('2d').getImageData(345,172,1,1).data;ok(r>g+60&&r>b+60,'prepared preview retains visually oriented red quadrant');}finally{URL.revokeObjectURL(u);}
  
   click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-frame')?.width===512,'framing preview ready');
+  // Simulate a browser encoder that never calls back, then a late valid
+  // image. Prior framing is unchanged; cancel and retry are both available.
+  const canvasProto=frame.contentWindow.HTMLCanvasElement.prototype,nativeEncode=canvasProto.toBlob;
+  const prepCanvas=doc().getElementById('photo-frame'),validPrepared=await new Promise(r=>nativeEncode.call(prepCanvas,r,'image/png'));
+  const beforeEncode=doc().querySelector('.photo-box img').src,revisionBefore=(await read()).revision;
+  let heldEncode;
+  try{
+   canvasProto.toBlob=function(callback,...args){if(this.id==='photo-frame'){heldEncode=callback;return;}return nativeEncode.call(this,callback,...args);};
+   click('applyPhotoFrame');await wait(()=>heldEncode&&busy(),'stalled frame encoder');
+   doc().getElementById('cancel-photo-frame').click();await idle();
+   ok(doc().getElementById('overlay').hidden&&prepCanvas.width===1&&prepCanvas.height===1&&doc().querySelector('.photo-box img').src===beforeEncode,'cancel stalled encoding releases canvas and keeps original');
+   heldEncode(validPrepared);await pause(80);
+   ok(!button('useOriginalPhoto')&&doc().getElementById('overlay').hidden&&(await read()).revision===revisionBefore,'late encoded frame cannot change draft or write');
+  }finally{canvasProto.toBlob=nativeEncode;heldEncode?.(validPrepared);}
+  click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-frame')?.width===512,'reopen after cancelled encoding');
+  const P=frame.contentWindow.WardrobePhotoInput,defaultTask=P.runPhotoTask;
+  heldEncode=null;
+  try{
+   canvasProto.toBlob=function(callback,...args){if(this.id==='photo-frame'){heldEncode=callback;return;}return nativeEncode.call(this,callback,...args);};
+   P.runPhotoTask=(task,options)=>defaultTask(task,{...options,timeout:20});
+   click('applyPhotoFrame');await idle();
+   ok(heldEncode&&doc().getElementById('photo-frame-error').textContent.includes('took too long')&&!button('applyPhotoFrame').disabled&&!doc().getElementById('overlay').hidden,'encoder timeout restores usable editor and explains retry');
+   heldEncode(validPrepared);await pause(80);
+   ok(!button('useOriginalPhoto')&&doc().querySelector('.photo-box img').src===beforeEncode&&(await read()).revision===revisionBefore,'late timeout result cannot become accepted framing');
+  }finally{P.runPhotoTask=defaultTask;canvasProto.toBlob=nativeEncode;heldEncode?.(validPrepared);}
+  click('applyPhotoFrame');await wait(()=>!busy()&&button('useOriginalPhoto'),'retry actual framing encode');
+  ok(doc().querySelector('.photo-box img').getAttribute('data-original-src')===beforeEncode&&(await read()).revision===revisionBefore,'retry succeeds with separate derivative and no database write');
+  click('useOriginalPhoto');click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-frame')?.width===512,'reopen original for crop tests');
   const initialTrim=[...doc().querySelectorAll('[data-photo-trim]')].map(i=>Number(i.value));
   click('suggestPhotoCrop');ok(button('suggestPhotoCrop').textContent==='Undo suggested crop'&&[...doc().querySelectorAll('[data-photo-trim]')].some(i=>Number(i.value)>0)&&doc().getElementById('photo-crop-status').textContent.includes('Suggested crop'),'suggested crop changes only preview edges');
   click('suggestPhotoCrop');ok([...doc().querySelectorAll('[data-photo-trim]')].every((i,k)=>Number(i.value)===initialTrim[k])&&(await read()).data.items.length===0,'undo suggestion restores framing without database writes');
@@ -185,7 +236,26 @@
   click('nav','Looks');click('lookTab','Worn');click('look',d.worn[0].id);await input(replacement,'worn-input');click('close');
   click('nav','Closet');click('item',top.id);click('editPiece',top.id);ok(main().includes('QA cream tee'),'edit loads stored metadata and original photo');
   const acceptedSrc=doc().querySelector('.photo-box img').src;
-  click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-background-status')?.textContent.includes('Previously accepted'),'previous derivative shown without rerunning cutout');
+  // Reopening an accepted cutout uses two distinct temporary decoder
+  // leases. Failed or cancelled second decode must retain the accepted view.
+  const reopenProto=frame.contentWindow.HTMLImageElement.prototype,reopenDecode=reopenProto.decode;
+  let reopening=[],finishDerivative;const acceptedRevision=(await read()).revision;
+  try{
+   reopenProto.decode=function(){reopening.push(this);return reopening.length===1?reopenDecode.call(this):new Promise(r=>finishDerivative=r);};
+   click('preparePhoto');await wait(()=>finishDerivative,'pending accepted derivative decode');
+   click('close');await pause(50);
+   ok(reopening.length===2&&reopening.every(im=>!im.getAttribute('src'))&&doc().querySelector('.photo-box img').src===acceptedSrc,'closing reopened cutout releases both decoder leases without changing accepted derivative');
+   finishDerivative();await pause(50);
+   ok(doc().getElementById('overlay').hidden&&(await read()).revision===acceptedRevision,'late accepted-derivative decode cannot reopen editor or write');
+  }finally{reopenProto.decode=reopenDecode;finishDerivative?.();}
+  reopening=[];
+  try{
+   reopenProto.decode=function(){reopening.push(this);return reopening.length===1?reopenDecode.call(this):Promise.reject(Error('synthetic accepted derivative failure'));};
+   click('preparePhoto');await wait(()=>sheet().includes('previously accepted framing are unchanged'),'accepted derivative failure');
+   ok(reopening.every(im=>!im.getAttribute('src'))&&doc().querySelector('.photo-box img').src===acceptedSrc&&doc().querySelector('#sheet [data-act="preparePhoto"]'),'accepted derivative failure offers retry and retains prior draft');
+  }finally{reopenProto.decode=reopenDecode;}
+  doc().querySelector('#sheet [data-act="preparePhoto"]').click();await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-background-status')?.textContent.includes('Previously accepted'),'retry opens exact accepted view');
+
   ok(button('togglePhotoBackground').getAttribute('aria-pressed')==='true'&&!button('inspectPhotoRemoval')&&doc().getElementById('photo-removal-toggle').hidden,'old cutout has honest review state without regenerated mask');
   click('applyPhotoFrame');await wait(()=>doc().getElementById('overlay').hidden,'close unchanged framing');ok(doc().querySelector('.photo-box img').src===acceptedSrc,'unchanged framing retains existing derivative URL');
   click('cancelAdd');ok(main().includes('Closet')&&doc().getElementById('overlay').hidden,'unchanged edit cancels without confirmation');

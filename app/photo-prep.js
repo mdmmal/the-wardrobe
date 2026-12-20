@@ -36,12 +36,12 @@ function draw(canvas,image,v){
  const {w,h,x,y,cw,ch,scale,dx,dy}=frameMapping(image,v);
  canvas.width=WIDTH;canvas.height=HEIGHT;
  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Photo framing unavailable.');
- ctx.save();ctx.beginPath();ctx.rect(dx,dy,cw*scale,ch*scale);ctx.clip();
+ ctx.save();try{ctx.beginPath();ctx.rect(dx,dy,cw*scale,ch*scale);ctx.clip();
  ctx.translate(dx-x*scale,dy-y*scale);ctx.scale(scale,scale);
  if(v.turn===1){ctx.translate(h,0);ctx.rotate(Math.PI/2);}
  if(v.turn===2){ctx.translate(w,h);ctx.rotate(Math.PI);}
  if(v.turn===3){ctx.translate(0,w);ctx.rotate(-Math.PI/2);}
- ctx.drawImage(image,0,0,w,h);ctx.restore();
+ ctx.drawImage(image,0,0,w,h);}finally{ctx.restore();}
 }
 // Conservative deterministic background candidate. No semantic inference:
  // remove ONLY pixels reachable from the border and similar to its stable color.
@@ -174,12 +174,13 @@ function isolate(canvas,scratch,review=null){
   for(let i=0;i<frame.data.length;i+=4)if(frame.data[i+3]>=250&&result.pixels[i+3]===0){overlay.data[i]=Math.round(frame.data[i]*.35+255*.65);overlay.data[i+1]=Math.round(frame.data[i+1]*.35+54*.65);overlay.data[i+2]=Math.round(frame.data[i+2]*.35+104*.65);}
   review.getContext('2d').putImageData(overlay,0,0);
  }
- frame.data.set(result.pixels);scratch.width=w;scratch.height=h;
- scratch.getContext('2d').putImageData(frame,0,0);
- const [x,y,cw,ch]=result.bounds,scale=Math.min((WIDTH-2*PAD)/cw,(HEIGHT-2*PAD)/ch);
- ctx.clearRect(0,0,w,h);ctx.drawImage(scratch,x,y,cw,ch,(w-cw*scale)/2,(h-ch*scale)/2,cw*scale,ch*scale);
- scratch.width=scratch.height=1;
- return {ok:true,bounds:result.bounds};
+ try{
+  frame.data.set(result.pixels);scratch.width=w;scratch.height=h;
+  scratch.getContext('2d').putImageData(frame,0,0);
+  const [x,y,cw,ch]=result.bounds,scale=Math.min((WIDTH-2*PAD)/cw,(HEIGHT-2*PAD)/ch);
+  ctx.clearRect(0,0,w,h);ctx.drawImage(scratch,x,y,cw,ch,(w-cw*scale)/2,(h-ch*scale)/2,cw*scale,ch*scale);
+  return {ok:true,bounds:result.bounds};
+ }finally{scratch.width=scratch.height=1;}
 }
 async function verifyImage(blob){
  if(!(blob instanceof Blob)||blob.type!=='image/png'||blob.size<24||blob.size>CAP)throw Error('Invalid prepared photo.');

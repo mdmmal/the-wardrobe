@@ -24,6 +24,11 @@ const alpha=(r,x,y)=>r.pixels[(y*100+x)*4+3];
  const transparent=scene('#eee',[['#222',20,20,60,60]]);transparent.getContext('2d').clearRect(0,20,35,35);assert(!inspect(transparent).ok,'irregular alpha declines');
  const frame=createCanvas(F.WIDTH,F.HEIGHT);F.draw(frame,original,F.initial());
  const beforeFrame=frame.getContext('2d').getImageData(0,0,F.WIDTH,F.HEIGHT).data;const review=createCanvas(1,1);
+ // A scratch allocation/context failure must not retain a large temporary
+ // canvas, and fails before mutating the accepted frame.
+ const faultyScratch={width:1,height:1,getContext(){throw Error('synthetic scratch failure');}};
+ const beforeFault=frame.toBuffer('image/png');assert.throws(()=>F.isolate(frame,faultyScratch),/scratch failure/);
+ assert.equal(faultyScratch.width,1);assert.equal(faultyScratch.height,1);assert.deepEqual(frame.toBuffer('image/png'),beforeFault);
  const result=F.isolate(frame,createCanvas(1,1),review);assert(result.ok);
  assert.equal(review.width,F.WIDTH);assert.equal(review.height,F.HEIGHT);
  const expected=F.isolatePixels(beforeFrame,F.WIDTH,F.HEIGHT),reviewPixels=review.getContext('2d').getImageData(0,0,F.WIDTH,F.HEIGHT).data;assert(expected.ok);

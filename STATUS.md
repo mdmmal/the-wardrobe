@@ -28,8 +28,7 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 ## Next up (by priority)
 
 1. **x.1** [SRC] CI on every push: Node suite, Chromium and WebKit browser runner — Workflow active; first run 50578103759 triggered all three jobs, none started because GitHub account locked due to billing. Owner directed workaround: run full local alternate Chromium regression on each increment; hosted CI and WebKit remain blocked
-3. **8.10** [PART] Regression on current HEAD — 31 source commands / 130 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 284 checks incl. 61 Looks and 11 PWA (app/qa/evidence/2026-12-19-compact-chromium152.json); hosted CI, exact pinned browser/WebKit and owner/device still pending
-5. **2.5** [PART] Phone photos and HEIC — docs/71: actual still JPEG/PNG/WebP header/size before required decode; generic MIME byte-preserved; HEIC/animation fallback; no native picker. Next independent work: preparation reopen/retry and image-resource lifetime audit.
+3. **8.10** [PART] Regression on current HEAD — 32 source commands / 133 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 296 checks incl. 93 Intake, 61 Looks and 11 PWA (app/qa/evidence/2026-12-19-intake-lifetime-chromium152.json); hosted CI, exact pinned browser/WebKit and owner/device still pending
 6. **5.5** [OPEN] Sparse user feedback log (wore, disliked, avoid, favorite anchors) — no code exists; also the instrument Gate E needs
 7. **2.11** [OPEN] Test 5-10 real garments; record intake time and corrections
 8. **8.6** [OPEN] Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes
@@ -52,12 +51,12 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 - [ ] **SRC** 2.2 Quick add adapted to catalog (photo, type, color, optional reference) `V` — owner acceptance pending
 - [ ] **PART** 2.3 Search/browse facets `V` — text search and one chip filter only; no subtype/cut/material/model/mapped facets
 - [ ] **SRC** 2.4 Correction, unlink, reconfirm without duplicating items `V`
-- [ ] **PART** 2.5 Phone photos and HEIC `V` @0aa7e7d — docs/71: actual still JPEG/PNG/WebP header/size before required decode; generic MIME byte-preserved; HEIC/animation fallback; no native picker. Next independent work: preparation reopen/retry and image-resource lifetime audit.
+- [ ] **PART** 2.5 Phone photos and HEIC `V` @0aa7e7d — docs/71: actual still JPEG/PNG/WebP header/size before required decode; generic MIME byte-preserved; HEIC/animation fallback; bounded native decode and resource cleanup reverified in Chromium; real phone picker/HEIC conversion and actual camera photos remain unverified.
 - [x] 2.6 Visual swatch palette (quick and extended) `V` — canonical color keys unchanged
-- [ ] **PART** 2.7 Reversible framing and local plain-background cutout `R` — cutout: 7 exact / 7 declined / 2 wrong of 16 synthetic scenes; hard segmentation unsolved
-- [ ] **SRC** 2.8 Suggested crop with undo and explicit apply `V` — 20 suggestions, 8 refusals synthetic; real-photo accuracy unknown
+- [ ] **PART** 2.7 Reversible framing and local plain-background cutout `V+R` — Native Chromium reproduces then fixes stalled reopen decoder; cancel/timeout/retry, accepted cutout retention, decoder/canvas cleanup, late results ignored, exact originals/history. 7 exact / 7 declined / 2 wrong of prior 16 synthetic scenes; segmentation accuracy unchanged and real garments pending.
+- [ ] **SRC** 2.8 Suggested crop with undo and explicit apply `V` — 20 suggestions, 8 refusals synthetic; actual Chromium preview/undo/explicit apply/cancel and encoder timeout/retry pass; real-photo accuracy unknown
 - [ ] **SRC** 2.9 Guided garment capture (16 category overlays) `V` — physical device untested
-- [ ] **SRC** 2.10 Assisted color and metadata-first reference matching `V` — visual similarity intentionally absent
+- [ ] **SRC** 2.10 Assisted color and metadata-first reference matching `V` — visual similarity intentionally absent; actual Chromium color-sampler decode cancellation, retry/explicit selection, canvas release; no real garment color or reference accuracy claim
 - [ ] **OPEN** 2.11 Test 5-10 real garments; record intake time and corrections `N`
 
 ## Gate C
@@ -129,7 +128,7 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 - [ ] **OPEN** 8.7 Performance on target iPhone `N`
 - [ ] **PART** 8.8 Accessibility `V` — focus policy and 5 contrast pairs source-level; native Chromium 320px style/settings and focus checks pass; VoiceOver, zoom and target iPhone still unverified
 - [ ] **PART** 8.9 Release inputs reproducible `V` — Pillow 13.0.0 and npm lock pinned; sorted build inputs; release 86e2962ba49e45b6c677 byte-identical twice on one host; cross-machine equality unproven
-- [ ] **PART** 8.10 Regression on current HEAD `V+O` — 31 source commands / 130 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 284 checks incl. 61 Looks and 11 PWA (app/qa/evidence/2026-12-19-compact-chromium152.json); hosted CI, exact pinned browser/WebKit and owner/device still pending
+- [ ] **PART** 8.10 Regression on current HEAD `V+O` — 32 source commands / 133 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 296 checks incl. 93 Intake, 61 Looks and 11 PWA (app/qa/evidence/2026-12-19-intake-lifetime-chromium152.json); hosted CI, exact pinned browser/WebKit and owner/device still pending
 - [ ] **OPEN** 8.11 Owner end-to-end trial `N`
 - [ ] **OPEN** 8.12 Final review against Design 03 with a11y evidence `N`
 
