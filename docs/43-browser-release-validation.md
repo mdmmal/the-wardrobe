@@ -52,6 +52,10 @@ The PWA scenario uses the exact generated QA shell and digest map and a second i
 - Both Chromium and WebKit browser preflights were attempted. The Playwright package is installed in this development environment but neither required browser executable is present. The preflights correctly exited 2; **0/10 actual browser scenarios ran**. No browser pass or fail is inferred. Actual runner orchestration (browser-specific selectors, waits, cold offline behavior and staged activation) remains unverified and may reveal harness or application defects on first execution.
 - The earlier cloud-browser local navigation was refused (docs/42); no public hosting, security bypass or new deployment attempted to compensate.
 
+## Optional local browser executable
+
+If the official Playwright download is unavailable, use an explicitly installed, trusted Chromium binary with `node app/browser-runner.cjs --chromium-executable=/absolute/path` after `npm run build:app`. The report identifies the explicit override and actual version; it does not count as the Playwright-managed browser, WebKit or Safari. No override is used in CI. Only synthetic JSON reports may be retained, never private photos/data or application bundles. The exact Dec 19 local Chromium 152 result is [recorded here](../app/qa/evidence/2026-12-19-chromium152.json).
+
 ## Release gate after real browser run
 
 1. Run Chromium on a machine with the supported browser installed; fix any test or app failures and rerun the affected and full suites. WebKit is supplemental evidence when available; it does not substitute for iPhone Safari.

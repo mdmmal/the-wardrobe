@@ -16,6 +16,7 @@ const vm=require('node:vm');
  assert.deepEqual(parseArgs(['--only=catalog,pwa']).selected,['catalog','pwa']);
  assert.equal(parseArgs([]).selected.length,10);assert.equal(parseArgs(['--webkit']).engine,'webkit');
  assert.throws(()=>parseArgs(['--only=pwa,pwa']),/duplicate/);assert.throws(()=>parseArgs(['--only=unknown']),/Unknown/);
+ assert.equal(parseArgs(['--chromium-executable='+path.resolve('chromium')]).override,path.resolve('chromium'));assert.throws(()=>parseArgs(['--chromium-executable=relative']),/absolute/);assert.throws(()=>parseArgs(['--webkit','--chromium-executable='+path.resolve('chromium')]),/only with Chromium/);
  assert.notEqual(old,newBuild);assert.equal(verifyShell(base),old,'The original fixture was not mutated');
  assert(next['app-shell.txt'].toString().includes('name="wardrobe-qa-update" content="fixture-only"'));
  assert(next['index.html'].toString().includes("const NAME='wardrobe-v1-pwa-qa'"));

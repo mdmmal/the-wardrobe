@@ -218,24 +218,26 @@ function output(report){
 }
 function parseArgs(flags){
  const engine=flags.includes('--webkit')?'webkit':'chromium',ids=[...scenarios.map(([id])=>id),'pwa'];
- const only=flags.filter(x=>x.startsWith('--only='));
- if(only.length>1||flags.some(x=>!['--webkit','--preflight'].includes(x)&&!x.startsWith('--only=')))throw Error('Usage: node app/browser-runner.cjs [--webkit] [--preflight] [--only=catalog,pwa]');
+ const only=flags.filter(x=>x.startsWith('--only=')),overrides=flags.filter(x=>x.startsWith('--chromium-executable='));
+ if(only.length>1||overrides.length>1||flags.some(x=>!['--webkit','--preflight'].includes(x)&&!x.startsWith('--only=')&&!x.startsWith('--chromium-executable=')))throw Error('Usage: node app/browser-runner.cjs [--webkit] [--preflight] [--only=catalog,pwa] [--chromium-executable=/absolute/path]');
  const selected=only.length?only[0].slice(7).split(','):ids;
  if(!selected.length||new Set(selected).size!==selected.length||selected.some(x=>!ids.includes(x)))throw Error('Unknown or duplicate browser scenario.');
- return {engine,selected,focused:!!only.length,preflight:flags.includes('--preflight')};
+ const override=overrides.length?overrides[0].slice('--chromium-executable='.length):null;
+ if(overrides.length&&(engine!=='chromium'||!path.isAbsolute(override)))throw Error('An explicit absolute Chromium executable is allowed only with Chromium.');
+ return {engine,selected,focused:!!only.length,preflight:flags.includes('--preflight'),override};
 }
 async function main(){
- const {engine,selected,focused,preflight}=parseArgs(process.argv.slice(2));
+ const {engine,selected,focused,preflight,override}=parseArgs(process.argv.slice(2));
  const results=[...scenarios.map(([id])=>({id,status:'not-run'})),{id:'pwa',status:'not-run'}];
- const report={date:new Date().toISOString(),engine,platform:process.platform,sourceBuild:null,browserVersion:null,selected,focused,results,scope:'synthetic localhost; not target phone or released app'};
+ const report={date:new Date().toISOString(),engine,platform:process.platform,sourceBuild:null,browserVersion:null,binary:override?'explicit Chromium override':'Playwright-managed',selected,focused,results,scope:'synthetic localhost; not target phone or released app'};
  let browser,server;
  try{
   const fixtures=loadFixtures();report.sourceBuild=verifyShell(fixtures.initial);
   let playwright;try{playwright=require('playwright');}catch{throw Error('Playwright missing. Run npm install, then npx playwright install '+engine+'.');}
-  const type=playwright[engine],installed=type.executablePath();
+  const type=playwright[engine],installed=override||type.executablePath();
   if(!fs.existsSync(installed))throw Error('Browser executable not installed: '+installed+'. Run npx playwright install '+engine+' on a suitable local development machine.');
   if(preflight){report.preflight='fixture and executable checks only; not browser evidence';output(report);return;}
-  browser=await type.launch({headless:true});report.browserVersion=browser.version();
+  browser=await type.launch({headless:true,...(override?{executablePath:override}:{})});report.browserVersion=browser.version();
   server=await serve(fixtures);
   for(const [i,scenario] of scenarios.entries()){
    if(!selected.includes(scenario[0]))continue;

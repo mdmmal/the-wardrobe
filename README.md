@@ -27,7 +27,7 @@ node app/browser-runner.cjs --webkit
 npm run status:check
 ```
 
-[CI](.github/workflows/ci.yml) is configured to run the full source and synthetic browser suites on main pushes/PRs, separately per engine. Local QA only; no deployment. Check real results for the exact commit. Desktop/Playwright WebKit is not actual iPhone Safari.
+[CI](.github/workflows/ci.yml) is configured to run the full source and synthetic browser suites on main pushes/PRs, separately per engine. Local QA only; no deployment. Check real results for the exact commit. Desktop/Playwright WebKit is not actual iPhone Safari. Current alternate Chromium evidence and any account-side CI blockers are recorded in the tracker.
 
 - [Working rules](AGENTS.md) · [current tracker](STATUS.md) · [change history](CHANGELOG.md)
 - [Approved Design 03](docs/21-design-handoff-03.md) · [implementation scope](docs/22-v1-implementation-plan.md)

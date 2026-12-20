@@ -49,7 +49,9 @@
   click('close');
   click('formRole','top');click('formColor','Cream');setName('QA cream tee');
   await input(new File(['not an image'],'invalid.png',{type:'image/png'}));
-  ok(doc().getElementById('form-error').textContent.includes('could not be decoded')&&main().includes('QA cream tee')&&button('savePiece').disabled,'decode failure retains draft metadata and blocks empty photo save');
+  ok(doc().getElementById('form-error').textContent.includes('Choose a JPEG, PNG or WebP')&&main().includes('QA cream tee')&&button('savePiece').disabled,'unrecognized image is refused before decode, retains metadata and blocks empty photo save');
+  await input(new File([fixture.slice(0,24)],'truncated.png',{type:'image/png'}));
+  ok(doc().getElementById('form-error').textContent.includes('could not be decoded')&&main().includes('QA cream tee')&&button('savePiece').disabled,'damaged PNG refusal retains draft metadata and blocks empty photo save');
   await input(fixture);
   ok(!button('savePiece').disabled&&doc().querySelector('.photo-box img'),'valid PNG previews and enables save');
   // Inject disposable streams, never prompt for or read a physical camera.

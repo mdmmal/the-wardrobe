@@ -10,7 +10,7 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 
 | DONE | SRC | PART | OPEN | EXT | Total |
 |---:|---:|---:|---:|---:|---:|
-| 28 | 13 | 14 | 16 | 2 | 73 |
+| 29 | 12 | 14 | 16 | 2 | 73 |
 
 ## By gate
 
@@ -23,12 +23,12 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 | E | 3 | 2 | 1 | 2 | 0 | 8 |
 | F | 8 | 2 | 1 | 2 | 0 | 13 |
 | G | 0 | 0 | 0 | 5 | 0 | 5 |
-| H | 2 | 1 | 5 | 4 | 0 | 12 |
+| H | 3 | 0 | 5 | 4 | 0 | 12 |
 
 ## Next up (by priority)
 
-1. **x.1** [SRC] CI on every push: Node suite, Chromium and WebKit browser runner — Workflow configured for main push/PR and manual dispatch; Chromium and WebKit isolated synthetic runs; hosted pass not yet observed
-3. **8.10** [PART] Regression on current HEAD — Full source suite passed on 0aa7e7d and after CI setup (29 commands, 123 PASS lines); historic owner Chromium 665496c; hosted CI pending; local browser download blocked
+1. **x.1** [SRC] CI on every push: Node suite, Chromium and WebKit browser runner — Workflow active; first run 50578103759 triggered all three jobs, none started because GitHub account locked due to billing. Local alternative Chromium 152 passed; hosted CI and WebKit remain blocked
+3. **8.10** [PART] Regression on current HEAD — 29 source commands / 123 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 265 checks, 11 PWA checks (app/qa/evidence/2026-12-19-chromium152.json); exact pinned browser/WebKit and owner/device still pending
 4. **x.4** [OPEN] Request persistent storage and show a quota estimate — navigator.storage.persist() and estimate() are never called
 5. **2.5** [PART] Phone photos and HEIC — docs/71: actual still JPEG/PNG/WebP header/size before required decode; generic MIME byte-preserved; HEIC/animation fallback; no native picker
 6. **5.5** [OPEN] Sparse user feedback log (wore, disliked, avoid, favorite anchors) — no code exists; also the instrument Gate E needs
@@ -45,7 +45,7 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 - [x] 1.3 Practical taxonomy (type separate from cut, fabric, color) `V` — 37 subtypes across 5 roles
 - [x] 1.4 Optional garment attributes; unknown stays unknown `V` — neckline, sleeves, length, rise, pattern, material, shoe model, colorway label
 - [ ] **PART** 1.5 Explicit reference + immutable art link `V` — link schema and conflict guard work; no approved pack exists to exercise it
-- [ ] **SRC** 1.6 Backward-compatible migrations and rollback `V+O` — schema 1/2/3 import verified; legacy IDB fixture passed on Mac; re-run needed after record-envelope change (docs/70)
+- [ ] **SRC** 1.6 Backward-compatible migrations and rollback `V+O` — schema 1/2/3 import verified; legacy native fixture + sticky v2 current Chromium 152 pass; actual owner recovery and iPhone pending
 - [x] 1.7 Taxonomy and reference selection tested independent of art `V` — samples never enter owned space
 
 ## Gate B
@@ -79,8 +79,8 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 - [ ] **PART** 4.3 Re-run selected native art cases `R` — 4 (v0.3), 5 (v0.5), 17 (v0.6) reported reproduced; needs art-branch checkout; not re-run in audit
 - [x] 4.4 Importer accepts only approved manifests/parts; quarantines QA approvals `V`
 - [x] 4.5 Versioned exact asset/presentation resolver with Layout fallback `V`
-- [ ] **SRC** 4.6 Browser renderer: lazy decode, cancel stale renders, bounded caches `V` — not run in a browser
-- [ ] **SRC** 4.7 Opt-in verified download, resume, repair, version retention `R` — 38 versioned PNG entries, 18/18 cold-offline compositions under simulated transport
+- [ ] **SRC** 4.6 Browser renderer: lazy decode, cancel stale renders, bounded caches `V` — current synthetic Chromium 152 test passes; approved pack/device acceptance pending
+- [ ] **SRC** 4.7 Opt-in verified download, resume, repair, version retention `V+R` — 38 versioned PNG entries, 18/18 cold-offline compositions simulated; current Chromium 152 art-offline synthetic browser passes
 - [ ] **OPEN** 4.8 Browser run against golden composites at phone scale `N`
 - [ ] **EXT** 4.9 Art lead remaining work `V` — 57/84 reviewed; tops 5/16, layers 0/16; T07 and T14 blocked
 - [ ] **OPEN** 4.10 Owner reviews and promotes a bounded art subset `N` — start with footwear 16/16, bottoms 16/16, supplement 20/20; zero packs promoted today
@@ -122,22 +122,22 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 
 ## Gate H
 
-- [x] 8.1 IndexedDB store, backup/restore, snapshots, conflict and quota guards, PWA, cold offline `V+O` — desktop Chromium results are owner-run
+- [x] 8.1 IndexedDB store, backup/restore, snapshots, conflict and quota guards, PWA, cold offline `V+O` — prior desktop owner run plus current synthetic Chromium 152 (offline/PWA passes); actual iPhone deferred
 - [ ] **PART** 8.2 Expanded metadata/snapshots/art versions survive migration and backup `V` — source-verified at 150/100/100 caps; no native quota test
 - [ ] **PART** 8.3 Capacity against real photos `V` — measured 94.6 MiB JSON with ~0.85 MB synthetic photos; restore peak near 585 MiB unverified on phone
 - [x] 8.4 Compact backup feasibility `R` — 90.8 to 29.3 MiB; QA-only, not adopted
-- [ ] **SRC** 8.5 Release-boundary protection (sticky record marker, prepared-JSON wrapper) `V` @0aa7e7d — Sticky v2 marker and conditional JSON wrapper source-tested; actual IndexedDB check in intake harness awaits real browser; prior release source SHA resolves via GitHub API
+- [x] 8.5 Release-boundary protection (sticky record marker, prepared-JSON wrapper) `V` @81e46bd — Sticky v2 and conditional JSON wrapper source-tested; native Chromium 152 real IndexedDB marker, exact original/derivative and history pass; old-reader boundary simulated, no actual rollback; prior source SHA resolves via API
 - [ ] **OPEN** 8.6 Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes `N`
 - [ ] **OPEN** 8.7 Performance on target iPhone `N`
 - [ ] **PART** 8.8 Accessibility `V` — focus policy and 5 contrast pairs source-level; no VoiceOver, 320 px, zoom
 - [ ] **PART** 8.9 Release inputs reproducible `V` — Pillow 13.0.0 and npm lock pinned; sorted build inputs; release 86e2962ba49e45b6c677 byte-identical twice on one host; cross-machine equality unproven
-- [ ] **PART** 8.10 Regression on current HEAD `V+O` @0aa7e7d — Full source suite passed on 0aa7e7d and after CI setup (29 commands, 123 PASS lines); historic owner Chromium 665496c; hosted CI pending; local browser download blocked
+- [ ] **PART** 8.10 Regression on current HEAD `V+O` @81e46bd — 29 source commands / 123 PASS lines; local explicit alternate Chromium 152.0.7977.0 10/10, 265 checks, 11 PWA checks (app/qa/evidence/2026-12-19-chromium152.json); exact pinned browser/WebKit and owner/device still pending
 - [ ] **OPEN** 8.11 Owner end-to-end trial `N`
 - [ ] **OPEN** 8.12 Final review against Design 03 with a11y evidence `N`
 
 ## Process and audit additions (x.*)
 
-- [ ] **SRC** x.1 CI on every push: Node suite, Chromium and WebKit browser runner `V` — Workflow configured for main push/PR and manual dispatch; Chromium and WebKit isolated synthetic runs; hosted pass not yet observed
+- [ ] **SRC** x.1 CI on every push: Node suite, Chromium and WebKit browser runner `V` — Workflow active; first run 50578103759 triggered all three jobs, none started because GitHub account locked due to billing. Local alternative Chromium 152 passed; hosted CI and WebKit remain blocked
 - [x] x.2 Pin Pillow exactly and commit package-lock.json `V` — Pillow 13.0.0 already used by verified current host; npm lock generated from registry and npm ci passed; no cross-platform byte-equality claim
 - [ ] **PART** x.3 Tag releases or archive the deployed v3 release directory `V` — GitHub commit API resolves 665496c; durable release ref or private archive still needed; current repo public
 - [ ] **OPEN** x.4 Request persistent storage and show a quota estimate `N` — navigator.storage.persist() and estimate() are never called
