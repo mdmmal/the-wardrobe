@@ -83,7 +83,7 @@ const referenceKey=r=>r?JSON.stringify([r.id,r.version]):'';
 // pixel analysis, inferred shoe identity, or renderer eligibility is involved.
 const normalizeModel=v=>String(v||'').trim().toLowerCase().replace(/[–—-]/g,' ').replace(/\s+/g,' ');
 const materialFamily=v=>({'rib knit':'knit','thermal knit':'knit','cable knit':'knit','waffle knit':'knit'})[v]||v;
-function suggestReferences({role,details={},cut,color}={}){
+function suggestReferences({role,details={},cut,color,allowTypeOnly=false}={}){
  const none=reason=>({suggestions:[],reason});
  if(!validDetails(role,details)||!details.subtype||details.subtype==='other')return none('Choose a specific garment type first.');
  const pool=list({role,subtype:details.subtype});
@@ -109,13 +109,20 @@ function suggestReferences({role,details={},cut,color}={}){
    if(['material','model','colorway'].includes(key))continue;
    compare(key,details[key],entry.construction?.[key==='waist'?'rise':key]);
   }
-  if(conflict||!model&&!shape)continue;
+  if(conflict)continue;
+  const typeOnly=!model&&!shape;
+  // Explicit subtype is enough for an optional browsing shortlist. No named
+  // model inference or claim of an equivalent; known conflicts still refuse.
+  const known=v=>!!v&&v!=='unknown'&&v!=='other';
+  const recordedShape=known(cut)||fields[role].some(k=>!['model','colorway'].includes(k)&&known(details[k]));
+  if(typeOnly&&(!allowTypeOnly||recordedShape))continue;
+  if(typeOnly){reasons.push('Type: '+label(details.subtype));unknown.push('Fit and construction not verified');}
   const palette=!!color&&color!=='other'&&entry.basePalette.includes(color);
   if(palette)reasons.push('Similar primary color (not an exact colorway)');
   else if(color&&color!=='other')unknown.push('Reference color differs');
   if(details.model&&!entry.modelTarget)unknown.push('Exact model not represented');
   if(details.colorway)unknown.push('Colorway not verified');
-  results.push({entry,reasons,unknown,shape,model,palette});
+  results.push({entry,reasons,unknown,shape,model,palette,basis:typeOnly?'type-only':'details'});
  }
  results.sort((a,b)=>b.model-a.model||b.shape-a.shape||Number(b.palette)-Number(a.palette)||a.unknown.length-b.unknown.length||a.entry.id.localeCompare(b.entry.id));
  return results.length?{suggestions:results.slice(0,3),reason:''}:none(role==='shoe'&&details.subtype==='sneaker'?'Record the exact model to suggest a named sneaker. Color alone cannot identify one.':'No sufficiently supported reference. Add known fit, material or construction details, or browse manually.');

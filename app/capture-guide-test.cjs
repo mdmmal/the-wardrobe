@@ -11,10 +11,10 @@ const mockStream=()=>{
 };
 const jpg=new Blob([new Uint8Array([255,216,255,217])],{type:'image/jpeg'});
 (async()=>{
- const expected=[['top',{sleeves:'short'},'short-top'],['top',{sleeves:'long'},'long-top'],['top',{subtype:'tank'},'sleeveless'],['bottom',{subtype:'shorts'},'shorts'],['bottom',{subtype:'jeans'},'long-bottom'],['shoe',{},'shoe-pair'],['layer',{closure:'open'},'open-layer'],['layer',{closure:'zip'},'closed-layer'],['layer',{subtype:'vest'},'sleeveless'],...['belt','tie','socks','cap','watch','eyewear','bag'].map(subtype=>['accessory',{subtype},subtype]),['accessory',{subtype:'jewelry'},'free']];
+ const expected=[['top',{sleeves:'short'},'short-top'],['top',{length:'cropped',sleeves:'short'},'boxy-top'],['top',{sleeves:'long'},'long-top'],['top',{subtype:'tank'},'sleeveless'],['bottom',{subtype:'shorts'},'shorts'],['bottom',{subtype:'jeans'},'long-bottom'],['shoe',{},'shoe-pair'],['layer',{closure:'open'},'open-layer'],['layer',{closure:'zip'},'closed-layer'],['layer',{subtype:'vest'},'sleeveless'],...['belt','tie','socks','cap','watch','eyewear','bag'].map(subtype=>['accessory',{subtype},subtype]),['accessory',{subtype:'jewelry'},'free']];
  for(const [role,details,key] of expected){assert.equal(G.preferred(role,details),key);assert(G.forRole(role).includes(key));assert(G.guides[key].tip);}
  assert.equal(G.preferred('accessory',{}),'free');assert.equal(G.preferred('unknown',{}),'free');
- const ids=new Set(Object.values(G.guides).map(g=>g.label));assert.equal(ids.size,16);
+ const ids=new Set(Object.values(G.guides).map(g=>g.label));assert.equal(ids.size,17);
  for(const [key,g] of Object.entries(G.guides)){assert(g.label&&g.tip);assert(g.paths.every(p=>typeof p==='string'&&p.startsWith('M')));if(key!=='free')assert(g.paths.length);}
  assert.deepEqual(G.frameSize(3840,2160),{width:2048,height:1152});assert.deepEqual(G.frameSize(2160,3840),{width:1152,height:2048});assert.deepEqual(G.frameSize(640,480),{width:640,height:480});assert.throws(()=>G.frameSize(0,480));
  assert.equal(G.constraints().audio,false);assert.equal(G.constraints().video.facingMode.ideal,'environment');
@@ -76,5 +76,5 @@ const jpg=new Blob([new Uint8Array([255,216,255,217])],{type:'image/jpeg'});
   for(let i=0;i<3;i++)assert(Math.abs(before[i]-after[i])<10,'capture changed marker pixel');
  }
  assert.throws(()=>G.captureFrame({videoWidth:0,videoHeight:0,readyState:0},()=>assert.fail('not ready')));
- console.log('PASS: 16 framing choices, metadata defaults, full-frame JPEG and corner retention, permission/no-audio, denied/attach/encode errors, retake, stop/disconnect, cancellation and stale stream/encode guards.');
+ console.log('PASS: 17 framing choices, metadata defaults, full-frame JPEG and corner retention, permission/no-audio, denied/attach/encode errors, retake, stop/disconnect, cancellation and stale stream/encode guards.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

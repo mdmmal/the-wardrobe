@@ -4,7 +4,8 @@
 'use strict';
 const guide=(label,tip,...paths)=>Object.freeze({label,tip,paths:Object.freeze(paths)});
 const guides=Object.freeze({
- 'short-top':guide('Short-sleeve top','Lay it flat. Keep both sleeve ends, neckline and hem visible.','M121 64 Q160 85 199 64 L232 80 281 129 246 173 215 151 215 332 105 332 105 151 74 173 39 129 88 80 Z'),
+ 'short-top':guide('Regular short-sleeve top','Lay it flat. Keep both sleeve ends, neckline and hem visible; the outline is a guide, not an exact fit.','M121 96 Q160 118 199 96 L232 112 281 153 246 197 215 173 215 307 105 307 105 173 74 197 39 153 88 112 Z'),
+ 'boxy-top':guide('Boxy or cropped short-sleeve top','Use this wider, shorter outline for a boxy tee. Keep the entire garment visible; do not stretch it to fit.','M117 116 Q160 137 203 116 L239 129 285 160 252 195 228 180 228 283 92 283 92 180 68 195 35 160 81 129 Z'),
  'long-top':guide('Long-sleeve top or knit','Keep shoulders, both cuffs and the entire hem inside the frame.','M121 64 Q160 85 199 64 L231 86 285 275 245 287 214 170 214 332 106 332 106 170 75 287 35 275 89 86 Z'),
  'sleeveless':guide('Sleeveless top or vest','Keep both shoulder straps, arm openings and hem visible.','M113 67 137 65 Q160 99 183 65 L207 67 Q197 131 224 152 L215 333 105 333 96 152 Q123 131 113 67 Z'),
  'open-layer':guide('Open outer layer','Lay the fronts naturally open; keep collar, cuffs, both fronts and hem visible.','M121 64 87 86 35 275 75 287 106 170 104 333 146 334 160 100 174 334 216 333 214 170 245 287 285 275 233 86 199 64 160 100 Z','M121 64 139 114 160 100 181 114 199 64'),
@@ -22,7 +23,7 @@ const guides=Object.freeze({
  'free':guide('Flexible frame','Keep every part of the item visible with breathing room on all sides.')
 });
 const choices=Object.freeze({
- top:Object.freeze(['short-top','long-top','sleeveless','free']),
+ top:Object.freeze(['short-top','boxy-top','long-top','sleeveless','free']),
  bottom:Object.freeze(['long-bottom','shorts','free']),
  layer:Object.freeze(['closed-layer','open-layer','long-top','sleeveless','free']),
  shoe:Object.freeze(['shoe-pair','free']),
@@ -31,7 +32,7 @@ const choices=Object.freeze({
 const forRole=role=>Object.hasOwn(choices,role)?choices[role]:['free'];
 function preferred(role,details={}){
  details=details||{};let key;
- if(role==='top')key=details.sleeves==='sleeveless'||details.subtype==='tank'?'sleeveless':details.sleeves==='long'||details.subtype==='dress-shirt'?'long-top':'short-top';
+ if(role==='top')key=details.sleeves==='sleeveless'||details.subtype==='tank'?'sleeveless':details.sleeves==='long'||details.subtype==='dress-shirt'?'long-top':details.length==='cropped'?'boxy-top':'short-top';
  if(role==='bottom')key=details.subtype==='shorts'||details.length==='knee'?'shorts':'long-bottom';
  if(role==='layer')key=details.subtype==='vest'?'sleeveless':details.closure==='open'?'open-layer':'closed-layer';
  if(role==='shoe')key='shoe-pair';

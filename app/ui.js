@@ -218,7 +218,7 @@ async function openColorSampler(){
  try{
   lease=await WardrobePhotoInput.openDecoded(source,{signal:session.controller.signal});const img=lease.image;
   if(colorSampler!==session||state.form!==f||f.photoView!==prepared||(f.photoView?.image||f.photo)!==source)return;
-  openSheet('Sample garment color','<p class="sub">Tap a patch of fabric away from glare, shadows and background. Choose the closest color family; nothing is assigned automatically.</p><div class="color-sample-stage"><canvas id="color-sample-frame" role="img" aria-label="Garment photo for color sampling"></canvas><span id="color-sample-marker" aria-hidden="true"></span></div><div id="sample-visible-tones"></div><details class="sample-position"><summary>Position sample without tapping</summary><div class="sample-position-controls">'+['Horizontal','Vertical'].map((label,i)=>'<label for="sample-pos-'+i+'">'+label+'<input id="sample-pos-'+i+'" data-sample-pos="'+i+'" aria-label="'+label+' sample position (percent)" type="range" min="0" max="100" value="50" step="1"></label>').join('')+'</div>'+btn('Sample at marker','sampleColorPoint','','btn')+'</details><div id="sample-color-result" class="stack" aria-live="polite"><p class="caption" role="status">Tap the garment to take a color sample.</p></div>'+btn('Choose a color manually','moreColors','','btn','arrow')+btn('Cancel','close','','textbtn'));
+  openSheet('Sample garment color','<p class="sub">Tap a patch of fabric away from glare, shadows and background. Choose the closest color family; nothing is assigned automatically.</p><div class="color-sample-stage"><canvas id="color-sample-frame" role="img" aria-label="Garment photo for color sampling"></canvas><span id="color-sample-marker" aria-hidden="true"></span></div><div id="sample-visible-tones"></div><details class="sample-position"><summary>Position sample without tapping</summary><div class="sample-position-controls">'+['Horizontal','Vertical'].map((label,i)=>'<label for="sample-pos-'+i+'">'+label+'<input id="sample-pos-'+i+'" data-sample-pos="'+i+'" aria-label="'+label+' sample position (percent)" type="range" min="0" max="100" value="50" step="1"></label>').join('')+'</div></details>'+btn('Sample at marker','sampleColorPoint','','btn')+'<div id="sample-color-result" class="stack" aria-live="polite"><p class="caption" role="status">Tap the garment to take a color sample.</p></div>'+btn('Choose a color manually','moreColors','','btn','arrow')+btn('Cancel','close','','textbtn'));
   const canvas=el('color-sample-frame'),F=W.photoPrep;
   if(prepared){canvas.width=F.WIDTH;canvas.height=F.HEIGHT;canvas.getContext('2d').drawImage(img,0,0,F.WIDTH,F.HEIGHT);}
   else F.draw(canvas,img,F.initial());
@@ -228,6 +228,26 @@ async function openColorSampler(){
    if(session.tones.length)el('sample-visible-tones').innerHTML='<div class="field"><strong>Visible colors in cutout</strong><div class="sample-tone-grid" role="group" aria-label="Visible photo tones">'+session.tones.map((t,i)=>'<button type="button" class="sample-tone" data-act="choosePhotoTone" data-val="'+i+'" aria-label="Review photo color '+attr(t.hex.toUpperCase())+'"><span style="background-color:'+attr(t.hex)+'" aria-hidden="true"></span><span>'+esc(t.hex.toUpperCase())+'</span></button>').join('')+'</div><p class="caption">These are visible pixels, not measured fabric colors. Retained background or shadows may appear.</p></div>';
   }
   moveColorMarker(session.point,false);
+  // Bind on the canvas itself instead of relying on a bubbling click from
+  // a noninteractive element, which is unreliable in some touch browsers.
+  const sampleAtEvent=event=>{
+   if(currentColorSampler()!==session||busy)return;
+   const r=canvas.getBoundingClientRect();
+   if(r.width&&r.height){moveColorMarker([(event.clientX-r.left)/r.width,(event.clientY-r.top)/r.height],false);sampleColorPoint();}
+  };
+  let touchStart=null,touchEnd=null;
+  canvas.addEventListener('pointerdown',event=>{if(event.pointerType==='touch')touchStart={id:event.pointerId,x:event.clientX,y:event.clientY};});
+  canvas.addEventListener('pointercancel',()=>{touchStart=null;});
+  canvas.addEventListener('pointerup',event=>{
+   if(event.pointerType!=='touch'||touchStart?.id!==event.pointerId)return;
+   const start=touchStart;touchStart=null;
+   if(Math.hypot(event.clientX-start.x,event.clientY-start.y)>12)return;
+   touchEnd={time:performance.now(),x:event.clientX,y:event.clientY};sampleAtEvent(event);
+  });
+  canvas.addEventListener('click',event=>{
+   if(touchEnd&&performance.now()-touchEnd.time<500&&Math.hypot(event.clientX-touchEnd.x,event.clientY-touchEnd.y)<12)return;
+   sampleAtEvent(event);
+  });
  }catch(e){if(colorSampler===session){disposeColorSampler();openSheet('Color sampling unavailable','<p class="error" role="alert">Could not read pixels on this device. Your photo is unchanged.</p>'+btn('Try again','openColorSampler','','btn primary')+btn('Choose color manually','moreColors','','btn'));}}
  finally{lease?.release();}
 }
@@ -265,9 +285,9 @@ function catalogDetails(f,disabled){
 }
 function suggestReferences(){
  const f=state.form;if(!f?.role)return;
- const result=C.suggestReferences({role:dataRole(f.role),details:f.details,cut:f.fit?.toLowerCase(),color:f.color==='Ivory'?'cream':f.color?.toLowerCase()});
+ const result=C.suggestReferences({role:dataRole(f.role),details:f.details,cut:f.fit?.toLowerCase(),color:f.color==='Ivory'?'cream':f.color?.toLowerCase(),allowTypeOnly:true});
  const selected=formReference(f)?.id;
- openSheet('Suggested visual references','<p class="sub">Based on your recorded details, not photo recognition. Compare with your actual garment; choosing a reference does not map mannequin artwork.</p>'+
+ openSheet('Suggested visual references','<p class="sub">Based on recorded details, not photo recognition. Compare with your actual garment; choosing a reference does not map mannequin artwork.</p>'+(result.suggestions.some(x=>x.basis==='type-only')?'<p class="caption">Type-only options: compare the shape yourself. Add fit and construction details for a narrower result.</p>':'')+
  (result.suggestions.length?result.suggestions.map(({entry,reasons,unknown})=>'<button class="choice '+(selected===entry.id?'selected':'')+'" data-act="formReference" data-val="'+attr(entry.id)+'" aria-pressed="'+(selected===entry.id)+'">'+art({name:entry.name,art:'reference-'+entry.id})+'<span><strong>'+esc(entry.name)+'</strong><span class="caption" style="display:block">'+esc(reasons.join(' · '))+'</span>'+(unknown.length?'<span class="caption" style="display:block">'+esc('Not verified: '+unknown.join(', '))+'</span>':'')+'</span>'+ico(selected===entry.id?'check':'plus')+'</button>').join(''):'<p class="caption" role="status">'+esc(result.reason)+'</p>')+
  btn('Browse all matching references','referencePicker','','btn','arrow')+btn('Skip reference','close','','btn'));
 }
@@ -280,8 +300,8 @@ function referencePicker(){
 function addPage(){
  const f=state.form,editing=!!f.original,disabled=busy?' disabled':'',saveDisabled=canSaveForm(f)&&!busy&&storageStatus==='ready'?'':'disabled';
  return '<section class="form-page"><div class="row between"><h1 class="serif">'+(editing?'Edit piece':'Add a piece')+'</h1>'+btn('','cancelAdd','','iconbtn','close','aria-label="Cancel '+(editing?'editing':'add garment')+'"'+disabled)+'</div><p class="caption">'+(editing?'Update your details. Saved and worn looks stay unchanged.':'Photo, category and color required. Everything else is optional.')+'</p>'+
- '<div class="photo-box">'+(f.photo?'<img src="'+attr(photoUrl(f.photoView?.image||f.photo))+'" alt="'+(f.photoView?.background?'Prepared garment cutout':f.photoView?'Framed garment photo':'Selected original garment photo')+'"'+(f.photoView?' data-original-src="'+attr(photoUrl(f.photo))+'"':'')+'>':ico('photo'))+btn(f.photo?'Change photo':'Choose photo','chooseFile','photo-input','photo-pick','camera',disabled)+'<input type="file" class="file-input" tabindex="-1" aria-hidden="true" id="photo-input" accept="image/jpeg,image/png,image/webp" aria-label="Choose an original garment photo"'+disabled+'></div>'+
- (f.photo?'<div class="row wrap photo-prep-actions">'+btn(f.photoView?'Adjust framing':'Crop & rotate','preparePhoto','','btn','',disabled)+(f.photoView?btn('Use original','useOriginalPhoto','','btn','',disabled):'')+'</div>':'')+
+ '<div class="photo-box">'+(f.photo?'<img src="'+attr(photoUrl(f.photoView?.image||f.photo))+'" alt="'+(f.photoView?.background?'Prepared garment cutout':f.photoView?'Framed garment photo':'Selected original garment photo')+'"'+(f.photoView?' data-original-src="'+attr(photoUrl(f.photo))+'"':'')+'>':ico('photo'))+(f.photo?'':btn('Choose photo','chooseFile','photo-input','photo-pick','camera',disabled))+'<input type="file" class="file-input" tabindex="-1" aria-hidden="true" id="photo-input" accept="image/jpeg,image/png,image/webp" aria-label="Choose an original garment photo"'+disabled+'></div>'+
+ (f.photo?btn('Change photo','chooseFile','photo-input','btn','camera',disabled)+'<div class="row wrap photo-prep-actions">'+btn(f.photoView?'Adjust framing':'Crop & rotate','preparePhoto','','btn','',disabled)+(f.photoView?btn('Use original','useOriginalPhoto','','btn','',disabled):'')+'</div>':'')+
  '<p class="caption">JPEG, PNG or WebP · up to 8 MB. iPhone HEIC needs a compatible copy.</p>'+
  '<div id="form-progress" role="status" class="caption"'+(f.pending?'':' hidden')+'>'+esc(f.pending)+'</div><div id="form-error" class="error" role="alert"'+(f.error?'':' hidden')+'>'+esc(f.error)+'</div>'+(!editing&&f.error.includes('Closet changed in another tab')?btn('Refresh closet & keep draft','refreshDraft','','btn','rotate',disabled):'')+(storageStatus==='error'?'<p class="error" role="alert">'+esc(storageError)+'</p>':'')+
  '<div class="field"><div class="row between"><h2 class="serif">'+esc(formName(f)||'New garment')+'</h2>'+btn(f.name?'Edit name':'Name','editName','','textbtn','',disabled)+'</div><strong>Category</strong><div class="chips" role="group" aria-label="Garment category">'+roles.map(r=>btn(roleName[r],'formRole',r,'chip','', 'aria-pressed="'+(f.role===r)+'"'+disabled)).join('')+'</div>'+captureGuideControl(f,disabled)+'</div>'+
@@ -464,7 +484,7 @@ async function preparePhoto(){
   if(!currentPhotoEditor(editor)||!editor.image)return;
   if(editor.preserved){editor.savedImage=await open(editor.preserved.image);if(!currentPhotoEditor(editor)||!editor.savedImage)return;}
 
-  openSheet('Prepare photo','<div class="photo-compare"><figure><img id="photo-original-preview" src="'+attr(photoUrl(editor.source))+'" alt="Unchanged original garment photo"><figcaption>Original</figcaption></figure><figure><canvas id="photo-frame" role="img" aria-label="Cropped and rotated photo preview"></canvas><canvas id="photo-removal-review" role="img" aria-label="Prepared frame with removed pixels highlighted in pink" hidden></canvas><figcaption id="photo-frame-caption">Prepared</figcaption></figure></div><p class="caption">Suggest a crop or trim and rotate manually. Review the whole garment before applying. Your original stays intact.</p>'+btn('Suggest crop','suggestPhotoCrop','','btn','','id="photo-suggest-crop"')+'<p id="photo-crop-status" class="caption" role="status" aria-live="polite" hidden></p><div class="row photo-prep-actions">'+btn('Rotate left','rotatePhoto','left','btn')+btn('Rotate right','rotatePhoto','right','btn')+'</div><div class="photo-trims">'+['Left','Top','Right','Bottom'].map((label,i)=>'<label class="photo-trim" for="photo-trim-'+i+'"><span>'+label+' <output id="photo-trim-value-'+i+'"></output></span><input id="photo-trim-'+i+'" data-photo-trim="'+i+'" type="range" min="0" max="90" step="1" aria-label="Trim '+label.toLowerCase()+' edge"></label>').join('')+'</div>'+btn('Try plain background removal','togglePhotoBackground','','btn','photo','id="photo-background" aria-pressed="false"')+btn('Inspect removed area','inspectPhotoRemoval','','btn','','id="photo-removal-toggle" aria-pressed="false" hidden')+'<p id="photo-background-status" class="caption" role="status" aria-live="polite">Optional · best on a plain, contrasting background with the garment in frame.</p><p id="photo-frame-error" class="error" role="alert" hidden></p><p id="photo-apply-status" class="caption" role="status" hidden></p>'+btn('Use framing','applyPhotoFrame','','btn primary','check','id="apply-photo-frame"')+'<div class="row photo-prep-actions">'+btn('Reset frame','resetPhotoFrame','','btn')+btn('Cancel','close','','btn','','id="cancel-photo-frame"')+'</div>');
+  openSheet('Prepare photo','<div class="photo-compare"><figure><img id="photo-original-preview" src="'+attr(photoUrl(editor.source))+'" alt="Unchanged original garment photo"><figcaption>Original</figcaption></figure><figure><canvas id="photo-frame" role="img" aria-label="Cropped and rotated photo preview"></canvas><canvas id="photo-removal-review" role="img" aria-label="Prepared frame with removed pixels highlighted in pink" hidden></canvas><figcaption id="photo-frame-caption">Prepared</figcaption></figure></div><p class="caption">Suggest a crop or trim and rotate manually. Review the whole garment before applying. Your original stays intact.</p>'+btn('Suggest crop','suggestPhotoCrop','','btn','','id="photo-suggest-crop"')+'<p id="photo-crop-status" class="caption" role="status" aria-live="polite" hidden></p>'+btn('Try contrast-based crop','suggestContrastCrop','','btn','','id="photo-contrast-crop" hidden')+'<div class="row photo-prep-actions">'+btn('Rotate left','rotatePhoto','left','btn')+btn('Rotate right','rotatePhoto','right','btn')+'</div><div class="photo-trims">'+['Left','Top','Right','Bottom'].map((label,i)=>'<label class="photo-trim" for="photo-trim-'+i+'"><span>'+label+' <output id="photo-trim-value-'+i+'"></output></span><input id="photo-trim-'+i+'" data-photo-trim="'+i+'" type="range" min="0" max="90" step="1" aria-label="Trim '+label.toLowerCase()+' edge"></label>').join('')+'</div>'+btn('Try plain background removal','togglePhotoBackground','','btn','photo','id="photo-background" aria-pressed="false"')+btn('Inspect removed area','inspectPhotoRemoval','','btn','','id="photo-removal-toggle" aria-pressed="false" hidden')+'<p id="photo-background-status" class="caption" role="status" aria-live="polite">Optional · best on a plain, contrasting background with the garment in frame.</p>'+btn('Try contrast-based removal','tryContrastBackground','','btn','','id="photo-contrast-background" hidden')+'<p id="photo-frame-error" class="error" role="alert" hidden></p><p id="photo-apply-status" class="caption" role="status" hidden></p>'+btn('Use framing','applyPhotoFrame','','btn primary','check','id="apply-photo-frame"')+'<div class="row photo-prep-actions">'+btn('Reset frame','resetPhotoFrame','','btn')+btn('Cancel','close','','btn','','id="cancel-photo-frame"')+'</div>');
   refreshPhotoFrame();
  }catch(e){if(currentPhotoEditor(editor)){disposePhotoEditor();openSheet('Photo preparation unavailable','<p class="error" role="alert">'+esc(e?.code==='photo-timeout'?e.message:'Could not open the photo for framing.')+' Your original and previously accepted framing are unchanged.</p>'+btn('Try again','preparePhoto','','btn primary')+btn('Return to garment','close','','btn'));}}
 }
@@ -481,20 +501,21 @@ function drawEditorFrame(e){
  else W.photoPrep.draw(canvas,e.image,e.view);
 }
 function forgetPreserved(e){e.preserved=null;e.savedImage=null;}
-function clearCropSuggestion(e){e.cropUndo=null;e.cropMessage='';}
+function clearCropSuggestion(e){e.cropUndo=null;e.cropMessage='';e.contrastAvailable=false;}
 function updateCropStatus(){
  const e=photoEditor,button=el('photo-suggest-crop'),status=el('photo-crop-status');if(!e||!button||!status)return;
  button.textContent=e.cropUndo?'Undo suggested crop':'Suggest crop';button.disabled=!e.ready||!!e.view.background;
  const message=e.view.background?'Keep background to suggest a crop.':(e.cropMessage||'');status.textContent=message;status.hidden=!message;
+ const contrast=el('photo-contrast-crop');if(contrast){contrast.hidden=!e.contrastAvailable||!!e.view.background||!!e.cropUndo;contrast.disabled=!e.ready;}
 }
-function suggestPhotoCrop(){
+function suggestPhotoCrop(contrast=false){
  const e=photoEditor;if(!e?.ready||e.view.background||busy||state.form!==e.form||e.form.photo!==e.source)return;
  if(e.cropUndo){const previous=e.cropUndo;clearCropSuggestion(e);Object.assign(e,previous);e.cropMessage='Previous framing restored.';refreshPhotoFrame();return;}
- let result;try{result=W.photoPrep.suggestCrop(e.image,e.view.turn,document.createElement('canvas'));}catch{result={ok:false,reason:'Could not suggest a crop on this device.'};}
- if(!result.ok){e.cropMessage=result.reason+' Current framing kept.';updateCropStatus();return;}
+ let result;try{result=(contrast?W.photoPrep.suggestContrastCrop:W.photoPrep.suggestCrop)(e.image,e.view.turn,document.createElement('canvas'));}catch{result={ok:false,reason:'Could not suggest a crop on this device.'};}
+ if(!result.ok){e.contrastAvailable=!contrast&&['top','bottom','layer'].includes(e.form.role);e.cropMessage='No crop suggested. '+result.reason+' Current framing kept.'+(e.contrastAvailable?' If the garment is centered and much darker or lighter than the surface, try contrast-based crop.':'');updateCropStatus();return;}
  if(e.view.edges.every((n,i)=>n===result.view.edges[i])){e.cropMessage='Current crop already matches the suggestion.';updateCropStatus();return;}
  const previous={view:W.photoPrep.geometry(e.view),preserved:e.preserved,savedImage:e.savedImage};
- e.cropUndo=previous;forgetPreserved(e);e.view=result.view;e.cropMessage='Suggested crop · check sleeves, hems and footwear. Adjust edges, undo, or use framing.';refreshPhotoFrame();
+ e.cropUndo=previous;forgetPreserved(e);e.view=result.view;e.cropMessage=(contrast?'Contrast-based crop':'Suggested crop')+' · check every garment edge. Adjust edges, undo, or use framing.';e.contrastAvailable=false;refreshPhotoFrame();
  if(!e.ready){clearCropSuggestion(e);Object.assign(e,previous);e.cropMessage='Could not draw the suggested crop. Previous framing kept.';refreshPhotoFrame();}
 }
 
@@ -507,16 +528,21 @@ function updateRemovalReview(){
 function inspectPhotoRemoval(){const e=photoEditor;if(!e?.ready||!e.reviewAvailable||busy)return;e.inspecting=!e.inspecting;updateRemovalReview();}
 function updateBackgroundStatus(message='Optional · best on a plain, contrasting background with the garment in frame.'){
  const active=photoEditor?.view.background===W.photoPrep.BACKGROUND,b=el('photo-background');
- if(!b)return;b.textContent=active?'Keep background instead':'Try plain background removal';b.setAttribute('aria-pressed',String(active));el('photo-frame').dataset.cutout=String(active);el('photo-background-status').textContent=message;updateRemovalReview();updateCropStatus();
+ if(!b)return;const alternate=el('photo-contrast-background');if(alternate)alternate.hidden=true;b.textContent=active?'Keep background instead':'Try plain background removal';b.setAttribute('aria-pressed',String(active));el('photo-frame').dataset.cutout=String(active);el('photo-background-status').textContent=message;updateRemovalReview();updateCropStatus();
 }
-function tryPhotoBackground(){
+function tryPhotoBackground(contrast=false){
  const e=photoEditor;if(!e?.ready||busy)return;
  const canvas=el('photo-frame');let result;
- try{result=W.photoPrep.isolate(canvas,document.createElement('canvas'),el('photo-removal-review'));}
+ try{result=W.photoPrep.isolate(canvas,document.createElement('canvas'),el('photo-removal-review'),contrast);}
  catch{shrinkPhotoCanvas('photo-removal-review');e.reviewAvailable=false;e.inspecting=false;try{drawEditorFrame(e);}catch{e.ready=false;}result={ok:false,reason:'Could not produce a cutout on this device.'};}
- if(!result.ok){updateBackgroundStatus(result.reason+(e.ready?' Current framing kept.':' Cancel to keep the previous photo.'));if(!e.ready)el('apply-photo-frame')?.setAttribute('disabled','');return;}
+ if(!result.ok){
+  const alternate=!contrast&&e.ready&&['top','bottom','layer'].includes(e.form.role)&&result.reason.includes('uneven lighting');
+  updateBackgroundStatus(result.reason+(e.ready?' Current framing kept.':' Cancel to keep the previous photo.')+(alternate?' A centered dark item on a light surface, or the reverse, may work with contrast-based removal.':''));
+  const b=el('photo-contrast-background');if(b)b.hidden=!alternate;
+  if(!e.ready)el('apply-photo-frame')?.setAttribute('disabled','');return;
+ }
  clearCropSuggestion(e);forgetPreserved(e);e.reviewAvailable=true;e.inspecting=false;e.view={...e.view,background:W.photoPrep.BACKGROUND};
- updateBackgroundStatus('Cutout preview · inspect removed area for missing fabric, then show cutout to check shadows or objects. Keep the background if unsure.');
+ updateBackgroundStatus((contrast?'Contrast-based cutout preview':'Cutout preview')+' · inspect removed area for missing fabric, then show cutout to check shadows or objects. Keep the background if unsure.');
 }
 function togglePhotoBackground(){
  const e=photoEditor;if(!e?.ready||busy)return;
@@ -612,7 +638,7 @@ const actions={...feedbackActions,
  archivePiece:id=>{const g=closetItem(id);if(!g||state.mode!=='own')return;openSheet('Archive this piece?','<p class="sub">'+esc(g.name)+' will be hidden from the active closet and excluded from styling. Saved and worn outfits remain unchanged.</p>'+btn('Keep piece','item',id,'btn primary')+btn('Archive piece','confirmArchive',id,'btn danger'));},
  confirmArchive:id=>changeStatus(id,'archive'),restorePiece:id=>changeStatus(id,'restore'),toggleAvailability:id=>changeStatus(id,'toggleAvailability'),
  styleItem:id=>{const w=work(),g=getItem(id);if(!g)return;if(g.available===false){toast('This piece is unavailable.');return;}if(w.locked.includes(itemSlot(g))&&w.outfit[itemSlot(g)]!==id){closeSheet();state.tab='Style';render({reset:true});pieceSheet(itemSlot(g));toast('Unlock the current piece first.');return}if(!changePiece(w,itemSlot(g),id,{anchor:true})){toast(w.constructionNotice||'This piece cannot be selected in the current outfit.');return;}state.tab='Style';w.view=state.mode==='own'?'Layout':w.view;if(state.mode==='own')suggestOwned(w,{quiet:true});refreshAfterModal();toast(g.name+' locked.')},
- preparePhoto,rotatePhoto,resetPhotoFrame,applyPhotoFrame,useOriginalPhoto,viewOriginal,togglePhotoBackground,inspectPhotoRemoval,suggestPhotoCrop,
+ preparePhoto,rotatePhoto,resetPhotoFrame,applyPhotoFrame,useOriginalPhoto,viewOriginal,togglePhotoBackground,tryContrastBackground:()=>tryPhotoBackground(true),inspectPhotoRemoval,suggestPhotoCrop:()=>suggestPhotoCrop(),suggestContrastCrop:()=>suggestPhotoCrop(true),
  add:startAdd,cancelAdd:()=>{if(formDirty(state.form)){openSheet('Discard this draft?', '<p class="sub">Your unsaved photo or details will be discarded. Previously saved records stay unchanged.</p>'+btn('Keep editing','close','','btn primary')+btn('Discard draft','discardAdd','','btn danger'));}else actions.discardAdd()},
  discardAdd:()=>{state.form=null;state.editId=null;closeSheet();render({reset:true})},
  formRole:v=>{if(state.form.role!==v){clearFormMapping(state.form);state.form.details={};}state.form.role=v;render()},formColor:v=>{if(state.form.color!==v)clearFormMapping(state.form);state.form.color=v;closeSheet();render()},formFit:v=>{state.form.optionalOpen=true;clearFormMapping(state.form);state.form.fit=state.form.fit===v?'':v;render()},formAsset:v=>{if(chooseFormAsset(state.form,v))render()},
@@ -757,7 +783,7 @@ actions.snapshotMannequin=id=>{
 };
 actions.reuseLook=reuseLook;actions.confirmReuse=confirmReuse;
 actions.chooseFile=id=>{if(['photo-input','worn-input','backup-input'].includes(id))el(id)?.click();};
-document.addEventListener('click',e=>{if(e.target.id==='color-sample-frame'&&currentColorSampler()&&!busy){const r=e.target.getBoundingClientRect();if(r.width&&r.height){moveColorMarker([(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height],false);sampleColorPoint();}return;}const b=e.target.closest('[data-act]');if(!b||b.disabled||busy&&b.dataset.act!=='cancelRestoreValidation'&&!(photoEditor?.applying&&b.dataset.act==='close'))return;const a=actions[b.dataset.act];if(a){const allowed=['reload','switch','workspace','settings','artDownloads','artDownload','artRemoveAsk','artRemove','close','hideToast','cancelAdd','discardAdd','cancelRestoreValidation'];if(state.mode==='own'&&storageStatus!=='ready'&&!allowed.includes(b.dataset.act))return;a(b.dataset.val||'')}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||busy&&b.dataset.act!=='cancelRestoreValidation'&&!(photoEditor?.applying&&b.dataset.act==='close'))return;const a=actions[b.dataset.act];if(a){const allowed=['reload','switch','workspace','settings','artDownloads','artDownload','artRemoveAsk','artRemove','close','hideToast','cancelAdd','discardAdd','cancelRestoreValidation'];if(state.mode==='own'&&storageStatus!=='ready'&&!allowed.includes(b.dataset.act))return;a(b.dataset.val||'')}});
 document.addEventListener('toggle',e=>{if(e.target.id==='optional-details'&&state.form&&e.target.isConnected)state.form.optionalOpen=e.target.open;},true);
 document.addEventListener('input',e=>{if(e.target.dataset?.samplePos!==undefined&&currentColorSampler()&&!busy){const i=Number(e.target.dataset.samplePos),p=[...colorSampler.point];if(i===0||i===1){p[i]=Number(e.target.value)/100;moveColorMarker(p);}return;}if(e.target.dataset?.photoTrim!==undefined&&photoEditor?.image&&!busy){clearCropSuggestion(photoEditor);forgetPreserved(photoEditor);photoEditor.view=W.photoPrep.trim(photoEditor.view,Number(e.target.dataset.photoTrim),Number(e.target.value));refreshPhotoFrame();return;}if(e.target.id==='search'&&!busy){const pos=e.target.selectionStart;state.search=e.target.value;render();const s=el('search');s.focus();try{s.setSelectionRange(pos,pos)}catch{}}});
 document.addEventListener('change',e=>{

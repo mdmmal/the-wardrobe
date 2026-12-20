@@ -137,34 +137,114 @@ function isolatePixels(src,w,h){
 // entire candidate envelope including any retained clutter/shadow; no
 // pixels inside the proposed crop are removed. Use the same cautious
 // background analysis as cutout, then add generous independent margins.
+// Convert either independently derived candidate envelope to a reversible
+// outward-rounded crop of the full rotated original. No segmentation is
+// persisted, and the explicit preview remains the acceptance boundary.
+function cropFromEnvelope(m,v,bounds){
+ const [left,top,width,height]=bounds;
+ const lx=(left-m.dx-2)/m.scale,ty=(top-m.dy-2)/m.scale,
+  rx=(left+width-m.dx+2)/m.scale,by=(top+height-m.dy+2)/m.scale;
+ const marginX=Math.max(m.rw*.08,(rx-lx)*.12),marginY=Math.max(m.rh*.08,(by-ty)*.12);
+ const percent=(space,dimension)=>Math.max(0,Math.min(28,Math.floor(100*space/dimension)));
+ const edges=[percent(lx-marginX,m.rw),percent(ty-marginY,m.rh),percent(m.rw-rx-marginX,m.rw),percent(m.rh-by-marginY,m.rh)];
+ const view={...v,edges};
+ if(!validGeometry(view))return {ok:false,reason:'Could not suggest a safe crop.'};
+ if(!edges.some(n=>n>=3))return {ok:false,reason:'The photo is already closely framed. Keep the current crop or adjust the edges yourself.'};
+ return {ok:true,view};
+}
 function suggestCrop(image,turn,scratch){
  const v={...initial(),turn},m=frameMapping(image,v);
  try{
   draw(scratch,image,v);
   const result=isolatePixels(scratch.getContext('2d').getImageData(0,0,WIDTH,HEIGHT).data,WIDTH,HEIGHT);
-  if(!result.ok)return {ok:false,reason:result.reason};
-  const [left,top,width,height]=result.bounds;
-  // Pixel bounds are in the padded Canvas coordinates; map back to the
-  // full rotated ORIGINAL axes. Include two analysis pixels of extra
-  // sampling/rounding slack and the larger of 8% image or 12% subject size.
-  // Floor each trim to integer percent (round outward), cap it at 28% per
-  // edge. Existing margins may be smaller if the source is already tight.
-  const lx=(left-m.dx-2)/m.scale,ty=(top-m.dy-2)/m.scale,
-   rx=(left+width-m.dx+2)/m.scale,by=(top+height-m.dy+2)/m.scale;
-  const marginX=Math.max(m.rw*.08,(rx-lx)*.12),marginY=Math.max(m.rh*.08,(by-ty)*.12);
-  const percent=(space,dimension)=>Math.max(0,Math.min(28,Math.floor(100*space/dimension)));
-  const edges=[percent(lx-marginX,m.rw),percent(ty-marginY,m.rh),percent(m.rw-rx-marginX,m.rw),percent(m.rh-by-marginY,m.rh)];
-  const view={...v,edges};
-  if(!validGeometry(view))return {ok:false,reason:'Could not suggest a safe crop.'};
-  if(!edges.some(n=>n>=3))return {ok:false,reason:'The photo is already closely framed. Keep the current crop or adjust the edges yourself.'};
-  return {ok:true,view};
+  return result.ok?cropFromEnvelope(m,v,result.bounds):{ok:false,reason:result.reason};
+ }finally{scratch.width=scratch.height=1;}
+}
+// An explicitly requested second crop method for a single well-separated,
+// centrally framed dark/light garment on the opposite-tone surface. Unlike
+// cutout, this never removes pixels inside the crop or chooses a garment
+// identity. Threshold stability and competing-component checks reject
+// ambiguous cases. Edge-connected clutter may be excluded by the crop.
+function contrastEnvelope(src,w,h,cutout=false){
+ const fail=()=>({ok:false,reason:cutout?'No stable single high-contrast foreground with a clear border. Keep the photo or retake.':'No stable centered high-contrast shape. Adjust the edges or retake with a clearer background.'});
+ if(!Number.isInteger(w)||!Number.isInteger(h)||w<24||h<24||w*h>WIDTH*HEIGHT||src.length!==w*h*4)return fail();
+ const n=w*h,tones=new Uint8Array(n);let x0=w,y0=h,x1=-1,y1=-1,opaque=0;
+ for(let i=0;i<n;i++){const o=i*4;if(src[o+3]<250)continue;const x=i%w,y=Math.floor(i/w);opaque++;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);tones[i]=Math.round(.2126*src[o]+.7152*src[o+1]+.0722*src[o+2]);}
+ const bw=x1-x0+1,bh=y1-y0+1,area=bw*bh;
+ if(bw<40||bh<40||opaque<area*.96)return fail();
+ const cx=Math.floor((x0+x1)/2),cy=Math.floor((y0+y1)/2),seed=cy*w+cx;
+ const middle=[];for(let y=cy-Math.max(2,Math.round(bh*.035));y<=cy+Math.max(2,Math.round(bh*.035));y++)for(let x=cx-Math.max(2,Math.round(bw*.035));x<=cx+Math.max(2,Math.round(bw*.035));x++)middle.push(tones[y*w+x]);
+ const percentile=(a,p)=>a[Math.floor((a.length-1)*p)];
+ middle.sort((a,b)=>a-b);
+ const center=percentile(middle,.5);if(percentile(middle,.9)-percentile(middle,.1)>36)return fail();
+ const sides=[[],[],[],[]];
+ for(let x=x0;x<=x1;x++){sides[0].push(tones[y0*w+x]);sides[2].push(tones[y1*w+x]);}
+ for(let y=y0;y<=y1;y++){sides[1].push(tones[y*w+x1]);sides[3].push(tones[y*w+x0]);}
+ const border=sides.flat().sort((a,b)=>a-b),outer=percentile(border,.5),gap=outer-center;
+ if(Math.abs(gap)<65)return fail();
+ const dark=gap>0,opposite=v=>dark?v>center+Math.abs(gap)*.6:v<center-Math.abs(gap)*.6;
+ if(border.filter(opposite).length<border.length*.72||sides.filter(a=>a.filter(opposite).length>=a.length*.6).length<3)return fail();
+ const queue=new Int32Array(n);
+ function connected(factor){
+  const threshold=center+gap*factor;
+  const eligible=i=>src[i*4+3]>=250&&(dark?tones[i]<=threshold:tones[i]>=threshold);
+  const seen=new Uint8Array(n);
+  function component(i){
+   let head=0,end=1,l=w,t=h,r=-1,b=-1,edge=false;queue[0]=i;seen[i]=1;
+   const visit=j=>{if(!seen[j]&&eligible(j)){seen[j]=1;queue[end++]=j;}};
+   while(head<end){
+    const j=queue[head++],x=j%w,y=Math.floor(j/w);
+    l=Math.min(l,x);t=Math.min(t,y);r=Math.max(r,x);b=Math.max(b,y);
+    if(x-x0<=2||x1-x<=2||y-y0<=2||y1-y<=2)edge=true;
+    if(x>x0)visit(j-1);if(x<x1)visit(j+1);if(y>y0)visit(j-w);if(y<y1)visit(j+w);
+   }
+   return {count:end,box:[l,t,r,b],edge};
+  }
+  if(!eligible(seed))return null;
+  const target=component(seed),[l,t,r,b]=target.box;
+  if(target.edge||target.count<area*.055||target.count>area*.60||r-l<bw*.12||b-t<bh*.12||target.count/((r-l+1)*(b-t+1))<.42)return null;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+   const i=y*w+x;if(seen[i]||!eligible(i))continue;
+   const c=component(i);
+   if(cutout&&(c.edge||c.count>Math.max(10,target.count*.008)))return null;
+   if(!cutout&&!c.edge&&c.count>Math.max(area*.018,target.count*.13))return null;
+  }
+  return target;
+ }
+ const low=connected(.35),mid=connected(.50),high=connected(.65);if(!low||!mid||!high)return fail();
+ for(const c of [low,high])if(Math.abs(c.count-mid.count)>mid.count*.12||c.box.some((v,i)=>Math.abs(v-mid.box[i])>Math.max(3,(i%2?bh:bw)*.025)))return fail();
+ const [l,t,r,b]=mid.box;if(!cutout)return {ok:true,bounds:[l,t,r-l+1,b-t+1]};
+ const threshold=center+gap*.5;
+ const background=i=>src[i*4+3]>=250&&(dark?tones[i]>threshold:tones[i]<threshold);
+ const removedMask=new Uint8Array(n);let head=0,end=0;
+ const add=i=>{if(!removedMask[i]&&background(i)){removedMask[i]=1;queue[end++]=i;}};
+ for(let x=x0;x<=x1;x++){const a=y0*w+x,b=y1*w+x;if(!background(a)||!background(b))return fail();add(a);add(b);}
+ for(let y=y0;y<=y1;y++){const a=y*w+x0,b=y*w+x1;if(!background(a)||!background(b))return fail();add(a);add(b);}
+ while(head<end){const i=queue[head++],x=i%w,y=Math.floor(i/w);if(x>x0)add(i-1);if(x<x1)add(i+1);if(y>y0)add(i-w);if(y<y1)add(i+w);}
+ if(end<area*.15||area-end>area*.68)return fail();
+ let left=w,top=h,right=-1,bottom=-1,foreground=0;
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+  const i=y*w+x;if(!removedMask[i]&&src[i*4+3]>8){foreground++;left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x);bottom=Math.max(bottom,y);}
+ }
+ // Foreground envelope must agree with the stable center component. A
+ // detached retained piece, wider shadow, or blocked border invalidates it.
+ if(foreground>mid.count*1.28||[left,top,right,bottom].some((v,i)=>Math.abs(v-mid.box[i])>Math.max(3,(i%2?bh:bw)*.025)))return fail();
+ const pixels=new Uint8ClampedArray(src);
+ for(let i=0;i<n;i++)if(removedMask[i]){const o=i*4;pixels[o]=pixels[o+1]=pixels[o+2]=pixels[o+3]=0;}
+ return {ok:true,pixels,bounds:[left,top,right-left+1,bottom-top+1],removed:end,foreground};
+}
+function suggestContrastCrop(image,turn,scratch){
+ const v={...initial(),turn},m=frameMapping(image,v);
+ try{draw(scratch,image,v);const result=contrastEnvelope(scratch.getContext('2d').getImageData(0,0,WIDTH,HEIGHT).data,WIDTH,HEIGHT);
+  return result.ok?cropFromEnvelope(m,v,result.bounds):result;
  }finally{scratch.width=scratch.height=1;}
 }
 // Only after a candidate is accepted for review do we project it into the
 // normalized frame. No Mask or third-party inference is required.
-function isolate(canvas,scratch,review=null){
+const isolateContrastPixels=(pixels,w,h)=>contrastEnvelope(pixels,w,h,true);
+function isolate(canvas,scratch,review=null,contrast=false){
  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
- const frame=ctx.getImageData(0,0,w,h),result=isolatePixels(frame.data,w,h);
+ const frame=ctx.getImageData(0,0,w,h),result=contrast?isolateContrastPixels(frame.data,w,h):isolatePixels(frame.data,w,h);
  if(!result.ok)return result;
  // Show the exact removed pixels on the unscaled prepared frame, rather
  // than asking the owner to compare a recentered silhouette to the original.
@@ -188,6 +268,6 @@ async function verifyImage(blob){
  if(info.mime!=='image/png'||info.width!==WIDTH||info.height!==HEIGHT)throw Error('Invalid prepared photo dimensions.');
  return blob;
 }
-const api={WIDTH,HEIGHT,CAP,BACKGROUND,initial,validGeometry,geometry,plainGeometry,validViewShape,validView,rotate,trim,draw,suggestCrop,isolatePixels,isolate,verifyImage};
+const api={WIDTH,HEIGHT,CAP,BACKGROUND,initial,validGeometry,geometry,plainGeometry,validViewShape,validView,rotate,trim,draw,suggestCrop,suggestContrastCrop,isolatePixels,isolateContrastPixels,isolate,verifyImage};
 if(typeof module!=='undefined')module.exports=api;else root.WardrobePhotoPrep=api;
 })(globalThis);

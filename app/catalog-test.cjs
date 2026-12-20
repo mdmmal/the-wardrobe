@@ -43,6 +43,13 @@ const suggest=x=>C.suggestReferences(x).suggestions;
 const ids=x=>suggest(x).map(r=>r.entry.id);
 assert.deepEqual(ids({role:'top',color:'black'}),[]);
 assert.deepEqual(ids({role:'top',details:{subtype:'tee'},color:'black'}),[]);
+// Distinguish a useful type-only shortlist from a confirmed shape match.
+const typeOnly=suggest({role:'top',details:{subtype:'tee'},color:'black',allowTypeOnly:true});
+assert(typeOnly.length>0&&typeOnly.length<=3&&typeOnly[0].entry.basePalette.includes('black')&&typeOnly.every(x=>x.basis==='type-only'&&x.unknown.includes('Fit and construction not verified')));
+assert.deepEqual(ids({role:'top',color:'black',allowTypeOnly:true}),[]);
+assert.deepEqual(ids({role:'shoe',details:{subtype:'sneaker',shoeHeight:'low'},color:'white',allowTypeOnly:true}),[]);
+assert.deepEqual(ids({role:'top',details:{subtype:'tee',sleeves:'sleeveless'},cut:'regular',color:'white',allowTypeOnly:true}),[]);
+
 assert.deepEqual(ids({role:'top',details:{subtype:'tee',sleeves:'short'},cut:'oversized',color:'black'}),['T01']);
 assert.equal(ids({role:'bottom',details:{subtype:'jeans',material:'denim'},cut:'wide',color:'black'})[0],'B02');
 assert.deepEqual(ids({role:'top',details:{subtype:'tee',sleeves:'sleeveless'},cut:'regular',color:'white'}),[]);

@@ -1,3 +1,7 @@
+# Phase 2 / 8 first iPhone intake corrective candidate (December 20, 2026)
+- First owner garment save passed; crop, overlay, removal, sampler and reference acceptance not met. Fixed clipped preview, added boxy guide, direct touch/visible sampling, explicit reversible contrast crop/removal and bounded type-only reference options. No schema, original-photo, art or live release changes.
+- Source 34/34 / 141 PASS lines, alternate Chromium 11/11 / 389 checks, exact v3/candidate native rehearsal 8/8. Docs/79 documents evidence and limitations. Candidate befdda3a25abdce9827e unpublished; backup/authorized update and owner retest required.
+
 # Phase 8 owner-authorized private iPhone trial release (December 20, 2026)
 - Owner reported baseline initial iPhone check passed and authorized current release. Reconfirmed owner-only Site policy, matched all seven old Site files to the pinned prior archive and all seven replacement files to the tested private candidate and independently built latest source. Reopened deployment archive; exact seven production files plus unchanged hosting manifest only. Native private publication succeeded at unchanged origin (current build ca66f422e74fd23cf72e); no expanded art, access-policy change, storage reset or source behavior change. Activation and real iPhone trial remain pending; no downgrade after protected writes.
 

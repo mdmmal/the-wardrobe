@@ -69,6 +69,42 @@ function checkEnvelope(s,view){
   ['detached clutter',360,520,shirt,{bg:(x,y)=>rect(x,y,.81,.69,.9,.76)?blue:light}],
  ];
  for(const [name,w,h,mask,colors] of refusalCases){const s=scene(w,h,mask,colors),before=s.c.toBuffer('image/png'),r=F.suggestCrop(s.c,0,scratch);assert(!r.ok,name+' must decline');assert.deepEqual(s.c.toBuffer('image/png'),before);assert.equal(scratch.width,1);console.log('PASS crop refuses '+name+': '+r.reason);}
+ // A deliberately separate, reviewed contrast proposal after the uniform
+ // border method refuses uneven textured surfaces. Crop only, never a mask.
+ const floor=(x,y)=>{if(y<.09&&x<.3)return [96,28,22];if(y>.91&&x>.68)return [43,35,30];const v=179+Math.round(x*29)+((Math.floor(x*19)%2)*24)+Math.round(13*Math.sin(y*6));return [v,Math.max(0,v-12),Math.max(0,v-19)];};
+ const wideShirt=(x,y)=>rect(x,y,.31,.33,.69,.64)||rect(x,y,.15,.34,.85,.47);
+ const uneven=scene(360,520,wideShirt,{bg:floor,fg:(x,y)=>[29+Math.round(y*15),25,23]});
+ assert(!F.suggestCrop(uneven.c,0,scratch).ok,'uniform border method continues to refuse uneven background');
+ const alt=F.suggestContrastCrop(uneven.c,0,scratch);assert(alt.ok,alt.reason);checkEnvelope(uneven,alt.view);
+ assert.deepEqual(F.suggestContrastCrop(uneven.c,0,scratch),alt);
+ console.log('PASS optional contrast crop retains complete synthetic centered boxy top and margins on uneven floor-like texture with border clutter.');
+ const contrastRefusals=[
+ ['low contrast center',scene(360,520,wideShirt,{bg:floor,fg:()=>[162,153,145]})],
+ ['off center',scene(360,520,(x,y)=>wideShirt(x-.21,y),{bg:floor})],
+ ['competing interior object',scene(360,520,wideShirt,{bg:(x,y)=>rect(x,y,.15,.71,.40,.86)?[28,25,20]:floor(x,y),fg:()=>[29,25,23]})],
+ ['edge contact',scene(360,520,(x,y)=>wideShirt(x,y)||rect(x,y,0,.38,.18,.44),{bg:floor,fg:()=>[29,25,23]})],
+ ];
+ for(const [name,s] of contrastRefusals){const before=s.c.toBuffer('image/png'),result=F.suggestContrastCrop(s.c,0,scratch);assert(!result.ok,name+' must decline');assert.deepEqual(s.c.toBuffer('image/png'),before);assert.equal(scratch.width,1);}
+ console.log('PASS optional contrast crop refuses four ambiguous cases and preserves original pixels.');
+ // Contrast-based border removal remains separately opted in after the
+ // ordinary method refuses. Test the exact known mask and preserve an
+ // enclosed light graphic. Never use owner pixels in public QA.
+ const plainFloor=(x,y)=>{const v=177+Math.round(x*29)+((Math.floor(x*19)%2)*24)+Math.round(13*Math.sin(y*6));return [v,v-12,v-19];};
+ const contrastCases=[
+ ['dark tee with light chest graphic',wideShirt,{bg:plainFloor,fg:(x,y)=>rect(x,y,.36,.37,.44,.42)?[230,224,210]:[29,25,23]}],
+ ['light tee on dark texture',wideShirt,{bg:(x,y)=>[24+Math.floor(x*16)%2*23,30+Math.round(y*18),27],fg:()=>[229,224,212]}]
+ ];
+ for(const [name,mask,colors] of contrastCases){
+   const s=scene(360,520,mask,colors),ctx=s.c.getContext('2d'),raw=ctx.getImageData(0,0,360,520).data,r=F.isolateContrastPixels(raw,360,520);
+   assert(r.ok,name+': '+r.reason);
+   for(let y=0;y<520;y++)for(let x=0;x<360;x++){const i=(y*360+x)*4,inside=mask((x+.5)/360,(y+.5)/520);assert.equal(r.pixels[i+3],inside?255:0,name+' known mask '+x+','+y);if(inside)assert.deepEqual(r.pixels.slice(i,i+4),raw.slice(i,i+4));}
+   console.log('PASS exact known-mask contrast cutout: '+name);
+ }
+ for(const [name,s] of [['clutter at border',uneven],...contrastRefusals]){
+  const raw=s.c.getContext('2d').getImageData(0,0,s.c.width,s.c.height).data,before=raw.slice(),r=F.isolateContrastPixels(raw,s.c.width,s.c.height);
+  assert(!r.ok,name+' contrast cutout must decline');assert.deepEqual(raw,before);
+ }
+ console.log('PASS contrast removal refuses five ambiguous/clutter cases; no source mutation.');
  // Fundamentally unidentifiable pixels: same RGB as the surface. A narrow
  // visible torso and a wider invisible sleeve silhouette are pixel-identical.
  // Measure this negative counterexample; do not claim safe automatic crops.

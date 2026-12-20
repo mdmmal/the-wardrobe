@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-20T17:16:55.679Z",
+  "engine": "chromium",
+  "platform": "linux",
+  "sourceBuild": "4800a8a5b7c2e93721d8",
+  "browserVersion": "152.0.7977.0",
+  "binary": "explicit Chromium override",
+  "selected": [
+    "intake"
+  ],
+  "focused": true,
+  "results": [
+    {
+      "id": "foundation",
+      "status": "not-run"
+    },
+    {
+      "id": "intake",
+      "status": "fail",
+      "error": "PASS new piece requires photo, category and color\nPASS quick color choices display visible swatches\nPASS expanded colors are visual swatches with readable labels\nPASS selected extended color remains visible in intake\nPASS expanded palette shows selected color state\nPASS unrecognized image is refused before decode, retains metadata and blocks empty photo save\nPASS damaged PNG refusal retains draft metadata and blocks empty photo save\nPASS valid PNG previews and enables save\nPASS cancel stalled preparation releases decoder without changing retained preview\nPASS late original decode cannot reopen cancelled editor or write\nPASS cancel stalled color sampler releases decoder and ignores late failure\nPASS guides visible with native picker and no implicit camera request\nPASS category-specific outline selectable\nPASS denied permission offers native fallback\nPASS cancel preserves accepted original\nPASS preview retains full synthetic camera aspect\nPASS review preserves full frame and stops camera\nPASS clean JPEG review includes corners and center without guide\nPASS cancel captured review leaves draft original\nPASS preview retains full synthetic camera aspect\nPASS review preserves full frame and stops camera\nPASS clean JPEG review includes corners and center without guide\nPASS explicit capture acceptance changes draft only\nPASS center photo sample offers actual swatch and close navy family\nPASS cancel photo sampling does not assign a color\nPASS closed sampler releases its pixel canvas\nFAIL Error: direct photo tap works without document click propagation\n    at ok (http://127.0.0.1:37857/intake-qa.html:1184:31)\n    at http://127.0.0.1:37857/intake-qa.html:1308:3\nMozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/152.0.7977.0 Safari/537.36\n",
+      "log": "PASS new piece requires photo, category and color\nPASS quick color choices display visible swatches\nPASS expanded colors are visual swatches with readable labels\nPASS selected extended color remains visible in intake\nPASS expanded palette shows selected color state\nPASS unrecognized image is refused before decode, retains metadata and blocks empty photo save\nPASS damaged PNG refusal retains draft metadata and blocks empty photo save\nPASS valid PNG previews and enables save\nPASS cancel stalled preparation releases decoder without changing retained preview\nPASS late original decode cannot reopen cancelled editor or write\nPASS cancel stalled color sampler releases decoder and ignores late failure\nPASS guides visible with native picker and no implicit camera request\nPASS category-specific outline selectable\nPASS denied permission offers native fallback\nPASS cancel preserves accepted original\nPASS preview retains full synthetic camera aspect\nPASS review preserves full frame and stops camera\nPASS clean JPEG review includes corners and center without guide\nPASS cancel captured review leaves draft original\nPASS preview retains full synthetic camera aspect\nPASS review preserves full frame and stops camera\nPASS clean JPEG review includes corners and center without guide\nPASS explicit capture acceptance changes draft only\nPASS center photo sample offers actual swatch and close navy family\nPASS cancel photo sampling does not assign a color\nPASS closed sampler releases its pixel canvas\nFAIL Error: direct photo tap works without document click propagation\n    at ok (http://127.0.0.1:37857/intake-qa.html:1184:31)\n    at http://127.0.0.1:37857/intake-qa.html:1308:3\nMozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/152.0.7977.0 Safari/537.36\n",
+      "errors": []
+    },
+    {
+      "id": "catalog",
+      "status": "not-run"
+    },
+    {
+      "id": "construction",
+      "status": "not-run"
+    },
+    {
+      "id": "matcher",
+      "status": "not-run"
+    },
+    {
+      "id": "shop",
+      "status": "not-run"
+    },
+    {
+      "id": "looks",
+      "status": "not-run"
+    },
+    {
+      "id": "mannequin",
+      "status": "not-run"
+    },
+    {
+      "id": "art-offline",
+      "status": "not-run"
+    },
+    {
+      "id": "accessibility",
+      "status": "not-run"
+    },
+    {
+      "id": "pwa",
+      "status": "not-run"
+    }
+  ],
+  "scope": "synthetic localhost; not target phone or released app"
+}

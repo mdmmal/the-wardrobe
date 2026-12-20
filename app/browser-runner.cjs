@@ -94,6 +94,28 @@ async function runHarness(browser,server,scenario){
   await page.waitForFunction(s=>{const t=document.querySelector('pre')?.textContent||'';return t.includes(s)||/^FAIL /m.test(t);},sentinel,{timeout:deadline});
   output=await page.locator('pre').innerText();
   assert(output.includes(sentinel)&&!/^FAIL /m.test(output),output||'Missing pass sentinel');
+  if(id==='intake'){
+   const touch=await context.newPage();touch.on('pageerror',e=>errors.push(e.message));
+   const act=(name,val)=>touch.locator('[data-act="'+name+'"]'+(val?'[data-val="'+val+'"]':'')).filter({visible:true}).first();
+   await touch.goto(server.base+'/qa-app.html?run='+crypto.randomUUID(),{waitUntil:'load'});
+   await touch.waitForFunction(()=>document.querySelector('#main')&&!document.querySelector('#main').textContent.includes('Opening your closet'));
+   await act('nav','Closet').tap();await act('add').tap();
+   await act('formRole','top').tap();await act('formColor','Cream').tap();
+   const bitmap=require('@napi-rs/canvas').createCanvas(64,96),ctx=bitmap.getContext('2d');
+   ctx.fillStyle='#f6f3ec';ctx.fillRect(0,0,64,96);ctx.fillStyle='#3e526d';ctx.fillRect(10,10,44,76);
+   await touch.locator('#photo-input').setInputFiles({name:'synthetic-touch.png',mimeType:'image/png',buffer:bitmap.toBuffer('image/png')});
+   await touch.locator('.photo-box img').waitFor();await act('openColorSampler').tap();
+   await touch.waitForFunction(()=>document.getElementById('color-sample-frame')?.width===512);
+   const canvas=touch.locator('#color-sample-frame');await canvas.scrollIntoViewIfNeeded();
+   const bounds=await canvas.boundingBox();assert(bounds);
+   await canvas.tap({position:{x:bounds.width/2,y:bounds.height/2}});
+   await touch.waitForFunction(()=>document.getElementById('sample-color-result')?.textContent.includes('#3E526D'));
+   assert((await touch.locator('#main .palette-current').textContent()).includes('Cream'));
+   await touch.locator('#sample-color-result [data-act="formColor"][data-val="Navy"]').tap();
+   assert((await touch.locator('#main .palette-current').textContent()).includes('Navy'));
+   output+='\nPASS native mobile-context touch tap samples synthetic fabric and only explicit swatch changes color';
+   await touch.close();
+  }
   assert.equal(errors.length,0,'Uncaught browser errors: '+errors.join('; '));
   return {id,status:'pass',checks:output.split('\n').filter(l=>l.startsWith('PASS ')).length,log:output,errors};
  }catch(e){try{output=await page.locator('pre').innerText({timeout:1500});}catch{}return {id,status:'fail',error:e.message,log:output,errors};}

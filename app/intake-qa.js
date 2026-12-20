@@ -86,7 +86,9 @@
     replace(async()=>{requested++;throw Object.assign(new Error('Synthetic permission rejection'),{name:'NotAllowedError'});});
     click('openCaptureGuide');
     ok(requested===0&&doc().querySelector('#capture-outline svg')&&button('capturePicker'),'guides visible with native picker and no implicit camera request');
-    const guide=doc().getElementById('capture-guide-choice');guide.value='long-top';guide.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));
+    const guide=doc().getElementById('capture-guide-choice');guide.value='boxy-top';guide.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));
+    ok(guide.value==='boxy-top'&&doc().getElementById('capture-guide-tip').textContent.includes('wider, shorter'),'boxy short top guide gives proportions choice');
+    guide.value='long-top';guide.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));
     ok(doc().getElementById('capture-guide-tip').textContent.length>0&&guide.value==='long-top','category-specific outline selectable');
     click('captureStart');await wait(()=>doc().getElementById('capture-status').textContent.includes('permission was not granted'),'synthetic denial');
     ok(requested===1&&button('capturePicker'),'denied permission offers native fallback');click('close');
@@ -123,9 +125,55 @@
   click('close');ok(doc().querySelector('#main .palette-current').textContent.includes('Cream'),'cancel photo sampling does not assign a color');
   ok(sampleCanvas.width===1&&sampleCanvas.height===1,'closed sampler releases its pixel canvas');
   click('openColorSampler');await wait(()=>button('sampleColorPoint')&&doc().getElementById('color-sample-frame')?.width===512,'reopen photo sample');
-  const canvas=doc().getElementById('color-sample-frame'),rect=canvas.getBoundingClientRect();canvas.dispatchEvent(new frame.contentWindow.MouseEvent('click',{bubbles:true,clientX:rect.left+rect.width/2,clientY:rect.top+rect.height/2}));
+  const canvas=doc().getElementById('color-sample-frame'),rect=canvas.getBoundingClientRect();
+  // iOS may not propagate a synthesized/noninteractive-element click to a
+  // document-level handler. Exercise direct target notification independently.
+  canvas.dispatchEvent(new frame.contentWindow.MouseEvent('click',{bubbles:false,clientX:rect.left+rect.width/2,clientY:rect.top+rect.height/2}));
+  ok(doc().getElementById('sample-color-result').textContent.includes('#3E526D'),'direct photo tap works without document click propagation');
+  const PEvent=frame.contentWindow.PointerEvent;
+  if(PEvent){
+    const at=(type,x,y)=>canvas.dispatchEvent(new PEvent(type,{pointerId:7,pointerType:'touch',clientX:x,clientY:y,bubbles:false}));
+    at('pointerdown',rect.left+rect.width/2,rect.top+rect.height/2);
+    at('pointerup',rect.left+rect.width/2,rect.top+rect.height/2);
+    ok(doc().getElementById('sample-color-result').textContent.includes('#3E526D'),'direct touch notification samples fabric without document delegation');
+    const before=doc().getElementById('sample-color-result').textContent;
+    at('pointerdown',rect.left+rect.width*.5,rect.top+rect.height*.5);at('pointerup',rect.left+rect.width*.5,rect.top+rect.height*.9);
+    ok(doc().getElementById('sample-color-result').textContent===before,'touch scroll movement does not change sampled color');
+  }
   doc().querySelector('#sample-color-result [data-act="formColor"][data-val="Navy"]').click();ok(doc().querySelector('#main .palette-current').textContent.includes('Navy'),'only explicit suggestion confirmation changes existing color');
   click('moreColors');click('formColor','Cream');
+
+  // Owner-reported uneven floor case, replicated using only synthetic
+  // pixels rather than private device images. Standard crop refuses;
+  // the explicit second method offers a reversible high-contrast preview.
+  const floorCanvas=document.createElement('canvas');floorCanvas.width=360;floorCanvas.height=520;
+  const fc=floorCanvas.getContext('2d');
+  for(let x=0;x<360;x+=18){fc.fillStyle=x%36===0?'#dbd1c1':'#b5a89b';fc.fillRect(x,0,18,520);}
+  fc.fillStyle='#831a18';fc.fillRect(0,0,95,40);fc.fillStyle='#332a24';fc.fillRect(285,480,75,40);
+  fc.fillStyle='#201b19';fc.fillRect(112,172,137,161);fc.fillRect(54,177,252,67);
+  const floorFile=new File([await new Promise(r=>floorCanvas.toBlob(r,'image/png'))],'synthetic-floor.png',{type:'image/png'});
+  await input(floorFile);click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-frame')?.width===512,'uneven photo loaded');
+  click('suggestPhotoCrop');ok(doc().getElementById('photo-crop-status').textContent.includes('No crop suggested')&&!!button('suggestContrastCrop'),'ordinary crop refusal visible and optional contrast method offered');
+  click('suggestContrastCrop');ok(doc().getElementById('photo-crop-status').textContent.includes('Contrast-based crop')&&button('suggestPhotoCrop').textContent==='Undo suggested crop','optional contrast crop offers a reversible preview');
+  click('suggestPhotoCrop');ok([...doc().querySelectorAll('[data-photo-trim]')].every(i=>Number(i.value)===0),'contrast crop undo restores complete original frame');
+  click('close');ok((await read()).data.items.length===0,'contrast crop did not write wardrobe data');
+  // Separate high-contrast textured-floor case without competing clutter.
+  fc.clearRect(0,0,360,520);
+  for(let x=0;x<360;x+=18){fc.fillStyle=x%36===0?'#dbd1c1':'#b5a89b';fc.fillRect(x,0,18,520);}
+  fc.fillStyle='#201b19';fc.fillRect(112,172,137,161);fc.fillRect(54,177,252,67);
+  await input(new File([await new Promise(r=>floorCanvas.toBlob(r,'image/png'))],'synthetic-texture.png',{type:'image/png'}));
+  const unchangedFloor=doc().querySelector('.photo-box img').src;
+  click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-frame')?.width===512,'textured photo loaded');
+  click('togglePhotoBackground');ok(!!button('tryContrastBackground')&&button('togglePhotoBackground').getAttribute('aria-pressed')==='false','plain removal refuses uneven surface and offers bounded alternate');
+  click('tryContrastBackground');ok(doc().getElementById('photo-background-status').textContent.includes('Contrast-based cutout preview')&&button('togglePhotoBackground').getAttribute('aria-pressed')==='true','contrast-based removal previews an isolated garment');
+  click('inspectPhotoRemoval');ok(!doc().getElementById('photo-removal-review').hidden&&button('applyPhotoFrame').disabled,'contrast removal inspection prevents accidental apply');
+  click('inspectPhotoRemoval');click('applyPhotoFrame');await wait(()=>!busy()&&button('useOriginalPhoto'),'apply contrast derivative');
+  const contrastSrc=doc().querySelector('.photo-box img').src;
+  ok(contrastSrc!==unchangedFloor&&doc().querySelector('.photo-box img').getAttribute('data-original-src')===unchangedFloor&&(await read()).data.items.length===0,'accepted contrast derivative retains original and does not save draft');
+  click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-frame').dataset.cutout==='true','reopen accepted contrast derivative');
+  click('applyPhotoFrame');await idle();ok(doc().querySelector('.photo-box img').src===contrastSrc,'unchanged contrast derivative is retained without re-encoding');
+  click('useOriginalPhoto');ok(doc().querySelector('.photo-box img').src===unchangedFloor,'use original restores unchanged photo after contrast removal');
+  await input(fixture);
 
   await input(new File([new Uint8Array(8*1024*1024+1)],'oversize.png',{type:'image/png'}));
   ok(doc().getElementById('form-error').textContent.includes('8 MB')&&doc().querySelector('.photo-box img')&&!button('savePiece').disabled,'oversized replacement retains accepted original');
@@ -198,6 +246,9 @@
   ok(doc().querySelector('.photo-box img').src===previousFrameSrc&&doc().querySelector('.photo-box img').alt.includes('Prepared'),'failed replacement retains the accepted prepared preview');
  
   ok(doc().querySelector('.photo-box img').alt==='Prepared garment cutout','framed preview is labeled separately');
+  const photoBox=doc().querySelector('.photo-box'),photoImg=photoBox.querySelector('img');
+  const boxRect=photoBox.getBoundingClientRect(),imageRect=photoImg.getBoundingClientRect();
+  ok(imageRect.top>=boxRect.top-1&&imageRect.bottom<=boxRect.bottom+1&&imageRect.left>=boxRect.left-1&&imageRect.right<=boxRect.right+1&&frame.contentWindow.getComputedStyle(photoImg).objectFit==='contain','whole prepared photo is contained inside intake preview');
   click('openColorSampler');await wait(()=>button('choosePhotoTone','0'),'reviewed cutout offers visible tones');
   click('choosePhotoTone','0');ok(doc().getElementById('sample-color-result').textContent.includes('Visible cutout tone')&&doc().querySelector('#sample-color-result [data-act="formColor"][data-val="Navy"]'),'cutout tone can be compared and confirmed');
   click('close');ok(doc().querySelector('#main .palette-current').textContent.includes('Cream'),'declining cutout color leaves previous color intact');
