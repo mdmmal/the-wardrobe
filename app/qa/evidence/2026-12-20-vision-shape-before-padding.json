@@ -1,0 +1,192 @@
+{
+  "scope": "Research-only known illustration inputs and 21 predeclared reference board cells, restricted candidate subset, not garment-photo classification or exact identity evidence.",
+  "date": "2026-12-20T18:08:20.253Z",
+  "runtime": "1.31.1",
+  "model": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
+  "chosen": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T09",
+    "T12",
+    "L01",
+    "L03",
+    "L10",
+    "B01",
+    "B02",
+    "B09",
+    "B15",
+    "F01",
+    "F05",
+    "F09",
+    "F14",
+    "S13",
+    "S19",
+    "S20"
+  ],
+  "indexed": [
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T09",
+    "T12",
+    "L01",
+    "L03",
+    "L10",
+    "F01",
+    "F05",
+    "F09",
+    "F14",
+    "S19"
+  ],
+  "refused": [
+    {
+      "id": "T01",
+      "reason": "Foreground touches photo edge"
+    },
+    {
+      "id": "B01",
+      "reason": "Foreground touches photo edge"
+    },
+    {
+      "id": "B02",
+      "reason": "Foreground touches photo edge"
+    },
+    {
+      "id": "B09",
+      "reason": "Foreground touches photo edge"
+    },
+    {
+      "id": "B15",
+      "reason": "Foreground reaches photo edge"
+    },
+    {
+      "id": "S13",
+      "reason": "Separate competing foreground objects"
+    },
+    {
+      "id": "S20",
+      "reason": "Separate competing foreground objects"
+    }
+  ],
+  "results": [
+    {
+      "name": "tee separate illustration",
+      "expected": "top",
+      "ranked": [
+        {
+          "id": "T02",
+          "overlap": 0.923,
+          "role": "top"
+        },
+        {
+          "id": "T09",
+          "overlap": 0.903,
+          "role": "top"
+        },
+        {
+          "id": "T04",
+          "overlap": 0.754,
+          "role": "top"
+        }
+      ],
+      "topRoleCorrect": true,
+      "top3RolePresent": true
+    },
+    {
+      "name": "tee recolored/cluttered",
+      "expected": "top",
+      "ranked": [
+        {
+          "id": "T02",
+          "overlap": 0.916,
+          "role": "top"
+        },
+        {
+          "id": "T09",
+          "overlap": 0.915,
+          "role": "top"
+        },
+        {
+          "id": "T04",
+          "overlap": 0.76,
+          "role": "top"
+        }
+      ],
+      "topRoleCorrect": true,
+      "top3RolePresent": true
+    },
+    {
+      "name": "denim separate illustration",
+      "expected": "bottom",
+      "ranked": [
+        {
+          "id": "T04",
+          "overlap": 0.669,
+          "role": "top"
+        },
+        {
+          "id": "S19",
+          "overlap": 0.594,
+          "role": "accessory"
+        },
+        {
+          "id": "T02",
+          "overlap": 0.57,
+          "role": "top"
+        }
+      ],
+      "topRoleCorrect": false,
+      "top3RolePresent": false
+    },
+    {
+      "name": "shoe pair separate illustration",
+      "expected": "shoe",
+      "ranked": [
+        {
+          "id": "F09",
+          "overlap": 0.379,
+          "role": "shoe"
+        },
+        {
+          "id": "T03",
+          "overlap": 0.337,
+          "role": "top"
+        },
+        {
+          "id": "F05",
+          "overlap": 0.298,
+          "role": "shoe"
+        }
+      ],
+      "topRoleCorrect": true,
+      "top3RolePresent": true
+    },
+    {
+      "name": "loafer pair separate illustration",
+      "expected": "shoe",
+      "ranked": [
+        {
+          "id": "F09",
+          "overlap": 0.335,
+          "role": "shoe"
+        },
+        {
+          "id": "T03",
+          "overlap": 0.298,
+          "role": "top"
+        },
+        {
+          "id": "F05",
+          "overlap": 0.264,
+          "role": "shoe"
+        }
+      ],
+      "topRoleCorrect": true,
+      "top3RolePresent": true
+    }
+  ]
+}

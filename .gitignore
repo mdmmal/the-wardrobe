@@ -17,3 +17,8 @@ __pycache__/
 
 # Reproducible V1 application bundle
 app/dist/
+
+# Research-only pretrained weights and local vision evidence (never deployed)
+app/vision-lab/models/
+app/vision-lab/local/
+app/vision-lab/node_modules

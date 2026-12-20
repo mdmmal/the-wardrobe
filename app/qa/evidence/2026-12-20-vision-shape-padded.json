@@ -1,0 +1,175 @@
+{
+  "scope": "Research-only known illustration inputs and 21 predeclared reference board cells, restricted candidate subset, not garment-photo classification or exact identity evidence.",
+  "date": "2026-12-20T18:09:36.044Z",
+  "runtime": "1.31.1",
+  "model": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
+  "referenceCellPaddingPercent": 10,
+  "chosen": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T09",
+    "T12",
+    "L01",
+    "L03",
+    "L10",
+    "B01",
+    "B02",
+    "B09",
+    "B15",
+    "F01",
+    "F05",
+    "F09",
+    "F14",
+    "S13",
+    "S19",
+    "S20"
+  ],
+  "indexed": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T09",
+    "T12",
+    "L01",
+    "L03",
+    "L10",
+    "B01",
+    "B02",
+    "B09",
+    "B15",
+    "F01",
+    "F05",
+    "F09",
+    "F14",
+    "S13",
+    "S19"
+  ],
+  "refused": [
+    {
+      "id": "S20",
+      "reason": "Separate competing foreground objects"
+    }
+  ],
+  "results": [
+    {
+      "name": "tee separate illustration",
+      "expected": "top",
+      "ranked": [
+        {
+          "id": "T02",
+          "overlap": 0.926,
+          "role": "top"
+        },
+        {
+          "id": "T09",
+          "overlap": 0.903,
+          "role": "top"
+        },
+        {
+          "id": "T01",
+          "overlap": 0.808,
+          "role": "top"
+        }
+      ],
+      "topRoleCorrect": true,
+      "top3RolePresent": true
+    },
+    {
+      "name": "tee recolored/cluttered",
+      "expected": "top",
+      "ranked": [
+        {
+          "id": "T02",
+          "overlap": 0.92,
+          "role": "top"
+        },
+        {
+          "id": "T09",
+          "overlap": 0.916,
+          "role": "top"
+        },
+        {
+          "id": "T01",
+          "overlap": 0.815,
+          "role": "top"
+        }
+      ],
+      "topRoleCorrect": true,
+      "top3RolePresent": true
+    },
+    {
+      "name": "denim separate illustration",
+      "expected": "bottom",
+      "ranked": [
+        {
+          "id": "B01",
+          "overlap": 0.932,
+          "role": "bottom"
+        },
+        {
+          "id": "B02",
+          "overlap": 0.718,
+          "role": "bottom"
+        },
+        {
+          "id": "B09",
+          "overlap": 0.711,
+          "role": "bottom"
+        }
+      ],
+      "topRoleCorrect": true,
+      "top3RolePresent": true
+    },
+    {
+      "name": "shoe pair separate illustration",
+      "expected": "shoe",
+      "ranked": [
+        {
+          "id": "S13",
+          "overlap": 0.434,
+          "role": "accessory"
+        },
+        {
+          "id": "F09",
+          "overlap": 0.374,
+          "role": "shoe"
+        },
+        {
+          "id": "T03",
+          "overlap": 0.337,
+          "role": "top"
+        }
+      ],
+      "topRoleCorrect": false,
+      "top3RolePresent": true
+    },
+    {
+      "name": "loafer pair separate illustration",
+      "expected": "shoe",
+      "ranked": [
+        {
+          "id": "S13",
+          "overlap": 0.412,
+          "role": "accessory"
+        },
+        {
+          "id": "F09",
+          "overlap": 0.333,
+          "role": "shoe"
+        },
+        {
+          "id": "T03",
+          "overlap": 0.301,
+          "role": "top"
+        }
+      ],
+      "topRoleCorrect": false,
+      "top3RolePresent": true
+    }
+  ]
+}

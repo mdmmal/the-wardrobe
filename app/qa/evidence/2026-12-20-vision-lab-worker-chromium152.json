@@ -1,0 +1,189 @@
+{
+  "scope": "Research-only synthetic illustration composites, exact known alpha masks. No garment photo recognition, owner data, production app, iPhone or published release.",
+  "date": "2026-12-20T18:10:32.025Z",
+  "runtime": "1.31.1",
+  "model": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
+  "resources": {
+    "/models/u2netp.onnx": {
+      "bytes": 4574861,
+      "sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8"
+    },
+    "/runtime/ort.wasm.min.mjs": {
+      "bytes": 53725,
+      "sha256": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234"
+    },
+    "/runtime/ort-wasm-simd-threaded.mjs": {
+      "bytes": 24738,
+      "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3"
+    },
+    "/runtime/ort-wasm-simd-threaded.wasm": {
+      "bytes": 14848852,
+      "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+    },
+    "/pin.mjs": {
+      "bytes": 595,
+      "sha256": "457d74d0af9c13da6da5cfab70103f0258c99a9bffb1c41e5484ae5e4813e6ab"
+    },
+    "/foreground.mjs": {
+      "bytes": 5939,
+      "sha256": "1814e5704eeef733879ce861d0b91099aa28dff8254d9646608ab7345b3283d9"
+    },
+    "/worker.mjs": {
+      "bytes": 1832,
+      "sha256": "a412f27cdeb4bc9009e925d802fb00b51099ab01008548bc7b6a00123854046e"
+    },
+    "/client.mjs": {
+      "bytes": 1288,
+      "sha256": "26fc9442702ea8ce570ae62fbf50f34f2aeaf44ec99c7ae9b90f2bc4c613bda6"
+    }
+  },
+  "checks": [
+    "pure mask guards refuse blank, nonfinite, clipped or competing shapes; explicit pair allowance; original-aspect projection preserves source",
+    "five known-mask illustration composites meet 90% overlap and 97% foreground recall; all proposed crops retain exact known foreground; clipped and blank reject",
+    "warm local worker processes a second photo while origin transport is unavailable",
+    "cancel terminates active worker with no retained job",
+    "no external request or image upload; no uncaught browser errors"
+  ],
+  "results": [
+    {
+      "name": "plain tee",
+      "ok": true,
+      "elapsedMilliseconds": 2248,
+      "roundTripMilliseconds": 5573,
+      "iou": 0.9937,
+      "recall": 0.9986,
+      "precision": 0.9951,
+      "cropEdges": [
+        3,
+        15,
+        3,
+        14
+      ]
+    },
+    {
+      "name": "dark tee on textured floor with edge clutter",
+      "ok": true,
+      "elapsedMilliseconds": 1660,
+      "roundTripMilliseconds": 3885,
+      "iou": 0.9961,
+      "recall": 1,
+      "precision": 0.9961,
+      "cropEdges": [
+        3,
+        15,
+        3,
+        14
+      ]
+    },
+    {
+      "name": "light tee on dark textured floor",
+      "ok": true,
+      "elapsedMilliseconds": 1559,
+      "roundTripMilliseconds": 3332,
+      "iou": 0.993,
+      "recall": 1,
+      "precision": 0.993,
+      "cropEdges": [
+        3,
+        15,
+        3,
+        14
+      ]
+    },
+    {
+      "name": "denim on texture with edge clutter",
+      "ok": true,
+      "elapsedMilliseconds": 1620,
+      "roundTripMilliseconds": 3398,
+      "iou": 0.9934,
+      "recall": 0.9997,
+      "precision": 0.9937,
+      "cropEdges": [
+        18,
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "name": "footwear pair on texture",
+      "ok": true,
+      "elapsedMilliseconds": 1602,
+      "roundTripMilliseconds": 3343,
+      "iou": 0.98,
+      "recall": 0.9884,
+      "precision": 0.9914,
+      "cropEdges": [
+        3,
+        33,
+        3,
+        33
+      ]
+    },
+    {
+      "name": "clipped tee",
+      "ok": false,
+      "elapsedMilliseconds": 1662,
+      "roundTripMilliseconds": 3118,
+      "reason": "Foreground touches photo edge"
+    },
+    {
+      "name": "empty textured scene",
+      "ok": false,
+      "elapsedMilliseconds": 1909,
+      "roundTripMilliseconds": 3380,
+      "reason": "No sufficiently distinct foreground"
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "path": "/",
+      "method": "GET",
+      "local": true
+    },
+    {
+      "path": "/client.mjs",
+      "method": "GET",
+      "local": true
+    },
+    {
+      "path": "/worker.mjs",
+      "method": "GET",
+      "local": true
+    },
+    {
+      "path": "/runtime/ort.wasm.min.mjs",
+      "method": "GET",
+      "local": true
+    },
+    {
+      "path": "/pin.mjs",
+      "method": "GET",
+      "local": true
+    },
+    {
+      "path": "/foreground.mjs",
+      "method": "GET",
+      "local": true
+    },
+    {
+      "path": "/models/u2netp.onnx",
+      "method": "GET",
+      "local": true
+    },
+    {
+      "path": "/runtime/ort-wasm-simd-threaded.mjs",
+      "method": "GET",
+      "local": true
+    },
+    {
+      "path": "/runtime/ort-wasm-simd-threaded.wasm",
+      "method": "GET",
+      "local": true
+    }
+  ],
+  "browser": "152.0.7977.0",
+  "binary": "explicit alternate Chromium",
+  "status": "pass"
+}

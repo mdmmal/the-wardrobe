@@ -1,3 +1,7 @@
+# Phase 2 learned foreground feasibility (December 20, 2026)
+- Owner v5 recovery and color sampling work; tag-based suggestions are not photo recognition. Local U2NETP WASM research isolates private screenshot excerpt qualitatively; five synthetic masks 98.0–99.6% IoU, crop containment, two refusal cases, warm offline/cancellable worker. No owner photos or model/runtime binaries committed.
+- Tag-free silhouette retrieval indexes 20/21 padded trusted cells, correct top broad role 3/5, both shoe cases confused with an accessory; not ready for automatic recognition. Unchanged production: 34/34 source commands / 141 PASS lines, Chromium 11/11 / 389 checks. Docs/80; no deploy/schema/art changes or iPhone model acceptance.
+
 # Phase 8 owner-authorized corrected private v5 release (December 20, 2026)
 - Owner confirmed backup and update. Exact previously published v4-to-v5 synthetic migration 7/7, v3-to-v5 recovery rerun 8/8. Original, prepared and snapshot byte hashes unchanged; native mobile-context touch on the existing prepared photo verified.
 - Private recovery archive saved and 7 candidate files plus unchanged Site manifest byte-verified. Native owner-only v5 publication succeeded at unchanged origin, build befdda3a25abdce9827e. Actual iPhone activation and Stage 3 acceptance pending.

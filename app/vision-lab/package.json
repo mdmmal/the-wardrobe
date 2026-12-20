@@ -1,0 +1,9 @@
+{
+  "name": "wardrobe-vision-lab",
+  "version": "1.0.0",
+  "description": "Research-only local foreground segmentation, not installed by the application",
+  "dependencies": {
+    "onnxruntime-web": "1.31.1"
+  },
+  "private": true
+}
