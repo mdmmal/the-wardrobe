@@ -54,7 +54,7 @@ assert.deepEqual(S.find(legacy,'refined','shoe').targets.map(t=>t.id),['loafer']
 assert.deepEqual(S.find(legacy,'everyday','layer').targets.map(t=>t.id),['jacket']);
 console.log('PASS: 76 reference-based specifications, typed gap and expansion, deduplicated complement evidence, archived/unavailable duplicate restraint, optional belt/tuck/tie, found-piece check, bounded search, legacy fallback, no ownership or mutation.');
 // Execute real production view function without pretending this is a browser.
-const code=['model.js','domain.js'].map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n');
+const code=['model.js','domain.js','feedback-ui.js'].map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n');
 const ui=fs.readFileSync(__dirname+'/ui.js','utf8').split("document.addEventListener('click'")[0];
 const ctx={Wardrobe:W,WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:S,Blob,URL,assert,console,structuredClone,inventory,ART:{'reference-F09':'data:image/png;base64,synthetic','reference-F11':'data:image/png;base64,synthetic'},html:''};
 vm.runInNewContext(code+'\n'+ui+`

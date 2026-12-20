@@ -85,7 +85,7 @@ assert.equal(stress.checked,8000);assert.equal(stress.results.length,3);assert.e
 assert.equal(new Set(stress.results.map(r=>M.key(r.ids))).size,3);
 console.log('PASS negative coverage and ranked deterministic search; 8000 checks in '+Math.round(performance.now()-start)+' ms on this Node host (not phone timing).');
 const example=[shirt,cream,derby,cardigan,tie,belt,socks,penny],data={...W.empty(),items:example};
-const code=['model.js','domain.js'].map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n');
+const code=['model.js','domain.js','feedback-ui.js'].map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n');
 const ui=fs.readFileSync(__dirname+'/ui.js','utf8').split("document.addEventListener('click'")[0];
 const ctx={Wardrobe:W,WardrobeCatalog:C,WardrobeMatcher:M,Blob,URL,assert,console,structuredClone,data,ART:{},out:{}};
 vm.runInNewContext(code+'\n'+ui+`

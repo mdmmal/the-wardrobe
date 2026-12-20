@@ -135,7 +135,7 @@ assert.equal(S.envelope().revision,0);
 assert.throws(()=>S.check(null));
 assert.equal(S.check({version:2,revision:0,data:W.empty()}).version,2);
 assert.equal(S.check({version:3,revision:0,data:W.empty()}).version,3);
-assert.throws(()=>S.check({version:4,revision:0,data:W.empty()}));
+assert.throws(()=>S.check({version:5,revision:0,data:W.empty()}));
 assert.throws(()=>S.check({version:1,revision:-1,data:W.empty()}));
 assert.throws(()=>S.check({version:1,data:W.empty()}));
 assert.throws(()=>S.envelope({...W.empty(),items:W.demo()}));

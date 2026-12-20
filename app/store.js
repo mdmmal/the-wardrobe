@@ -5,14 +5,14 @@ const W=root.Wardrobe||(typeof require==='function'?require('./wardrobe-core.js'
 const NAME='wardrobe-v1-local', VERSION=1, KEY='wardrobe';
 // IndexedDB database/object-store version remains 1. This separate record
 // compatibility marker protects prepared photos and compact-only capacity from older readers.
-const LEGACY_RECORD=1,PREPARED_RECORD=2,COMPACT_RECORD=3;
+const LEGACY_RECORD=1,PREPARED_RECORD=2,COMPACT_RECORD=3,FEEDBACK_RECORD=4;
 function envelope(data=W.empty(),revision=0,previousVersion=LEGACY_RECORD,requiresCompact=false){
  W.validate(data);
  if(!Number.isSafeInteger(revision)||revision<0)throw Error('Invalid storage revision.');
- return {version:previousVersion===COMPACT_RECORD||requiresCompact?COMPACT_RECORD:previousVersion===PREPARED_RECORD||W.requiresPreparedReader(data)?PREPARED_RECORD:LEGACY_RECORD,revision,data};
+ return {version:previousVersion===FEEDBACK_RECORD||W.requiresFeedbackReader(data)?FEEDBACK_RECORD:previousVersion===COMPACT_RECORD||requiresCompact?COMPACT_RECORD:previousVersion===PREPARED_RECORD||W.requiresPreparedReader(data)?PREPARED_RECORD:LEGACY_RECORD,revision,data};
 }
 function check(record){
- if(!record||![LEGACY_RECORD,PREPARED_RECORD,COMPACT_RECORD].includes(record.version)||!Number.isSafeInteger(record.revision)||record.revision<0)throw Error('Missing or unsupported local wardrobe record. No data was reset.');
+ if(!record||![LEGACY_RECORD,PREPARED_RECORD,COMPACT_RECORD,FEEDBACK_RECORD].includes(record.version)||!Number.isSafeInteger(record.revision)||record.revision<0)throw Error('Missing or unsupported local wardrobe record. No data was reset.');
  return envelope(W.migrate(record.data),record.revision,record.version);
 }
 function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=>{}}={}){

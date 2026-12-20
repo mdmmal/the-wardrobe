@@ -46,7 +46,7 @@ async function encode(data,{cap=B.CAP,signal}={}){
   }
   g[k]={photoRef:i};
  }
- const manifest=utf8.encode(JSON.stringify({format:'wardrobe-compact-backup',version:1,exported:new Date().toISOString(),state,table}));
+ const manifest=utf8.encode(JSON.stringify({format:'wardrobe-compact-backup',version:W.requiresFeedbackReader(state)?2:1,exported:new Date().toISOString(),state,table}));
  if(manifest.length>MANIFEST_CAP||HEADER+manifest.length+payloadSize>cap)throw limit();
  const header=new Uint8Array(HEADER);header.set(utf8.encode(MAGIC));new DataView(header.buffer).setUint32(8,manifest.length);header.set(await digest(manifest),12);cancelled(signal);
  return new Blob([header,manifest,...payloads],{type:'application/octet-stream'});
@@ -60,7 +60,7 @@ async function decodeCompact(file,{cap=B.CAP,verify=root.WardrobeStorage?.verify
  const m=new Uint8Array(await file.slice(HEADER,HEADER+n).arrayBuffer());
  if(!bytesEqual(await digest(m),h.subarray(12)))throw Error('Compact manifest checksum mismatch.');
  let raw;try{raw=JSON.parse(utf8Strict.decode(m));}catch{throw Error('Invalid compact manifest JSON.');}
- if(!keys(raw,'exported,format,state,table,version')||raw.format!=='wardrobe-compact-backup'||raw.version!==1||typeof raw.exported!=='string'||!Number.isFinite(Date.parse(raw.exported))||raw.state?.schema!==3||!Array.isArray(raw.table)||raw.table.length>MAX_REFS)throw Error('Unsupported compact manifest.');
+ if(!keys(raw,'exported,format,state,table,version')||raw.format!=='wardrobe-compact-backup'||![1,2].includes(raw.version)||(raw.version===2)!==(raw.state?.feedback!==undefined)||typeof raw.exported!=='string'||!Number.isFinite(Date.parse(raw.exported))||raw.state?.schema!==3||!Array.isArray(raw.table)||raw.table.length>MAX_REFS)throw Error('Unsupported compact manifest.');
  const state=B.canonical(raw.state),blobs=[],table=raw.table,seen=new Set();let offset=HEADER+n;
  for(const row of table){
   if(!keys(row,'mime,sha256,size')||!TYPES.includes(row.mime)||!Number.isSafeInteger(row.size)||row.size<1||row.size>PHOTO_CAP||typeof row.sha256!=='string'||!/^[a-f0-9]{64}$/.test(row.sha256)||offset+row.size>file.size)throw Error('Invalid compact photo table.');

@@ -33,7 +33,7 @@ assert.throws(()=>W.validate({...d,looks:[{...snap,items:[...filled,extras[1]]}]
 assert.throws(()=>W.migrate({...d,schema:2}),/Unsupported outfit construction/);
 assert.throws(()=>W.validate({...d,looks:[{...snap,items:filled.map(g=>g.id==='trouser'?{...g,details:{...g.details,waistband:'drawstring'}}:g)}]}),/incompatible presentation/);
 console.log('PASS: separate 13 slots, all historical eight art cases, schema-2 migration, invalid slot/type/duplicate/presentation rejection.');
-const files=['model.js','domain.js'].map(f=>fs.readFileSync(path.join(__dirname,f),'utf8'));
+const files=['model.js','domain.js','feedback-ui.js'].map(f=>fs.readFileSync(path.join(__dirname,f),'utf8'));
 vm.runInNewContext(files.join('\n')+`
  syncOwned(data);const w=work();
  assert.equal(suggestOwned(w),'changed');assert(changePiece(w,'top','own-tee'));assert(changePiece(w,'bottom','own-denim'));assert(changePiece(w,'shoes','own-runner'));assert(imageKey(w.outfit,'own',w));

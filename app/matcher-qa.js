@@ -54,6 +54,52 @@
   intent('Elevated casual');ok(main().includes('Rule-checked suggestion')&&selected('shoes').includes('loafers')&&selected('top').includes('locked'),'unlock and remove conflict yields supported refined result');
   click('nav','Closet');click('item','qa-loafer');click('toggleAvailability','qa-loafer');await idle();
   click('nav','Style');click('another');ok(main().includes('No supported outfit found')&&main().includes('footwear'),'unavailable last refined footwear produces honest abstention');
+  // New owner-feedback journey, no physical wardrobe or inferred ratings.
+  const reload=async()=>{frame.src='about:blank';await pause(100);frame.src='qa-app.html?run='+encodeURIComponent(run)+'&refresh='+Date.now();await waitReady();};
+  const history=async data=>{
+   const canonical=frame.contentWindow.WardrobeBackup.canonical(data);
+   return JSON.stringify({looks:canonical.looks,worn:canonical.worn,photos:await Promise.all([...canonical.looks,...canonical.worn].flatMap(l=>[l.photo,...l.items.map(g=>g.photo)].filter(Boolean)).map(async p=>Array.from(new Uint8Array(await p.arrayBuffer()))))});
+  };
+  await reload();const beforeFeedback=await read(),historyBefore=await history(beforeFeedback.data),rejectedKey=JSON.stringify(ids());
+  ok(main().includes('Rule-checked suggestion')&&b('rateSuggestion')&&!beforeFeedback.data.feedback,'rating available only for actual owned checked suggestion; no implicit tracking');
+  click('rateSuggestion');click('close');ok((await read()).revision===beforeFeedback.revision,'cancel rating performs no write');
+  click('rateSuggestion');doc().getElementById('feedback-reason').value='Synthetic: not my proportions';click('saveFeedbackRating','not-for-me');await idle();
+  let rated=await read();ok(rated.version===4&&rated.data.feedback.ratings.length===1&&!rated.data.feedback.enabled&&rated.data.feedback.ratings[0].reason==='Synthetic: not my proportions'&&await history(rated.data)===historyBefore,'explicit rating commits sticky v4, opt-in remains off, exact outfit history unchanged');
+  click('feedbackLog');ok(sheet().includes('0 of 1 rated suggestion')&&sheet().includes('Synthetic: not my proportions'),'feedback log reports actual rating and reason without implying wear');
+  click('toggleFeedback');await idle();ok((await read()).data.feedback.enabled&&b('toggleFeedback').getAttribute('aria-pressed')==='true','user explicitly enables feedback-based suggestions');
+  click('close');click('another');ok(main().includes('Rule-checked suggestion')&&JSON.stringify(ids())!==rejectedKey,'enabled matcher avoids exact previously rejected outfit and offers checked alternative');
+  click('rateSuggestion');doc().getElementById('feedback-reason').value='Synthetic: good alternative';click('saveFeedbackRating','wearable');await idle();const accepted=await read();
+  ok(accepted.data.feedback.ratings.length===2&&accepted.data.feedback.ratings.some(r=>r.verdict==='wearable')&&await history(accepted.data)===historyBefore,'Wearable rating is separate from actual saved and worn history');
+  click('rateSuggestion');doc().getElementById('feedback-reason').value='Synthetic: corrected reason';click('saveFeedbackRating','wearable');await idle();
+  ok((await read()).data.feedback.ratings.length===2&&(await read()).data.feedback.ratings.some(r=>r.reason==='Synthetic: corrected reason'),'same exact outfit and day corrects rating instead of multiplying votes');
+  click('nav','Closet');click('item','qa-alt');click('toggleFavorite','qa-alt');await idle();
+  ok((await read()).data.feedback.favorites.includes('qa-alt')&&b('toggleFavorite','qa-alt').getAttribute('aria-pressed')==='true','favorite garment is explicit and reflected in local details');
+  click('close');await reload();const reloaded=await read();
+  ok(reloaded.version===4&&reloaded.data.feedback.enabled&&reloaded.data.feedback.ratings.length===2&&JSON.stringify(ids())!==rejectedKey,'preferences and exact-avoid behavior survive native reload');
+  click('feedbackLog');frame.style.width='320px';await pause(80);
+  const dialog=doc().getElementById('sheet');ok(dialog.scrollWidth<=dialog.clientWidth+2&&sheet().includes('1 of 2 rated suggestions')&&sheet().includes('QA alternate trousers'),'feedback log fits narrow viewport and shows real counts/favorites');
+  frame.style.width='390px';click('close');
+  const expectedFeedback=JSON.stringify(reloaded.data.feedback);
+  let downloaded=null;
+  const capture=e=>{const a=e.target.closest?.('a[download]');if(!a)return;e.preventDefault();downloaded=frame.contentWindow.fetch(a.href).then(r=>r.blob());};
+  const exportFile=async act=>{downloaded=null;doc().addEventListener('click',capture,true);try{click(act);await idle();await wait(()=>downloaded,'feedback export');return await downloaded;}finally{doc().removeEventListener('click',capture,true);}};
+  const inputBackup=async(blob,name)=>{const x=doc().getElementById('backup-input'),dt=new frame.contentWindow.DataTransfer();dt.items.add(new frame.contentWindow.File([blob],name,{type:blob.type}));x.files=dt.files;x.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));await idle();};
+  click('settings');const jsonBackup=await exportFile('exportBackup'),compactBackup=await exportFile('exportCompact');
+  const jsonRaw=JSON.parse(await jsonBackup.text()),C=frame.contentWindow.WardrobeCompactBackup;
+  const compactHead=new DataView(await compactBackup.slice(0,C.HEADER).arrayBuffer()),compactManifest=JSON.parse(await compactBackup.slice(C.HEADER,C.HEADER+compactHead.getUint32(8)).text());
+  ok(jsonRaw.format==='wardrobe-local-backup-feedback-v1'&&JSON.stringify(jsonRaw.state.feedback)===expectedFeedback&&compactManifest.version===2&&JSON.stringify(compactManifest.state.feedback)===expectedFeedback,'actual private JSON and compact exports protect feedback with distinct compatibility markers');
+  click('feedbackLog');click('clearFeedbackAsk');click('clearFeedback');await idle();const cleared=await read();
+  ok(!cleared.data.feedback&&cleared.version===4&&await history(cleared.data)===historyBefore,'explicit clear removes preferences only and retains sticky fence plus history');
+  click('close');click('settings');const oldJSON=await exportFile('exportBackup');
+  ok(JSON.parse(await oldJSON.text()).format==='wardrobe-local-backup','feedback-free export remains ordinary legacy JSON');
+  await inputBackup(jsonBackup,'feedback.json');ok(sheet().includes('2 ratings and 1 favorite')&&(await read()).revision===cleared.revision,'feedback JSON previews counts without writing');
+  click('confirmRestore');await idle();const jsonRestored=await read();ok(jsonRestored.revision===cleared.revision+1&&JSON.stringify(jsonRestored.data.feedback)===expectedFeedback,'confirmed JSON restores exact ratings and favorites');ok(await history(jsonRestored.data)===historyBefore,'confirmed JSON preserves canonical historical metadata and all photo bytes');
+  click('settings');await inputBackup(oldJSON,'legacy.json');click('confirmRestore');await idle();ok(!(await read()).data.feedback&&(await read()).version===4,'legacy replacement removes prior feedback rather than silently retaining it');
+  click('settings');await inputBackup(compactBackup,'feedback.wardrobe-backup');click('confirmRestore');await idle();
+  const compactRestored=await read();ok(JSON.stringify(compactRestored.data.feedback)===expectedFeedback&&await history(compactRestored.data)===historyBefore&&compactRestored.version===4,'actual compact restore retains feedback and exact recorded history');
+  click('workspace');click('switch','sample');click('nav','Looks');ok(!b('feedbackLog')&&!b('rateSuggestion')&&(await read()).revision===compactRestored.revision,'example workspace cannot record owned feedback');
+  click('workspace');click('switch','own');await reload();
+  ok((await read()).data.feedback.ratings.length===2&&JSON.stringify(ids())!==rejectedKey,'owned feedback persists independently of sample workspace');
   log('ALL MATCHER UI CHECKS PASSED');
  }catch(e){log('FAIL '+e.stack);}
  finally{log(navigator.userAgent);document.querySelector('#cleanup').onclick=()=>{frame.src='about:blank';setTimeout(()=>{indexedDB.deleteDatabase(name);log('Disposed synthetic QA workspace.');},300);};}

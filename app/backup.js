@@ -39,12 +39,13 @@ function canonical(d){
   if(s.construction!==undefined)W.construction.validate(items,s.construction);
   return {...fields,items,...(s.construction!==undefined?{construction:W.construction.make(s.construction.slots,s.construction.tuck)}:{}),...(['rules','manual'].includes(s.method)?{method:s.method}:{}),...(s.styleAssessment!==undefined?{styleAssessment:{...s.styleAssessment}}:{})};
  };
- return {schema:d.schema,items:d.items.map(garment),looks:d.looks.map(look),worn:d.worn.map(look)};
+ if(d.feedback!==undefined&&d.schema!==3)throw Error('Unsupported outfit feedback in older schema.');
+ return {schema:d.schema,items:d.items.map(garment),looks:d.looks.map(look),worn:d.worn.map(look),...(d.feedback!==undefined?{feedback:W.feedback.canonical(d.feedback)}:{})};
 }
-const LEGACY_FORMAT='wardrobe-local-backup',PREPARED_FORMAT='wardrobe-local-backup-prepared-v1';
+const LEGACY_FORMAT='wardrobe-local-backup',PREPARED_FORMAT='wardrobe-local-backup-prepared-v1',FEEDBACK_FORMAT='wardrobe-local-backup-feedback-v1';
 // Same JSON schema and photo representation, but a distinct wrapper tells
 // pre-photo readers to refuse rather than silently discard the derivatives.
-const wrapper=(state,exported=new Date().toISOString())=>({format:W.requiresPreparedReader(state)?PREPARED_FORMAT:LEGACY_FORMAT,exported,state});
+const wrapper=(state,exported=new Date().toISOString())=>({format:W.requiresFeedbackReader(state)?FEEDBACK_FORMAT:W.requiresPreparedReader(state)?PREPARED_FORMAT:LEGACY_FORMAT,exported,state});
 // The existing JSON format repeats photo data in exact historical snapshots.
 // Report encoded payload contribution, not a browser's physical disk usage.
 const encodedBytes=b=>b instanceof Blob?4*Math.ceil(b.size/3):0;
@@ -112,7 +113,8 @@ async function decode(file,{verify=root.WardrobeStorage?.verifyPhoto,cap=CAP,sig
  let parsed;
  try{parsed=JSON.parse(await file.text());}catch{throw Error('Backup is not valid JSON.');}
  abortIf(signal);
- if(![LEGACY_FORMAT,PREPARED_FORMAT].includes(parsed?.format))throw Error('Not a Wardrobe backup or unsupported backup format.');
+ if(![LEGACY_FORMAT,PREPARED_FORMAT,FEEDBACK_FORMAT].includes(parsed?.format))throw Error('Not a Wardrobe backup or unsupported backup format.');
+ if((parsed.format===FEEDBACK_FORMAT)!==(parsed.state?.feedback!==undefined))throw Error('Unsupported feedback backup format.');
  let data=canonical(parsed.state);parsed=null;
  // Validate the record structure before any image decode. Each photo wrapper
  // is checked at its canonical position; unknown fields are not imported.

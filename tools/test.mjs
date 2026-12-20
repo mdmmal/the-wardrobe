@@ -10,7 +10,7 @@ const app = [
   'photo-prep-test.cjs', 'photo-crop-test.cjs', 'capture-guide-test.cjs',
   'photo-isolation-test.cjs', 'photo-quality-review.cjs', 'color-sample-test.cjs',
   'catalog-test.cjs', 'construction-test.cjs', 'art-pack-test.cjs',
-  'art-offline-test.cjs', 'style-rules-test.cjs', 'style-evidence-audit-test.cjs',
+  'art-offline-test.cjs', 'style-rules-test.cjs', 'feedback-test.cjs', 'style-evidence-audit-test.cjs',
   'shop-test.cjs', 'order-planner-test.cjs', 'order-planner-audit-test.cjs',
   'pwa-test.cjs', 'pwa-client-test.cjs', 'integration-test.cjs',
   'browser-runner-test.cjs',

@@ -15,8 +15,8 @@ const compare=(a,b)=>{
  for(let i=0;i<a.rank.length;i++)if(a.rank[i]!==b.rank[i])return b.rank[i]-a.rank[i];
  return cmp(key(a.ids),key(b.ids));
 };
-function find(items,lane,{locks={},current={},tuck='unspecified',limit=3}={}){
- const results=[],rejected=new Map();let bounded=false,checked=0;
+function find(items,lane,{locks={},current={},tuck='unspecified',limit=3,feedback}={}){
+ const results=[],rejected=new Map();let bounded=false,checked=0,avoided=0;const prefs=W.feedback.index(feedback);
  const fail=reason=>({results:[],reason,checked,bounded});
  if(!W.lanes.includes(lane)||!O.tuckValues.includes(tuck))return fail('Choose a supported occasion and tuck setting.');
  const pool=items.filter(W.usable),byId=new Map(pool.map(g=>[g.id,g]));
@@ -62,9 +62,10 @@ function find(items,lane,{locks={},current={},tuck='unspecified',limit=3}={}){
    const matched=[t,b,s,...fixed,...extra],ids=Object.fromEntries(roles.map(r=>[r,matched.find(g=>O.slotFor(g)===r)?.id||null]));
    const ev=S.evaluate(matched,lane,O.make(ids,tuck));checked++;
    if(!ev.ok){const reason=ev.reasons[0];rejected.set(reason,(rejected.get(reason)||0)+1);continue;}
+   const pref=W.feedback.assess(prefs,matched,lane,tuck);if(pref?.avoid){avoided++;continue;}
    const dropped=optional.filter(r=>current[r]&&!ids[r]&&!locked[r]).map(r=>byId.get(current[r])?.name||names[r]);
-   const notes=[...ev.notes,...(dropped.length?['Left out unlocked '+dropped.join(', ')+' to find a supported option. Add them back manually if desired.']:[])];
-   const hit={ids,reasons:ev.reasons,notes,recipe:ev.recipe,recipeName:ev.recipeName,rank:[extra.length,...ev.rank]};
+   const notes=[...ev.notes,...(pref?.notes||[]),...(dropped.length?['Left out unlocked '+dropped.join(', ')+' to find a supported option. Add them back manually if desired.']:[])];
+   const hit={ids,reasons:ev.reasons,notes,recipe:ev.recipe,recipeName:ev.recipeName,rank:[extra.length,...(pref?[Number(pref.liked),Number(pref.favorite)]:[]),...ev.rank]};
    if(!best||compare(hit,best)<0)best=hit;
    // Variants are sorted by number kept. Once a strictly smaller subset
    // begins it cannot outrank the current valid variant.
@@ -72,7 +73,7 @@ function find(items,lane,{locks={},current={},tuck='unspecified',limit=3}={}){
   }
   if(best){results.push(best);results.sort(compare);if(results.length>max)results.pop();}
  }
- const reason=[...rejected].sort((a,b)=>b[1]-a[1]||cmp(a[0],b[0]))[0]?.[0]||'No combination met the current rule checks.';
+ const reason=avoided?'Rule-compatible options were found, but all were marked Not for me for this occasion. Turn off feedback-based suggestions, change the request, or style manually.':[...rejected].sort((a,b)=>b[1]-a[1]||cmp(a[0],b[0]))[0]?.[0]||'No combination met the current rule checks.';
  // Rank is an internal ordinal, never a displayable score or confidence.
  return {results:results.map(({rank,...r})=>r),reason:results.length?null:reason+(bounded?' Search was limited to 20 candidates per unlocked core slot.':''),checked,bounded};
 }

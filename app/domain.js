@@ -133,7 +133,7 @@ function canonicalIds(o){return Object.fromEntries(slots.map(r=>[dataRole(r),o[r
 function suggestOwned(w,{another=false,quiet=false}={}){
  const lane=lanesByIntent[w.intent],current=canonicalIds(w.outfit);
  const locks=Object.fromEntries(w.locked.map(r=>[dataRole(r),w.outfit[r]]));
- const outcome=WardrobeMatcher.find(w.items.map(g=>g.canonical),lane,{locks,current,tuck:w.tuck});
+ const outcome=WardrobeMatcher.find(w.items.map(g=>g.canonical),lane,{locks,current,tuck:w.tuck,feedback:record?.data?.feedback});
  if(!outcome.results.length){
   if(!quiet){w.match={status:'none',reason:outcome.reason};w.requestMissing=true;}
   return 'none';
@@ -145,7 +145,8 @@ function suggestOwned(w,{another=false,quiet=false}={}){
  w.constructionNotice=removed.length?'Left out unlocked '+removed.join(', ')+' to find a supported option. Add back manually if desired.':'';
  w.outfit={...blank(),...Object.fromEntries(slots.map(r=>[r,result.ids[dataRole(r)]]))};
  w.manual=false;w.requestMissing=false;
- w.match={status:'suggested',lane,lookKey:ownedLookKey(selectedPieces(w),constructionOf(w)),reasons:result.reasons,notes:result.notes,recipe:result.recipe,recipeName:result.recipeName,bounded:outcome.bounded};
+ const lookKey=ownedLookKey(selectedPieces(w),constructionOf(w)),shownAt=w.match?.lookKey===lookKey&&w.match.lane===lane?w.match.shownAt:null;
+ w.match={status:'suggested',lane,lookKey,shownAt,reasons:result.reasons,notes:result.notes,recipe:result.recipe,recipeName:result.recipeName,bounded:outcome.bounded};
  // New outfits use original-photo Layout unless a supported mannequin
  // was already selected; actual worn photos belong to matching snapshots.
  if(w.view==='Worn'||w.view==='Mannequin'&&!imageKey(w.outfit,'own',w))w.view='Layout';
