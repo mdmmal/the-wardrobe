@@ -170,7 +170,7 @@ function equivalenceControl(f,disabled){
 }
 function catalogDropdown(f,key,label,options,disabled){
  const value=f.details?.[key]||'';
- return '<label class="catalog-option"><span>'+esc(label)+'</span><select data-catalog-field="'+attr(key)+'" aria-label="'+attr(label)+'"'+disabled+'><option value="">Not specified</option>'+options.map(v=>'<option value="'+attr(v)+'"'+(v===value?' selected':'')+'>'+esc(C.label(v))+'</option>').join('')+'</select></label>';
+ return '<label class="catalog-option"><span>'+esc(label)+'</span><select id="catalog-field-'+attr(key)+'" data-catalog-field="'+attr(key)+'" aria-label="'+attr(label)+'"'+disabled+'><option value="">Not specified</option>'+options.map(v=>'<option value="'+attr(v)+'"'+(v===value?' selected':'')+'>'+esc(C.label(v))+'</option>').join('')+'</select></label>';
 }
 function referenceControl(f,disabled){
  if(!f.role)return '';

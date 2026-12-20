@@ -217,7 +217,7 @@ function output(report){
  console.log('Evidence: '+path.relative(process.cwd(),dest));
 }
 function parseArgs(flags){
- const engine=flags.includes('--webkit')?'webkit':'chromium',ids=[...scenarios.map(([id])=>id),'pwa'];
+ const engine=flags.includes('--webkit')?'webkit':'chromium',ids=[...scenarios.map(([id])=>id),'accessibility','pwa'];
  const only=flags.filter(x=>x.startsWith('--only=')),overrides=flags.filter(x=>x.startsWith('--chromium-executable='));
  if(only.length>1||overrides.length>1||flags.some(x=>!['--webkit','--preflight'].includes(x)&&!x.startsWith('--only=')&&!x.startsWith('--chromium-executable=')))throw Error('Usage: node app/browser-runner.cjs [--webkit] [--preflight] [--only=catalog,pwa] [--chromium-executable=/absolute/path]');
  const selected=only.length?only[0].slice(7).split(','):ids;
@@ -228,7 +228,7 @@ function parseArgs(flags){
 }
 async function main(){
  const {engine,selected,focused,preflight,override}=parseArgs(process.argv.slice(2));
- const results=[...scenarios.map(([id])=>({id,status:'not-run'})),{id:'pwa',status:'not-run'}];
+ const results=[...scenarios.map(([id])=>({id,status:'not-run'})),{id:'accessibility',status:'not-run'},{id:'pwa',status:'not-run'}];
  const report={date:new Date().toISOString(),engine,platform:process.platform,sourceBuild:null,browserVersion:null,binary:override?'explicit Chromium override':'Playwright-managed',selected,focused,results,scope:'synthetic localhost; not target phone or released app'};
  let browser,server;
  try{
@@ -243,8 +243,14 @@ async function main(){
    if(!selected.includes(scenario[0]))continue;
    results[i]=await runHarness(browser,server,scenario);console.log(results[i].status.toUpperCase()+' '+results[i].id+(results[i].error?': '+results[i].error:''));
   }
+  if(selected.includes('accessibility')){
+   const a11y=await require('./accessibility-native-test.cjs').runAccessibility(browser,server);
+   results[scenarios.length]=a11y;
+   console.log(a11y.status.toUpperCase()+' accessibility'+(a11y.error?': '+a11y.error:''));
+   if(a11y.log)console.log(a11y.log);
+  }
   if(selected.includes('pwa')){
-   results[scenarios.length]=await runPwa(browser,server,fixtures);
+   results[scenarios.length+1]=await runPwa(browser,server,fixtures);
    const pwa=results.at(-1);
    console.log(pwa.status.toUpperCase()+' pwa'+(pwa.error?': '+pwa.error:''));
    if(pwa.log)console.log(pwa.log);

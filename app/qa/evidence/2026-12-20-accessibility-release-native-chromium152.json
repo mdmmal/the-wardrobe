@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-20T10:09:18.169Z",
+  "scope": "Exact seven-file production bundles; synthetic disposable localhost browser only; not release publication or target phone",
+  "browserVersion": "152.0.7977.0",
+  "binary": "explicit Chromium override",
+  "prior": {
+    "build": "41741e1e150cfb7ebd54",
+    "hashes": {
+      "app-shell.txt": "7073392ebb5475bcd8a0f7bbe9197eb3548eab8a3be9801ef5d15663464f4b49",
+      "icon-180.png": "b4637b347d49280c46b9ac214831df503c55c7116244beeaae8805a879f94ff2",
+      "icon-192.png": "2823c9fbb5f001ffae38d8dba3e6a724de62d7f88b6bf39937104d4a6f466349",
+      "icon-512.png": "49f71d0d56bcaefc7f9b834418cb36f3a040151429ebec848567a3206c710ce2",
+      "index.html": "7073392ebb5475bcd8a0f7bbe9197eb3548eab8a3be9801ef5d15663464f4b49",
+      "manifest.webmanifest": "f06f3b0e9ae09b4b8699c0cfa658e9b46648b89b418f42b92b0b3deaefbd8561",
+      "sw.js": "336498a09c757370d5b951b726926ecd0cc563501a63e710c1111445bfd9c2b5"
+    }
+  },
+  "current": {
+    "build": "2406a63d3a82b59685e8",
+    "hashes": {
+      "app-shell.txt": "d4057fa7f45de2bd32be65e70add6ade6504476209d2a9be10237269d39bc0fd",
+      "icon-180.png": "b4637b347d49280c46b9ac214831df503c55c7116244beeaae8805a879f94ff2",
+      "icon-192.png": "2823c9fbb5f001ffae38d8dba3e6a724de62d7f88b6bf39937104d4a6f466349",
+      "icon-512.png": "49f71d0d56bcaefc7f9b834418cb36f3a040151429ebec848567a3206c710ce2",
+      "index.html": "d4057fa7f45de2bd32be65e70add6ade6504476209d2a9be10237269d39bc0fd",
+      "manifest.webmanifest": "f06f3b0e9ae09b4b8699c0cfa658e9b46648b89b418f42b92b0b3deaefbd8561",
+      "sw.js": "db8766f7a72d434ba68ea6b2940c6a56088d6f385bf1f132b780d2832d7a9c29"
+    }
+  },
+  "checks": [
+    "exact pinned v3 shell installed; three distinct synthetic photos and UI-created saved/worn history committed in native IndexedDB",
+    "mixed old/new network bundle rejected by real worker; prior verified cache and exact record preserved",
+    "full current bundle waits; prior controlled clients retain old exact build and unchanged storage",
+    "actual current release activates, reads the prior native record without writing and renders intact saved/worn history",
+    "cold offline actual current shell writes sticky marker 4 via rating UI, preserving every prior photo byte and history field",
+    "exact v3 rollback refuses protected native record and direct older load/save attempts; no reset, revision or byte change",
+    "forward-compatible exact bundle recovers full record and visible rating after rejected older rollback",
+    "explicit clear and cold reopen retain marker 4 and all original bytes/history; no uncaught page errors"
+  ],
+  "errors": [],
+  "status": "pass",
+  "transport": {
+    "requests": 38,
+    "denied": 2
+  }
+}

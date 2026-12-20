@@ -14,7 +14,7 @@ const vm=require('node:vm');
   assert(evaluate(old,true,{}));assert(!evaluate(newBuild,true,{}));assert(!evaluate(old,false,{}));assert(!evaluate(old,true,null));
  }},old);assert(waitCalled);
  assert.deepEqual(parseArgs(['--only=catalog,pwa']).selected,['catalog','pwa']);
- assert.equal(parseArgs([]).selected.length,10);assert.equal(parseArgs(['--webkit']).engine,'webkit');
+ assert.equal(parseArgs([]).selected.length,11);assert.deepEqual(parseArgs(['--only=accessibility']).selected,['accessibility']);assert.equal(parseArgs(['--webkit']).engine,'webkit');
  assert.throws(()=>parseArgs(['--only=pwa,pwa']),/duplicate/);assert.throws(()=>parseArgs(['--only=unknown']),/Unknown/);
  assert.equal(parseArgs(['--chromium-executable='+path.resolve('chromium')]).override,path.resolve('chromium'));assert.throws(()=>parseArgs(['--chromium-executable=relative']),/absolute/);assert.throws(()=>parseArgs(['--webkit','--chromium-executable='+path.resolve('chromium')]),/only with Chromium/);
  assert.notEqual(old,newBuild);assert.equal(verifyShell(base),old,'The original fixture was not mutated');
