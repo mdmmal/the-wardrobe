@@ -1,0 +1,179 @@
+{
+  "status": "pass",
+  "sourceCommit": "2fb4d2460d0200d56e5b45f53bef4048c958d02f",
+  "priorCommit": "665496c56d46ac51e45041bbbad4f6a8210bc519",
+  "environment": {
+    "platform": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "pillow": "13.0.0",
+    "node": "v24.24.0",
+    "playwright": "1.62.1",
+    "canvas": "0.1.100"
+  },
+  "releases": {
+    "current-candidate": {
+      "build": "ca66f422e74fd23cf72e",
+      "files": {
+        "app-shell.txt": {
+          "bytes": 6570194,
+          "sha256": "aa1bd6cd1df4d4529411ca00a3f9e6c09b88980ba9fcb951e3a8f48f2d32b1cf"
+        },
+        "icon-180.png": {
+          "bytes": 2887,
+          "sha256": "b4637b347d49280c46b9ac214831df503c55c7116244beeaae8805a879f94ff2"
+        },
+        "icon-192.png": {
+          "bytes": 3136,
+          "sha256": "2823c9fbb5f001ffae38d8dba3e6a724de62d7f88b6bf39937104d4a6f466349"
+        },
+        "icon-512.png": {
+          "bytes": 9161,
+          "sha256": "49f71d0d56bcaefc7f9b834418cb36f3a040151429ebec848567a3206c710ce2"
+        },
+        "index.html": {
+          "bytes": 6570194,
+          "sha256": "aa1bd6cd1df4d4529411ca00a3f9e6c09b88980ba9fcb951e3a8f48f2d32b1cf"
+        },
+        "manifest.webmanifest": {
+          "bytes": 378,
+          "sha256": "f06f3b0e9ae09b4b8699c0cfa658e9b46648b89b418f42b92b0b3deaefbd8561"
+        },
+        "sw.js": {
+          "bytes": 5335,
+          "sha256": "262055ddf433fcdf5204b8f9952b62ecf3689ba5d4b8de2c9be804f96c0cf247"
+        }
+      },
+      "sourceCommit": "2fb4d2460d0200d56e5b45f53bef4048c958d02f"
+    },
+    "prior-v3-reference-only": {
+      "build": "41741e1e150cfb7ebd54",
+      "files": {
+        "app-shell.txt": {
+          "bytes": 6402354,
+          "sha256": "7073392ebb5475bcd8a0f7bbe9197eb3548eab8a3be9801ef5d15663464f4b49"
+        },
+        "icon-180.png": {
+          "bytes": 2887,
+          "sha256": "b4637b347d49280c46b9ac214831df503c55c7116244beeaae8805a879f94ff2"
+        },
+        "icon-192.png": {
+          "bytes": 3136,
+          "sha256": "2823c9fbb5f001ffae38d8dba3e6a724de62d7f88b6bf39937104d4a6f466349"
+        },
+        "icon-512.png": {
+          "bytes": 9161,
+          "sha256": "49f71d0d56bcaefc7f9b834418cb36f3a040151429ebec848567a3206c710ce2"
+        },
+        "index.html": {
+          "bytes": 6402354,
+          "sha256": "7073392ebb5475bcd8a0f7bbe9197eb3548eab8a3be9801ef5d15663464f4b49"
+        },
+        "manifest.webmanifest": {
+          "bytes": 378,
+          "sha256": "f06f3b0e9ae09b4b8699c0cfa658e9b46648b89b418f42b92b0b3deaefbd8561"
+        },
+        "sw.js": {
+          "bytes": 5335,
+          "sha256": "336498a09c757370d5b951b726926ecd0cc563501a63e710c1111445bfd9c2b5"
+        }
+      },
+      "sourceCommit": "665496c56d46ac51e45041bbbad4f6a8210bc519"
+    }
+  },
+  "sameHostCleanSourceRebuilds": 2,
+  "currentProductionFilesByteIdentical": 7,
+  "exactPriorIndexHashMatched": true,
+  "archive": {
+    "bytes": 18616397,
+    "sha256": "00635e7b6b3e4ada081281835da507c248e6cdd5bab3ea7fee775cf4ebc1e1b8",
+    "members": 17,
+    "exactReleaseFilesCompared": 14,
+    "repeatArchiveByteIdentical": true,
+    "nativeEvidenceSHA256": "303f97b51c3a0825028fc3c330c8ed8eb092d68da6bd9ee37b32f98c16d69518",
+    "privateSaveReceiptStatus": "succeeded",
+    "privateSaveSizeMatches": true,
+    "savedBytesDownloadedAgain": false
+  },
+  "packagerRefusals": [
+    {
+      "case": "extra-file",
+      "status": "refused",
+      "exitCode": 1,
+      "noArchiveWritten": true,
+      "reason": "ValueError: Release must contain exactly seven regular files, no QA, art packs or data"
+    },
+    {
+      "case": "symlink",
+      "status": "refused",
+      "exitCode": 1,
+      "noArchiveWritten": true,
+      "reason": "ValueError: Release must contain exactly seven regular files, no QA, art packs or data"
+    },
+    {
+      "case": "corrupt-worker-digest",
+      "status": "refused",
+      "exitCode": 1,
+      "noArchiveWritten": true,
+      "reason": "ValueError: Worker digest map does not match exact files"
+    },
+    {
+      "case": "wrong-evidence",
+      "status": "refused",
+      "exitCode": 2,
+      "noArchiveWritten": true,
+      "reason": "release-archive.py: error: Native rehearsal evidence must pass for these exact two bundles"
+    },
+    {
+      "case": "failed-evidence",
+      "status": "refused",
+      "exitCode": 2,
+      "noArchiveWritten": true,
+      "reason": "release-archive.py: error: Native rehearsal evidence must pass for these exact two bundles"
+    },
+    {
+      "case": "existing-output",
+      "status": "refused",
+      "exitCode": 2,
+      "outputPreserved": true,
+      "reason": "release-archive.py: error: Output must be a new ZIP; do not overwrite an earlier release archive"
+    }
+  ],
+  "source": {
+    "commandsPassed": 34,
+    "commandsFailed": 0,
+    "passLines": 136
+  },
+  "browser": {
+    "name": "Chromium",
+    "version": "152.0.7977.0",
+    "scenariosPassed": 11,
+    "scenariosFailed": 0,
+    "checks": 372,
+    "qaBuild": "4800a8a5b7c2e93721d8",
+    "binary": "explicit override"
+  },
+  "nativeReleaseChecks": 8,
+  "hostedCI": {
+    "runId": 50625583119,
+    "status": "completed",
+    "conclusion": "failure",
+    "jobsWithStepsReturned": 0,
+    "jobLogResults": "404 for all three; no passing hosted evidence"
+  },
+  "webkit": "not run; managed binary absent",
+  "ownerDevice": "not run",
+  "ownerDataIncluded": false,
+  "productionDeployment": false,
+  "concurrentTestOnlyHead": {
+    "commit": "57d03e87adbb736f61b57fbe89394523b8b99974",
+    "sameExactSevenProductionFiles": true,
+    "sourceCommandsPassed": 34,
+    "sourcePassLines": 136,
+    "browserScenariosPassed": 11,
+    "browserChecks": 372,
+    "browserVersion": "152.0.7977.0",
+    "qaBuild": "4800a8a5b7c2e93721d8",
+    "nativeRehearsalReusedByExactByteMatch": true
+  }
+}

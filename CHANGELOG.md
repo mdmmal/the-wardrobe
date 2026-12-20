@@ -1,3 +1,7 @@
+# Phase 8 current private recovery archive refresh (December 20, 2026)
+- Rebuilt exact pinned prior v3 and latest source 2fb4d24 from clean copies; current seven production files byte-identical across clean and current builds. Fresh source 34/34 / 136 PASS lines, exact reader/worker simulations, alternate Chromium 152.0.7977.0 11/11 / 372 checks, actual exact-release recovery 8/8.
+- Private new ca66f422e74fd23cf72e recovery archive saved, 17/17 ZIP members independently reopened, 14 production files exact, deterministic second ZIP and six intentional invalid-input refusals. Docs/78. Existing private Site/art/runtime unchanged. 8.9 local checkpoint complete but PART until deployment/device acceptance; no new independent feature work justified; next real owner/device/trial and approved art gates.
+
 # Phase 3/4 historical cache recovery regression (December 20, 2026)
 - Extended native history runner: corrupt old shared master while newer cached master is valid; old history refuses substitution, actual Settings repairs only one old file; real confirmed old-cache removal and exact seven-file re-download restore old Saved/Worn golden replay with zero offline requests or wardrobe writes. Eight check groups / 15 frames, no browser errors. No runtime, art approval, schema or release changes; docs/77 follow-up.
 

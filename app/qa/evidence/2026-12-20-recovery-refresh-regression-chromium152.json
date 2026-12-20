@@ -1,0 +1,683 @@
+{
+  "date": "2026-12-20T12:35:26.001Z",
+  "engine": "chromium",
+  "platform": "linux",
+  "sourceBuild": "4800a8a5b7c2e93721d8",
+  "browserVersion": "152.0.7977.0",
+  "binary": "explicit Chromium override",
+  "selected": [
+    "foundation",
+    "intake",
+    "catalog",
+    "construction",
+    "matcher",
+    "shop",
+    "looks",
+    "mannequin",
+    "art-offline",
+    "accessibility",
+    "pwa"
+  ],
+  "focused": false,
+  "results": [
+    {
+      "id": "foundation",
+      "status": "pass",
+      "checks": 14,
+      "log": "PASS new database initializes exactly once\nPASS atomic first save\nPASS close/reopen retains records\nPASS original photo bytes retained\nPASS stale revision cannot overwrite new data\nPASS sample data rejected before write\nPASS failed writes preserve state and history\nPASS backup decodes including actual blob records\nPASS unknown backup schema rejected\nPASS validated restore commits\nPASS native transaction abort after successful put rejects\nPASS native aborted transaction retains prior revision and bytes\nPASS native same-revision concurrent writers cannot both commit\nPASS existing missing record cannot silently become empty\nALL BROWSER CHECKS PASSED\nMozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/152.0.7977.0 Safari/537.36\n",
+      "errors": []
+    },
+    {
+      "id": "intake",
+      "status": "pass",
+      "checks": 93,
+      "log": "PASS new piece requires photo, category and color\nPASS quick color choices display visible swatches\nPASS expanded colors are visual swatches with readable labels\nPASS selected extended color remains visible in intake\nPASS expanded palette shows selected color state\nPASS unrecognized image is refused before decode, retains metadata and blocks empty photo save\nPASS damaged PNG refusal retains draft metadata and blocks empty photo save\nPASS valid PNG previews and enables save\nPASS cancel stalled preparation releases decoder without changing retained preview\nPASS late original decode cannot reopen cancelled editor or write\nPASS cancel stalled color sampler releases decoder and ignores late failure\nPASS guides visible with native picker and no implicit camera request\nPASS category-specific outline selectable\nPASS denied permission offers native fallback\nPASS cancel preserves accepted original\nPASS preview retains full synthetic camera aspect\nPASS review preserves full frame and stops camera\nPASS clean JPEG review includes corners and center without guide\nPASS cancel captured review leaves draft original\nPASS preview retains full synthetic camera aspect\nPASS review preserves full frame and stops camera\nPASS clean JPEG review includes corners and center without guide\nPASS explicit capture acceptance changes draft only\nPASS center photo sample offers actual swatch and close navy family\nPASS cancel photo sampling does not assign a color\nPASS closed sampler releases its pixel canvas\nPASS only explicit suggestion confirmation changes existing color\nPASS oversized replacement retains accepted original\nPASS unsupported HEIC is explained without losing accepted original\nPASS mismatched container/declared type refuses replacement\nPASS large dimensions refused before native decoder\nPASS missing MIME accepted for verified PNG bytes\nPASS EXIF orientation decoded once in actual browser\nPASS prepared preview retains visually oriented red quadrant\nPASS cancel stalled encoding releases canvas and keeps original\nPASS late encoded frame cannot change draft or write\nPASS encoder timeout restores usable editor and explains retry\nPASS late timeout result cannot become accepted framing\nPASS retry succeeds with separate derivative and no database write\nPASS suggested crop changes only preview edges\nPASS undo suggestion restores framing without database writes\nPASS plain contrasting background offers reviewed cutout; restore background to suggest crop\nPASS inspection highlights removed pixels separately and blocks apply\nPASS return to cutout before applying\nPASS restoring the background does not change the original\nPASS framing edge control reports crop\nPASS rotation preserves selected crop\nPASS cancel leaves original selected\nPASS cutout can be created after safe crop\nPASS failed replacement retains the accepted prepared preview\nPASS framed preview is labeled separately\nPASS cutout tone can be compared and confirmed\nPASS declining cutout color leaves previous color intact\nPASS eight synthetic garments saved, no inferred equivalents\nPASS original photo bytes preserved\nPASS prepared derivative persisted separately from original\nPASS prepared photos commit the record compatibility fence without upgrading the IndexedDB database\nPASS optional fit and occasion retained\nPASS same-origin reload repopulates eight real-mode cards\nPASS stored item exposes original photo\nPASS view original after reload\nPASS category filter shows two shoes\nPASS search combines with category\nPASS search no-results state\nPASS changed draft requires discard confirmation\nPASS keep editing returns to form\nPASS saved and worn records are separate snapshots\nPASS edit loads stored metadata and original photo\nPASS closing reopened cutout releases both decoder leases without changing accepted derivative\nPASS late accepted-derivative decode cannot reopen editor or write\nPASS accepted derivative failure offers retry and retains prior draft\nPASS old cutout has honest review state without regenerated mask\nPASS unchanged framing retains existing derivative URL\nPASS unchanged edit cancels without confirmation\nPASS edit updates same item with replacement photo\nPASS replacement clears framing only on live item; historical framing retained\nPASS old snapshot photo/name and worn photo immutable\nPASS changed outfit not mistaken for old saved snapshot\nPASS changed garment does not reuse obsolete worn photo\nPASS category change clears invalid selected slot and lock\nPASS unavailable state visible in active closet\nPASS unavailable piece removed from draft and lock\nPASS archive impact explicit\nPASS archive hides piece from active closet\nPASS restore retains previous unavailable status\nPASS piece restores and becomes available explicitly\nPASS stale write visibly fails and draft survives\nPASS failed save creates no record\nPASS explicit refresh keeps draft\nPASS retry retains concurrent edit and adds draft once\nPASS example closet remains separate\nPASS owned closet remains separate after workspace switch\nPASS 390px viewport has no document-level horizontal overflow\nALL INTAKE UI CHECKS PASSED\nMozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/152.0.7977.0 Safari/537.36\n",
+      "errors": []
+    },
+    {
+      "id": "catalog",
+      "status": "pass",
+      "checks": 38,
+      "log": "PASS existing on-disk schema-1 record loads without rewriting IDs or revision\nPASS old real-mode closet appears\nPASS typed model suggestion is explicit and nonmutating\nPASS role/type filtered image-first reference choices explicitly not owned\nPASS selected visual reference clearly separated from original photo\nPASS explicit reference saves original photo and model; no art mapping inferred\nPASS legacy historical equivalence and worn photo survive first write\nPASS catalog model/reference text searchable after reload\nPASS editing the saved garment restores its explicit reference in the active form\nPASS changing cut invalidates current reference rather than silently remapping\nPASS edit retains same owned ID and clears stale mapping\nPASS manually browsed conflicting cut remains reference-only; on-body confirmation unavailable\nPASS removing reference clears conflict explanation\nPASS conflicting-reference draft did not write closet data\nPASS 390px viewport no document overflow\nPASS facets available in owned active closet without changing original category grid\nPASS draft color swatch and combined controls do not apply before confirmation\nPASS five intersecting recorded facets filter exact garment\nPASS focus returns to the filter control after apply\nPASS cancelling facet draft preserves applied results\nPASS contradictory filters show honest empty result with clear action\nPASS clear resets search, category and advanced facets\nPASS recorded model choices normalize casing and space and exclude archived collection\nPASS model facet never infers actual model from reference-only shoe\nPASS reference-only filter distinct from registered or legacy equivalent\nPASS details distinguish original photo and non-renderable reference\nPASS historical unavailable artwork link never marked confirmed\nPASS confirmed mapping filter includes only explicit legacy equivalents in default build\nPASS category change recomputes result while retaining mapping filter\nPASS availability facet excludes archived and available records\nPASS archived collection clears active filters\nPASS archived collection has no misleading availability choice\nPASS filter dialog reflows at 320 CSS pixels\nPASS archive model filter uses archived records only\nPASS text search intersects recorded type facet\nPASS sample closet remains isolated and retains original browse controls\nPASS workspace switch clears private session facets\nPASS all browse actions leave native record revision, metadata, original and historical bytes unchanged\nALL CATALOG UI CHECKS PASSED\nMozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/152.0.7977.0 Safari/537.36\n",
+      "errors": []
+    },
+    {
+      "id": "construction",
+      "status": "pass",
+      "checks": 17,
+      "log": "PASS actual schema-2 IndexedDB fixture loads into schema 3 without loss\nPASS all nine selected original photos coexist in Layout\nPASS unsupported state falls back honestly\nPASS explicit unsupported mannequin view explains fallback\nPASS shoe swap preserves tuck, locks and accessories\nPASS incompatible belt/track swap blocked with reason\nPASS blocked swap leaves bottom unchanged\nPASS new structured history and old snapshots both persisted\nPASS different tuck saves distinct look without changing history\nPASS clear draft leaves closet intact\nPASS undo restores exact styling\nPASS historical look restores details after browser reload\nPASS reuse loads all pieces and tuck\nPASS typed recipe keeps deliberate tuck, belt and tie\nPASS recipe rationale and limitation visible\nPASS actual versioned style provenance saved with worn outfit\nPASS 390px viewport no document-level horizontal overflow\nALL CONSTRUCTION UI CHECKS PASSED\nMozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/152.0.7977.0 Safari/537.36\n",
+      "errors": []
+    },
+    {
+      "id": "matcher",
+      "status": "pass",
+      "checks": 39,
+      "log": "PASS boot produces real owned suggestion\nPASS owned suggestion displays original photo, not fictional art\nPASS actual rule rationale and limitation disclosed\nPASS try another changes unlocked bottom, keeps two locks\nPASS unavailable absent and alternative disabled under lock\nPASS four locked slots retained in valid result\nPASS rule-checked saved and worn snapshots persist\nPASS conflicting occasion abstains and preserves every slot and lock\nPASS no-match disables unsupported progress\nPASS abstention explains narrow rules\nPASS manual fallback preserves draft and locks\nPASS chooser identifies rule-compatible or manual options\nPASS one-slot swap preserves other selections\nPASS unsupported mannequin clearly offers Layout\nPASS manual wear distinguished from previous suggestion\nPASS locked accessory conflicts independently\nPASS unlock and remove conflict yields supported refined result\nPASS unavailable last refined footwear produces honest abstention\nPASS rating available only for actual owned checked suggestion; no implicit tracking\nPASS cancel rating performs no write\nPASS explicit rating commits sticky v4, opt-in remains off, exact outfit history unchanged\nPASS feedback log reports actual rating and reason without implying wear\nPASS user explicitly enables feedback-based suggestions\nPASS enabled matcher avoids exact previously rejected outfit and offers checked alternative\nPASS Wearable rating is separate from actual saved and worn history\nPASS same exact outfit and day corrects rating instead of multiplying votes\nPASS favorite garment is explicit and reflected in local details\nPASS preferences and exact-avoid behavior survive native reload\nPASS feedback log fits narrow viewport and shows real counts/favorites\nPASS actual private JSON and compact exports protect feedback with distinct compatibility markers\nPASS explicit clear removes preferences only and retains sticky fence plus history\nPASS feedback-free export remains ordinary legacy JSON\nPASS feedback JSON previews counts without writing\nPASS confirmed JSON restores exact ratings and favorites\nPASS confirmed JSON preserves canonical historical metadata and all photo bytes\nPASS legacy replacement removes prior feedback rather than silently retaining it\nPASS actual compact restore retains feedback and exact recorded history\nPASS example workspace cannot record owned feedback\nPASS owned feedback persists independently of sample workspace\nALL MATCHER UI CHECKS PASSED\nMozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/152.0.7977.0 Safari/537.36\n",
+      "errors": []
+    },
+    {
+      "id": "shop",
+      "status": "pass",
+      "checks": 36,
+      "log": "PASS empty real closet abstains\nPASS manual search available during abstention\nPASS sample explicitly isolated\nPASS sample empty category can return to real targets\nPASS return to own workspace\nPASS everyday has no purchase justification\nPASS real occasion gap with named owned complement evidence\nPASS target image explicitly hypothetical\nPASS outfit contains two original owned photos and one target illustration\nPASS actual checked search phrase and reasons\nPASS comparison uses compact garment grid at 390px\nPASS comparison preserves complements and honestly labels different occasion\nPASS Shop occasion independent of Style\nPASS no target persisted or worn by recommendation and comparison\nPASS optional layer not described as necessary\nPASS optional comparison with complete owned base\nPASS unavailable duplicate still suppresses purchase\nPASS incomplete category metadata abstains\nPASS missing required complement explains abstention\nPASS typed references expand the original six templates\nPASS found-piece validation stays in sheet\nPASS found piece is explicitly hypothetical and not an illustration\nPASS refined found sneaker height is not assumed\nPASS near-duplicate found piece flags actual owned item\nPASS order planner stays within Shop and is session-local\nPASS single-store constraint explicitly recorded\nPASS observed offer produces grouped merchandise, shipping and total\nPASS lock is explicit and reversible\nPASS same-store replacement abstains without another suitable variant\nPASS explicit reconsider restores original offer\nPASS provably unmet minimum rejects basket despite unknown before/after basis\nPASS shipping fee proven when both possible bases are below free-shipping threshold\nPASS order page at 390px has no document overflow\nPASS original category-first Shop remains accessible\nPASS reload clears all order data without local closet mutation\nPASS typed targets and found checks never persist\nALL SHOP UI CHECKS PASSED\nMozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/152.0.7977.0 Safari/537.36\n",
+      "errors": []
+    },
+    {
+      "id": "looks",
+      "status": "pass",
+      "checks": 66,
+      "log": "PASS boot yields owned suggestion on existing data\nPASS save distinct from worn\nPASS saved thumbnail contains all three decoded original photos, including shoes\nPASS look date and representation have separate readable lines\nPASS saved detail contains all three original photos\nPASS wear persisted and undo reachable\nPASS undo wear leaves saved look\nPASS worn thumbnail before photo attachment contains complete layout and readable metadata\nPASS worn detail before photo attachment contains all original photos\nPASS worn photo has visible keyboard button, historical context\nPASS invalid worn photo does not mutate snapshot\nPASS actual worn original photo saved byte-for-byte\nPASS worn photo explicitly displayed\nPASS failed replacement retains actual photo\nPASS matching garment revision displays actual worn photo in Style\nPASS editing live item leaves saved and worn names immutable\nPASS photo replacement preserves original historical garment bytes\nPASS edited outfit cannot display stale worn photo\nPASS reuse warns about changed current versions and clearing draft locks\nPASS reuse loads actual current garment manually, not historical copy\nPASS remove saved entry with undo\nPASS undo restores exact saved snapshot ID\nPASS unavailable historical piece blocks full reuse\nPASS worn photo persists across application restart\nPASS settings shows backup budget/privacy and keyboard-accessible restore\nPASS native browser storage estimate shown honestly and separate from backup capacity\nPASS opening settings never requests protection; low browser quota only warns\nPASS request uses explicit action, does not block unrelated application actions\nPASS pending request cannot duplicate on settings reopen\nPASS persistence refusal leaves closet untouched and retry available\nPASS granted protection and updated quota shown; obsolete low-storage warning cleared\nPASS stale estimate cannot overwrite newer health status\nPASS unsupported/rejected APIs remain honest; storage check performs no wardrobe writes\nPASS ordinary legacy-compatible backup retains its JSON wrapper\nPASS export initiates valid file with latest committed revision\nPASS actual exported file includes saved/worn history and exact photo bytes\nPASS invalid file rejected before confirmation and mutation\nPASS valid JSON with corrupt photo rejected before write\nPASS cancel active validation keeps current data and no restore candidate\nPASS valid backup previews counts without write\nPASS Escape cancels restore without write\nPASS close cancels confirmation and retains current records\nPASS stale restore cannot overwrite newer local data\nPASS explicit validated replacement commits successfully\nPASS export/restore/restart preserves exact worn bytes and original snapshot IDs\nPASS latest exported metadata restored\nPASS modal tab starts on visible close button\nPASS shared legacy ID still resolves worn entry, not saved entry\nPASS shared ID removal only affects selected collection\nPASS shared ID undo restores worn entry\nPASS navigation rerender keeps visible logical focus\nPASS dialog initial focus moves to sheet\nPASS close returns to opening settings control\nPASS 320px style controls fit their horizontal scroll region\nPASS 320px backup settings sheet has no horizontal overflow\nPASS optional compact export deduplicates exact history bytes and uses distinct extension\nPASS corrupt compact bytes rejected without a restore candidate or write\nPASS three distinct multi-megabyte native JPEGs used for capacity test\nPASS fixture approaches old JSON cap without exceeding it\nPASS actual wear crosses legacy capacity only with sticky v3 record and compact guard\nPASS settings discloses when the legacy JSON budget is exceeded\nPASS standard backup automatically selects compact when JSON no longer fits\nPASS native compact import preserves all 27 exact original and historical photo positions\nCAPACITY JSON 109289208 bytes; compact 9115699 bytes; worn 8\nPASS compact restore validates before replacement\nPASS actual compact restore persists full history and v3 fence through restart\nPASS native IndexedDB never demotes v3 even after reducing collection\nALL LOOKS & BACKUP UI CHECKS PASSED\nMozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/152.0.7977.0 Safari/537.36\n",
+      "errors": []
+    },
+    {
+      "id": "mannequin",
+      "status": "pass",
+      "checks": 22,
+      "log": "PASS compatible tee offered but not auto-assigned\nPASS explicit tee confirmation\nPASS compatible denim offered but not auto-assigned\nPASS explicit denim confirmation\nPASS compatible runner offered but not auto-assigned\nPASS explicit runner confirmation\nPASS compatible loafer offered but not auto-assigned\nPASS explicit loafer confirmation\nPASS compatible jacket offered but not auto-assigned\nPASS explicit jacket confirmation\nPASS compatible cap offered but not auto-assigned\nPASS explicit cap confirmation\nPASS six mapped original-photo records persisted\nPASS layout still uses original photo\nPASS owned outfit composed from reusable layers\nPASS individual footwear swap recomposes\nPASS layer and cap independently recomposed\nPASS saved and worn snapshots keep explicit equivalents\nPASS history can open saved illustration independently of layout and real worn photo\nPASS removing mapping preserves historical illustration\nPASS unmapped current outfit abstains after reload\nPASS reassigning existing photo restores composition after restart\nALL MANNEQUIN UI CHECKS PASSED\nMozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/152.0.7977.0 Safari/537.36\n",
+      "errors": []
+    },
+    {
+      "id": "art-offline",
+      "status": "pass",
+      "checks": 9,
+      "log": "PASS no saved package initially\nPASS online read does not save package\nPASS oversized response refused and unread stream cancelled\nPASS interrupted stream leaves only fully verified file in actual cache\nProgress 0/2\nProgress 1/2\nProgress 2/2\nPASS resume downloads only missing files; all actual cache entries read and verified\nPASS new manager uses verified cache without network\nPASS corruption invalidates readiness\nPASS only corrupt entry fetched and repaired\nPASS explicit removal deletes only test pack\nALL ART OFFLINE BROWSER CHECKS PASSED\nMozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/152.0.7977.0 Safari/537.36\n",
+      "errors": []
+    },
+    {
+      "id": "accessibility",
+      "status": "pass",
+      "checks": 27,
+      "log": "PASS all four empty owned destinations retain honest action states and selected navigation\nPASS sample artwork renders, six example pieces stay isolated, return to empty owned closet without record changes\nPASS default populated 390x844 Style exposes Wear this before optional details, without scrolling\nPASS fault-injected photo load failure and unsupported mannequin display honest fallback; returning to Layout restores decoded photos and unchanged record\nPASS real Enter navigation across all four tabs retains current-page focus\nPASS search remains focused through per-keystroke rerender and clearing\nPASS filter sheet initial focus, inert background, forward/reverse tab wrap, Escape return\nPASS settings sheet initial focus, inert background, forward/reverse tab wrap, Escape return\nPASS native garment type change retains semantic focus after rerender\nPASS optional catalog select retains focus after rerender\nPASS queued native details toggle cannot close or steal focus after immediate catalog change\nPASS garment intake 390px, actual computed text doubled, no horizontal region overflow\nPASS garment intake 320px, actual computed text doubled, no horizontal region overflow\nPASS Style 390px, actual computed text doubled, no horizontal region overflow\nPASS Closet 390px, actual computed text doubled, no horizontal region overflow\nPASS Shop 390px, actual computed text doubled, no horizontal region overflow\nPASS Looks 390px, actual computed text doubled, no horizontal region overflow\nPASS Filter closet 390px, actual computed text doubled, no horizontal region overflow\nPASS Settings 390px, actual computed text doubled, no horizontal region overflow\nPASS Style 320px, actual computed text doubled, no horizontal region overflow\nPASS Closet 320px, actual computed text doubled, no horizontal region overflow\nPASS Shop 320px, actual computed text doubled, no horizontal region overflow\nPASS Looks 320px, actual computed text doubled, no horizontal region overflow\nPASS Filter closet 320px, actual computed text doubled, no horizontal region overflow\nPASS Settings 320px, actual computed text doubled, no horizontal region overflow\nPASS fault-injected storage refusal gives explicit reload and isolated sample instead of misleading empty owned closet\nPASS no record revision, metadata or original photo-byte changes; no page errors",
+      "measurements": [
+        {
+          "label": "garment intake",
+          "width": 390,
+          "computedBrandFont": [
+            20,
+            40
+          ],
+          "regions": {
+            "app": {
+              "client": 390,
+              "scroll": 390,
+              "top": 0,
+              "bottom": 844,
+              "height": 844
+            },
+            "header": {
+              "client": 390,
+              "scroll": 390,
+              "top": 0,
+              "bottom": 124.796875,
+              "height": 124.796875
+            },
+            "main": {
+              "client": 390,
+              "scroll": 390,
+              "top": 124.796875,
+              "bottom": 844,
+              "height": 719.203125
+            }
+          }
+        },
+        {
+          "label": "garment intake",
+          "width": 320,
+          "computedBrandFont": [
+            18,
+            36
+          ],
+          "regions": {
+            "app": {
+              "client": 320,
+              "scroll": 320,
+              "top": 0,
+              "bottom": 844,
+              "height": 844
+            },
+            "header": {
+              "client": 320,
+              "scroll": 320,
+              "top": 0,
+              "bottom": 119.109375,
+              "height": 119.109375
+            },
+            "main": {
+              "client": 320,
+              "scroll": 320,
+              "top": 119.109375,
+              "bottom": 844,
+              "height": 724.890625
+            }
+          }
+        },
+        {
+          "label": "Style",
+          "width": 390,
+          "computedBrandFont": [
+            20,
+            40
+          ],
+          "regions": {
+            "app": {
+              "client": 390,
+              "scroll": 390,
+              "top": 0,
+              "bottom": 844,
+              "height": 844
+            },
+            "header": {
+              "client": 390,
+              "scroll": 390,
+              "top": 0,
+              "bottom": 124.796875,
+              "height": 124.796875
+            },
+            "main": {
+              "client": 390,
+              "scroll": 390,
+              "top": 124.796875,
+              "bottom": 779.921875,
+              "height": 655.125
+            },
+            "nav": {
+              "client": 390,
+              "scroll": 390,
+              "top": 779.921875,
+              "bottom": 844,
+              "height": 64.078125
+            }
+          }
+        },
+        {
+          "label": "Closet",
+          "width": 390,
+          "computedBrandFont": [
+            20,
+            40
+          ],
+          "regions": {
+            "app": {
+              "client": 390,
+              "scroll": 390,
+              "top": 0,
+              "bottom": 844,
+              "height": 844
+            },
+            "header": {
+              "client": 390,
+              "scroll": 390,
+              "top": 0,
+              "bottom": 124.796875,
+              "height": 124.796875
+            },
+            "main": {
+              "client": 390,
+              "scroll": 390,
+              "top": 124.796875,
+              "bottom": 779.921875,
+              "height": 655.125
+            },
+            "nav": {
+              "client": 390,
+              "scroll": 390,
+              "top": 779.921875,
+              "bottom": 844,
+              "height": 64.078125
+            }
+          }
+        },
+        {
+          "label": "Shop",
+          "width": 390,
+          "computedBrandFont": [
+            20,
+            40
+          ],
+          "regions": {
+            "app": {
+              "client": 390,
+              "scroll": 390,
+              "top": 0,
+              "bottom": 844,
+              "height": 844
+            },
+            "header": {
+              "client": 390,
+              "scroll": 390,
+              "top": 0,
+              "bottom": 124.796875,
+              "height": 124.796875
+            },
+            "main": {
+              "client": 390,
+              "scroll": 390,
+              "top": 124.796875,
+              "bottom": 779.921875,
+              "height": 655.125
+            },
+            "nav": {
+              "client": 390,
+              "scroll": 390,
+              "top": 779.921875,
+              "bottom": 844,
+              "height": 64.078125
+            }
+          }
+        },
+        {
+          "label": "Looks",
+          "width": 390,
+          "computedBrandFont": [
+            20,
+            40
+          ],
+          "regions": {
+            "app": {
+              "client": 390,
+              "scroll": 390,
+              "top": 0,
+              "bottom": 844,
+              "height": 844
+            },
+            "header": {
+              "client": 390,
+              "scroll": 390,
+              "top": 0,
+              "bottom": 124.796875,
+              "height": 124.796875
+            },
+            "main": {
+              "client": 390,
+              "scroll": 390,
+              "top": 124.796875,
+              "bottom": 779.921875,
+              "height": 655.125
+            },
+            "nav": {
+              "client": 390,
+              "scroll": 390,
+              "top": 779.921875,
+              "bottom": 844,
+              "height": 64.078125
+            }
+          }
+        },
+        {
+          "label": "Filter closet",
+          "width": 390,
+          "computedBrandFont": [
+            20,
+            40
+          ],
+          "regions": {
+            "app": {
+              "client": 390,
+              "scroll": 390,
+              "top": 0,
+              "bottom": 844,
+              "height": 844
+            },
+            "header": {
+              "client": 390,
+              "scroll": 390,
+              "top": 0,
+              "bottom": 124.796875,
+              "height": 124.796875
+            },
+            "main": {
+              "client": 390,
+              "scroll": 390,
+              "top": 124.796875,
+              "bottom": 779.921875,
+              "height": 655.125
+            },
+            "nav": {
+              "client": 390,
+              "scroll": 390,
+              "top": 779.921875,
+              "bottom": 844,
+              "height": 64.078125
+            },
+            "sheet": {
+              "client": 390,
+              "scroll": 390,
+              "top": 67.53125,
+              "bottom": 844,
+              "height": 776.46875
+            }
+          }
+        },
+        {
+          "label": "Settings",
+          "width": 390,
+          "computedBrandFont": [
+            20,
+            40
+          ],
+          "regions": {
+            "app": {
+              "client": 390,
+              "scroll": 390,
+              "top": 0,
+              "bottom": 844,
+              "height": 844
+            },
+            "header": {
+              "client": 390,
+              "scroll": 390,
+              "top": 0,
+              "bottom": 124.796875,
+              "height": 124.796875
+            },
+            "main": {
+              "client": 390,
+              "scroll": 390,
+              "top": 124.796875,
+              "bottom": 779.921875,
+              "height": 655.125
+            },
+            "nav": {
+              "client": 390,
+              "scroll": 390,
+              "top": 779.921875,
+              "bottom": 844,
+              "height": 64.078125
+            },
+            "sheet": {
+              "client": 390,
+              "scroll": 390,
+              "top": 67.53125,
+              "bottom": 844,
+              "height": 776.46875
+            }
+          }
+        },
+        {
+          "label": "Style",
+          "width": 320,
+          "computedBrandFont": [
+            18,
+            36
+          ],
+          "regions": {
+            "app": {
+              "client": 320,
+              "scroll": 320,
+              "top": 0,
+              "bottom": 844,
+              "height": 844
+            },
+            "header": {
+              "client": 320,
+              "scroll": 320,
+              "top": 0,
+              "bottom": 119.109375,
+              "height": 119.109375
+            },
+            "main": {
+              "client": 320,
+              "scroll": 320,
+              "top": 119.109375,
+              "bottom": 779.921875,
+              "height": 660.8125
+            },
+            "nav": {
+              "client": 320,
+              "scroll": 320,
+              "top": 779.921875,
+              "bottom": 844,
+              "height": 64.078125
+            }
+          }
+        },
+        {
+          "label": "Closet",
+          "width": 320,
+          "computedBrandFont": [
+            18,
+            36
+          ],
+          "regions": {
+            "app": {
+              "client": 320,
+              "scroll": 320,
+              "top": 0,
+              "bottom": 844,
+              "height": 844
+            },
+            "header": {
+              "client": 320,
+              "scroll": 320,
+              "top": 0,
+              "bottom": 119.109375,
+              "height": 119.109375
+            },
+            "main": {
+              "client": 320,
+              "scroll": 320,
+              "top": 119.109375,
+              "bottom": 779.921875,
+              "height": 660.8125
+            },
+            "nav": {
+              "client": 320,
+              "scroll": 320,
+              "top": 779.921875,
+              "bottom": 844,
+              "height": 64.078125
+            }
+          }
+        },
+        {
+          "label": "Shop",
+          "width": 320,
+          "computedBrandFont": [
+            18,
+            36
+          ],
+          "regions": {
+            "app": {
+              "client": 320,
+              "scroll": 320,
+              "top": 0,
+              "bottom": 844,
+              "height": 844
+            },
+            "header": {
+              "client": 320,
+              "scroll": 320,
+              "top": 0,
+              "bottom": 119.109375,
+              "height": 119.109375
+            },
+            "main": {
+              "client": 320,
+              "scroll": 320,
+              "top": 119.109375,
+              "bottom": 779.921875,
+              "height": 660.8125
+            },
+            "nav": {
+              "client": 320,
+              "scroll": 320,
+              "top": 779.921875,
+              "bottom": 844,
+              "height": 64.078125
+            }
+          }
+        },
+        {
+          "label": "Looks",
+          "width": 320,
+          "computedBrandFont": [
+            18,
+            36
+          ],
+          "regions": {
+            "app": {
+              "client": 320,
+              "scroll": 320,
+              "top": 0,
+              "bottom": 844,
+              "height": 844
+            },
+            "header": {
+              "client": 320,
+              "scroll": 320,
+              "top": 0,
+              "bottom": 119.109375,
+              "height": 119.109375
+            },
+            "main": {
+              "client": 320,
+              "scroll": 320,
+              "top": 119.109375,
+              "bottom": 779.921875,
+              "height": 660.8125
+            },
+            "nav": {
+              "client": 320,
+              "scroll": 320,
+              "top": 779.921875,
+              "bottom": 844,
+              "height": 64.078125
+            }
+          }
+        },
+        {
+          "label": "Filter closet",
+          "width": 320,
+          "computedBrandFont": [
+            18,
+            36
+          ],
+          "regions": {
+            "app": {
+              "client": 320,
+              "scroll": 320,
+              "top": 0,
+              "bottom": 844,
+              "height": 844
+            },
+            "header": {
+              "client": 320,
+              "scroll": 320,
+              "top": 0,
+              "bottom": 119.109375,
+              "height": 119.109375
+            },
+            "main": {
+              "client": 320,
+              "scroll": 320,
+              "top": 119.109375,
+              "bottom": 779.921875,
+              "height": 660.8125
+            },
+            "nav": {
+              "client": 320,
+              "scroll": 320,
+              "top": 779.921875,
+              "bottom": 844,
+              "height": 64.078125
+            },
+            "sheet": {
+              "client": 320,
+              "scroll": 320,
+              "top": 67.53125,
+              "bottom": 844,
+              "height": 776.46875
+            }
+          }
+        },
+        {
+          "label": "Settings",
+          "width": 320,
+          "computedBrandFont": [
+            18,
+            36
+          ],
+          "regions": {
+            "app": {
+              "client": 320,
+              "scroll": 320,
+              "top": 0,
+              "bottom": 844,
+              "height": 844
+            },
+            "header": {
+              "client": 320,
+              "scroll": 320,
+              "top": 0,
+              "bottom": 119.109375,
+              "height": 119.109375
+            },
+            "main": {
+              "client": 320,
+              "scroll": 320,
+              "top": 119.109375,
+              "bottom": 779.921875,
+              "height": 660.8125
+            },
+            "nav": {
+              "client": 320,
+              "scroll": 320,
+              "top": 779.921875,
+              "bottom": 844,
+              "height": 64.078125
+            },
+            "sheet": {
+              "client": 320,
+              "scroll": 320,
+              "top": 67.53125,
+              "bottom": 844,
+              "height": 776.46875
+            }
+          }
+        }
+      ],
+      "limitations": "Synthetic desktop browser; CSS text enlargement, not native browser zoom, VoiceOver, or iPhone."
+    },
+    {
+      "id": "pwa",
+      "status": "pass",
+      "checks": 11,
+      "log": "PASS secure loopback install, verified worker control and synthetic closet\nPASS cold offline navigation from worker with origin unreachable and three persisted items\nPASS offline saved and worn writes; persistent Save Undo did not block Wear\nPASS offline history survives page restart\nPASS origin reachable after reconnect\nPASS damaged cached icon detected and repaired to exact bytes\nPASS damaged offline shell shows explicit reconnect instead of executing\nPASS online exact shell recovery preserves history\nPASS updated worker waits; active and newly controlled pages retain exact old shell\nPASS new verified build activates after old clients close; closet and history unchanged\nPASS previous scoped shell removed only after activation",
+      "errors": [],
+      "transportChecks": [
+        {
+          "offline": false,
+          "received": true,
+          "status": 200,
+          "online": true
+        },
+        {
+          "offline": true,
+          "received": false,
+          "error": "TypeError",
+          "online": false
+        },
+        {
+          "offline": false,
+          "received": true,
+          "status": 200,
+          "online": true
+        },
+        {
+          "offline": true,
+          "received": false,
+          "error": "TypeError",
+          "online": false
+        },
+        {
+          "offline": false,
+          "received": true,
+          "status": 200,
+          "online": true
+        }
+      ],
+      "blockedRequests": 4
+    }
+  ],
+  "scope": "synthetic localhost; not target phone or released app"
+}
