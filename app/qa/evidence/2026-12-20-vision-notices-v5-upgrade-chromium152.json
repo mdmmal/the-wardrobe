@@ -1,0 +1,47 @@
+{
+  "scope": "Exact published v5 static files to optional model candidate, disposable synthetic localhost origin, not owner device or deployment",
+  "prior": {
+    "build": "befdda3a25abdce9827e",
+    "hashes": {
+      "index.html": "9d91d97ee15e59b69f14b32d30be012f49564d9077a6741b0ec3e03988f16559",
+      "app-shell.txt": "9d91d97ee15e59b69f14b32d30be012f49564d9077a6741b0ec3e03988f16559",
+      "sw.js": "92502d629ead20505dbc804a2e48efe31238d1a84116493cd986d8dc998fbf35",
+      "manifest.webmanifest": "f06f3b0e9ae09b4b8699c0cfa658e9b46648b89b418f42b92b0b3deaefbd8561",
+      "icon-180.png": "b4637b347d49280c46b9ac214831df503c55c7116244beeaae8805a879f94ff2",
+      "icon-192.png": "2823c9fbb5f001ffae38d8dba3e6a724de62d7f88b6bf39937104d4a6f466349",
+      "icon-512.png": "49f71d0d56bcaefc7f9b834418cb36f3a040151429ebec848567a3206c710ce2"
+    }
+  },
+  "current": {
+    "build": "6d9f207d644d79948b73",
+    "hashes": {
+      "index.html": "af0672531ef7b6de7d7deb5cddf052b30c6fdcbbf6ba895be6f74d53e6d89b96",
+      "app-shell.txt": "af0672531ef7b6de7d7deb5cddf052b30c6fdcbbf6ba895be6f74d53e6d89b96",
+      "sw.js": "a2fce319bafe4bb5f5c764669e14346d2d968acb104b86836e26391598339e8f",
+      "manifest.webmanifest": "f06f3b0e9ae09b4b8699c0cfa658e9b46648b89b418f42b92b0b3deaefbd8561",
+      "icon-180.png": "b4637b347d49280c46b9ac214831df503c55c7116244beeaae8805a879f94ff2",
+      "icon-192.png": "2823c9fbb5f001ffae38d8dba3e6a724de62d7f88b6bf39937104d4a6f466349",
+      "icon-512.png": "49f71d0d56bcaefc7f9b834418cb36f3a040151429ebec848567a3206c710ce2",
+      "vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/models/u2netp.onnx": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
+      "vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/runtime/ort.wasm.min.mjs": "c21d9c326d453a4a61398270c804d5979e118540597cb0c07f7b3d64e6098234",
+      "vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/runtime/ort-wasm-simd-threaded.mjs": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3",
+      "vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/runtime/ort-wasm-simd-threaded.wasm": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+      "vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/pin.mjs": "457d74d0af9c13da6da5cfab70103f0258c99a9bffb1c41e5484ae5e4813e6ab",
+      "vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/foreground.mjs": "1814e5704eeef733879ce861d0b91099aa28dff8254d9646608ab7345b3283d9",
+      "vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/worker.mjs": "a412f27cdeb4bc9009e925d802fb00b51099ab01008548bc7b6a00123854046e",
+      "vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/client.mjs": "26fc9442702ea8ce570ae62fbf50f34f2aeaf44ec99c7ae9b90f2bc4c613bda6",
+      "vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/NOTICE.txt": "13a2311aaf1ae3ca1a9a0b3b1de983a1159f28bd0445dd8c445b72a5b755f0fb",
+      "vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/preview.mjs": "8443a991a561550342354dd9a076e0070d604232213fc932037011d5264f8ddf"
+    }
+  },
+  "checks": [
+    "pinned published v5 creates protected synthetic original, prepared photo and saved/worn history",
+    "real updated editor saves learned derivative on prior prepared garment; original, other records and immutable historical snapshots preserved",
+    "exact old v5 active app refuses native marker-5 load and write, without resetting or changing any bytes",
+    "forward activation recovers all three garments and exact protected record; no private data or real rollback"
+  ],
+  "errors": [],
+  "date": "2026-12-20T21:24:11.951Z",
+  "browser": "152.0.7977.0",
+  "status": "pass"
+}

@@ -124,12 +124,14 @@ async function downloadVision(){
 }
 function visionFetch(event){
  const r=event.request;
- if(r.method!=='GET'||r.mode==='navigate'||!Object.hasOwn(VISION_FILES,r.url))return;
+ if(r.method!=='GET'||!Object.hasOwn(VISION_FILES,r.url))return;
+ const notice=VISION_FILES[r.url]===VISION.prefix+'NOTICE.txt';
+ if(r.mode==='navigate'&&!notice)return;
  event.respondWith((async()=>{
   // Cache only! No silent network retry if a model is missing or corrupted.
   const cache=await caches.open(VISION_CACHE),hit=await cache.match(r.url);
   if(!await visionValid(hit,VISION_FILES[r.url]))return new Response('Model pack missing or damaged',{status:503});
-  return hit;
+  return notice?new Response(hit.body,{headers:{'Content-Type':'text/plain; charset=utf-8','X-Content-Type-Options':'nosniff'}}):hit;
  })());return true;
 }
 function visionMessage(event){

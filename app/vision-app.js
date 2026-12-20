@@ -15,12 +15,12 @@ function visionAsk(op){
 function visionControls(){
  if(!localVisionPack)return '';
  const size=(localVisionPack.bytes/1e6).toFixed(1);
- return '<div class="stack" id="vision-controls"><p class="strong">Smart foreground · optional</p><p id="vision-status" role="status" class="caption" aria-live="polite">Checking local model…</p>'+btn('Download local model ('+size+' MB)','visionDownload','','btn','','id="vision-download" hidden')+btn('Smart crop','visionCrop','','btn','','id="vision-crop" hidden')+btn('Smart background removal','visionCutout','','btn','','id="vision-cutout" hidden')+btn('Remove local model download','visionRemove','','btn','','id="vision-remove" hidden')+'</div>';
+ return '<div class="stack" id="vision-controls"><p class="strong">Smart foreground · optional</p><p id="vision-status" role="status" class="caption" aria-live="polite">Checking local model…</p>'+btn('Download local model ('+size+' MB)','visionDownload','','btn','','id="vision-download" hidden')+btn('Smart crop','visionCrop','','btn','','id="vision-crop" hidden')+btn('Smart background removal','visionCutout','','btn','','id="vision-cutout" hidden')+btn('Remove local model download','visionRemove','','btn','','id="vision-remove" hidden')+'<a id="vision-notice" class="caption" href="'+localVisionPack.prefix+'NOTICE.txt" target="_blank" rel="noopener noreferrer" hidden>Model licenses and attribution</a></div>';
 }
 function visionState(e,message){
  if(!localVisionPack||!currentPhotoEditor(e)||!el('vision-controls'))return;
  const ready=e.visionReady===true,working=!!e.visionJob;
- el('vision-download').hidden=ready||working;el('vision-remove').hidden=!ready||working;
+ el('vision-notice').hidden=!ready;el('vision-download').hidden=ready||working;el('vision-remove').hidden=!ready||working;
  for(const id of ['vision-crop','vision-cutout']){const b=el(id);b.hidden=!ready;b.disabled=working||!e.ready||!!e.view.background;}
  if(message)el('vision-status').textContent=message;
 }

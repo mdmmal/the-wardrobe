@@ -1,0 +1,167 @@
+{
+  "scope": "Synthetic localhost optional model production candidate; alternate Chromium on Linux, not actual iPhone or deployed app",
+  "build": "6d9f207d644d79948b73",
+  "pack": "f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb",
+  "bytes": 19867894,
+  "date": "2026-12-20T21:23:50.332Z",
+  "checks": [
+    "shell ready and editor opening makes zero model requests before consent",
+    "tampered weight download refused; partial pack removed; editor and existing shell remain usable",
+    "new browser page opens exact cached shell and complete model with origin transport unavailable",
+    "full pinned license and attribution text opens from verified cache while offline",
+    "cold offline real model inference proposes a reversible crop; undo restores the actual prior geometry",
+    "actual reviewed cutout persisted as protected learned derivative, original hash unchanged, both native backup readers preserve exact bytes",
+    "actual clipped garment inference abstains and leaves the draft framing intact",
+    "cancel during actual worker startup terminates the job and does not reopen the editor or commit a garment",
+    "model eviction/removal does not remove saved prepared photo or require online recovery",
+    "no image uploads, no model network traffic during cold offline inference, no uncaught browser errors"
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "path": "/",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/sw.js",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/icon-180.png",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/icon-192.png",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/icon-512.png",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/app-shell.txt",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/sw.js",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/models/u2netp.onnx",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/models/u2netp.onnx",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/runtime/ort.wasm.min.mjs",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/runtime/ort-wasm-simd-threaded.mjs",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/runtime/ort-wasm-simd-threaded.wasm",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/pin.mjs",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/foreground.mjs",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/worker.mjs",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/client.mjs",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/NOTICE.txt",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/vision/f2b3cf8b39e89f1082f340f9e2553c73c4e349864048028ffff18b3e19294fdb/preview.mjs",
+      "method": "GET",
+      "blocked": false
+    },
+    {
+      "path": "/sw.js",
+      "method": "GET",
+      "blocked": true
+    },
+    {
+      "path": "/sw.js",
+      "method": "GET",
+      "blocked": true
+    },
+    {
+      "path": "/sw.js",
+      "method": "GET",
+      "blocked": true
+    },
+    {
+      "path": "/sw.js",
+      "method": "GET",
+      "blocked": true
+    },
+    {
+      "path": "/sw.js",
+      "method": "GET",
+      "blocked": true
+    },
+    {
+      "path": "/sw.js",
+      "method": "GET",
+      "blocked": true
+    },
+    {
+      "path": "/sw.js",
+      "method": "GET",
+      "blocked": true
+    },
+    {
+      "path": "/sw.js",
+      "method": "GET",
+      "blocked": true
+    },
+    {
+      "path": "/sw.js",
+      "method": "GET",
+      "blocked": true
+    }
+  ],
+  "browser": "152.0.7977.0",
+  "previewPixels": {
+    "clear": 176745,
+    "opaque": 147895
+  }
+}

@@ -1,0 +1,30 @@
+THE WARDROBE — OPTIONAL LOCAL FOREGROUND MODEL
+Third-party attribution and license information
+
+Model: U2NETP (U²-Net-small), by Xuebin Qin, Zichen Zhang, Chenyang Huang,
+Masood Dehghan, Osmar R. Zaiane and Martin Jagersand.
+Paper: U2-Net: Going Deeper with Nested U-Structure for Salient Object Detection,
+Pattern Recognition 106 (2020), 107404. https://doi.org/10.1016/j.patcog.2020.107404
+Upstream: https://github.com/xuebinqin/U-2-Net (Apache-2.0)
+Original maintainer's license and training-dataset clarification:
+https://github.com/xuebinqin/U-2-Net/issues/208
+ONNX distribution: https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx
+Exact SHA-256: 309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8
+Unmodified asset, 4,574,861 bytes; independently attributed as Apache-2.0
+at https://huggingface.co/nfa04/u2netp-onnx and
+https://huggingface.co/edgetools/u2netp.
+rembg's code license (MIT) is reproduced separately; it is not asserted to
+replace the model's upstream license. The original conversion record is
+not independently established. Original authors identify DUTS as training
+data: https://saliencydetection.net/duts/. No dataset images are distributed.
+This is a bounded personal-use candidate, not a commercial clearance.
+
+Runtime: ONNX Runtime Web 1.31.1, Copyright (c) Microsoft Corporation,
+MIT. https://github.com/microsoft/onnxruntime/tree/v1.31.1
+The pinned JavaScript modules and WASM are unchanged from the npm package.
+The full upstream runtime third-party notices follow (including components
+not necessarily included in this WebAssembly build).
+
+The Wardrobe applies local image preprocessing, foreground interpretation,
+reversible framing and user review around these third-party components.
+No garment recognition, brand identification, or fit claims are made.
