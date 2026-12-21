@@ -1,3 +1,7 @@
+# Phase 2 / 3 read-only editorial garment presentation (December 20, 2026)
+- Live closet and Style Layout contain full photo rectangles; approved 512×640 cutouts use bounded all-alpha foreground envelope scaling, neutral stage, role-specific margins and responsive expanded layout sizing. Decline ambiguous/invalid alpha and clear fitted geometry on original fallback. No RGB edits, re-encoding, data writes, schema or historical/sample layout changes.
+- Docs/94; source suite 42/42 commands, 162 PASS lines; local build 99eb3802c27b225734d2. Native resize/containment assertions staged but not run, prior hosted CI failed, iPhone persistence and actual visual uniformity remain unverified. No publication.
+
 # Phase 2 / 8 one-tap automatic preparation (December 20, 2026)
 - Primary Prepare automatically action in intake and editor: selected-region quality preflight, one installed-model inference, tight aspect-preserving cutout, independent clear-source envelope/area disagreement check, one strict local alternate when supported, independent alpha/pair output gate, pink review, explicit Apply and exact undo/cancel. No automatic download, upload, schema change or wardrobe write.
 - Docs/93; default source suite 41/41 commands, 158 PASS lines; local candidate build 52aa5b3662c40de6981e passed. Real learned inference, native gestures/QA and iPhone persistence recovery not verified; previous hosted workflow failed. No publication.

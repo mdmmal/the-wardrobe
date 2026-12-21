@@ -294,6 +294,17 @@
   ok(find(d,'QA cream tee').cut==='boxy'&&find(d,'QA cream tee').lanes.includes('everyday'),'optional fit and occasion retained');
   frame.contentWindow.location.reload();await pause(350);await waitReady();click('nav','Closet');
   ok(main().includes('8 active')&&doc().querySelectorAll('.tile').length===8,'same-origin reload repopulates eight real-mode cards');
+  const preparedCard=()=>doc().querySelector('.tile img[data-presentation-cutout]');
+  await wait(()=>preparedCard()?.dataset.presentationFit==='true','visible alpha-normalized closet card');
+  function withinVisibleSlot(im){
+   const c=doc().createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;
+   const ctx=c.getContext('2d');ctx.drawImage(im,0,0);
+   const b=frame.contentWindow.WardrobePresentation.alphaBounds(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height);
+   const a=im.getBoundingClientRect(),host=im.parentElement.getBoundingClientRect(),scale=a.width/c.width;
+   return b&&Math.abs(a.height/c.height-scale)<.01&&a.left+b.x*scale>host.left&&a.right-(c.width-b.x-b.width)*scale<host.right&&a.top+b.y*scale>host.top&&a.bottom-(c.height-b.y-b.height)*scale<host.bottom;
+  }
+  ok(withinVisibleSlot(preparedCard())&&[...doc().querySelectorAll('.tile .presentation-framed img')].every(im=>frame.contentWindow.getComputedStyle(im).objectFit==='contain'),'closet alpha bounds entirely visible; original photos contained');
+  ok((await read()).revision===record.revision,'live presentation does not persist writes');
   click('item',find(d,'QA cream tee').id);ok(button('viewOriginal',find(d,'QA cream tee').id),'stored item exposes original photo');click('viewOriginal',find(d,'QA cream tee').id);ok(sheet().includes('Original photo'),'view original after reload');click('close');
   click('filter','shoes');ok(doc().querySelectorAll('.tile').length===2,'category filter shows two shoes');
   search('loafers');ok(doc().querySelectorAll('.tile').length===1&&main().includes('QA loafers'),'search combines with category');
@@ -305,6 +316,8 @@
   click('piece','bottom');click('choose','bottom|'+bottom.id);
   click('piece','shoes');click('choose','shoes|'+shoe.id);
   click('piece','shoes');click('lock','shoes');click('close');
+  await wait(()=>doc().querySelector('.editorial-layout img[data-presentation-fit]'),'live editorial normalized cutout');
+  ok(withinVisibleSlot(doc().querySelector('.editorial-layout img[data-presentation-fit]'))&&doc().querySelectorAll('.editorial-layout img').length===3,'three selected actual garment photos remain in role-specific live layout');
   click('save');await idle();click('wear');await idle();
   d=(await read()).data;
   ok(d.looks.length===1&&d.worn.length===1,'saved and worn records are separate snapshots');

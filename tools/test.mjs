@@ -7,7 +7,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const app = [
   'test.cjs', 'storage-resilience-test.cjs', 'storage-health-test.cjs', 'release-compat-test.cjs',
   'qa/compact-backup-test.cjs', 'compact-capacity-test.cjs', 'focus-policy-test.cjs', 'photo-input-test.cjs', 'photo-lifetime-test.cjs',
-  'photo-prep-test.cjs', 'photo-editor-geometry-test.cjs', 'vision-record-test.cjs', 'vision-crop-region-test.cjs', 'vision-mask-quality-test.cjs', 'vision-fallback-test.cjs', 'auto-prep-test.cjs', 'photo-crop-test.cjs', 'capture-guide-test.cjs', 'capture-quality-test.cjs',
+  'photo-prep-test.cjs', 'photo-editor-geometry-test.cjs', 'vision-record-test.cjs', 'vision-crop-region-test.cjs', 'vision-mask-quality-test.cjs', 'vision-fallback-test.cjs', 'auto-prep-test.cjs', 'presentation-test.cjs', 'photo-crop-test.cjs', 'capture-guide-test.cjs', 'capture-quality-test.cjs',
   'photo-isolation-test.cjs', 'photo-quality-review.cjs', 'color-sample-test.cjs',
   'catalog-test.cjs', 'closet-facets-test.cjs', 'construction-test.cjs', 'art-pack-test.cjs',
   'art-offline-test.cjs', 'style-rules-test.cjs', 'feedback-test.cjs', 'style-evidence-audit-test.cjs',
