@@ -1,3 +1,8 @@
+# Phase 2 contextual photograph color review (December 20, 2026)
+- Contextual Lab shade references and one candidate per existing family: both reported denim sample hex values rank Denim first; no opposing Forest suggestion. Known jeans/denim and leather/suede use appearance shades, not inferred fiber, wash or exact colorway. Separated closest match cue, no forced selection.
+- Immediate dominant-tone review after an accepted plain or learned cutout, multi-color/tie/distant abstentions, compact manual palette and sampler fallback, exact view/context lifetime. Confirm only canonical family; no schema, photo, history, art or API change.
+- Docs/95; final source suite 42/42 commands, 165 PASS lines; local release c59bdb1ebf992980f473. Native plain/learned assertions staged but not run; prior hosted CI failed; iPhone persistence and visual acceptance remain blocked. No publication.
+
 # Phase 2 / 3 read-only editorial garment presentation (December 20, 2026)
 - Live closet and Style Layout contain full photo rectangles; approved 512×640 cutouts use bounded all-alpha foreground envelope scaling, neutral stage, role-specific margins and responsive expanded layout sizing. Decline ambiguous/invalid alpha and clear fitted geometry on original fallback. No RGB edits, re-encoding, data writes, schema or historical/sample layout changes.
 - Docs/94; source suite 42/42 commands, 162 PASS lines; local build 99eb3802c27b225734d2. Native resize/containment assertions staged but not run, prior hosted CI failed, iPhone persistence and actual visual uniformity remain unverified. No publication.

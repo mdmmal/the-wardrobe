@@ -410,6 +410,26 @@ const run=vm.runInNewContext(source+`
  colorSampler=photoSession([62,82,109]);actions.sampleColorPoint();actions.formColor('Navy');
  assert(state.form.color==='Navy'&&state.form.photo===image&&colorSampler===null);
  actions.cancelAdd();actions.discardAdd();
+ // Synthetic reviewed-color evidence is bound to the current draft view
+ // and recorded context. Render best match separately from selected color.
+ actions.add();actions.formRole('bottom');await intakePhoto(image);actions.formColor('Charcoal');
+ state.form.details={subtype:'jeans'};
+ const reviewDraft=state.form,reviewed={image:preparedFixture,background:W.photoPrep.LEARNED};
+ reviewDraft.photoView=reviewed;
+ const rgb=[73,98,116],suggestion=W.colorSample.suggest({ok:true,rgb},W.palette,sampleContext(reviewDraft));
+ reviewDraft.colorEvidence={view:reviewed,context:contextKey(reviewDraft),profile:{dominant:{ok:true,rgb},suggestion}};
+ const choices=intakeColorControl(reviewDraft,'');
+ assert(choices.includes('Suggested from your cutout')&&choices.includes('Closest match')&&choices.includes('Medium blue tone'));
+ assert(choices.includes('data-val="Denim" aria-pressed="false"')&&reviewDraft.color==='Charcoal');
+ assert(!choices.includes('palette-quick')&&choices.includes('Choose another color'));
+ reviewDraft.details={subtype:'trousers'};assert(!intakeColorControl(reviewDraft,'').includes('Suggested from your cutout'));
+ reviewDraft.details={subtype:'jeans'};reviewDraft.photoView=null;
+ assert(!intakeColorControl(reviewDraft,'').includes('Suggested from your cutout'));
+ reviewDraft.photoView=reviewed;actions.formColor('Denim');
+ assert.equal(reviewDraft.color,'Denim');assert.equal(reviewDraft.colorEvidence,null);
+ assert(reviewDraft.photo===image&&reviewDraft.photoView===reviewed);
+ actions.cancelAdd();actions.discardAdd();
+ console.log('PASS: automatic reviewed-cutout choices highlight without preselecting, manual fallback stays accessible, stale context/photo hidden, explicit confirmation clears suggestion without changing image.');
  console.log('PASS: local sample suggestion markup, distant-color abstention, explicit confirmation and untouched original/draft on cancel.');
  console.log('PASS: quick and full color picker display swatches, labels and accessible selection without changing canonical color keys.');
  // Reproduce catalog QA's hidden-sheet situation using actual action paths:

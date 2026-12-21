@@ -265,6 +265,7 @@
   const edge=doc().getElementById('photo-trim-2');edge.value='8';edge.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));
   click('togglePhotoBackground');ok(button('togglePhotoBackground').getAttribute('aria-pressed')==='true','cutout can be created after safe crop');
   click('applyPhotoFrame');await wait(()=>!busy()&&button('useOriginalPhoto'),'apply framed preview');
+  ok(doc().querySelector('.photo-color-review')?.textContent.includes('Suggested from your cutout')&&doc().querySelector('.photo-color-review [data-act="formColor"][data-val="Navy"]')?.getAttribute('aria-pressed')==='false'&&doc().querySelector('#main .palette-current').textContent.includes('Cream'),'accepted plain cutout immediately offers color families without overriding recorded Cream');
   const previousFrameSrc=doc().querySelector('.photo-box img').src;
   await input(new File([fixture],'incorrect.png',{type:'image/webp'}));
   ok(doc().querySelector('.photo-box img').src===previousFrameSrc&&doc().querySelector('.photo-box img').alt.includes('Prepared'),'failed replacement retains the accepted prepared preview');
@@ -274,6 +275,7 @@
   const boxRect=photoBox.getBoundingClientRect(),imageRect=photoImg.getBoundingClientRect();
   ok(imageRect.top>=boxRect.top-1&&imageRect.bottom<=boxRect.bottom+1&&imageRect.left>=boxRect.left-1&&imageRect.right<=boxRect.right+1&&frame.contentWindow.getComputedStyle(photoImg).objectFit==='contain','whole prepared photo is contained inside intake preview');
   click('openColorSampler');await wait(()=>button('choosePhotoTone','0'),'reviewed cutout offers visible tones');
+  ok(doc().getElementById('sample-color-result').textContent.includes('Dominant visible cutout tone'),'single dominant cutout tone is reviewed without another sampling tap');
   click('choosePhotoTone','0');ok(doc().getElementById('sample-color-result').textContent.includes('Visible cutout tone')&&doc().querySelector('#sample-color-result [data-act="formColor"][data-val="Navy"]'),'cutout tone can be compared and confirmed');
   click('close');ok(doc().querySelector('#main .palette-current').textContent.includes('Cream'),'declining cutout color leaves previous color intact');
 

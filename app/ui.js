@@ -193,13 +193,37 @@ function colorSwatch(c){
  if(!hex)return '';
  return '<span class="palette-swatch'+(c==='Other'?' palette-other':'')+'" style="background-color:'+attr(hex)+'" aria-hidden="true"></span>';
 }
-function colorChoice(c,f,disabled=''){
- const selected=f.color===c;
- return '<button type="button" class="colorbutton palette-choice" data-act="formColor" data-val="'+attr(c)+'" aria-pressed="'+selected+'"'+disabled+'>'+colorSwatch(c)+'<span class="palette-name">'+esc(colorLabel(c))+'</span>'+(selected?'<span class="palette-check">'+ico('check')+'</span>':'')+'</button>';
+function colorChoice(c,f,disabled='',candidate=null,best=false){
+ const selected=f.color===c,appearance=candidate?.label;
+ return '<button type="button" class="colorbutton palette-choice'+(best?' photo-best':'')+'" data-act="formColor" data-val="'+attr(c)+'" aria-pressed="'+selected+'"'+(candidate?' aria-label="'+attr(colorLabel(c)+(appearance?', '+appearance:'')+(best?', closest match':''))+'"':'')+disabled+'>'+(candidate?'<span class="palette-swatch" style="background-color:'+attr(candidate.hex)+'" aria-hidden="true"></span>':colorSwatch(c))+'<span class="palette-name">'+esc(colorLabel(c))+'</span>'+(appearance?'<span class="photo-shade">'+esc(appearance)+'</span>':'')+(best?'<span class="photo-best-label">Closest match</span>':'')+(selected?'<span class="palette-check">'+ico('check')+'</span>':'')+'</button>';
+}
+function sampleContext(f){return {role:f.role,subtype:f.details?.subtype,material:f.details?.material};}
+const contextKey=f=>JSON.stringify(sampleContext(f));
+function photoColorChoices(suggestion,f,disabled=''){
+ if(!suggestion?.matches.length)return '<p class="caption">No close swatch in this palette. Choose a color manually rather than using an unrelated match.</p>';
+ const key=c=>c[0].toUpperCase()+c.slice(1);
+ return '<div class="palette-buttons sample-suggestions" role="group" aria-label="Confirm closest wardrobe color">'+suggestion.matches.map(x=>colorChoice(key(x.key),f,disabled,x,x.key===suggestion.best)).join('')+'</div>'+
+  '<p class="caption">'+(suggestion.best?'Closest match is a suggestion, not a calibration.':'Similar tones or uncertain match: compare the options.')+' Only the color family is recorded.</p>';
+}
+function reviewedColorProfile(canvas,view,f){
+ if(![W.photoPrep.BACKGROUND,W.photoPrep.LEARNED].includes(view?.background))return null;
+ try{const d=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height);
+  return W.colorSample.profile(d.data,d.width,d.height,W.palette,sampleContext(f));
+ }catch{return null;}
+}
+function currentColorEvidence(f){
+ const e=f.colorEvidence;
+ return e&&e.view===f.photoView&&e.context===contextKey(f)&&e.profile?.dominant?e.profile:null;
+}
+function inlineColorSuggestion(f,disabled){
+ const profile=currentColorEvidence(f);
+ return profile?'<div class="photo-color-review"><strong>Suggested from your cutout</strong><div class="sample-measured"><span class="photo-observed-swatch" aria-hidden="true" style="background-color:'+attr(profile.dominant.hex||W.colorSample.toHex(profile.dominant.rgb))+'"></span><p class="caption">Dominant visible tone · lighting can change the result.</p></div>'+photoColorChoices(profile.suggestion,f,disabled)+'</div>':'';
 }
 function intakeColorControl(f,disabled){
- const keys=Object.keys(colors).filter(c=>c!=='Ivory');
- return '<div class="field"><div class="row between"><strong>Color</strong>'+(f.color?'<span class="palette-current">'+colorSwatch(f.color)+'<span>'+esc(colorLabel(f.color))+'</span></span>':'')+'</div><div class="palette-buttons palette-quick" role="group" aria-label="Common color families">'+keys.slice(0,7).map(c=>colorChoice(c,f,disabled)).join('')+btn('More colors','moreColors','','btn palette-more','down',disabled)+'</div>'+(f.photo?btn('Sample color from photo','openColorSampler','','btn','photo',disabled):'')+'</div>';
+ const keys=Object.keys(colors).filter(c=>c!=='Ivory'),recommended=currentColorEvidence(f);
+ return '<div class="field"><div class="row between"><strong>Color</strong>'+(f.color?'<span class="palette-current">'+colorSwatch(f.color)+'<span>'+esc(colorLabel(f.color))+'</span></span>':'')+'</div>'+
+ (recommended?inlineColorSuggestion(f,disabled)+btn('Choose another color','moreColors','','btn','down',disabled):'<div class="palette-buttons palette-quick" role="group" aria-label="Common color families">'+keys.slice(0,7).map(c=>colorChoice(c,f,disabled)).join('')+btn('More colors','moreColors','','btn palette-more','down',disabled)+'</div>')+
+ (f.photo?btn('Sample color from photo','openColorSampler','','btn','photo',disabled):'')+'</div>';
 }
 function allColorsSheet(){
  disposeColorSampler();
@@ -223,16 +247,18 @@ async function openColorSampler(){
  try{
   lease=await WardrobePhotoInput.openDecoded(source,{signal:session.controller.signal});const img=lease.image;
   if(colorSampler!==session||state.form!==f||f.photoView!==prepared||(f.photoView?.image||f.photo)!==source)return;
-  openSheet('Sample garment color','<p class="sub">Tap a patch of fabric away from glare, shadows and background. Choose the closest color family; nothing is assigned automatically.</p><div class="color-sample-stage"><canvas id="color-sample-frame" role="img" aria-label="Garment photo for color sampling"></canvas><span id="color-sample-marker" aria-hidden="true"></span></div><div id="sample-visible-tones"></div><details class="sample-position"><summary>Position sample without tapping</summary><div class="sample-position-controls">'+['Horizontal','Vertical'].map((label,i)=>'<label for="sample-pos-'+i+'">'+label+'<input id="sample-pos-'+i+'" data-sample-pos="'+i+'" aria-label="'+label+' sample position (percent)" type="range" min="0" max="100" value="50" step="1"></label>').join('')+'</div></details>'+btn('Sample at marker','sampleColorPoint','','btn')+'<div id="sample-color-result" class="stack" aria-live="polite"><p class="caption" role="status">Tap the garment to take a color sample.</p></div>'+btn('Choose a color manually','moreColors','','btn','arrow')+btn('Cancel','close','','textbtn'));
+  openSheet('Sample garment color','<p class="sub">Review the suggested tone, or tap fabric away from glare and shadows. Nothing is assigned automatically.</p><div class="color-sample-stage"><canvas id="color-sample-frame" role="img" aria-label="Garment photo for color sampling"></canvas><span id="color-sample-marker" aria-hidden="true"></span></div><div id="sample-color-result" class="stack" aria-live="polite"><p class="caption" role="status">Tap the garment to take a color sample.</p></div><div id="sample-visible-tones"></div><details class="sample-position"><summary>Position sample without tapping</summary><div class="sample-position-controls">'+['Horizontal','Vertical'].map((label,i)=>'<label for="sample-pos-'+i+'">'+label+'<input id="sample-pos-'+i+'" data-sample-pos="'+i+'" aria-label="'+label+' sample position (percent)" type="range" min="0" max="100" value="50" step="1"></label>').join('')+'</div></details>'+btn('Sample at marker','sampleColorPoint','','btn')+btn('Choose a color manually','moreColors','','btn','arrow')+btn('Cancel','close','','textbtn'));
   const canvas=el('color-sample-frame'),F=W.photoPrep;
   if(prepared){canvas.width=F.WIDTH;canvas.height=F.HEIGHT;canvas.getContext('2d').drawImage(img,0,0,F.WIDTH,F.HEIGHT);}
   else F.draw(canvas,img,F.initial());
   session.pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height);
-  if(prepared?.background===F.BACKGROUND){
-   const d=session.pixels;session.tones=W.colorSample.tones(d.data,d.width,d.height,W.palette);
+  if([F.BACKGROUND,F.LEARNED].includes(prepared?.background)){
+   const d=session.pixels,profile=W.colorSample.profile(d.data,d.width,d.height,W.palette,sampleContext(f));session.tones=profile.tones;
+   session.profile=profile;
    if(session.tones.length)el('sample-visible-tones').innerHTML='<div class="field"><strong>Visible colors in cutout</strong><div class="sample-tone-grid" role="group" aria-label="Visible photo tones">'+session.tones.map((t,i)=>'<button type="button" class="sample-tone" data-act="choosePhotoTone" data-val="'+i+'" aria-label="Review photo color '+attr(t.hex.toUpperCase())+'"><span style="background-color:'+attr(t.hex)+'" aria-hidden="true"></span><span>'+esc(t.hex.toUpperCase())+'</span></button>').join('')+'</div><p class="caption">These are visible pixels, not measured fabric colors. Retained background or shadows may appear.</p></div>';
   }
   moveColorMarker(session.point,false);
+  if(session.profile?.dominant){el('color-sample-marker').hidden=true;showColorSample(session.profile.dominant,'Dominant visible cutout tone');}
   // Bind on the canvas itself instead of relying on a bubbling click from
   // a noninteractive element, which is unreliable in some touch browsers.
   const sampleAtEvent=event=>{
@@ -269,11 +295,10 @@ function showColorSample(sample,source){
  const s=currentColorSampler();if(!s)return;
  const out=el('sample-color-result');
  if(!sample?.ok){out.innerHTML='<p class="error" role="status">'+esc(sample?.reason||'No usable sample. Try another part of the garment.')+'</p>';return;}
- const near=W.colorSample.nearest(sample.rgb,W.palette),matches=near.filter(x=>x.distance<=28);
- const key=c=>c[0].toUpperCase()+c.slice(1);
+ const suggestion=W.colorSample.suggest(sample,W.palette,sampleContext(s.form));
  out.innerHTML='<div class="sample-measured"><span class="sample-large-swatch" style="background-color:'+attr(sample.hex)+'" aria-hidden="true"></span><div><strong>'+esc(source)+'</strong><p class="caption">Photo color '+esc(sample.hex.toUpperCase())+'</p></div></div>'+
   (sample.mixed?'<p class="caption">Mixed tones in this patch. Try a solid area for a clearer sample.</p>':'')+
-  (matches.length?'<strong>Closest wardrobe colors</strong><div class="palette-buttons sample-suggestions" role="group" aria-label="Confirm closest wardrobe color">'+matches.map(x=>colorChoice(key(x.key),s.form)).join('')+'</div><p class="caption">Select the main garment color you want to record.</p>':'<p class="caption">No close swatch in this palette. Choose a color manually rather than using an unrelated match.</p>');
+  '<strong>Closest wardrobe colors</strong>'+photoColorChoices(suggestion,s.form);
 }
 function sampleColorPoint(){
  const s=currentColorSampler();if(!s||busy)return;const d=s.pixels;
@@ -514,14 +539,14 @@ async function intakePhoto(file){
   const assessed=await WardrobeCaptureQuality.inspectBlob(verified,{pair:pairRole(f.role)});
   if(state.form===f){
    if(assessed.state==='reject')f.error=assessed.message+' Your previous photo and details are unchanged.';
-   else {f.photo=verified;f.photoView=null;setQuality(f,assessed);clearFormMapping(f);}
+   else {f.photo=verified;f.photoView=null;f.colorEvidence=null;setQuality(f,assessed);clearFormMapping(f);}
   }
  }catch(e){if(state.form===f)f.error=photoFailure(e)+' Your original photo, previous framing and other details are unchanged.';}
  finally{busy=false;document.body.removeAttribute('aria-busy');f.pending='';render();}
 }
 function changeIntakeRole(v){
  const f=state.form;if(!f||!roles.includes(v))return;
- const prior=f.role;if(prior!==v){clearFormMapping(f);f.details={};}
+ const prior=f.role;if(prior!==v){clearFormMapping(f);f.details={};f.colorEvidence=null;}
  f.role=v;
  const q=currentPhotoQuality(f);
  if(q&&pairRole(prior)!==pairRole(v)){
@@ -708,7 +733,7 @@ async function applyPhotoFrame(){
    if(result.state==='reject'||result.state==='adjust'){
     errMsg('photo-frame-error',result.message+' The previous framing is unchanged.');return;
    }
-   e.form.photoView=view;setQuality(e.form,result);closeSheet();
+   e.form.photoView=view;setQuality(e.form,result);const profile=reviewedColorProfile(canvas,view,e.form);e.form.colorEvidence=profile?{view,context:contextKey(e.form),profile}:null;closeSheet();
   }
  }catch(error){if(currentPhotoEditor(e)){errMsg('photo-frame-error',(error?.code==='photo-timeout'?'Preparing the photo took too long. Try again.':'Could not prepare photo. Try again.')+' Your original and previous framing are unchanged.');}}
  finally{
@@ -720,7 +745,7 @@ async function applyPhotoFrame(){
 async function useOriginalPhoto(){
  const f=state.form;if(!f?.photoView||busy)return;
  busy=true;document.body.setAttribute('aria-busy','true');f.pending='Checking original…';render();
- try{const result=await WardrobeCaptureQuality.inspectBlob(f.photo,{pair:pairRole(f.role)});if(state.form===f){if(result.state==='reject'||result.state==='adjust')f.error=result.message+' Previous framing kept.';else{f.photoView=null;f.error='';setQuality(f,result);}}}
+ try{const result=await WardrobeCaptureQuality.inspectBlob(f.photo,{pair:pairRole(f.role)});if(state.form===f){if(result.state==='reject'||result.state==='adjust')f.error=result.message+' Previous framing kept.';else{f.photoView=null;f.colorEvidence=null;f.error='';setQuality(f,result);}}}
  finally{busy=false;f.pending='';document.body.removeAttribute('aria-busy');render();}
 }
 function viewOriginal(id){const g=closetItem(id);if(g?.photo)openSheet('Original photo','<div class="art" style="height:320px"><img class="photo full-photo" src="'+attr(photoUrl(g.photo))+'" alt="Original photo of '+attr(g.name)+'"></div>'+btn('Back to piece','item',id,'btn','back'));}
@@ -785,7 +810,7 @@ const actions={...feedbackActions,
  visionDownload:()=>visionDownload(),visionRemove:()=>visionDownload(true),visionCrop:()=>visionPrepare(false),visionCutout:()=>visionPrepare(true),preparePhoto,preparePhotoAuto:()=>preparePhoto(true),autoPhotoPrepare:()=>autoPhotoPrepare(),photoPreview:setPhotoPreview,rotatePhoto,resetPhotoFrame,applyPhotoFrame,useOriginalPhoto,viewOriginal,togglePhotoBackground,tryContrastBackground:()=>tryPhotoBackground(true),inspectPhotoRemoval,suggestPhotoCrop:()=>suggestPhotoCrop(),suggestContrastCrop:()=>suggestPhotoCrop(true),
  add:startAdd,cancelAdd:()=>{if(formDirty(state.form)){openSheet('Discard this draft?', '<p class="sub">Your unsaved photo or details will be discarded. Previously saved records stay unchanged.</p>'+btn('Keep editing','close','','btn primary')+btn('Discard draft','discardAdd','','btn danger'));}else actions.discardAdd()},
  discardAdd:()=>{state.form=null;state.editId=null;closeSheet();render({reset:true})},
- formRole:changeIntakeRole,confirmPhotoQuality,formColor:v=>{if(state.form.color!==v)clearFormMapping(state.form);state.form.color=v;closeSheet();render()},formFit:v=>{state.form.optionalOpen=true;clearFormMapping(state.form);state.form.fit=state.form.fit===v?'':v;render()},formAsset:v=>{if(chooseFormAsset(state.form,v))render()},
+ formRole:changeIntakeRole,confirmPhotoQuality,formColor:v=>{if(state.form.color!==v)clearFormMapping(state.form);state.form.color=v;state.form.colorEvidence=null;closeSheet();render()},formFit:v=>{state.form.optionalOpen=true;clearFormMapping(state.form);state.form.fit=state.form.fit===v?'':v;render()},formAsset:v=>{if(chooseFormAsset(state.form,v))render()},
  formArtLink:v=>{if(chooseArtLink(state.form,v))render()},referencePicker,suggestReferences,formReference:v=>{if(chooseFormReference(state.form,v)){closeSheet();render()}},clearReference:()=>{clearFormReference(state.form);render()},
  editCatalogText:key=>{if(!['model','colorway'].includes(key)||!C.fields[dataRole(state.form?.role)]?.includes(key))return;openSheet(C.fieldLabels[key],'<input class="search" id="catalog-text" maxlength="120" aria-label="'+attr(C.fieldLabels[key])+'" value="'+attr(state.form.details?.[key]||'')+'">'+btn('Done','applyCatalogText',key,'btn primary','check'));el('catalog-text').focus()},applyCatalogText:key=>{if(setFormDetail(state.form,key,(el('catalog-text')?.value||'').trim())){closeSheet();render()}},formTag:v=>{let f=state.form;f.optionalOpen=true;f.tags=f.tags.includes(v)?f.tags.filter(x=>x!==v):[...f.tags,v];render()},
  moreColors:allColorsSheet,openColorSampler,sampleColorPoint,choosePhotoTone,
