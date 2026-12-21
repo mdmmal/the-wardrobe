@@ -85,7 +85,7 @@ async function encode(d,{cap=CAP}={}){
    if(!v.size)throw Error('A stored photo is empty; backup not prepared.');
    emit('{"__photo":true,"mime":'+JSON.stringify(v.type)+',"data":"');flush();
    for(let i=0;i<v.size;i+=BINARY_CHUNK){
-    const bytes=new Uint8Array(await v.slice(i,i+BINARY_CHUNK).arrayBuffer());let raw='';
+    const bytes=new Uint8Array(await v.slice(i,i+BINARY_CHUNK).arrayBuffer());if(bytes.length!==Math.min(BINARY_CHUNK,v.size-i))throw Error('A stored photo could not be read completely; backup not prepared.');let raw='';
     for(let j=0;j<bytes.length;j+=16384)raw+=String.fromCharCode(...bytes.subarray(j,j+16384));
     parts.push(new Blob([btoa(raw)]));
    }

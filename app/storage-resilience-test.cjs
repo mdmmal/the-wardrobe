@@ -98,6 +98,25 @@ function fakeFactory(initial){
  const start=fixture(3,1,1),fake=fakeFactory(S.envelope(start,7));
  const a=await S.open({factory:fake.factory,name:'synthetic-resilience'}),next=W.clone(start);next.items[0].name='Next edit';
  const before=await a.load();
+ // A valid Blob header is not evidence that its backing bytes are readable.
+ // The edit must never overwrite the entire record when any retained image
+ // fails a read, even if the edited garment itself has no photo change.
+ const unreadable=W.clone(start),bad=new Blob([png],{type:'image/png'});
+ bad.arrayBuffer=async()=>{throw Error('simulated stale backing file');};
+ unreadable.items[1].photo=bad;unreadable.items[0].name='Do not commit';
+ const beforeFault=fake.requests.length;
+ await assert.rejects(a.save(7,unreadable),/photo.*read/i);
+ assert.equal(fake.requests.length,beforeFault);assert.equal(fake.read().revision,7);
+ const short=W.clone(start),shortBlob=new Blob([png],{type:'image/png'});
+ shortBlob.arrayBuffer=async()=>new ArrayBuffer(1);short.worn[0].photo=shortBlob;
+ await assert.rejects(a.save(7,short),/photo.*read/i);
+ assert.equal(fake.requests.length,beforeFault);assert.equal(fake.read().revision,7);
+ const truncated=W.clone(start),partial=new Blob([png],{type:'image/png'});
+ partial.slice=()=>new Blob([png.subarray(0,1)],{type:'image/png'});
+ truncated.items[1].photo=partial;
+ await assert.rejects(B.encode(truncated),/photo.*read/i);
+ await assert.rejects(require('./compact-backup').encode(short),/photo.*read/i);
+ console.log('PASS unreadable unrelated original and truncated historical photo refuse the whole metadata edit before put; short reads refuse both backup codecs.');
  fake.setFault('quota');await assert.rejects(a.save(7,next),e=>e.name==='QuotaExceededError'&&/storage is full/.test(e.message));
  assert.equal((await fake.read()).revision,7);assert.equal(fake.read().data.items[0].name,before.data.items[0].name);
  fake.setFault('abort-after-put');await assert.rejects(a.save(7,next),/interrupted transaction/);assert.equal(fake.read().revision,7);

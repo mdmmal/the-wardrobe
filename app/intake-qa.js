@@ -316,8 +316,25 @@
   ok(!find(d,'QA revised tee').photoView&&d.looks[0].items.find(g=>g.id===top.id).photoView?.edges[2]===8&&d.looks[0].items.find(g=>g.id===top.id).photoView.background==='plain-border-v1','replacement clears framing only on live item; historical framing retained');
   ok(d.looks[0].items.find(g=>g.id===top.id).name==='QA cream tee'&&await bytes(d.looks[0].items.find(g=>g.id===top.id).photo)===await bytes(fixture)&&await bytes(d.worn[0].photo)===await bytes(replacement),'old snapshot photo/name and worn photo immutable');
   click('nav','Style');ok(button('save').getAttribute('aria-pressed')==='false','changed outfit not mistaken for old saved snapshot');click('view','Worn');ok(main().includes('No worn photo yet'),'changed garment does not reuse obsolete worn photo');click('view','Layout');
-  click('nav','Closet');click('item',top.id);click('editPiece',top.id);click('formRole','layer');click('savePiece');await idle();
+  click('nav','Closet');
+  const decodeCloset=async()=>{
+   const photos=[...doc().querySelectorAll('.tile img')];
+   if(photos.length!==8)throw Error('Expected all eight closet photos.');
+   await Promise.all(photos.map(im=>im.decode()));
+   return photos.every(im=>im.naturalWidth>0)&&!doc().querySelector('.image-error');
+  };
+  const allMedia=async d=>{
+   const photo=async g=>[g.id,g.photo&&await bytes(g.photo),g.photoView&&await bytes(g.photoView.image)];
+   return JSON.stringify([await Promise.all(d.items.map(photo)),await Promise.all([...d.looks,...d.worn].map(async l=>[l.id,l.photo&&await bytes(l.photo),await Promise.all(l.items.map(photo))]))]);
+  };
+  const beforeMedia=await allMedia(d);
+  ok(await decodeCloset(),'all eight closet photos decode before unrelated metadata edit');
+  const urlsBefore=[...doc().querySelectorAll('.tile img')].map(im=>im.src);
+  click('item',top.id);click('editPiece',top.id);click('formRole','layer');click('savePiece');await idle();
+  ok(await decodeCloset()&&JSON.stringify([...doc().querySelectorAll('.tile img')].map(im=>im.src))===JSON.stringify(urlsBefore),'metadata-only edit retains live preview URLs and all eight images decode');
+  ok(await allMedia((await read()).data)===beforeMedia,'independent native read after metadata-only edit preserves every original, derivative and historical photo byte');
   click('nav','Style');ok(button('piece','top').getAttribute('aria-label').includes('empty'),'category change clears invalid selected slot and lock');
+  click('nav','Closet');ok(await decodeCloset(),'Style-to-Closet navigation retains all eight image previews');
   click('nav','Closet');click('item',shoe.id);click('toggleAvailability',shoe.id);await idle();ok(main().includes('Unavailable'),'unavailable state visible in active closet');click('nav','Style');ok(button('piece','shoes').getAttribute('aria-label').includes('empty'),'unavailable piece removed from draft and lock');
   click('nav','Closet');click('item',shoe.id);click('archivePiece',shoe.id);ok(sheet().includes('Saved and worn outfits remain unchanged'),'archive impact explicit');click('confirmArchive',shoe.id);await idle();
   ok(main().includes('7 active')&&!button('item',shoe.id),'archive hides piece from active closet');

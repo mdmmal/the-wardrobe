@@ -36,11 +36,11 @@ async function encode(data,{cap=B.CAP,signal}={}){
   cancelled(signal);const blob=g[k];if(blob===null&&!prepared)continue;photoShape(blob,prepared);
   let i=byIdentity.get(blob);
   if(i===undefined){
-   const bytes=new Uint8Array(await blob.arrayBuffer()),sha256=hex(await digest(bytes));cancelled(signal);
+   const bytes=new Uint8Array(await blob.arrayBuffer());if(bytes.length!==blob.size)throw Error('A stored photo could not be read completely; backup not prepared.');const sha256=hex(await digest(bytes));cancelled(signal);
    const key=blob.type+':'+blob.size+':'+sha256;i=byHash.get(key);
    if(i===undefined){
     i=table.length;payloadSize+=blob.size;if(payloadSize+HEADER>cap)throw limit();
-    table.push({mime:blob.type,size:blob.size,sha256});payloads.push(blob);byHash.set(key,i);
+    table.push({mime:blob.type,size:blob.size,sha256});payloads.push(new Blob([bytes],{type:blob.type}));byHash.set(key,i);
    }else if(!bytesEqual(bytes,new Uint8Array(await payloads[i].arrayBuffer())))throw Error('Photo hash collision; no backup prepared.');
    byIdentity.set(blob,i);
   }

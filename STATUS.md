@@ -10,27 +10,29 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 
 | DONE | SRC | PART | OPEN | EXT | Total |
 |---:|---:|---:|---:|---:|---:|
-| 30 | 13 | 19 | 9 | 2 | 73 |
+| 28 | 12 | 22 | 9 | 2 | 73 |
 
 ## By gate
 
 | Gate | DONE | SRC | PART | OPEN | EXT | Total |
 |---|---:|---:|---:|---:|---:|---:|
 | A | 5 | 1 | 1 | 0 | 0 | 7 |
-| B | 3 | 2 | 6 | 0 | 0 | 11 |
+| B | 2 | 1 | 8 | 0 | 0 | 11 |
 | C | 5 | 1 | 1 | 0 | 0 | 7 |
 | D | 3 | 3 | 1 | 1 | 2 | 10 |
 | E | 3 | 3 | 1 | 1 | 0 | 8 |
 | F | 8 | 2 | 2 | 1 | 0 | 13 |
 | G | 0 | 0 | 0 | 5 | 0 | 5 |
-| H | 3 | 1 | 7 | 1 | 0 | 12 |
+| H | 2 | 1 | 8 | 1 | 0 | 12 |
 
 ## Next up (by priority)
 
+1. **2.1** [PART] Photo/category/color intake, edit, archive, availability, search — Owner v6 trial: five real closet images visible at 6:52–6:53; after one metadata edit at 6:55 all five show Image unavailable, metadata remains, tab navigation does not recover. P0; physical data recovery/retention not proven. Defensive candidate in docs/86; no deployment.
+1. **2.11** [PART] Test 5-10 real garments; record intake time and corrections — Owner v6 tested five actual garments; initial speed/quality feedback positive, several cutout limitations, then all five photos unavailable after edit. Overall trial FAIL; do not request further additions until persistence is safe.
+1. **8.1** [PART] IndexedDB store, backup/restore, snapshots, conflict and quota guards, PWA, cold offline — P0 owner v6 image availability failure after normal metadata edit, five images missing while garment metadata persists, including after navigation. Exact cause and recoverability unconfirmed. Defensive candidate preflights retained image bytes, detaches database-backed handles and preserves photo identity in metadata draft; no published fix.
 1. **x.1** [SRC] CI on every push: Node suite, Chromium and WebKit browser runner — Workflow active; first run 50578103759 none started due to billing. Current app-source run 50625583119 failed for all three jobs; no steps/logs returned, account blocker not shown resolved. Owner-directed local alternate Chromium workaround retained; managed browsers/WebKit and hosted CI not passed.
-3. **8.10** [PART] Regression on current HEAD — Docs/82 fresh source 35/35 commands / 142 PASS lines; alternate Chromium 152 default 11/11 / 389 checks, optional notice-inclusive candidate native 10/10, exact v5-to-candidate/rollback native 4/4. Hosted CI billing blocker, WebKit NOT RUN; real iPhone acceptance pending.
-7. **2.11** [PART] Test 5-10 real garments; record intake time and corrections — One real garment saved/recovered; v5 color sampling and metadata shortlist work, no photo recognition. Camera partial; v5 crop/removal not accepted. Docs/81 opt-in model candidate verified synthetically, pending private release and 5–10 real garment trial/timing.
-8. **8.6** [PART] Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes — Owner v5 launch, real garment save and reinstall/backup recovery confirmed. Docs/81 candidate cold-page offline inference and model removal verified in alternate Chromium, no deployment or device model/picker/airplane-mode testing.
+3. **8.10** [PART] Regression on current HEAD — Docs/86 defensive candidate source 35/35 commands / 143 PASS lines; alternate Chromium 158 default build 11/11 / 393 checks incl. eight-photo native metadata-edit regression, original/derivative/history bytes and navigation. Exact v6-to-candidate/model-enabled run, hosted CI and WebKit NOT RUN. Real iPhone trial FAIL; no publication.
+8. **8.6** [PART] Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes — Owner v6 local model fast, smart crop airplane-mode evidence; full offline background-removal not established. Photo availability fails after edit in same app. Browser/installed mode and exact cause not determined.
 9. **4.10** [OPEN] Owner reviews and promotes a bounded art subset — start with footwear 16/16, bottoms 16/16, supplement 20/20; zero packs promoted today
 
 ## Gate A
@@ -45,17 +47,17 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 
 ## Gate B
 
-- [x] 2.1 Photo/category/color intake, edit, archive, availability, search `V`
+- [ ] **PART** 2.1 Photo/category/color intake, edit, archive, availability, search `V+O` — Owner v6 trial: five real closet images visible at 6:52–6:53; after one metadata edit at 6:55 all five show Image unavailable, metadata remains, tab navigation does not recover. P0; physical data recovery/retention not proven. Defensive candidate in docs/86; no deployment.
 - [ ] **SRC** 2.2 Quick add adapted to catalog (photo, type, color, optional reference) `V` — owner acceptance pending
 - [x] 2.3 Search/browse facets `V` — Category and text intersect recorded subtype, cut, material, color, availability, exact normalized model and reference/equivalent status; unrecorded distinct from Other, active/archive isolation, explicit apply/reset/cancel. Actual Chromium 320/390px and native record/byte no-write checks pass. Real device/closet usability still Gate B/H.
-- [ ] **SRC** 2.4 Correction, unlink, reconfirm without duplicating items `V`
+- [ ] **PART** 2.4 Correction, unlink, reconfirm without duplicating items `V+O` — Owner v6 normal edit triggered loss of all five images in same session; earlier metadata correction synthetic passes do not establish physical reliability.
 - [ ] **PART** 2.5 Phone photos and HEIC `V` @0aa7e7d — docs/71: actual still JPEG/PNG/WebP header/size before required decode; generic MIME byte-preserved; HEIC/animation fallback; bounded native decode and resource cleanup reverified in Chromium; real phone picker/HEIC conversion and actual camera photos remain unverified.
 - [x] 2.6 Visual swatch palette (quick and extended) `V` — canonical color keys unchanged
-- [ ] **PART** 2.7 Reversible framing and local plain-background cutout `V+O` — Owner v5 plain/contrast removal not accepted. Docs/81–82 smart model integrated in opt-in candidate, 10 native Chromium checks including verified download, cold-page offline inference, actual review/save, original hash, cancellation/refusal and model removal. Exact v5 upgrade preserved prior synthetic data. Owner-authorized optional candidate published as private v6; actual iPhone/real-garment acceptance pending.
-- [ ] **PART** 2.8 Suggested crop with undo and explicit apply `V+O` — Owner v5 crop unsuccessful; manual crop saved. Docs/81 optional local smart crop uses full rotated original; native cold-page offline worker proposed trim, real Undo restored prior geometry. Private v6 published; actual iPhone activation, crop and real-garment acceptance pending.
+- [ ] **PART** 2.7 Reversible framing and local plain-background cutout `V+O` — Owner v6: fast learned removal on tee and jeans, paired loafers succeed once but another photo refused, cream polo mask removes much of garment; existing crop ignored for smart inference. Keep originals/review, no overall pass. P0 storage first; docs/86.
+- [ ] **PART** 2.8 Suggested crop with undo and explicit apply `V+O` — Owner v6: fast useful smart crop on tee and jeans; airplane mode shown during jeans smart crop. User reports crop followed by removal processes whole image. Crop-local foreground follow-up pending.
 - [ ] **PART** 2.9 Guided garment capture (17 category/shape overlays) `V+O` — Owner camera works but fit guide partial; shorter standard top guide and optional boxy/cropped outline. Native synthetic capture and 17 guide source checks pass; physical alignment retest pending.
-- [ ] **PART** 2.10 Assisted color and metadata-first reference matching `V+O` — Owner v5 color sampler returned Black; reference shortlist works after entered type/fit, explicitly metadata not photo recognition. Docs/80: tag-free silhouette rank trial 20/21 indexed, top role correct 3/5, top-3 includes role 5/5, footwear confusion; not suitable for automatic assignment. Photo recognition remains pending.
-- [ ] **PART** 2.11 Test 5-10 real garments; record intake time and corrections `O` — One real garment saved/recovered; v5 color sampling and metadata shortlist work, no photo recognition. Camera partial; v5 crop/removal not accepted. Docs/81 opt-in model candidate verified synthetically, pending private release and 5–10 real garment trial/timing.
+- [ ] **PART** 2.10 Assisted color and metadata-first reference matching `V+O` — Owner v6: repeated offline denim samples return blue-gray swatches, but closest shortlist omits Denim; manually chosen Denim and Jeans-type reference retained. Ranking improvement pending; no photo recognition claim.
+- [ ] **PART** 2.11 Test 5-10 real garments; record intake time and corrections `O` — Owner v6 tested five actual garments; initial speed/quality feedback positive, several cutout limitations, then all five photos unavailable after edit. Overall trial FAIL; do not request further additions until persistence is safe.
 
 ## Gate C
 
@@ -117,17 +119,17 @@ Counts are **unweighted work items, not product completion**. Baseline audit: b2
 
 ## Gate H
 
-- [x] 8.1 IndexedDB store, backup/restore, snapshots, conflict and quota guards, PWA, cold offline `V+O` — prior desktop owner run plus current synthetic Chromium 152 (offline/PWA passes); actual iPhone deferred
+- [ ] **PART** 8.1 IndexedDB store, backup/restore, snapshots, conflict and quota guards, PWA, cold offline `V+O` — P0 owner v6 image availability failure after normal metadata edit, five images missing while garment metadata persists, including after navigation. Exact cause and recoverability unconfirmed. Defensive candidate preflights retained image bytes, detaches database-backed handles and preserves photo identity in metadata draft; no published fix.
 - [ ] **PART** 8.2 Expanded metadata/snapshots/art versions survive migration and backup `V` — Source-verified at 150/100/100 caps; actual Chromium JSON/compact feedback and two pinned QA-only art versions restore every exact canonical field and original/history photo digest (docs/77); native quota limit, approved pack/colorways and device pending.
 - [ ] **PART** 8.3 Capacity against real photos `V` — Compact v1 adopted in current source; 20 distinct 2.47 MiB synthetic JPEGs + 20 saved/20 worn: repeated JSON would require 526.75 MiB, compact 49.42 MiB; 20 native decodes/160 exact references, desktop 389 MiB peak RSS. Actual Chromium crossing/auto-export/restore/restart passes; no actual iPhone Files, quota, camera memory or real garment evidence (app/qa/evidence/2026-12-19-compact-capacity.json). Device capacity remains deferred.
 - [x] 8.4 Compact backup feasibility `V` — Prior QA prototype retained; separate production compact v1 passes full codec regression, guarded capacity, native restore and exact original/history bytes; docs/72
 - [x] 8.5 Release-boundary protection (sticky record marker, prepared-JSON wrapper) `V` — Prior sticky markers 2–4 and formats retained. Docs/81 new learned marker 5, distinct JSON wrapper and compact v3 preserve exact bytes and protect prior readers. Exact deployed v5 synthetic native upgrade, learned write, old reader refusal and forward recovery 4/4; prior snapshots unchanged. No real rollback.
-- [ ] **PART** 8.6 Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes `V+O` — Owner v5 launch, real garment save and reinstall/backup recovery confirmed. Docs/81 candidate cold-page offline inference and model removal verified in alternate Chromium, no deployment or device model/picker/airplane-mode testing.
+- [ ] **PART** 8.6 Authenticated Safari/standalone launch, native picker, Files restore, airplane-mode writes `V+O` — Owner v6 local model fast, smart crop airplane-mode evidence; full offline background-removal not established. Photo availability fails after edit in same app. Browser/installed mode and exact cause not determined.
 - [ ] **OPEN** 8.7 Performance on target iPhone `N`
 - [ ] **PART** 8.8 Accessibility `V` — 27 native Chromium checks: real keyboard tab navigation/search/dialog trap and Escape return; catalog subtype and optional select retain focus (queued toggle race corrected); enlarged computed text 200% at 320/390px on four tabs, intake, filter and settings; corrected header clipping and Style view overflow; empty/sample and storage/image failure states, visible morning primary action; exact synthetic record unchanged. Five source-level contrast pairs. Synthetic CSS stress is not native browser zoom/VoiceOver/iPhone; device and screen reader acceptance still pending.
 - [ ] **PART** 8.9 Release inputs reproducible `V+O` — Exact v5 befdda3a25abdce9827e deployed/recovery archive verified previously. Docs/82 candidate 6d9f207d644d79948b73 / 19.9 MB pack with exact upstream notices rebuilt byte-identically; 18 local archive member hashes verified; max asset below provider documented cap. Exact native upgrade passed. Docs/83 separate owner-private synthetic Site delivered all 17 canonical files byte-exact (same total and largest file sizes, larger compressed archive) via official service access with correct JS/WASM/text/binary MIME. Docs/84 owner iPhone browser diagnostic screenshot 20/20 passed (aggregate, exact browser/version not inferred); exact current-main rebuild and 18 candidate/8 prior-recovery archive member hashes confirmed. Docs/85 owner confirmed backup and authorized private v6 deployment; same origin/audience, 18 final archive hashes exact; live 16 non-HTML files byte-exact, all 17 MIME correct, root additive host markup only. Actual full runtime model inference, provenance qualification and cross-machine equality pending.
-- [ ] **PART** 8.10 Regression on current HEAD `V+O` — Docs/82 fresh source 35/35 commands / 142 PASS lines; alternate Chromium 152 default 11/11 / 389 checks, optional notice-inclusive candidate native 10/10, exact v5-to-candidate/rollback native 4/4. Hosted CI billing blocker, WebKit NOT RUN; real iPhone acceptance pending.
-- [ ] **PART** 8.11 Owner end-to-end trial `O` — Owner v5 initial launch, one real garment save/recovery, color sampler and metadata reference suggestions confirmed; automatic crop/removal and photo recognition not accepted. Owner backup confirmed and private v6 authorized/published with delivery verified. Actual v6 device activation, model download and full real-garment trial pending.
+- [ ] **PART** 8.10 Regression on current HEAD `V+O` — Docs/86 defensive candidate source 35/35 commands / 143 PASS lines; alternate Chromium 158 default build 11/11 / 393 checks incl. eight-photo native metadata-edit regression, original/derivative/history bytes and navigation. Exact v6-to-candidate/model-enabled run, hosted CI and WebKit NOT RUN. Real iPhone trial FAIL; no publication.
+- [ ] **PART** 8.11 Owner end-to-end trial `O` — Owner v6 real intake trial halted: five garment images unavailable after normal metadata edit. Style also abstains because supposedly optional occasion tags are missing. Resolve storage first, then re-test actual device and revisit tagless styling.
 - [ ] **SRC** 8.12 Final review against Design 03 with a11y evidence `V` — Docs/75: 25 local-only visual states compared at 390x844; fixed history image clipping, metadata readability, morning action hierarchy and optional details toggle race; current native UI and prior a11y evidence. Independent review complete; real owner/device visual acceptance still pending.
 
 ## Process and audit additions (x.*)

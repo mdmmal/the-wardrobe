@@ -114,7 +114,7 @@ async function persist(change,{reset=false}={}){
  if(busy||storageStatus!=='ready')throw Error('Storage is not ready. No changes saved.');
  busy=true;document.body.setAttribute('aria-busy','true');
  try{
-  const data=W.clone(record.data);
+  const data=LocalStore.cloneDraft(record.data);
   change(data);W.validate(data);const capacity=await WardrobeCompactBackup.checkWrite(record.data,data);
   const committed=await store.save(record.revision,data,{requiresCompact:capacity.requiresCompact});
   record=committed;syncOwned(record.data,{reset});
