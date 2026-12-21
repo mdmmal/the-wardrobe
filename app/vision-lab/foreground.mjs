@@ -11,20 +11,46 @@ export function inputTensor(rgba){
  for(let i=0;i<N;i++)for(let ch=0;ch<3;ch++)out[ch*N+i]=(rgba[i*4+ch]/(peak||255)-mean[ch])/std[ch];
  return out;
 }
-function componentInfo(mask,threshold){
+function componentInfo(mask,threshold,visit=null,diagonal=false){
  const seen=new Uint8Array(N),q=new Int32Array(N),components=[];
  for(let start=0;start<N;start++){
   if(seen[start]||mask[start]<threshold)continue;
-  let head=0,end=1,left=SIDE,top=SIDE,right=-1,bottom=-1;seen[start]=1;q[0]=start;
+  let head=0,end=1,left=SIDE,top=SIDE,right=-1,bottom=-1,peak=0;seen[start]=1;q[0]=start;
   while(head<end){
    const i=q[head++],x=i%SIDE,y=Math.floor(i/SIDE);
-   left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x);bottom=Math.max(bottom,y);
+   left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x);bottom=Math.max(bottom,y);peak=Math.max(peak,mask[i]);
    const add=j=>{if(!seen[j]&&mask[j]>=threshold){seen[j]=1;q[end++]=j;}};
    if(x>0)add(i-1);if(x<SIDE-1)add(i+1);if(y>0)add(i-SIDE);if(y<SIDE-1)add(i+SIDE);
+   if(diagonal){if(y>0){if(x>0)add(i-SIDE-1);if(x<SIDE-1)add(i-SIDE+1);}if(y<SIDE-1){if(x>0)add(i+SIDE-1);if(x<SIDE-1)add(i+SIDE+1);}}
   }
-  components.push({size:end,bounds:[left,top,right+1,bottom+1]});
+  const component={size:end,bounds:[left,top,right+1,bottom+1]};
+  if(visit)visit(component,peak,q);else components.push(component);
  }
  return components.sort((a,b)=>b.size-a.size);
+}
+// Bounded mask-only repair. Never erode an attached silhouette, fill a hole,
+// suppress a strong disconnected prediction, or choose between large objects.
+// Protect the entire accepted envelope (including space between a shoe pair).
+// Inspect weak support at .40 with diagonal connectivity, so even a weak
+// connection to a garment prevents removal. Thresholds are conservative
+// engineering limits, not calibrated model probabilities or proof of fabric.
+function refineDetached(mask,significant,first){
+ const envelope=[SIDE,SIDE,0,0],pad=12;
+ for(const {bounds:[l,t,r,b]} of significant){
+  envelope[0]=Math.min(envelope[0],l);envelope[1]=Math.min(envelope[1],t);
+  envelope[2]=Math.max(envelope[2],r);envelope[3]=Math.max(envelope[3],b);
+ }
+ const single=Math.min(24,Math.floor(first.size*.003)),budget=Math.min(64,Math.floor(first.size*.005));
+ let total=0,count=0;const candidates=[];
+ componentInfo(mask,.40,({size,bounds:[l,t,r,b]},peak,q)=>{
+  if(size>single||peak<.50||peak>.59)return;
+  if(!(r+pad<=envelope[0]||b+pad<=envelope[1]||l-pad>=envelope[2]||t-pad>=envelope[3]))return;
+  total+=size;count++;
+  if(total<=budget&&count<=8)candidates.push(q.slice(0,size));
+ },true);
+ if(total>budget||count>8)return {ok:false,reason:'Too many detached uncertain mask regions'};
+ for(const indices of candidates)for(const i of indices)mask[i]=0;
+ return {ok:true,refinedPixels:total};
 }
 export function assessMask(raw,{allowPair=false}={}){
  const fail=reason=>({ok:false,reason});
@@ -40,15 +66,18 @@ export function assessMask(raw,{allowPair=false}={}){
  if(!first||first.size/N<.025)return fail('Foreground too small');
  const significant=cs.filter(c=>c.size>Math.max(32,first.size*.035));
  if(significant.length>1&&(!allowPair||significant.length!==2||second.size<first.size*.38))return fail('Separate competing foreground objects');
- // Don't drop even small predicted regions or select a garment by color.
+ // Never remove significant regions or select a garment by color.
  // If a significant region reaches the boundary, the original may be clipped.
  for(const c of significant){const [l,t,r,b]=c.bounds;if(l<3||t<3||r>SIDE-3||b>SIDE-3)return fail('Foreground touches photo edge');}
+ // Repair only after competing-object and major edge checks. All quality
+ // gates still run after repair, so a clipped/unstable item cannot be forced.
+ const refined=refineDetached(mask,significant,first);if(!refined.ok)return refined;
  let loCount=0,midCount=0,hiCount=0,l=SIDE,t=SIDE,r=0,b=0;
  for(let i=0;i<N;i++){const v=mask[i];if(v>=.40)loCount++;if(v>=.60)hiCount++;if(v>=.50){midCount++;const x=i%SIDE,y=Math.floor(i/SIDE);l=Math.min(l,x);t=Math.min(t,y);r=Math.max(r,x+1);b=Math.max(b,y+1);}}
  if(midCount/N>.82||loCount/N>.88)return fail('Too little background remains');
- if(hiCount/Math.max(1,loCount)<.86)return fail('Foreground boundary unstable');
  if(l<2||t<2||r>SIDE-2||b>SIDE-2)return fail('Foreground reaches photo edge');
- return {ok:true,mask,bounds:[l,t,r,b],area:midCount/N,componentCount:significant.length};
+ if(hiCount/Math.max(1,loCount)<.86)return fail('Foreground boundary unstable');
+ return {ok:true,mask,bounds:[l,t,r,b],area:midCount/N,componentCount:significant.length,refinedPixels:refined.refinedPixels};
 }
 export function maskMetrics(raw,truth){
  if(raw.length!==N||truth.length!==N)throw Error('Mismatched mask');

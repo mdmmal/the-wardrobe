@@ -1,7 +1,7 @@
 /* Native optional-model release candidate, synthetic localhost only. */
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
-const {chromium}=require('playwright'),{scene}=require('./vision-lab/fixtures.cjs');
+const {chromium}=require('playwright'),{scene}=require('./vision-lab/fixtures.cjs'),{createCanvas}=require('@napi-rs/canvas');
 const root=path.join(__dirname,'dist/release'),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),worker=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 const pack=JSON.parse(worker.match(/^const VISION=(.*);$/m)[1]);assert(pack?.id);
@@ -69,6 +69,18 @@ const override=process.argv[2]?.replace('--chromium-executable=','');
   await click('applyPhotoFrame');await idle();await click('savePiece');await idle();
   const record=await page.evaluate(async()=>{const s=await LocalStore.open();try{const r=await s.load(),g=r.data.items[0];const h=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('');const j=await WardrobeBackup.encode(r.data),c=await WardrobeCompactBackup.encode(r.data);const a=await WardrobeBackup.decode(j),b=await WardrobeCompactBackup.decode(c);return {version:r.version,background:g.photoView.background,edges:g.photoView.edges,orig:await h(g.photo),derivative:await h(g.photoView.image),json:await h(a.items[0].photoView.image),compact:await h(b.items[0].photoView.image)};}finally{s.close();}});
   assert.deepEqual(record.edges,selected);assert.equal(record.version,5);assert.equal(record.background,'u2netp-309c8469-v1');assert.equal(record.orig,sha(photo));assert.equal(record.derivative,record.json);assert.equal(record.derivative,record.compact);pass('actual reviewed cutout persisted as protected learned derivative, original hash unchanged, both native backup readers preserve exact bytes');
+  await page.close();page=null;await open();
+  // Inject only the worker's weak-mask refusal; exercise the actual UI and
+  // bounded deterministic alternative with the verified pack and a safe scene.
+  const simple=createCanvas(160,120),sc=simple.getContext('2d');
+  sc.fillStyle='#eee';sc.fillRect(0,0,160,120);sc.fillStyle='#24384d';sc.fillRect(48,18,64,84);
+  await intake(simple.toBuffer('image/png'));await waitStatus('Local model downloaded');
+  await page.evaluate(()=>{window.Worker=class {postMessage({id}){queueMicrotask(()=>this.onmessage?.({data:{id,ok:false,reason:'No sufficiently distinct foreground'}}));}terminate(){}};});
+  await click('visionCutout');await waitStatus('Local plain-background alternative used');await idle();
+  assert(await page.locator('#photo-removal-review').isVisible());assert(await page.locator('#apply-photo-frame').isDisabled());
+  await click('togglePhotoBackground');assert(await page.locator('#photo-frame').isVisible());
+  await click('close');assert.equal(await page.evaluate(async()=>{const s=await LocalStore.open();try{return (await s.load()).data.items.length;}finally{s.close();}}),1);
+  pass('injected weak-mask refusal triggers single local alternative, requires pixel review, supports undo and never auto-saves');
   await page.close();page=null;await open();
   // Real clipped scene should abstain, without writing or losing the draft.
   const clipped=(await scene('tee-ecru__worn-cutout.png',{clipped:true,darkGarment:true})).c.toBuffer('image/png');

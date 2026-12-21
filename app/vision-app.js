@@ -75,25 +75,30 @@ async function visionPrepare(cutout){
   job.client=new module.ForegroundClient({timeout:30000});
   const result=await module.analyze(job.client,e.image,previous.view,e.form.role==='shoes');
   if(!valid())return;
-  if(!result.ok){visionState(e,'No smart suggestion. '+result.reason+'. Current framing kept.');return;}
+  // A single stricter local alternative is allowed only for a weak or
+  // unstable mask, not when a model indicates clipping/competing objects.
+  // It uses the same region and retains the existing review-before-save gate.
+  let alternate=null;
+  if(!result.ok&&cutout)alternate=W.photoPrep.automaticPlainFallback(e.image,previous.view,e.form.role,result.reason,()=>document.createElement('canvas'));
+  if(!result.ok&&!alternate?.ok){visionState(e,'No smart suggestion. '+result.reason+'. '+(alternate?.attempted?'Plain-background alternative also declined. ':'')+'Current framing kept.');return;}
   if(!cutout){
    const proposed=module.cropProposal(result,previous.view);if(!proposed.ok){visionState(e,proposed.reason+'. Current framing kept.');return;}
    e.cropUndo=previous;forgetPreserved(e);e.view={...W.photoPrep.initial(),turn:e.view.turn,edges:proposed.edges};e.cropMessage='Smart crop · check every garment edge. Undo or adjust before applying.';e.contrastAvailable=false;refreshPhotoFrame();
    if(!e.ready){clearCropSuggestion(e);Object.assign(e,previous);refreshPhotoFrame();throw Error('Could not draw suggested crop.');}
-   visionState(e,'Smart crop suggested; check the preview and choose Use framing.');
+   visionState(e,'Smart crop suggested; '+(result.refinedPixels?'tiny isolated mask regions suppressed. ':'')+'check the preview and choose Use framing.');
   }else{
-   const preview=module.previews(e.image,previous.view,result.mask);
+   const preview=alternate?.ok?alternate:module.previews(e.image,previous.view,result.mask);
    try{
     for(const [id,source] of [['photo-frame',preview.frame],['photo-removal-review',preview.review]]){
      const dest=el(id);dest.width=source.width;dest.height=source.height;dest.getContext('2d').drawImage(source,0,0);
     }
    }catch(error){drawEditorFrame(e);shrinkPhotoCanvas('photo-removal-review');throw error;}
    finally{preview.frame.width=preview.frame.height=preview.review.width=preview.review.height=1;}
-   clearCropSuggestion(e);forgetPreserved(e);e.visionUndo=previous;e.view={...previous.view,background:W.photoPrep.LEARNED};
+   clearCropSuggestion(e);forgetPreserved(e);e.visionUndo=previous;e.view={...previous.view,background:alternate?.ok?W.photoPrep.BACKGROUND:W.photoPrep.LEARNED};
    for(let i=0;i<4;i++){const x=el('photo-trim-'+i);const edge=e.view.edges[i];x.value=edge;x.max=90-e.view.edges[(i+2)%4];x.setAttribute('aria-valuetext',edge+' percent trimmed');el('photo-trim-value-'+i).textContent=edge+'%';}
    e.reviewAvailable=true;e.inspecting=true;e.ready=true;
-   updateBackgroundStatus('Smart cutout · inspect the pink removed area within your selected crop for missing fabric. Show cutout to apply; keep background if unsure.');
-   visionState(e,'Review the removed area. No changes saved.');
+   updateBackgroundStatus((alternate?.ok?'Automatic plain-background alternative':'Smart cutout')+' · inspect the pink removed area within your selected crop for missing fabric. Show cutout to apply; keep background if unsure.');
+   visionState(e,'Review the removed area. '+(alternate?.ok?'Local plain-background alternative used. ':'')+(result.refinedPixels?'Tiny isolated mask regions were suppressed. ':'')+'No changes saved.');
   }
  }catch(error){if(valid())visionState(e,'Smart preparation unavailable. '+(e.visionReady?'Current framing kept.':'Download the model again.'));}
  finally{endVision(e,job);}

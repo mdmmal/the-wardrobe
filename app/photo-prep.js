@@ -48,7 +48,7 @@ function draw(canvas,image,v){
  // remove ONLY pixels reachable from the border and similar to its stable color.
  // The source is the bounded prepared frame, not the full-resolution upload.
  // Failure never changes the caller's canvas or stored original.
-function isolatePixels(src,w,h){
+function isolatePixels(src,w,h,{automatic=false,allowPair=false}={}){
  const fail=reason=>({ok:false,reason});
  if(!Number.isInteger(w)||!Number.isInteger(h)||w<24||h<24||w*h>WIDTH*HEIGHT||src.length!==w*h*4)return fail('Photo is too small or unsupported for this preview.');
  const n=w*h;let x0=w,y0=h,x1=-1,y1=-1,opaque=0;
@@ -66,7 +66,7 @@ function isolatePixels(src,w,h){
  const bg=[median(0),median(1),median(2)],distance=i=>Math.max(Math.abs(src[i]-bg[0]),Math.abs(src[i+1]-bg[1]),Math.abs(src[i+2]-bg[2]));
  const distances=border.map(distance).sort((a,b)=>a-b);
  const p95=distances[Math.floor((distances.length-1)*.95)];
- if(p95>19)return fail('The border has several colors or uneven lighting. Use framing instead.');
+ if(p95>(automatic?5:19))return fail('The border has several colors or uneven lighting. Use framing instead.');
  const tolerance=Math.min(26,Math.max(10,p95+7));
  // Even a single sustained non-background run at the edge may be part of a
  // cut-off garment. Decline rather than attempt to reconstruct the missing edge.
@@ -105,6 +105,10 @@ function isolatePixels(src,w,h){
   if(end>major){second=major;major=end;}else if(end>second)second=end;
  }
  if((major+second)<foreground*.88)return fail('The foreground looks fragmented. A crop is safer.');
+ // A fallback after an uncertain model must be more conservative than the
+ // owner-initiated manual tool. Never let two detected objects stand in for
+ // one garment. Shoes may form a comparable, nearly complete pair.
+ if(automatic&&((foreground<area*.12||foreground>area*.72)||!(major>=foreground*.97||(allowPair&&second>=major*.38&&major+second>=foreground*.98))))return fail('The alternate foreground is ambiguous. Keep the current framing.');
  // Two specific ambiguity checks: a coherent subtly different region inside
  // an almost uniform removed background, and a substantial retained exterior
  // region that resembles a shaded version of the background. Neither test can
@@ -243,9 +247,9 @@ function suggestContrastCrop(image,turn,scratch){
 // Only after a candidate is accepted for review do we project it into the
 // normalized frame. No Mask or third-party inference is required.
 const isolateContrastPixels=(pixels,w,h)=>contrastEnvelope(pixels,w,h,true);
-function isolate(canvas,scratch,review=null,contrast=false){
+function isolate(canvas,scratch,review=null,contrast=false,options={}){
  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
- const frame=ctx.getImageData(0,0,w,h),result=contrast?isolateContrastPixels(frame.data,w,h):isolatePixels(frame.data,w,h);
+ const frame=ctx.getImageData(0,0,w,h),result=contrast?isolateContrastPixels(frame.data,w,h):isolatePixels(frame.data,w,h,options);
  if(!result.ok)return result;
  // Show the exact removed pixels on the unscaled prepared frame, rather
  // than asking the owner to compare a recentered silhouette to the original.
@@ -263,12 +267,30 @@ function isolate(canvas,scratch,review=null,contrast=false){
   return {ok:true,bounds:result.bounds};
  }finally{scratch.width=scratch.height=1;}
 }
+// One bounded, non-learned alternative only after a weak or unstable model
+// mask. Never override a competing-object, clipped, or invalid-mask refusal.
+// Work exclusively in temporary canvases; no draft or visible frame writes.
+function automaticPlainFallback(image,view,role,reason,makeCanvas){
+ if(!['No sufficiently distinct foreground','Foreground boundary unstable'].includes(reason)||!validGeometry(view)||view.background)return {ok:false,attempted:false};
+ let frame,review,scratch,keep=false;
+ try{
+  frame=makeCanvas();review=makeCanvas();scratch=makeCanvas();
+  draw(frame,image,view);
+  const candidate=isolate(frame,scratch,review,false,{automatic:true,allowPair:role==='shoes'});
+  if(!candidate.ok)return {ok:false,attempted:true};
+  keep=true;return {ok:true,attempted:true,frame,review};
+ }catch{return {ok:false,attempted:true};}
+ finally{
+  if(scratch)scratch.width=scratch.height=1;
+  if(!keep){if(frame)frame.width=frame.height=1;if(review)review.width=review.height=1;}
+ }
+}
 async function verifyImage(blob){
  if(!(blob instanceof Blob)||blob.type!=='image/png'||blob.size<24||blob.size>CAP)throw Error('Invalid prepared photo.');
  let info;try{info=await Input.inspect(blob);}catch{throw Error('Invalid prepared photo data.');}
  if(info.mime!=='image/png'||info.width!==WIDTH||info.height!==HEIGHT)throw Error('Invalid prepared photo dimensions.');
  return blob;
 }
-const api={WIDTH,HEIGHT,CAP,BACKGROUND,LEARNED,initial,validGeometry,geometry,plainGeometry,validViewShape,validView,rotate,trim,draw,suggestCrop,suggestContrastCrop,isolatePixels,isolateContrastPixels,isolate,verifyImage};
+const api={WIDTH,HEIGHT,CAP,BACKGROUND,LEARNED,initial,validGeometry,geometry,plainGeometry,validViewShape,validView,rotate,trim,draw,suggestCrop,suggestContrastCrop,isolatePixels,isolateContrastPixels,isolate,automaticPlainFallback,verifyImage};
 if(typeof module!=='undefined')module.exports=api;else root.WardrobePhotoPrep=api;
 })(globalThis);
