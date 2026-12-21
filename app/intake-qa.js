@@ -21,7 +21,7 @@
  };
  async function read(){const s=await LocalStore.open({name});try{return await s.load();}finally{s.close();}}
  const find=(d,n)=>d.items.find(g=>g.name===n);
- const png=async(hex)=>{const c=document.createElement('canvas');c.width=64;c.height=96;const ctx=c.getContext('2d');ctx.fillStyle='#f6f3ec';ctx.fillRect(0,0,64,96);ctx.fillStyle=hex;ctx.fillRect(10,10,44,76);const b=await new Promise(r=>c.toBlob(r,'image/png'));return new File([b],'synthetic-qa.png',{type:'image/png'});};
+ const png=async(hex)=>{const c=document.createElement('canvas');c.width=192;c.height=288;const ctx=c.getContext('2d');ctx.scale(3,3);ctx.fillStyle='#f6f3ec';ctx.fillRect(0,0,64,96);ctx.fillStyle=hex;ctx.fillRect(10,10,44,76);const b=await new Promise(r=>c.toBlob(r,'image/png'));return new File([b],'synthetic-qa.png',{type:'image/png'});};
  const fixture=await png('#3e526d'),replacement=await png('#8c523c');
  const bytes=async f=>String(new Uint8Array(await f.arrayBuffer()));
  const setName=n=>{click('editName');doc().getElementById('editname').value=n;click('applyName');};
@@ -52,6 +52,15 @@
   ok(doc().getElementById('form-error').textContent.includes('Choose a JPEG, PNG or WebP')&&main().includes('QA cream tee')&&button('savePiece').disabled,'unrecognized image is refused before decode, retains metadata and blocks empty photo save');
   await input(new File([fixture.slice(0,24)],'truncated.png',{type:'image/png'}));
   ok(doc().getElementById('form-error').textContent.includes('could not be decoded')&&main().includes('QA cream tee')&&button('savePiece').disabled,'damaged PNG refusal retains draft metadata and blocks empty photo save');
+  const qualityCanvas=document.createElement('canvas');qualityCanvas.width=320;qualityCanvas.height=400;const qc=qualityCanvas.getContext('2d');
+  qc.fillStyle='#111';qc.fillRect(0,0,320,400);
+  const qualityFile=async()=>new File([await new Promise(r=>qualityCanvas.toBlob(r,'image/png'))],'synthetic-quality.png',{type:'image/png'});
+  await input(await qualityFile());ok(button('savePiece').disabled&&doc().getElementById('form-error').textContent.includes('dark'),'no-detail dark import refused before replacing photo');
+  qc.fillStyle='#eee8db';qc.fillRect(0,0,320,400);qc.fillStyle='#303947';qc.fillRect(55,70,85,240);qc.fillRect(180,70,85,240);
+  await input(await qualityFile());ok(button('savePiece').disabled&&doc().getElementById('photo-quality').textContent.includes('Several distinct objects'),'multi-item top import requires crop or retake');
+  click('formRole','shoes');ok(button('savePiece').disabled&&button('confirmPhotoQuality'),'category change to pair still requires review');
+  click('confirmPhotoQuality');ok(!button('savePiece').disabled,'explicit pair review unlocks save without writing');
+  click('formRole','top');ok(button('savePiece').disabled,'return to single-item role blocks pair');
   await input(fixture);
   ok(!button('savePiece').disabled&&doc().querySelector('.photo-box img'),'valid PNG previews and enables save');
   // Regress the actual stalled decoder: close must release its private Image
@@ -94,7 +103,7 @@
     ok(requested===1&&button('capturePicker'),'denied permission offers native fallback');click('close');
     ok(doc().querySelector('.photo-box img').src===beforeGuided,'cancel preserves accepted original');
     const src=doc().createElement('canvas');src.width=320;src.height=240;
-    const ctx=src.getContext('2d');const paint=()=>{ctx.fillStyle='#3e526d';ctx.fillRect(0,0,320,240);ctx.fillStyle='#c23c27';ctx.fillRect(0,0,40,40);};
+    const ctx=src.getContext('2d');const paint=()=>{ctx.fillStyle='#eee6dc';ctx.fillRect(0,0,320,240);ctx.fillStyle='#3e526d';ctx.fillRect(75,40,170,160);ctx.fillStyle='#c23c27';ctx.fillRect(0,0,12,12);};
     if(typeof src.captureStream==='function'){
      let track;
      replace(async constraints=>{
@@ -172,7 +181,7 @@
   ok(contrastSrc!==unchangedFloor&&doc().querySelector('.photo-box img').getAttribute('data-original-src')===unchangedFloor&&(await read()).data.items.length===0,'accepted contrast derivative retains original and does not save draft');
   click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-frame').dataset.cutout==='true','reopen accepted contrast derivative');
   click('applyPhotoFrame');await idle();ok(doc().querySelector('.photo-box img').src===contrastSrc,'unchanged contrast derivative is retained without re-encoding');
-  click('useOriginalPhoto');ok(doc().querySelector('.photo-box img').src===unchangedFloor,'use original restores unchanged photo after contrast removal');
+  click('useOriginalPhoto');await idle();ok(doc().querySelector('.photo-box img').src===unchangedFloor,'use original restores unchanged photo after contrast removal');
   await input(fixture);
 
   await input(new File([new Uint8Array(8*1024*1024+1)],'oversize.png',{type:'image/png'}));
@@ -224,7 +233,7 @@
   }finally{P.runPhotoTask=defaultTask;canvasProto.toBlob=nativeEncode;heldEncode?.(validPrepared);}
   click('applyPhotoFrame');await wait(()=>!busy()&&button('useOriginalPhoto'),'retry actual framing encode');
   ok(doc().querySelector('.photo-box img').getAttribute('data-original-src')===beforeEncode&&(await read()).revision===revisionBefore,'retry succeeds with separate derivative and no database write');
-  click('useOriginalPhoto');click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-frame')?.width===512,'reopen original for crop tests');
+  click('useOriginalPhoto');await idle();click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-frame')?.width===512,'reopen original for crop tests');
   const initialTrim=[...doc().querySelectorAll('[data-photo-trim]')].map(i=>Number(i.value));
   click('suggestPhotoCrop');ok(button('suggestPhotoCrop').textContent==='Undo suggested crop'&&[...doc().querySelectorAll('[data-photo-trim]')].some(i=>Number(i.value)>0)&&doc().getElementById('photo-crop-status').textContent.includes('Suggested crop'),'suggested crop changes only preview edges');
   click('suggestPhotoCrop');ok([...doc().querySelectorAll('[data-photo-trim]')].every((i,k)=>Number(i.value)===initialTrim[k])&&(await read()).data.items.length===0,'undo suggestion restores framing without database writes');
@@ -257,7 +266,7 @@
   click('savePiece','again');await wait(()=>!busy()&&main().includes('New garment'),'clean repeated intake form');
   const batch=[['bottom','Charcoal','QA trousers'],['shoes','Cream','QA runners'],['layer','Olive','QA jacket'],['accessory','Black','QA cap'],['top','White','QA white tee'],['bottom','Denim','QA denim'],['shoes','Brown','QA loafers']];
   for(let i=0;i<batch.length;i++){
-   const [r,c,n]=batch[i];await input(fixture);click('formRole',r);
+   const [r,c,n]=batch[i];click('formRole',r);await input(fixture);
    if(!button('formColor',c)){click('moreColors');}click('formColor',c);setName(n);
    click('savePiece',i===batch.length-1?'':'again');await idle();
   }
@@ -362,7 +371,7 @@
   d=(await read()).data;ok(d.items.find(g=>g.id===shoe.id).available&&!d.items.find(g=>g.id===shoe.id).archived,'piece restores and becomes available explicitly');
   // Another connection commits while a new draft is open. Assert no silent
   // overwrite and an explicit refresh recovers the unsaved photo.
-  click('add');await input(fixture);click('formRole','top');click('formColor','Black');setName('QA retry tee');
+  click('add');click('formRole','top');await input(fixture);click('formColor','Black');setName('QA retry tee');
   const other=await LocalStore.open({name});const newer=await other.load();newer.data.items[0].name='QA external update';await other.save(newer.revision,newer.data);other.close();
   click('savePiece');await idle();
   ok(doc().getElementById('form-error').textContent.includes('another tab')&&doc().querySelector('.photo-box img')&&main().includes('QA retry tee')&&button('refreshDraft'),'stale write visibly fails and draft survives');

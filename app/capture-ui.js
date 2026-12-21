@@ -9,7 +9,7 @@ function captureOverlay(key){
 }
 function captureGuideControl(f,disabled){
  if(!f.role)return '';
- return btn(f.photo?'Retake with guide':'Guided photo','openCaptureGuide','','btn','camera',disabled);
+ return btn(f.photo?'Retake with guide':'Take guided photo','openCaptureGuide','',f.photo?'btn':'btn primary','camera',disabled);
 }
 function currentCapture(){const s=captureGuideSession;return s&&state.form===s.form&&state.mode==='own'?s:null;}
 function releaseCaptureReview(s){

@@ -16,7 +16,7 @@
  const select=(key,v)=>{const el=doc().querySelector('[data-catalog-field="'+key+'"]');if(!el)throw Error('Missing '+key);el.value=v;el.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}))};
  const details=()=>{doc().getElementById('optional-details').open=true;};
  try{
-  const c=document.createElement('canvas');c.width=64;c.height=96;const ctx=c.getContext('2d');ctx.fillStyle='#f6f3ec';ctx.fillRect(0,0,64,96);ctx.fillStyle='#253a55';ctx.fillRect(16,12,32,72);
+  const c=document.createElement('canvas');c.width=192;c.height=288;const ctx=c.getContext('2d');ctx.scale(3,3);ctx.fillStyle='#f6f3ec';ctx.fillRect(0,0,64,96);ctx.fillStyle='#253a55';ctx.fillRect(16,12,32,72);
   const png=await new Promise(r=>c.toBlob(r,'image/png'));
   const old={...Wardrobe.empty(),schema:1};old.items=Wardrobe.demo().map(g=>({...g,id:'old-'+g.asset,provenance:'owned',photo:png,contentVersion:'old-'+g.asset}));
   old.looks=[Wardrobe.snapshot(old.items.slice(0,3),'everyday','Old saved look')];

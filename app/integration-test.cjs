@@ -10,7 +10,7 @@ const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,inert:false,textCont
 const document={body:node('body'),activeElement:node('main'),getElementById:node,addEventListener:(type,fn)=>listeners[type]=fn};
 const verify=async blob=>{assert.equal(blob.type,'image/png');assert(Buffer.from(await blob.arrayBuffer()).equals(png));return blob;};
 const inputVerifier=blob=>require('./photo-input').verifyPhoto(blob,{decode:async p=>{const im=await loadImage(Buffer.from(await p.arrayBuffer()));return {width:im.width,height:im.height}}});
-const context={LocalStore:require('./store'),inputVerifier,Wardrobe:W,WardrobeFocus:require('./focus-policy'),WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeOrderPlanner:require('./order-planner'),WardrobeCapture:require('./capture-guide'),WardrobeBackup:B,WardrobePhotoInput:require('./photo-input'),WardrobeCompactBackup:require('./compact-backup'),WardrobeStorage:{verifyPhoto:verify},Blob,URL,AbortController,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),preparedFixture,verify,Buffer};
+const context={LocalStore:require('./store'),inputVerifier,Wardrobe:W,WardrobeFocus:require('./focus-policy'),WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeOrderPlanner:require('./order-planner'),WardrobeCapture:require('./capture-guide'),WardrobeCaptureQuality:{inspectBlob:async()=>({state:"clear",code:"framing",message:"Fixture framing"}),fromImage:()=>({state:"clear",code:"framing",message:"Fixture framing"})},WardrobeBackup:B,WardrobePhotoInput:require('./photo-input'),WardrobeCompactBackup:require('./compact-backup'),WardrobeStorage:{verifyPhoto:verify},Blob,URL,AbortController,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),preparedFixture,verify,Buffer};
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 // Keep real UI action registration and rendering helpers; skip only live boot.
 const ui=read('ui.js').split("document.addEventListener('error'")[0];
@@ -37,8 +37,8 @@ const run=vm.runInNewContext(source+`
  render=()=>{markup=state.form?addPage():state.tab==='Style'?stylePage():state.tab==='Closet'?closetPage():state.tab==='Shop'?shopPage():looksPage()};
  // Synthetic photo bytes enter through the same intake validator callback.
  async function add(role,color,cut,name,details){
-  actions.add();await intakePhoto(image);assert.equal(state.form.photo,image);
-  actions.formRole(role);actions.formColor(color);if(cut)actions.formFit(cut);
+  actions.add();actions.formRole(role);await intakePhoto(image);assert.equal(state.form.photo,image);
+  actions.formColor(color);if(cut)actions.formFit(cut);
   state.form.name=name;state.form.details=details;state.form.tags=['Everyday','Streetwear','Elevated casual'];await actions.savePiece('');
   assert.equal(state.form,null);return record.data.items.find(g=>g.name===name).id;
  }
@@ -53,7 +53,26 @@ const run=vm.runInNewContext(source+`
  setCaptureGuide('belt');assert(captureGuideSession.key==='sleeveless');
  assert.equal(state.form.details.sleeves,'long');assert.equal(state.form.photo,null);
  actions.close();assert(!captureGuideSession);actions.discardAdd();assert.equal(writes,0);
- console.log('PASS: guided intake is optional, metadata-guided but nonmutating, unavailable camera fallback, category-scoped guide choice and cancellation.');
+ console.log('PASS: category-first guided intake, metadata-guided but nonmutating, unavailable camera fallback, category-scoped guide choice and cancellation.');
+ // Verify actual form decisions with injected assessment (raster behavior
+ // independently exercised by capture-quality-test.cjs).
+ actions.add();await intakePhoto(image);assert.equal(state.form.photo,null);
+ actions.formRole('top');actions.formColor('Cream');
+ const originalCheck=WardrobeCaptureQuality.inspectBlob;
+ try{
+  WardrobeCaptureQuality.inspectBlob=async()=>({state:'review',code:'surface',message:'Check background'});
+  await intakePhoto(image);assert(!canSaveIntake(state.form));assert(markup.includes('confirmPhotoQuality'));await actions.savePiece('');assert.equal(writes,0);
+  actions.confirmPhotoQuality();assert(canSaveIntake(state.form));
+  const existingQuality=state.form.quality;
+  WardrobeCaptureQuality.inspectBlob=async()=>({state:'reject',code:'dark',message:'Retake in even light'});
+  await intakePhoto(new Blob([image],{type:'image/png'}));assert.equal(state.form.photo,image);assert.equal(state.form.quality,existingQuality);assert.equal(writes,0);
+  WardrobeCaptureQuality.inspectBlob=async()=>({state:'adjust',code:'multiple',pairCandidate:true,message:'Several objects'});
+  await intakePhoto(image);assert(!canSaveIntake(state.form));actions.confirmPhotoQuality();assert(!canSaveIntake(state.form));await actions.savePiece('');assert.equal(writes,0);
+  actions.formRole('shoes');assert(!canSaveIntake(state.form));actions.confirmPhotoQuality();assert(canSaveIntake(state.form));
+  // Pair review must never silently unlock a single garment.
+  actions.formRole('top');assert(!canSaveIntake(state.form));
+ }finally{WardrobeCaptureQuality.inspectBlob=originalCheck;actions.discardAdd();}
+ console.log('PASS: real intake actions require category, assess new photo, block uncertain or clipped drafts, require explicit review, retain accepted original on failed replacement and never write blocked drafts.');
  // A granted synthetic stream invokes the real review/accept action. The
  // native canvas encoder itself is exercised in capture-guide-test.cjs.
  globalThis.isSecureContext=true;const cameraPhoto=new Blob(['fixture'],{type:'image/jpeg'}),tracks=[];
@@ -64,7 +83,7 @@ const run=vm.runInNewContext(source+`
  }}};
  Object.assign(el('capture-video'),{videoWidth:640,videoHeight:480,readyState:2,play:async()=>{},pause(){}});
  document.createElement=()=>({getContext:()=>({drawImage(){}}),toBlob:cb=>cb(cameraPhoto)});
- actions.add();await intakePhoto(image);actions.formRole('top');actions.formColor('Cream');
+ actions.add();actions.formRole('top');await intakePhoto(image);actions.formColor('Cream');
  actions.openCaptureGuide();assert.equal(tracks.length,0);
  await actions.captureStart();assert.equal(captureGuideSession.camera.status().phase,'live');
  await actions.captureTake();assert.equal(captureGuideSession.camera.status().phase,'review');
@@ -84,7 +103,7 @@ const run=vm.runInNewContext(source+`
  // the exact old original and accepted view without storage writes.
  actions.add();WardrobeStorage.verifyPhoto=inputVerifier;
  try{
-  await intakePhoto(image);actions.formRole('top');actions.formColor('Cream');state.form.details={subtype:'tee'};
+  actions.formRole('top');await intakePhoto(image);actions.formColor('Cream');state.form.details={subtype:'tee'};
   const oldPhoto=state.form.photo,oldView={...W.photoPrep.initial(),image:preparedFixture};state.form.photoView=oldView;
   await intakePhoto(new Blob([image],{type:'image/jpeg'}));
   assert.equal(state.form.photo,oldPhoto);assert.equal(state.form.photoView,oldView);assert(state.form.error.includes('does not match'));assert.equal(state.form.details.subtype,'tee');
@@ -95,7 +114,7 @@ const run=vm.runInNewContext(source+`
  
  // Actual photo editor actions: inspect is a separate view, cannot be saved;
  // accepted prior derivative is never reconstructed if Apply is unchanged.
- actions.add();await intakePhoto(image);actions.formRole('top');actions.formColor('Cream');
+ actions.add();actions.formRole('top');await intakePhoto(image);actions.formColor('Cream');
  const savedView={...W.photoPrep.initial(),background:W.photoPrep.BACKGROUND,image:new Blob(['synthetic saved derivative bytes'],{type:'image/png'})};
  state.form.photoView=savedView;const frameNode=el('photo-frame');frameNode.dataset={};let draws=0;
  frameNode.getContext=()=>({drawImage(){draws++;}});frameNode.toBlob=()=>assert.fail('Do not re-encode accepted view');
@@ -108,7 +127,7 @@ const run=vm.runInNewContext(source+`
  console.log('PASS: actual editor controls keep prior accepted derivative bytes, inspection cannot persist, return/cancel retain original and draft, no writes.');
  // Actual source action transitions; crop geometry and Canvas pixels are
  // independently tested with the native raster fixtures in photo-crop-test.
- actions.add();await intakePhoto(image);actions.formRole('top');actions.formColor('Cream');
+ actions.add();actions.formRole('top');await intakePhoto(image);actions.formColor('Cream');
  const previousView={...W.photoPrep.initial(),edges:[4,7,2,3],image:preparedFixture};state.form.photoView=previousView;
  const originalSuggest=W.photoPrep.suggestCrop,originalDraw=W.photoPrep.draw,proposed={...W.photoPrep.initial(),edges:[12,6,11,8]};let proposal={ok:true,view:proposed},throwDraw=false,cropCalls=0;
  const openCrop=()=>{openSheet('Prepare photo','fixture');photoEditor={form:state.form,source:image,view:W.photoPrep.geometry(previousView),image:{width:300,height:400},preserved:previousView,savedImage:{},ready:true,reviewAvailable:false,inspecting:false,cropUndo:null,cropMessage:''};refreshPhotoFrame();};
@@ -121,7 +140,13 @@ const run=vm.runInNewContext(source+`
   proposal={ok:false,reason:'Synthetic ambiguity'};actions.suggestPhotoCrop();assert.equal(photoEditor.preserved,previousView);assert(el('photo-crop-status').textContent.includes('Current framing kept'));assert.equal(writes,0);
   proposal={ok:true,view:proposed};throwDraw=true;actions.suggestPhotoCrop();assert.equal(photoEditor.preserved,previousView);assert(photoEditor.ready);assert(!photoEditor.cropUndo);assert(el('photo-crop-status').textContent.includes('Previous framing kept'));throwDraw=false;
   actions.suggestPhotoCrop();actions.rotatePhoto('right');assert.equal(photoEditor.view.turn,1);assert(!photoEditor.cropUndo);actions.close();assert.equal(state.form.photoView,previousView);assert.equal(state.form.photo,image);
-  openCrop();actions.suggestPhotoCrop();frameNode.toBlob=cb=>cb(preparedFixture);await actions.applyPhotoFrame();assert(!photoEditor);assert.equal(state.form.photoView.edges.join(','),proposed.edges.join(','));assert.equal(state.form.photoView.image,preparedFixture);assert.equal(state.form.photo,image);assert.equal(writes,0);
+  openCrop();actions.suggestPhotoCrop();frameNode.toBlob=cb=>cb(preparedFixture);
+  const qualityCheck=WardrobeCaptureQuality.fromImage;
+  try{
+   WardrobeCaptureQuality.fromImage=()=>({state:'adjust',code:'edge',message:'Edge problem'});
+   await actions.applyPhotoFrame();assert(photoEditor);assert.equal(state.form.photoView,previousView);assert(el('photo-frame-error').textContent.includes('Previous framing')||el('photo-frame-error').textContent.includes('previous framing'));assert.equal(writes,0);
+  }finally{WardrobeCaptureQuality.fromImage=qualityCheck;}
+  await actions.applyPhotoFrame();assert(!photoEditor);assert.equal(state.form.photoView.edges.join(','),proposed.edges.join(','));assert.equal(state.form.photoView.image,preparedFixture);assert.equal(state.form.photo,image);assert.equal(writes,0);
   openCrop();photoEditor.view={...photoEditor.view,background:W.photoPrep.BACKGROUND};updateCropStatus();assert(el('photo-suggest-crop').disabled);const count=cropCalls;actions.suggestPhotoCrop();assert.equal(cropCalls,count);actions.close();
  }finally{W.photoPrep.suggestCrop=originalSuggest;W.photoPrep.draw=originalDraw;}
  actions.discardAdd();
@@ -131,7 +156,7 @@ const run=vm.runInNewContext(source+`
 
  // Manual reference browse remains available even for a conflicting shape;
  // the actual intake markup explains why it cannot become on-body art.
- actions.add();await intakePhoto(image);actions.formRole('top');actions.formColor('White');actions.formFit('Oversized');
+ actions.add();actions.formRole('top');await intakePhoto(image);actions.formColor('White');actions.formFit('Oversized');
  assert(setFormDetail(state.form,'subtype','tee'));actions.formReference('T02');
  assert.equal(formReference(state.form).id,'T02');assert.equal(formArtOptions(state.form).length,0);
  assert(markup.includes('Recorded garment details conflict with the selected reference')&&markup.includes('Oversized')&&markup.includes('Regular'));
@@ -257,7 +282,7 @@ const run=vm.runInNewContext(source+`
  // The sample workspace cannot write any real owned records.
  actions.switch('sample');await actions.save();await actions.wear();assert.equal(writes,beforeShop);actions.switch('own');
  // Quota/conflict simulation: failed form changes do not mutate durable state.
- actions.add();await intakePhoto(image);actions.formRole('top');actions.formColor('Black');fail='quota';
+ actions.add();actions.formRole('top');await intakePhoto(image);actions.formColor('Black');fail='quota';
  const before=record.revision;await actions.savePiece('');
  assert.equal(record.revision,before);assert(state.form&&state.form.photo===image);assert.match(state.form.error,/Not saved.*storage is full/);
  fail=false;actions.discardAdd();
@@ -330,7 +355,7 @@ const run=vm.runInNewContext(source+`
  assert(markup.includes('palette-current')&&markup.includes('background-color:#813d48')&&state.form.color==='Burgundy');
  actions.moreColors();assert(el('sheet').innerHTML.includes('data-val="Burgundy" aria-pressed="true"'));actions.close();
  // Supply bounded synthetic pixel buffers directly (no browser decoding).
- await intakePhoto(image);
+ actions.formRole('top');await intakePhoto(image);
  assert(markup.includes('openColorSampler'));
  const photoSession=rgb=>{const data=new Uint8ClampedArray(12*12*4);for(let i=0;i<data.length;i+=4)data.set([...rgb,255],i);
   return {form:state.form,source:state.form.photo,prepared:state.form.photoView,point:[.5,.5],pixels:{data,width:12,height:12},tones:[]};

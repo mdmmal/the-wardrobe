@@ -1,3 +1,7 @@
+# Phase 2 / 8 category-first garment intake and quality assessment (December 20, 2026)
+- Promote the existing guided camera as the primary category-first capture route; both import and camera use bounded local quality checks. Clear framing proceeds, uncertain framing requires explicit review, strongly evidenced competing objects/edge contact block saves, no-detail/tiny images decline without replacing an accepted original. Crop acceptance rechecks selected rotated source coordinates, preserving prior framing on refusal; unchanged historical/metadata-only edits remain independent.
+- Docs/91; default source suite 39/39 commands / 150 PASS lines, including actual synthetic canvas quality and UI action gating. Native browser/model assets unavailable, native fixtures staged but NOT RUN; no real-world blur/classification/accuracy or persistence claim. No release.
+
 # Phase 2 / 8 bounded smart mask repair and automatic alternate (December 20, 2026)
 - Fix a failing-first edge-speck mask case with conservative detached-region cleanup: protect substantial, connected, nearby, interior and strong predicted detail and the envelope between paired shoes. Keep competing-object and edge checks; refuse excessive distributed noise instead of discarding fabric.
 - One stricter local plain-border alternative after weak or unstable learned output only, using the selected crop, separate temporary preview, correct plain provenance and the same mandatory removed-area review. No alternate on edge/competing/invalid-mask refusal; no retry loop, upload or automatic persistence.

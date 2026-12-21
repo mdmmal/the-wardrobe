@@ -13,7 +13,7 @@
  const main=()=>doc().getElementById('main').textContent,sheet=()=>doc().getElementById('sheet').textContent,toast=()=>doc().getElementById('toast').textContent;
  const overlay=()=>doc().getElementById('overlay');
  const busy=()=>doc().body.getAttribute('aria-busy')==='true',idle=()=>wait(()=>!busy(),'idle');
- const png=async(hex)=>{const c=document.createElement('canvas');c.width=64;c.height=96;const ctx=c.getContext('2d');ctx.fillStyle='#f6f3ec';ctx.fillRect(0,0,64,96);ctx.fillStyle=hex;ctx.fillRect(10,10,44,76);return await new Promise(r=>c.toBlob(r,'image/png'));};
+ const png=async(hex)=>{const c=document.createElement('canvas');c.width=192;c.height=288;const ctx=c.getContext('2d');ctx.scale(3,3);ctx.fillStyle='#f6f3ec';ctx.fillRect(0,0,64,96);ctx.fillStyle=hex;ctx.fillRect(10,10,44,76);return await new Promise(r=>c.toBlob(r,'image/png'));};
  const bytes=async f=>String(new Uint8Array(await f.arrayBuffer()));
  const file=async(blob,id,filename='fixture.png')=>{
   const dt=new frame.contentWindow.DataTransfer();dt.items.add(new frame.contentWindow.File([blob],filename,{type:blob.type}));

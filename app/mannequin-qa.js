@@ -12,7 +12,7 @@
  const ready=()=>wait(()=>doc()?.getElementById('main')&&b('nav','Closet')&&!main().includes('Opening your closet')&&!main().includes('could not be opened'),'boot');
  async function read(){const s=await LocalStore.open({name});try{return (await s.load()).data;}finally{s.close();}}
  const title=s=>s[0].toUpperCase()+s.slice(1),uiRole=s=>s==='shoe'?'shoes':s;
- const c=document.createElement('canvas');c.width=64;c.height=96;const ctx=c.getContext('2d');ctx.fillStyle='#686f54';ctx.fillRect(0,0,64,96);
+ const c=document.createElement('canvas');c.width=192;c.height=288;const ctx=c.getContext('2d');ctx.fillStyle='#eee8db';ctx.fillRect(0,0,192,288);ctx.fillStyle='#686f54';ctx.fillRect(30,30,132,228);
  const photo=await new Promise(r=>c.toBlob(r,'image/png'));
  const input=async()=>{const dt=new frame.contentWindow.DataTransfer();dt.items.add(new frame.contentWindow.File([photo],'synthetic.png',{type:'image/png'}));const el=doc().getElementById('photo-input');el.files=dt.files;el.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));await idle();};
  const choose=(r,id)=>{click('piece',r);click('choose',r+'|'+id);};
@@ -21,7 +21,7 @@
  try{
   frame.src='qa-app.html?run='+encodeURIComponent(run);await ready();click('nav','Closet');
   for(const s of Wardrobe.specs){
-   click('add');await input();click('formRole',uiRole(s.role));
+   click('add');click('formRole',uiRole(s.role));await input();
    if(!b('formColor',title(s.color)))click('moreColors');click('formColor',title(s.color));
    doc().getElementById('optional-details').open=true;await pause(80);click('formFit',title(s.cut));click('formTag',s.id==='loafer'?'Elevated casual':'Everyday');
    ok(b('formAsset',s.id)&&b('formAsset',s.id).getAttribute('aria-pressed')==='false','compatible '+s.id+' offered but not auto-assigned');
