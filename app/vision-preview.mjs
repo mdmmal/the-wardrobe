@@ -1,28 +1,44 @@
 // Loaded only from the verified, versioned same-origin model pack.
-// The full rotated original is used rather than a possibly clipped draft.
+// Inference and mask projection share the exact selected rotated rectangle.
 import {ForegroundClient} from './client.mjs';
-import {cropProposal,renderCutout} from './foreground.mjs';
+import {cropProposal as localCropProposal,renderCutout} from './foreground.mjs';
 export {ForegroundClient};
 function canvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
-function rotated(image,turn,w,h){
- const c=canvas(w,h),ctx=c.getContext('2d'),iw=image.naturalWidth||image.width,ih=image.naturalHeight||image.height;
- ctx.scale(w/(turn%2?ih:iw),h/(turn%2?iw:ih));
+function validEdges(edges){return Array.isArray(edges)&&edges.length===4&&edges.every(x=>Number.isInteger(x)&&x>=0&&x<=90)&&edges[0]+edges[2]<=90&&edges[1]+edges[3]<=90;}
+function region(image,view){
+ const iw=image.naturalWidth||image.width,ih=image.naturalHeight||image.height;
+ if(!view||view.version!==1||!Number.isInteger(view.turn)||view.turn<0||view.turn>3||!validEdges(view.edges)||!Number.isFinite(iw)||!Number.isFinite(ih)||iw<=0||ih<=0)throw Error('Invalid selected photo region');
+ const turn=view.turn,rw=turn%2?ih:iw,rh=turn%2?iw:ih,[l,t,r,b]=view.edges;
+ return {iw,ih,turn,x:rw*l/100,y:rh*t/100,cw:rw*(100-l-r)/100,ch:rh*(100-t-b)/100};
+}
+function rotatedRegion(image,g,w,h){
+ const {iw,ih,turn,x,y,cw,ch}=g,c=canvas(w,h),ctx=c.getContext('2d');
+ ctx.scale(w/cw,h/ch);ctx.translate(-x,-y);
  if(turn===1){ctx.translate(ih,0);ctx.rotate(Math.PI/2);}
  if(turn===2){ctx.translate(iw,ih);ctx.rotate(Math.PI);}
  if(turn===3){ctx.translate(0,iw);ctx.rotate(-Math.PI/2);}
  ctx.drawImage(image,0,0);return c;
 }
-export async function analyze(client,image,turn,allowPair){
- const c=rotated(image,turn,320,320);
+export async function analyze(client,image,view,allowPair){
+ const c=rotatedRegion(image,region(image,view),320,320);
  try{return await client.run(c.getContext('2d').getImageData(0,0,320,320).data,{allowPair});}
  finally{c.width=c.height=1;}
 }
-export {cropProposal};
-export function previews(image,turn,mask){
- const iw=image.naturalWidth||image.width,ih=image.naturalHeight||image.height;
- const rw=turn%2?ih:iw,rh=turn%2?iw:ih,scale=Math.min(460/rw,588/rh);
- const w=Math.max(1,Math.round(rw*scale)),h=Math.max(1,Math.round(rh*scale));
- const src=rotated(image,turn,w,h),cut=canvas(w,h),frame=canvas(512,640),review=canvas(512,640);
+// Transform relative trims into the original ROTATED photo's percentages.
+// Round towards the outside to retain the proposed foreground/margins.
+// Never broaden an intentional crop or exceed representable geometry.
+export function cropProposal(assessment,view){
+ if(!view||!validEdges(view.edges))return {ok:false,reason:'Invalid selected region'};
+ const local=localCropProposal(assessment);if(!local.ok)return local;
+ const [l,t,r,b]=view.edges,available=[100-l-r,100-t-b,100-l-r,100-t-b];
+ const edges=view.edges.map((e,i)=>e+Math.floor(local.edges[i]*available[i]/100));
+ if(!validEdges(edges))return {ok:false,reason:'Selected crop is too tight for further trimming'};
+ return edges.some((e,i)=>e!==view.edges[i])?{ok:true,edges}:{ok:false,reason:'Already closely framed'};
+}
+export function previews(image,view,mask){
+ const g=region(image,view),scale=Math.min(460/g.cw,588/g.ch);
+ const w=Math.max(1,Math.round(g.cw*scale)),h=Math.max(1,Math.round(g.ch*scale));
+ const src=rotatedRegion(image,g,w,h),cut=canvas(w,h),frame=canvas(512,640),review=canvas(512,640);
  try{
   const original=src.getContext('2d').getImageData(0,0,w,h),result=renderCutout(original.data,w,h,mask);
   const out=cut.getContext('2d').createImageData(w,h);out.data.set(result.pixels);cut.getContext('2d').putImageData(out,0,0);

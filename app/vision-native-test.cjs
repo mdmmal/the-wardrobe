@@ -51,14 +51,24 @@ const override=process.argv[2]?.replace('--chromium-executable=','');
   await click('visionCrop');await waitStatus('Smart crop suggested');await idle();
   assert(await page.locator('#photo-trim-0').inputValue()!=='0'||await page.locator('#photo-trim-1').inputValue()!=='0');
   await click('suggestPhotoCrop');assert.equal(await page.locator('#photo-trim-0').inputValue(),'0');pass('cold offline real model inference proposes a reversible crop; undo restores the actual prior geometry');
+  // Modest trims exclude top/bottom clutter without clipping the centered tee.
+  // Verify actual model path preserves these percentages through accepted PNG.
+  const selected=[2,9,2,12];
+  for(let i=0;i<4;i++)await page.locator('#photo-trim-'+i).evaluate((input,value)=>{input.value=String(value);input.dispatchEvent(new Event('input',{bubbles:true}));},selected[i]);
   await click('visionCutout');await waitStatus('Review the removed area');await idle();
+  const readEdges=()=>Promise.all([0,1,2,3].map(i=>page.locator('#photo-trim-'+i).inputValue())).then(a=>a.map(Number));
+  assert.deepEqual(await readEdges(),selected);
+  await click('togglePhotoBackground');assert.deepEqual(await readEdges(),selected);
+  assert(await page.locator('#photo-frame').isVisible());
+  await click('visionCutout');await waitStatus('Review the removed area');await idle();assert.deepEqual(await readEdges(),selected);
+  pass('real smart cutout respects manual crop and keep-background undo preserves exact selected region');
   assert(await page.locator('#photo-removal-review').isVisible());assert(await page.locator('#apply-photo-frame').isDisabled());
   await click('inspectPhotoRemoval');assert(await page.locator('#photo-frame').isVisible());
   const counts=await page.locator('#photo-frame').evaluate(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let clear=0,opaque=0;for(let i=3;i<d.length;i+=4){if(d[i]===0)clear++;if(d[i]===255)opaque++;}return {clear,opaque};});
   assert(counts.clear>10000&&counts.opaque>30000);report.previewPixels=counts;
   await click('applyPhotoFrame');await idle();await click('savePiece');await idle();
-  const record=await page.evaluate(async()=>{const s=await LocalStore.open();try{const r=await s.load(),g=r.data.items[0];const h=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('');const j=await WardrobeBackup.encode(r.data),c=await WardrobeCompactBackup.encode(r.data);const a=await WardrobeBackup.decode(j),b=await WardrobeCompactBackup.decode(c);return {version:r.version,background:g.photoView.background,orig:await h(g.photo),derivative:await h(g.photoView.image),json:await h(a.items[0].photoView.image),compact:await h(b.items[0].photoView.image)};}finally{s.close();}});
-  assert.equal(record.version,5);assert.equal(record.background,'u2netp-309c8469-v1');assert.equal(record.orig,sha(photo));assert.equal(record.derivative,record.json);assert.equal(record.derivative,record.compact);pass('actual reviewed cutout persisted as protected learned derivative, original hash unchanged, both native backup readers preserve exact bytes');
+  const record=await page.evaluate(async()=>{const s=await LocalStore.open();try{const r=await s.load(),g=r.data.items[0];const h=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('');const j=await WardrobeBackup.encode(r.data),c=await WardrobeCompactBackup.encode(r.data);const a=await WardrobeBackup.decode(j),b=await WardrobeCompactBackup.decode(c);return {version:r.version,background:g.photoView.background,edges:g.photoView.edges,orig:await h(g.photo),derivative:await h(g.photoView.image),json:await h(a.items[0].photoView.image),compact:await h(b.items[0].photoView.image)};}finally{s.close();}});
+  assert.deepEqual(record.edges,selected);assert.equal(record.version,5);assert.equal(record.background,'u2netp-309c8469-v1');assert.equal(record.orig,sha(photo));assert.equal(record.derivative,record.json);assert.equal(record.derivative,record.compact);pass('actual reviewed cutout persisted as protected learned derivative, original hash unchanged, both native backup readers preserve exact bytes');
   await page.close();page=null;await open();
   // Real clipped scene should abstain, without writing or losing the draft.
   const clipped=(await scene('tee-ecru__worn-cutout.png',{clipped:true,darkGarment:true})).c.toBuffer('image/png');
