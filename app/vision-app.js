@@ -63,6 +63,7 @@ async function visionDownload(remove=false){
 }
 async function visionPrepare(cutout){
  const e=photoEditor;if(!e?.ready||!e.visionReady||e.view.background||!localVisionPack)return;
+ setAutoPhotoStatus('');
  const job=startVision(e,'INFERENCE','Analyzing the selected photo region on this device… Cancel to keep the previous framing.');
  if(!job)return;
  const valid=()=>currentPhotoEditor(e)&&e.visionJob===job;
@@ -102,4 +103,52 @@ async function visionPrepare(cutout){
   }
  }catch(error){if(valid())visionState(e,'Smart preparation unavailable. '+(e.visionReady?'Current framing kept.':'Download the model again.'));}
  finally{endVision(e,job);}
+}
+
+// Primary preparation path, with a single model inference. The mask envelope
+// is used to tightly frame the cutout; saved edges continue to describe the
+// selected rotated source, not an invented second crop coordinate system.
+function setAutoPhotoStatus(message){
+ const status=el('photo-auto-status');if(!status)return;
+ status.textContent=message;status.hidden=!message;
+}
+async function autoPhotoPrepare(){
+ const e=photoEditor;if(!e?.ready||e.view.background||busy||e.drag)return;
+ const job=startVision(e,'AUTO','Checking local photo preparation…');if(!job)return;
+ const valid=()=>currentPhotoEditor(e)&&e.visionJob===job;
+ const previous={view:W.photoPrep.geometry(e.view),preserved:e.preserved,savedImage:e.savedImage};
+ setAutoPhotoStatus('Checking photo and preparing the garment…');
+ let candidate;
+ try{
+  const probe=async(image,geometry,pair)=>{
+   if(!localVisionPack)return {available:false};
+   try{
+    const ready=await visionAsk('STATUS');if(!valid())return {available:false};
+    e.visionReady=ready;
+    visionState(e,ready?'Preparing with the local model…':'No verified model downloaded. Trying local plain-background preparation.');
+    if(!ready)return {available:false};
+    const module=await import(new URL(localVisionPack.prefix+'preview.mjs',location.href).href);
+    if(!valid())return {available:false};
+    job.client=new module.ForegroundClient({timeout:30000});
+    const assessment=await module.analyze(job.client,image,geometry,pair);
+    return {available:true,assessment,preview:()=>module.previews(image,geometry,assessment.mask)};
+   }catch{if(valid())visionState(e,'Local model unavailable for this photo. Checking a safe local alternative.');return {available:false};}
+  };
+  candidate=await WardrobeAutoPrep.run({image:e.image,view:previous.view,role:e.form.role,prep:W.photoPrep,quality:WardrobeCaptureQuality,makeCanvas:()=>document.createElement('canvas'),probe,active:valid});
+  if(!valid())return;
+  if(!candidate.ok){setAutoPhotoStatus(candidate.reason+' Current framing kept.');return;}
+  // Paint both temporary canvases successfully before modifying any draft
+  // state. On paint failure reconstruct the untouched previous preview.
+  try{
+   for(const [id,source] of [['photo-frame',candidate.frame],['photo-removal-review',candidate.review]]){
+    const dest=el(id);dest.width=source.width;dest.height=source.height;dest.getContext('2d').drawImage(source,0,0);
+   }
+  }catch{try{drawEditorFrame(e);}catch{e.ready=false;}shrinkPhotoCanvas('photo-removal-review');throw Error('Could not display preparation.');}
+  clearCropSuggestion(e);forgetPreserved(e);e.visionUndo=previous;e.view={...previous.view,background:candidate.method};
+  e.reviewAvailable=true;e.inspecting=true;e.ready=true;
+  updateBackgroundStatus('Check the pink area for missing fabric, then show the prepared garment. Keep background if unsure.');
+  setAutoPhotoStatus((candidate.method===W.photoPrep.LEARNED?'Smart preparation':'Local plain-background preparation')+' ready. Review the cutout before applying.');
+  if(localVisionPack)visionState(e,'Review the removed area. '+(candidate.refinedPixels?'Tiny isolated mask regions were suppressed. ':'')+'No changes saved.');
+ }catch{if(valid())setAutoPhotoStatus('Automatic preparation unavailable. '+(e.ready?'Current framing kept.':'Cancel to keep your previous photo.'));}
+ finally{WardrobeAutoPrep.release(candidate);endVision(e,job);}
 }

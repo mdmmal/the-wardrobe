@@ -1,3 +1,7 @@
+# Phase 2 / 8 one-tap automatic preparation (December 20, 2026)
+- Primary Prepare automatically action in intake and editor: selected-region quality preflight, one installed-model inference, tight aspect-preserving cutout, independent clear-source envelope/area disagreement check, one strict local alternate when supported, independent alpha/pair output gate, pink review, explicit Apply and exact undo/cancel. No automatic download, upload, schema change or wardrobe write.
+- Docs/93; default source suite 41/41 commands, 158 PASS lines; local candidate build 52aa5b3662c40de6981e passed. Real learned inference, native gestures/QA and iPhone persistence recovery not verified; previous hosted workflow failed. No publication.
+
 # Phase 2 / 8 full-height photo editor (December 20, 2026)
 - One large original/crop/prepared stage, bounded tools pane, persistent Apply/Cancel and pink-mask inspection, direct eight-handle and move gestures with fine sliders retained. Draft-only gesture, whole-percent v1 geometry, preserve untouched derivative; active cutout locks crop/rotation until explicit background restore or reset. No schema, art or storage changes.
 - Docs/92; full default source suite 40/40 commands, 153 PASS lines, production bundle build passed (local candidate 49ea5550d6b199396e2a). Source geometry/raster and actual VM handler tests, including cancel, no-op and incomplete-drag guards. 390×844 native assertions staged but not run; browser executables unavailable, previous hosted run failed. No publication or owner iPhone recovery claim.

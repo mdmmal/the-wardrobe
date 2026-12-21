@@ -299,7 +299,13 @@ function isolate(canvas,scratch,review=null,contrast=false,options={}){
 // mask. Never override a competing-object, clipped, or invalid-mask refusal.
 // Work exclusively in temporary canvases; no draft or visible frame writes.
 function automaticPlainFallback(image,view,role,reason,makeCanvas){
- if(!['No sufficiently distinct foreground','Foreground boundary unstable'].includes(reason)||!validGeometry(view)||view.background)return {ok:false,attempted:false};
+ if(!['No sufficiently distinct foreground','Foreground boundary unstable'].includes(reason))return {ok:false,attempted:false};
+ return automaticPlainCandidate(image,view,role,makeCanvas);
+}
+// Also used when no verified learned model is available, only after a clear
+// independent source assessment. Same strict checks, no weaker retry.
+function automaticPlainCandidate(image,view,role,makeCanvas){
+ if(!validGeometry(view)||view.background)return {ok:false,attempted:false};
  let frame,review,scratch,keep=false;
  try{
   frame=makeCanvas();review=makeCanvas();scratch=makeCanvas();
@@ -319,6 +325,6 @@ async function verifyImage(blob){
  if(info.mime!=='image/png'||info.width!==WIDTH||info.height!==HEIGHT)throw Error('Invalid prepared photo dimensions.');
  return blob;
 }
-const api={WIDTH,HEIGHT,CAP,BACKGROUND,LEARNED,initial,validGeometry,geometry,plainGeometry,validViewShape,validView,rotate,trim,dragCrop,drawCropSource,draw,suggestCrop,suggestContrastCrop,isolatePixels,isolateContrastPixels,isolate,automaticPlainFallback,verifyImage};
+const api={WIDTH,HEIGHT,CAP,BACKGROUND,LEARNED,initial,validGeometry,geometry,plainGeometry,validViewShape,validView,rotate,trim,dragCrop,drawCropSource,draw,suggestCrop,suggestContrastCrop,isolatePixels,isolateContrastPixels,isolate,automaticPlainCandidate,automaticPlainFallback,verifyImage};
 if(typeof module!=='undefined')module.exports=api;else root.WardrobePhotoPrep=api;
 })(globalThis);

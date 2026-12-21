@@ -62,7 +62,11 @@ function assess(src,w,h,{sourceWidth=w,sourceHeight=h,pair=false}={}){
  if(total/n<.08)return {...result('review','distance','The item appears small in the photo. Move closer if possible; check the entire garment.'),paired};
  if(total/count<.88||total/n>.83)return {...result('review','boundary','The garment boundary is uncertain. Check the full item and surrounding background.'),paired};
  if(Math.min(sourceWidth,sourceHeight)<160)return {...result('review','resolution','This photo has limited detail. Check whether the whole item is clear enough, or choose a larger copy.'),paired};
- return {...result('clear','framing','Framing check found distinct foreground with room around it. Check the actual garment before saving.'),paired};
+ // On clear sources only, expose the observed contrasting/alpha foreground
+ // envelope to cross-check a learned proposal in the SAME selected region.
+ // This is not ground truth: it cannot see fabric matching the background.
+ const bounds=[Math.min(...significant.map(p=>p.l))/w,Math.min(...significant.map(p=>p.t))/h,(Math.max(...significant.map(p=>p.r))+1)/w,(Math.max(...significant.map(p=>p.b))+1)/h];
+ return {...result('clear','framing','Framing check found distinct foreground with room around it. Check the actual garment before saving.'),paired,evidence:{bounds,fraction:total/n}};
 }
 // Assess the real selected source region, never the padded display canvas.
 // Coordinates follow the already visually-oriented decoder and quarter turns.

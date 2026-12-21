@@ -63,6 +63,11 @@
   click('formRole','top');ok(button('savePiece').disabled,'return to single-item role blocks pair');
   await input(fixture);
   ok(!button('savePiece').disabled&&doc().querySelector('.photo-box img'),'valid PNG previews and enables save');
+  const autoOriginal=doc().querySelector('.photo-box img').src,autoRevision=(await read()).revision;
+  click('preparePhotoAuto');await wait(()=>doc().getElementById('photo-auto-status')?.textContent.includes('ready.'),'automatic local preparation');
+  await idle();ok(!doc().getElementById('photo-removal-review').hidden&&button('applyPhotoFrame').disabled,'one-tap automatic preparation produces a reviewed cutout without model download');
+  click('inspectPhotoRemoval');ok(!button('applyPhotoFrame').disabled&&!doc().getElementById('photo-frame').hidden,'automatic preparation needs explicit inspection and apply');
+  click('togglePhotoBackground');click('close');ok(doc().querySelector('.photo-box img').src===autoOriginal&&(await read()).revision===autoRevision,'undo/cancel automatic preparation preserves original and revision');
   // Regress the actual stalled decoder: close must release its private Image
   // promptly, not wait for the browser's unresolved decode or revoke the
   // independently retained garment preview.

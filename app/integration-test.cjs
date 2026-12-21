@@ -10,7 +10,7 @@ const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,inert:false,textCont
 const document={body:node('body'),activeElement:node('main'),getElementById:node,addEventListener:(type,fn)=>listeners[type]=fn};
 const verify=async blob=>{assert.equal(blob.type,'image/png');assert(Buffer.from(await blob.arrayBuffer()).equals(png));return blob;};
 const inputVerifier=blob=>require('./photo-input').verifyPhoto(blob,{decode:async p=>{const im=await loadImage(Buffer.from(await p.arrayBuffer()));return {width:im.width,height:im.height}}});
-const context={LocalStore:require('./store'),inputVerifier,Wardrobe:W,WardrobeFocus:require('./focus-policy'),WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeOrderPlanner:require('./order-planner'),WardrobeCapture:require('./capture-guide'),WardrobeCaptureQuality:{inspectBlob:async()=>({state:"clear",code:"framing",message:"Fixture framing"}),fromImage:()=>({state:"clear",code:"framing",message:"Fixture framing"})},WardrobeBackup:B,WardrobePhotoInput:require('./photo-input'),WardrobeCompactBackup:require('./compact-backup'),WardrobeStorage:{verifyPhoto:verify},Blob,URL,AbortController,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),preparedFixture,verify,Buffer};
+const context={LocalStore:require('./store'),inputVerifier,Wardrobe:W,WardrobeFocus:require('./focus-policy'),WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeOrderPlanner:require('./order-planner'),WardrobeCapture:require('./capture-guide'),WardrobeAutoPrep:require('./auto-prep'),WardrobeCaptureQuality:{inspectBlob:async()=>({state:"clear",code:"framing",message:"Fixture framing"}),fromImage:()=>({state:"clear",code:"framing",message:"Fixture framing"})},WardrobeBackup:B,WardrobePhotoInput:require('./photo-input'),WardrobeCompactBackup:require('./compact-backup'),WardrobeStorage:{verifyPhoto:verify},Blob,URL,AbortController,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),preparedFixture,verify,Buffer};
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 // Keep real UI action registration and rendering helpers; skip only live boot.
 const ui=read('ui.js').split("document.addEventListener('error'")[0];
@@ -171,6 +171,20 @@ const run=vm.runInNewContext(source+`
    actions.photoPreview('prepared');assert(!frameNode.hidden);actions.close();assert.equal(state.form.photoView,accepted);
    console.log('PASS actual direct crop handlers: original comparison and open drag block apply, cancel/no-op retain geometry and derivative, completed drag changes draft only, prepared view restored.');
   }finally{W.photoPrep.drawCropSource=originalCropDraw;delete cropBox.getBoundingClientRect;delete cropImage.getBoundingClientRect;delete cropImage.addEventListener;}
+  // Actual orchestration/review handlers, with a deferred preparation result.
+  // Pixel and model-policy behavior independently tested in auto-prep-test.
+  openCrop();const runAuto=WardrobeAutoPrep.run,oldQueries=el('sheet').querySelectorAll;el('sheet').querySelectorAll=()=>[];
+  const autoFixture=()=>({ok:true,method:W.photoPrep.BACKGROUND,frame:{width:512,height:640},review:{width:512,height:640},refinedPixels:0});
+  const priorAuto=state.form.photoView;el('photo-removal-review').getContext=()=>({drawImage(){}});
+  try{
+   let result=autoFixture();WardrobeAutoPrep.run=async({active,view,probe})=>{assert(active());assert.equal(view.edges.join(','),previousView.edges.join(','));assert(!(await probe()).available);return result;};
+   await actions.autoPhotoPrepare();assert(photoEditor.inspecting);assert(el('apply-photo-frame').disabled);assert(el('photo-auto-status').textContent.includes('ready'));assert.equal(state.form.photoView,priorAuto);assert.equal(result.frame.width,1);assert.equal(writes,0);
+   await actions.applyPhotoFrame();assert(photoEditor);actions.inspectPhotoRemoval();assert(!el('apply-photo-frame').disabled);actions.togglePhotoBackground();assert.equal(photoEditor.preserved,previousView);assert.equal(photoEditor.view.edges.join(','),previousView.edges.join(','));assert.equal(state.form.photoView,priorAuto);
+   let resume;const delayed=autoFixture();WardrobeAutoPrep.run=()=>new Promise(r=>resume=r);
+   const pending=actions.autoPhotoPrepare();assert(busy);actions.close();assert(!busy);resume(delayed);await pending;assert(!photoEditor);assert.equal(state.form.photoView,priorAuto);assert.equal(delayed.frame.width,1);assert.equal(writes,0);
+   openCrop();WardrobeAutoPrep.run=async()=>({ok:false,reason:'Fixture uncertain'});await actions.autoPhotoPrepare();assert.equal(photoEditor.preserved,previousView);assert(el('photo-auto-status').textContent.includes('Current framing kept'));actions.close();
+   console.log('PASS actual automatic preparation handlers: one explicit action, review blocks Apply, keep-background restores prior draft, late cancelled result released, refusal preserves derivative and zero wardrobe writes.');
+  }finally{WardrobeAutoPrep.run=runAuto;el('sheet').querySelectorAll=oldQueries;}
   openCrop();photoEditor.view={...photoEditor.view,background:W.photoPrep.BACKGROUND};updateCropStatus();assert(el('photo-suggest-crop').disabled);const count=cropCalls;actions.suggestPhotoCrop();assert.equal(cropCalls,count);actions.close();
  }finally{W.photoPrep.suggestCrop=originalSuggest;W.photoPrep.draw=originalDraw;}
  actions.discardAdd();
