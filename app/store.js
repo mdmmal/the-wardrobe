@@ -18,9 +18,9 @@ function check(record){
 // Preserve photo identity when cloning metadata. In particular, do not
 // repeatedly structured-clone browser-backed Blob handles before reading them.
 function photoSlots(data){
- const slots=[],add=g=>{slots.push([g,'photo']);if(g.photoView)slots.push([g.photoView,'image']);};
- data.items.forEach(add);
- for(const look of [...data.looks,...data.worn]){slots.push([look,'photo']);look.items.forEach(add);}
+ const slots=[],add=(g,scope)=>{slots.push([g,'photo',scope==='closet'?'original':'history']);if(g.photoView)slots.push([g.photoView,'image',scope==='closet'?'prepared':'history']);};
+ data.items.forEach(g=>add(g,'closet'));
+ for(const look of [...data.looks,...data.worn]){slots.push([look,'photo','history']);look.items.forEach(g=>add(g,'history'));}
  return slots;
 }
 function cloneDraft(data){
@@ -68,6 +68,48 @@ async function materialize(data,owned,{strict}){
  }
  return copy;
 }
+// Diagnostic only. Inspect a fresh durable snapshot, not projected preview URLs
+// or materialized in-memory copies. Never write, decode more than one image
+// concurrently, or expose photo names, hashes, bytes or personal metadata.
+async function inspectPhotos(data,{signal,timeout=5000,decode,onProgress=()=>{}}={}){
+ const P=root.WardrobePhotoInput||(typeof require==='function'?require('./photo-input.js'):null);
+ const slots=photoSlots(data).filter(([g,k])=>g[k]!==null);
+ const report={total:slots.length,checked:0,complete:true,groups:{}};
+ for(const g of ['original','prepared','history'])report.groups[g]={readable:0,unreadable:0,undecodable:0};
+ const seen=new WeakMap(),cancelled=()=>{if(signal?.aborted)throw Error('Photo check cancelled.');};
+ cancelled();
+ for(const [g,k,scope] of slots){
+  const blob=g[k];let result=seen.get(blob);
+  if(!result){
+   let bytes;
+   try{
+    bytes=await P.runPhotoTask(()=>blob.arrayBuffer(),{signal,timeout});
+    if(!bytes.byteLength||bytes.byteLength!==blob.size)throw Error('Incomplete bytes.');
+   }catch(e){
+    cancelled();
+    if(e?.code==='photo-timeout'){report.complete=false;break;}
+    result='unreadable';
+   }
+   if(!result){
+    try{
+     // Independent copy: a stale browser URL does not count as missing bytes.
+     const copy=new Blob([bytes],{type:blob.type});
+     await P.runPhotoTask(()=> (decode||P.browserDecode)(copy,{signal,timeout}),{signal,timeout});
+     result='readable';
+    }catch(e){
+     cancelled();
+     if(e?.code==='photo-timeout'){report.complete=false;break;}
+     result='undecodable';
+    }
+   }
+   bytes=null;
+   seen.set(blob,result);
+  }
+  cancelled();report.groups[scope][result]++;report.checked++;
+  onProgress({checked:report.checked,total:report.total});
+ }
+ cancelled();return report;
+}
 function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=>{}}={}){
  return new Promise((resolve,reject)=>{
   if(!factory){reject(Error('Local browser storage is unavailable.'));return;}
@@ -91,6 +133,11 @@ function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=
    resolve({
     close:()=>db.close(),
     load:async()=>{const r=await transaction(db,'readonly',null);return {...r,data:await materialize(r.data,owned,{strict:false})};},
+    auditPhotos:async options=>{
+     const P=root.WardrobePhotoInput||(typeof require==='function'?require('./photo-input.js'):null);
+     const r=await P.runPhotoTask(()=>transaction(db,'readonly',null),options);
+     return {revision:r.revision,...await inspectPhotos(r.data,options)};
+    },
     save:async(expected,data,{requiresCompact=false}={})=>{
      W.validate(data);
      const next=envelope(await materialize(data,owned,{strict:true}),expected+1,LEGACY_RECORD,requiresCompact);
@@ -132,6 +179,6 @@ function transaction(db,mode,change){
   }catch(e){reject(storageFailure(e));}
  });
 }
-const api={NAME,VERSION,envelope,check,open,cloneDraft};
+const api={NAME,VERSION,envelope,check,open,cloneDraft,inspectPhotos};
 if(typeof module!=='undefined')module.exports=api;else root.LocalStore=api;
 })(globalThis);

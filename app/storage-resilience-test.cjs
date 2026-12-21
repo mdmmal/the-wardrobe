@@ -98,6 +98,23 @@ function fakeFactory(initial){
  const start=fixture(3,1,1),fake=fakeFactory(S.envelope(start,7));
  const a=await S.open({factory:fake.factory,name:'synthetic-resilience'}),next=W.clone(start);next.items[0].name='Next edit';
  const before=await a.load();
+ const auditPuts=fake.requests.length;
+ const audit=await a.auditPhotos({decode:async p=>assert([ph,view].includes(await sha(p)))});
+ assert.equal(audit.revision,7);assert.equal(audit.complete,true);assert.equal(audit.checked,13);
+ assert.deepEqual(audit.groups,{original:{readable:3,unreadable:0,undecodable:0},prepared:{readable:1,unreadable:0,undecodable:0},history:{readable:9,unreadable:0,undecodable:0}});
+ assert.equal(fake.requests.length,auditPuts);assert.equal(fake.read().revision,7);
+ const faulty=W.clone(start),badRead=new Blob([png],{type:'image/png'});
+ badRead.arrayBuffer=async()=>{throw Error('unreadable');};
+ faulty.items[0].photo=badRead;
+ const corrupt=new Blob(['not an image'],{type:'image/png'});faulty.items[1].photo=corrupt;
+ const results=await S.inspectPhotos(faulty,{decode:async p=>{if(await p.text()==='not an image')throw Error('cannot decode');}});
+ assert.deepEqual(results.groups.original,{readable:1,unreadable:1,undecodable:1});
+ assert.equal(results.checked,13);assert.equal(faulty.items[0].photo,badRead);assert.equal(faulty.items[1].photo,corrupt);
+ const slow=W.clone(start);slow.items[0].photo=new Blob([png],{type:'image/png'});slow.items[0].photo.arrayBuffer=()=>new Promise(()=>{});
+ const timed=await S.inspectPhotos(slow,{timeout:5,decode:async()=>assert.fail()});assert.equal(timed.complete,false);assert.equal(timed.checked,0);
+ const cancel=new AbortController();await assert.rejects(S.inspectPhotos(start,{signal:cancel.signal,decode:async()=>{},onProgress:()=>cancel.abort()}),/cancelled/);
+ console.log('PASS fresh read-only photo audit, scope counts, unreadable vs undecodable, bounded timeout and cancellation, no writes or revision changes.');
+
  // A valid Blob header is not evidence that its backing bytes are readable.
  // The edit must never overwrite the entire record when any retained image
  // fails a read, even if the edited garment itself has no photo change.

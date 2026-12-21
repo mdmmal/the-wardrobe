@@ -335,6 +335,24 @@
   ok(await allMedia((await read()).data)===beforeMedia,'independent native read after metadata-only edit preserves every original, derivative and historical photo byte');
   click('nav','Style');ok(button('piece','top').getAttribute('aria-label').includes('empty'),'category change clears invalid selected slot and lock');
   click('nav','Closet');ok(await decodeCloset(),'Style-to-Closet navigation retains all eight image previews');
+  const priorAudit=await read();
+  click('settings');click('auditPhotos');
+  await wait(()=>doc().getElementById('photo-audit-status')?.textContent.includes('Check finished'),'native photo audit');
+  ok(doc().getElementById('photo-audit-status').textContent.includes('0 unreadable; 0 read but could not decode')&&doc().getElementById('photo-audit-status').textContent.includes('All saved photos checked in this snapshot decoded'),'native photo audit reads and decodes saved originals, prepared and historical photos');
+  try{
+   imageProto.decode=function(){return Promise.reject(Error('QA decode refusal'));};
+   click('auditPhotos');
+   await wait(()=>doc().getElementById('photo-audit-status')?.textContent.includes('Check finished'),'decode failure audit');
+   ok(/0 unreadable; [1-9][0-9]* read but could not decode/.test(doc().getElementById('photo-audit-status').textContent),'photo audit distinguishes readable bytes from image decoding failure');
+   let auditImage;imageProto.decode=function(){auditImage=this;return new Promise(()=>{});};
+   click('auditPhotos');await wait(()=>auditImage&&button('stopPhotoAudit'),'audit stalled native decode');
+   click('stopPhotoAudit');
+   await wait(()=>!auditImage.hasAttribute('src'),'cancel releases native audit decoder');
+   ok(doc().getElementById('photo-audit-status').textContent.includes('cancelled')&&!button('auditPhotos').disabled,'photo audit cancellation releases decoder and permits retry');
+  }finally{imageProto.decode=nativeDecode;}
+  click('close');const afterAudit=await read();
+  ok(afterAudit.revision===priorAudit.revision&&await allMedia(afterAudit.data)===await allMedia(priorAudit.data)&&await decodeCloset(),'photo audit never alters saved revision, original/derived/history bytes or display');
+
   click('nav','Closet');click('item',shoe.id);click('toggleAvailability',shoe.id);await idle();ok(main().includes('Unavailable'),'unavailable state visible in active closet');click('nav','Style');ok(button('piece','shoes').getAttribute('aria-label').includes('empty'),'unavailable piece removed from draft and lock');
   click('nav','Closet');click('item',shoe.id);click('archivePiece',shoe.id);ok(sheet().includes('Saved and worn outfits remain unchanged'),'archive impact explicit');click('confirmArchive',shoe.id);await idle();
   ok(main().includes('7 active')&&!button('item',shoe.id),'archive hides piece from active closet');
