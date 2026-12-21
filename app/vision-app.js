@@ -41,10 +41,10 @@ function refreshVisionControlsAfterJob(e){
  updateRemovalReview();updateCropStatus();visionState(e);
 }
 function startVision(e,kind,message){
- if(!currentPhotoEditor(e)||busy||e.visionJob)return null;
+ if(!currentPhotoEditor(e)||busy||e.drag||e.visionJob)return null;
  const job={kind};e.visionJob=job;busy=true;document.body.setAttribute('aria-busy','true');
  for(const input of el('sheet').querySelectorAll('[data-photo-trim]'))input.disabled=true;
- el('apply-photo-frame').disabled=true;visionState(e,message);el('cancel-photo-frame')?.focus();
+ updateRemovalReview();el('apply-photo-frame').disabled=true;visionState(e,message);el('cancel-photo-frame')?.focus();
  return job;
 }
 function cancelVision(e){
@@ -83,7 +83,7 @@ async function visionPrepare(cutout){
   if(!result.ok&&!alternate?.ok){visionState(e,'No smart suggestion. '+result.reason+'. '+(alternate?.attempted?'Plain-background alternative also declined. ':'')+'Current framing kept.');return;}
   if(!cutout){
    const proposed=module.cropProposal(result,previous.view);if(!proposed.ok){visionState(e,proposed.reason+'. Current framing kept.');return;}
-   e.cropUndo=previous;forgetPreserved(e);e.view={...W.photoPrep.initial(),turn:e.view.turn,edges:proposed.edges};e.cropMessage='Smart crop · check every garment edge. Undo or adjust before applying.';e.contrastAvailable=false;refreshPhotoFrame();
+   e.cropUndo=previous;forgetPreserved(e);if(e.previewMode==='original')e.previewMode='prepared';e.view={...W.photoPrep.initial(),turn:e.view.turn,edges:proposed.edges};e.cropMessage='Smart crop · check every garment edge. Undo or adjust before applying.';e.contrastAvailable=false;refreshPhotoFrame();
    if(!e.ready){clearCropSuggestion(e);Object.assign(e,previous);refreshPhotoFrame();throw Error('Could not draw suggested crop.');}
    visionState(e,'Smart crop suggested; '+(result.refinedPixels?'tiny isolated mask regions suppressed. ':'')+'check the preview and choose Use framing.');
   }else{

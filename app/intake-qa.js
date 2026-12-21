@@ -175,6 +175,7 @@
   click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-frame')?.width===512,'textured photo loaded');
   click('togglePhotoBackground');ok(!!button('tryContrastBackground')&&button('togglePhotoBackground').getAttribute('aria-pressed')==='false','plain removal refuses uneven surface and offers bounded alternate');
   click('tryContrastBackground');ok(doc().getElementById('photo-background-status').textContent.includes('Contrast-based cutout preview')&&button('togglePhotoBackground').getAttribute('aria-pressed')==='true','contrast-based removal previews an isolated garment');
+  ok(doc().getElementById('photo-mode-crop').disabled&&doc().getElementById('photo-trim-0').disabled,'cutout guards crop edits until background is explicitly restored');
   click('inspectPhotoRemoval');ok(!doc().getElementById('photo-removal-review').hidden&&button('applyPhotoFrame').disabled,'contrast removal inspection prevents accidental apply');
   click('inspectPhotoRemoval');click('applyPhotoFrame');await wait(()=>!busy()&&button('useOriginalPhoto'),'apply contrast derivative');
   const contrastSrc=doc().querySelector('.photo-box img').src;
@@ -234,6 +235,15 @@
   click('applyPhotoFrame');await wait(()=>!busy()&&button('useOriginalPhoto'),'retry actual framing encode');
   ok(doc().querySelector('.photo-box img').getAttribute('data-original-src')===beforeEncode&&(await read()).revision===revisionBefore,'retry succeeds with separate derivative and no database write');
   click('useOriginalPhoto');await idle();click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-frame')?.width===512,'reopen original for crop tests');
+  // The fixture runs in a 390 × 844 iframe, not on physical iPhone.
+  const stage=doc().getElementById('photo-editor-stage'),tools=doc().getElementById('photo-editor-tools'),footer=doc().getElementById('apply-photo-frame');
+  ok(doc().getElementById('sheet').getAttribute('data-photo-editor')==='true'&&stage.getBoundingClientRect().height>150,'full-height editor reserves useful preview area');
+  click('photoPreview','original');ok(!doc().getElementById('photo-original-preview').hidden&&footer.disabled,'original comparison cannot silently accept framing');
+  click('photoPreview','crop');ok(!doc().getElementById('photo-crop-stage').hidden&&doc().getElementById('photo-crop-source').width>1&&doc().querySelectorAll('[data-crop-handle]').length===8,'crop view renders rotated source and eight handles');
+  const stageBefore=stage.getBoundingClientRect(),footerBefore=footer.getBoundingClientRect();
+  tools.scrollTop=tools.scrollHeight;
+  ok(Math.abs(stageBefore.top-stage.getBoundingClientRect().top)<1&&Math.abs(footerBefore.top-footer.getBoundingClientRect().top)<1,'scrolling tools keeps preview and apply stationary');
+  tools.scrollTop=0;click('photoPreview','prepared');
   const initialTrim=[...doc().querySelectorAll('[data-photo-trim]')].map(i=>Number(i.value));
   click('suggestPhotoCrop');ok(button('suggestPhotoCrop').textContent==='Undo suggested crop'&&[...doc().querySelectorAll('[data-photo-trim]')].some(i=>Number(i.value)>0)&&doc().getElementById('photo-crop-status').textContent.includes('Suggested crop'),'suggested crop changes only preview edges');
   click('suggestPhotoCrop');ok([...doc().querySelectorAll('[data-photo-trim]')].every((i,k)=>Number(i.value)===initialTrim[k])&&(await read()).data.items.length===0,'undo suggestion restores framing without database writes');

@@ -314,7 +314,7 @@ function addPage(){
 }
 function render({reset=false}={}){let y=el('main').scrollTop,active=document.activeElement,focusKey=WardrobeFocus.key(active),restore=WardrobeFocus.allowed(document,active);el('header').innerHTML=header();el('nav').innerHTML=nav();el('nav').hidden=!!state.form;el('nav').style.display=state.form?'none':'';el('main').setAttribute('aria-label',state.form?(state.form.original?'Edit piece':'Add a piece'):state.tab);el('main').innerHTML=state.mode==='own'&&storageStatus!=='ready'&&!state.form?'<section class="empty-page"><h2>'+ (storageStatus==='loading'?'Opening your closet…':'Your closet could not be opened')+'</h2><p role="status" class="sub">'+esc(storageStatus==='loading'?'Checking local browser storage.':storageError)+'</p>'+(storageStatus==='error'?btn('Reload','reload','','btn primary','rotate'):'')+btn('Explore example studio','switch','sample','btn','arrow')+'</section>':state.form?addPage():({Style:stylePage,Closet:closetPage,Shop:shopPage,Looks:looksPage}[state.tab])();releaseUnusedPhotos();mannequinClient.hydrate(el('main'));artPackClient.hydrate(el('main'));el('main').scrollTop=reset?0:y;if(state.tab==='Style'&&!state.form)markSuggestionShown(work());if(el('overlay').hidden&&restore&&!WardrobeFocus.allowed(document,active))WardrobeFocus.restore(document,active,focusKey);}
 let prevFocus=null,prevFocusKey=null,modalTitle='',pendingRestore=null;
-function openSheet(title,body,sub=''){cancelPhotoAudit();if(title!=='Prepare photo')disposePhotoEditor();if(title!=='Sample garment color')disposeColorSampler();if(title!=='Guided photo'&&typeof closeCaptureGuide==='function')closeCaptureGuide();if(el('overlay').hidden){prevFocus=document.activeElement;prevFocusKey=WardrobeFocus.key(prevFocus);}modalTitle=title;el('sheet').setAttribute('aria-label',title);el('sheet').innerHTML='<div class="sheet-head"><div><h2>'+esc(title)+'</h2>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+'</div>'+btn('','close','','iconbtn','close','aria-label="Close dialog"')+'</div>'+body;el('overlay').hidden=false;for(let id of ['header','main','nav','toast'])el(id).inert=true;el('sheet').focus();mannequinClient.hydrate(el('sheet'));artPackClient.hydrate(el('sheet'))}
+function openSheet(title,body,sub=''){cancelPhotoAudit();if(title!=='Prepare photo')disposePhotoEditor();if(title!=='Sample garment color')disposeColorSampler();if(title!=='Guided photo'&&typeof closeCaptureGuide==='function')closeCaptureGuide();if(el('overlay').hidden){prevFocus=document.activeElement;prevFocusKey=WardrobeFocus.key(prevFocus);}modalTitle=title;el('sheet').setAttribute('aria-label',title);el('sheet').removeAttribute('data-photo-editor');el('sheet').innerHTML='<div class="sheet-head"><div><h2>'+esc(title)+'</h2>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+'</div>'+btn('','close','','iconbtn','close','aria-label="Close dialog"')+'</div>'+body;el('overlay').hidden=false;for(let id of ['header','main','nav','toast'])el(id).inert=true;el('sheet').focus();mannequinClient.hydrate(el('sheet'));artPackClient.hydrate(el('sheet'))}
 function closeSheet(){cancelPhotoAudit();const wasOpen=!el('overlay').hidden;if(typeof closeCaptureGuide==='function')closeCaptureGuide();disposeColorSampler();disposePhotoEditor();pendingRestore=null;el('overlay').hidden=true;for(let id of ['header','main','nav','toast'])el(id).inert=false;if(wasOpen)WardrobeFocus.restore(document,prevFocus,prevFocusKey);prevFocus=null;prevFocusKey=null;if(state.tab==='Style'&&!state.form)markSuggestionShown(work())}
 function pieceSheet(r){const w=work(),g=getItem(w.outfit[r],w),locked=w.locked.includes(r),items=w.items.filter(x=>itemSlot(x)===r&&x.available!==false);state.modal={role:r};openSheet(slotName[r],(w.constructionNotice?'<p class="error" role="alert">'+esc(w.constructionNotice)+'</p>':'')+(g?'<div class="context">'+ico(locked?'lock':'info')+'<span>'+(locked?'Locked · other changes keep this piece':'Change only this piece. The rest stays.')+'</span></div>'+btn(locked?'Unlock this piece':'Lock this piece','lock',r,'btn',locked?'unlock':'lock'):'')+items.map(x=>'<button class="choice '+(g?.id===x.id?'selected':'')+'" data-act="choose" data-val="'+attr(r+'|'+x.id)+'" aria-pressed="'+(g?.id===x.id)+'" '+(locked&&g?.id!==x.id?'disabled':'')+'>'+art(x)+'<span><strong>'+esc(x.name)+'</strong><span class="sub" style="display:block">'+esc(x.color+(x.fit?' · '+x.fit:''))+'</span>'+(state.mode==='own'?'<span class="caption" style="display:block">'+esc(assessSwap(w,r,x))+'</span>':'')+'</span>'+(g?.id===x.id?'<span class="check">'+ico('check')+'</span>':'<span>'+ico('arrow')+'</span>')+'</button>').join('')+(!items.length?'<p class="sub">No '+slotName[r].toLowerCase()+' in this workspace yet. Record its garment type in Closet.</p>'+btn('Add a garment','add','','btn primary','plus'):'')+(g&&!locked?btn(!['top','bottom','shoes'].includes(r)?'Remove '+slotName[r].toLowerCase():'Clear this piece','choose',r+'|','btn','',''):'')+'','Choose a piece')
 }
@@ -534,15 +534,15 @@ function disposePhotoEditor(){
  if(!e)return;
  cancelVision(e);e.controller?.abort();e.applyController?.abort();
  for(const lease of e.leases||[])lease.release();
- e.leases=[];e.image=null;e.savedImage=null;e.cropUndo=null;
- shrinkPhotoCanvas('photo-frame');shrinkPhotoCanvas('photo-removal-review');
+ e.cropObserver?.disconnect();e.drag=null;e.leases=[];e.image=null;e.savedImage=null;e.cropUndo=null;
+ shrinkPhotoCanvas('photo-frame');shrinkPhotoCanvas('photo-removal-review');shrinkPhotoCanvas('photo-crop-source');
  el('photo-original-preview')?.removeAttribute('src');
 }
 const currentPhotoEditor=e=>photoEditor===e&&state.form===e.form&&e.form.photo===e.source;
 async function preparePhoto(){
  const f=state.form;if(!f?.photo||busy)return;
  disposePhotoEditor();
- const editor={form:f,source:f.photo,view:f.photoView?W.photoPrep.geometry(f.photoView):W.photoPrep.initial(),image:null,preserved:f.photoView||null,savedImage:null,reviewAvailable:false,inspecting:false,cropUndo:null,cropMessage:'',controller:new AbortController(),leases:[]};
+ const editor={form:f,source:f.photo,view:f.photoView?W.photoPrep.geometry(f.photoView):W.photoPrep.initial(),image:null,preserved:f.photoView||null,savedImage:null,previewMode:'prepared',reviewAvailable:false,inspecting:false,cropUndo:null,cropMessage:'',controller:new AbortController(),leases:[]};
  photoEditor=editor;openSheet('Prepare photo','<p role="status">Opening original photo…</p>');
  try{
   const open=async source=>{
@@ -554,7 +554,8 @@ async function preparePhoto(){
   if(!currentPhotoEditor(editor)||!editor.image)return;
   if(editor.preserved){editor.savedImage=await open(editor.preserved.image);if(!currentPhotoEditor(editor)||!editor.savedImage)return;}
 
-  openSheet('Prepare photo','<div class="photo-compare"><figure><img id="photo-original-preview" src="'+attr(photoUrl(editor.source))+'" alt="Unchanged original garment photo"><figcaption>Original</figcaption></figure><figure><canvas id="photo-frame" role="img" aria-label="Cropped and rotated photo preview"></canvas><canvas id="photo-removal-review" role="img" aria-label="Prepared frame with removed pixels highlighted in pink" hidden></canvas><figcaption id="photo-frame-caption">Prepared</figcaption></figure></div><p class="caption">Suggest a crop or trim and rotate manually. Review the whole garment before applying. Your original stays intact.</p>'+btn('Suggest crop','suggestPhotoCrop','','btn','','id="photo-suggest-crop"')+visionControls()+'<p id="photo-crop-status" class="caption" role="status" aria-live="polite" hidden></p>'+btn('Try contrast-based crop','suggestContrastCrop','','btn','','id="photo-contrast-crop" hidden')+'<div class="row photo-prep-actions">'+btn('Rotate left','rotatePhoto','left','btn')+btn('Rotate right','rotatePhoto','right','btn')+'</div><div class="photo-trims">'+['Left','Top','Right','Bottom'].map((label,i)=>'<label class="photo-trim" for="photo-trim-'+i+'"><span>'+label+' <output id="photo-trim-value-'+i+'"></output></span><input id="photo-trim-'+i+'" data-photo-trim="'+i+'" type="range" min="0" max="90" step="1" aria-label="Trim '+label.toLowerCase()+' edge"></label>').join('')+'</div>'+btn('Try plain background removal','togglePhotoBackground','','btn','photo','id="photo-background" aria-pressed="false"')+btn('Inspect removed area','inspectPhotoRemoval','','btn','','id="photo-removal-toggle" aria-pressed="false" hidden')+'<p id="photo-background-status" class="caption" role="status" aria-live="polite">Optional · best on a plain, contrasting background with the garment in frame.</p>'+btn('Try contrast-based removal','tryContrastBackground','','btn','','id="photo-contrast-background" hidden')+'<p id="photo-frame-error" class="error" role="alert" hidden></p><p id="photo-apply-status" class="caption" role="status" hidden></p>'+btn('Use framing','applyPhotoFrame','','btn primary','check','id="apply-photo-frame"')+'<div class="row photo-prep-actions">'+btn('Reset frame','resetPhotoFrame','','btn')+btn('Cancel','close','','btn','','id="cancel-photo-frame"')+'</div>');
+  openSheet('Prepare photo','<div class="photo-editor-preview"><div class="photo-preview-tabs" role="group" aria-label="Photo preview">'+btn('Crop','photoPreview','crop','btn','','id="photo-mode-crop" aria-pressed="false"')+btn('Prepared','photoPreview','prepared','btn','','id="photo-mode-prepared" aria-pressed="true"')+btn('Original','photoPreview','original','btn','','id="photo-mode-original" aria-pressed="false"')+'</div><div class="photo-editor-stage" id="photo-editor-stage"><img id="photo-original-preview" src="'+attr(photoUrl(editor.source))+'" alt="Unchanged original garment photo" hidden><canvas id="photo-frame" role="img" aria-label="Cropped and rotated photo preview"></canvas><canvas id="photo-removal-review" role="img" aria-label="Prepared frame with removed pixels highlighted in pink" hidden></canvas><div id="photo-crop-stage" hidden><div id="photo-crop-image"><canvas id="photo-crop-source" role="img" aria-label="Rotated original with crop selection"></canvas><div id="photo-crop-selection"><span class="crop-handle" data-crop-handle="nw"></span><span class="crop-handle" data-crop-handle="n"></span><span class="crop-handle" data-crop-handle="ne"></span><span class="crop-handle" data-crop-handle="w"></span><span class="crop-handle" data-crop-handle="e"></span><span class="crop-handle" data-crop-handle="sw"></span><span class="crop-handle" data-crop-handle="s"></span><span class="crop-handle" data-crop-handle="se"></span></div></div></div></div><p id="photo-frame-caption" class="caption" role="status">Prepared</p></div><div class="photo-editor-tools" id="photo-editor-tools">'+btn('Suggest crop','suggestPhotoCrop','','btn','','id="photo-suggest-crop"')+visionControls()+'<p id="photo-crop-status" class="caption" role="status" aria-live="polite" hidden></p>'+btn('Try contrast-based crop','suggestContrastCrop','','btn','','id="photo-contrast-crop" hidden')+'<div class="row photo-prep-actions">'+btn('Rotate left','rotatePhoto','left','btn','','id="photo-rotate-left"')+btn('Rotate right','rotatePhoto','right','btn','','id="photo-rotate-right"')+'</div><details id="photo-edge-controls"><summary>Fine crop adjustment</summary><div class="photo-trims">'+['Left','Top','Right','Bottom'].map((label,i)=>'<label class="photo-trim" for="photo-trim-'+i+'"><span>'+label+' <output id="photo-trim-value-'+i+'"></output></span><input id="photo-trim-'+i+'" data-photo-trim="'+i+'" type="range" min="0" max="90" step="1" aria-label="Trim '+label.toLowerCase()+' edge"></label>').join('')+'</div></details>'+btn('Try plain background removal','togglePhotoBackground','','btn','photo','id="photo-background" aria-pressed="false"')+'<p id="photo-background-status" class="caption" role="status" aria-live="polite">Best on a plain, contrasting background.</p>'+btn('Try contrast-based removal','tryContrastBackground','','btn','','id="photo-contrast-background" hidden')+btn('Reset frame','resetPhotoFrame','','btn')+'</div><div class="photo-editor-footer">'+btn('Inspect removed area','inspectPhotoRemoval','','btn','','id="photo-removal-toggle" aria-pressed="false" hidden')+'<p id="photo-frame-error" class="error" role="alert" hidden></p><p id="photo-apply-status" class="caption" role="status" hidden></p><div class="row photo-prep-actions">'+btn('Cancel','close','','btn','','id="cancel-photo-frame"')+btn('Use framing','applyPhotoFrame','','btn primary','check','id="apply-photo-frame"')+'</div></div>');
+  el('sheet').setAttribute('data-photo-editor','true');bindCropStage(editor);
   refreshPhotoFrame();visionCheck(editor);
  }catch(e){if(currentPhotoEditor(editor)){disposePhotoEditor();openSheet('Photo preparation unavailable','<p class="error" role="alert">'+esc(e?.code==='photo-timeout'?e.message:'Could not open the photo for framing.')+' Your original and previously accepted framing are unchanged.</p>'+btn('Try again','preparePhoto','','btn primary')+btn('Return to garment','close','','btn'));}}
 }
@@ -562,7 +563,7 @@ function refreshPhotoFrame(){
  const e=photoEditor;if(!e?.image)return;
  const edges=e.view.edges;
  for(let i=0;i<4;i++){const x=el('photo-trim-'+i);x.max=90-edges[(i+2)%4];x.value=edges[i];x.setAttribute('aria-valuetext',edges[i]+' percent trimmed');el('photo-trim-value-'+i).textContent=edges[i]+'%';}
- try{drawEditorFrame(e);e.ready=true;e.reviewAvailable=false;e.inspecting=false;const review=el('photo-removal-review');if(review){review.width=1;review.height=1;}updateBackgroundStatus(e.preserved?'Previously accepted framing · kept exactly unless you change it.':undefined);el('apply-photo-frame')?.removeAttribute('disabled');el('photo-frame-error').hidden=true;}
+ try{drawEditorFrame(e);e.ready=true;e.reviewAvailable=false;e.inspecting=false;const review=el('photo-removal-review');if(review){review.width=1;review.height=1;}updateBackgroundStatus(e.preserved?'Previously accepted framing · kept exactly unless you change it.':undefined);el('photo-frame-error').hidden=true;}
  catch{e.ready=false;e.reviewAvailable=false;e.inspecting=false;shrinkPhotoCanvas('photo-removal-review');updateBackgroundStatus();el('apply-photo-frame')?.setAttribute('disabled','');errMsg('photo-frame-error','Preview could not be drawn. Reset frame to retry, or cancel to keep the previous photo.');}
 }
 function drawEditorFrame(e){
@@ -579,21 +580,78 @@ function updateCropStatus(){
  const contrast=el('photo-contrast-crop');if(contrast){contrast.hidden=!e.contrastAvailable||!!e.view.background||!!e.cropUndo;contrast.disabled=!e.ready;}
 }
 function suggestPhotoCrop(contrast=false){
- const e=photoEditor;if(!e?.ready||e.view.background||busy||state.form!==e.form||e.form.photo!==e.source)return;
+ const e=photoEditor;if(!e?.ready||e.view.background||e.drag||busy||state.form!==e.form||e.form.photo!==e.source)return;
  if(e.cropUndo){const previous=e.cropUndo;clearCropSuggestion(e);Object.assign(e,previous);e.cropMessage='Previous framing restored.';refreshPhotoFrame();return;}
  let result;try{result=(contrast?W.photoPrep.suggestContrastCrop:W.photoPrep.suggestCrop)(e.image,e.view.turn,document.createElement('canvas'));}catch{result={ok:false,reason:'Could not suggest a crop on this device.'};}
  if(!result.ok){e.contrastAvailable=!contrast&&['top','bottom','layer'].includes(e.form.role);e.cropMessage='No crop suggested. '+result.reason+' Current framing kept.'+(e.contrastAvailable?' If the garment is centered and much darker or lighter than the surface, try contrast-based crop.':'');updateCropStatus();return;}
  if(e.view.edges.every((n,i)=>n===result.view.edges[i])){e.cropMessage='Current crop already matches the suggestion.';updateCropStatus();return;}
  const previous={view:W.photoPrep.geometry(e.view),preserved:e.preserved,savedImage:e.savedImage};
- e.cropUndo=previous;forgetPreserved(e);e.view=result.view;e.cropMessage=(contrast?'Contrast-based crop':'Suggested crop')+' · check every garment edge. Adjust edges, undo, or use framing.';e.contrastAvailable=false;refreshPhotoFrame();
+ e.cropUndo=previous;forgetPreserved(e);if(e.previewMode==='original')e.previewMode='prepared';e.view=result.view;e.cropMessage=(contrast?'Contrast-based crop':'Suggested crop')+' · check every garment edge. Adjust edges, undo, or use framing.';e.contrastAvailable=false;refreshPhotoFrame();
  if(!e.ready){clearCropSuggestion(e);Object.assign(e,previous);e.cropMessage='Could not draw the suggested crop. Previous framing kept.';refreshPhotoFrame();}
 }
 
+function drawCropSelection(e,view=e.view){
+ const selection=el('photo-crop-selection');if(!selection?.style)return;
+ const [l,t,r,b]=view.edges;
+ Object.assign(selection.style,{left:l+'%',top:t+'%',width:(100-l-r)+'%',height:(100-t-b)+'%'});
+}
+function sizeCropStage(e){
+ const stage=el('photo-crop-stage'),image=el('photo-crop-image');
+ if(!currentPhotoEditor(e)||!e.cropSize||!stage?.getBoundingClientRect)return;
+ const bounds=stage.getBoundingClientRect(),{width,height}=e.cropSize;
+ const scale=Math.min((bounds.width-24)/width,(bounds.height-24)/height);
+ if(scale>0)Object.assign(image.style,{width:width*scale+'px',height:height*scale+'px'});
+}
+function bindCropStage(e){
+ const image=el('photo-crop-image'),stage=el('photo-crop-stage');
+ if(!image?.addEventListener)return;
+ if(typeof ResizeObserver!=='undefined'){e.cropObserver=new ResizeObserver(()=>sizeCropStage(e));e.cropObserver.observe(stage);}
+ const cancel=event=>{if(!e.drag||(event&&event.pointerId!==e.drag.id))return;const id=e.drag.id;e.drag=null;try{image.releasePointerCapture(id);}catch{}drawCropSelection(e);updateRemovalReview();};
+ image.addEventListener('pointerdown',event=>{
+  if(!currentPhotoEditor(e)||busy||e.view.background||e.previewMode!=='crop'||e.drag||event.button!==0)return;
+  const box=image.getBoundingClientRect();if(!box.width||!box.height)return;
+  const handle=event.target.dataset.cropHandle||(event.target.id==='photo-crop-selection'?'move':null);
+  if(!handle)return;
+  try{image.setPointerCapture(event.pointerId);}catch{return;}
+  e.drag={id:event.pointerId,x:event.clientX,y:event.clientY,width:box.width,height:box.height,handle,start:W.photoPrep.geometry(e.view),view:W.photoPrep.geometry(e.view)};event.preventDefault();updateRemovalReview();
+ });
+ image.addEventListener('pointermove',event=>{
+  const d=e.drag;if(!d||d.id!==event.pointerId)return;
+  d.view=W.photoPrep.dragCrop(d.start,d.handle,100*(event.clientX-d.x)/d.width,100*(event.clientY-d.y)/d.height);drawCropSelection(e,d.view);
+ });
+ image.addEventListener('pointerup',event=>{
+  const d=e.drag;if(!d||d.id!==event.pointerId)return;
+  const view=W.photoPrep.dragCrop(d.start,d.handle,100*(event.clientX-d.x)/d.width,100*(event.clientY-d.y)/d.height);cancel();
+  if(!currentPhotoEditor(e)||busy||view.edges.every((n,i)=>n===e.view.edges[i]))return;
+  clearCropSuggestion(e);forgetPreserved(e);e.view=view;refreshPhotoFrame();
+ });
+ image.addEventListener('pointercancel',cancel);image.addEventListener('lostpointercapture',cancel);
+}
+function setPhotoPreview(mode){
+ const e=photoEditor;if(!e?.ready||busy||e.drag||e.inspecting||!['crop','prepared','original'].includes(mode)||(mode==='crop'&&e.view.background))return;
+ e.previewMode=mode;updateRemovalReview();
+}
 function updateRemovalReview(){
  const e=photoEditor,toggle=el('photo-removal-toggle'),frame=el('photo-frame'),review=el('photo-removal-review');if(!e||!toggle||!frame||!review)return;
  toggle.hidden=!e.reviewAvailable;toggle.textContent=e.inspecting?'Show cutout':'Inspect removed area';toggle.setAttribute('aria-pressed',String(e.inspecting));
- frame.hidden=!!e.inspecting;review.hidden=!e.inspecting;el('photo-frame-caption').textContent=e.inspecting?'Removed pixels in pink':'Prepared';
- if(e.inspecting||!e.ready)el('apply-photo-frame')?.setAttribute('disabled','');else el('apply-photo-frame')?.removeAttribute('disabled');
+ if(e.view.background&&e.previewMode==='crop'||e.inspecting)e.previewMode='prepared';
+ const mode=e.previewMode||'prepared',blocked=!!(busy||e.drag||e.inspecting||!e.ready);
+ const crop=el('photo-crop-stage'),original=el('photo-original-preview');
+ frame.hidden=!!e.inspecting||mode!=='prepared';review.hidden=!e.inspecting;
+ if(original)original.hidden=e.inspecting||mode!=='original';
+ if(crop){
+  crop.hidden=e.inspecting||mode!=='crop';
+  if(!crop.hidden&&!e.drag&&crop.getBoundingClientRect){
+   try{e.cropSize=W.photoPrep.drawCropSource(el('photo-crop-source'),e.image,e.view);sizeCropStage(e);drawCropSelection(e);}
+   catch{e.previewMode='prepared';crop.hidden=true;frame.hidden=false;errMsg('photo-frame-error','Crop handles unavailable. Use fine crop adjustment.');}
+  }
+ }
+ for(const name of ['crop','prepared','original']){
+  const b=el('photo-mode-'+name);if(b){b.disabled=blocked||(name==='crop'&&!!e.view.background);b.setAttribute('aria-pressed',String(!e.inspecting&&e.previewMode===name));}
+ }
+ for(const id of ['photo-rotate-left','photo-rotate-right',...Array.from({length:4},(_,i)=>'photo-trim-'+i)]){const c=el(id);if(c)c.disabled=blocked||!!e.view.background;}
+ el('photo-frame-caption').textContent=e.inspecting?'Removed pixels in pink':e.previewMode==='crop'?'Drag edges or corners; drag inside to move':e.previewMode==='original'?'Original · unchanged':'Prepared · review all edges';
+ const apply=el('apply-photo-frame');if(apply)apply.disabled=blocked||mode==='original';
 }
 function inspectPhotoRemoval(){const e=photoEditor;if(!e?.ready||!e.reviewAvailable||busy)return;e.inspecting=!e.inspecting;updateRemovalReview();}
 function updateBackgroundStatus(message='Optional · best on a plain, contrasting background with the garment in frame.'){
@@ -601,7 +659,7 @@ function updateBackgroundStatus(message='Optional · best on a plain, contrastin
  if(!b)return;const alternate=el('photo-contrast-background');if(alternate)alternate.hidden=true;b.textContent=active?'Keep background instead':'Try plain background removal';b.setAttribute('aria-pressed',String(active));el('photo-frame').dataset.cutout=String(active);el('photo-background-status').textContent=message;updateRemovalReview();updateCropStatus();if(photoEditor)visionState(photoEditor);
 }
 function tryPhotoBackground(contrast=false){
- const e=photoEditor;if(!e?.ready||busy)return;
+ const e=photoEditor;if(!e?.ready||e.drag||busy)return;
  const canvas=el('photo-frame');let result;
  try{result=W.photoPrep.isolate(canvas,document.createElement('canvas'),el('photo-removal-review'),contrast);}
  catch{shrinkPhotoCanvas('photo-removal-review');e.reviewAvailable=false;e.inspecting=false;try{drawEditorFrame(e);}catch{e.ready=false;}result={ok:false,reason:'Could not produce a cutout on this device.'};}
@@ -611,18 +669,18 @@ function tryPhotoBackground(contrast=false){
   const b=el('photo-contrast-background');if(b)b.hidden=!alternate;
   if(!e.ready)el('apply-photo-frame')?.setAttribute('disabled','');return;
  }
- clearCropSuggestion(e);forgetPreserved(e);e.reviewAvailable=true;e.inspecting=false;e.view={...e.view,background:W.photoPrep.BACKGROUND};
+ clearCropSuggestion(e);forgetPreserved(e);e.previewMode='prepared';e.reviewAvailable=true;e.inspecting=false;e.view={...e.view,background:W.photoPrep.BACKGROUND};
  updateBackgroundStatus((contrast?'Contrast-based cutout preview':'Cutout preview')+' · inspect removed area for missing fabric, then show cutout to check shadows or objects. Keep the background if unsure.');
 }
 function togglePhotoBackground(){
- const e=photoEditor;if(!e?.ready||busy)return;
+ const e=photoEditor;if(!e?.ready||e.drag||busy)return;
  if(e.view.background){const previous=e.visionUndo;clearCropSuggestion(e);forgetPreserved(e);if(previous)Object.assign(e,previous);else e.view=W.photoPrep.plainGeometry(e.view);refreshPhotoFrame();return;}
  tryPhotoBackground();
 }
-function rotatePhoto(direction){if(photoEditor?.image&&!busy){clearCropSuggestion(photoEditor);forgetPreserved(photoEditor);photoEditor.view=W.photoPrep.rotate(photoEditor.view,direction==='right');refreshPhotoFrame();}}
-function resetPhotoFrame(){if(photoEditor?.image&&!busy){clearCropSuggestion(photoEditor);forgetPreserved(photoEditor);photoEditor.view=W.photoPrep.initial();refreshPhotoFrame();}}
+function rotatePhoto(direction){if(photoEditor?.image&&!busy&&!photoEditor.drag&&!photoEditor.view.background){clearCropSuggestion(photoEditor);forgetPreserved(photoEditor);if(photoEditor.previewMode==='original')photoEditor.previewMode='prepared';photoEditor.view=W.photoPrep.rotate(photoEditor.view,direction==='right');refreshPhotoFrame();}}
+function resetPhotoFrame(){if(photoEditor?.image&&!busy&&!photoEditor.drag){photoEditor.previewMode='prepared';clearCropSuggestion(photoEditor);forgetPreserved(photoEditor);photoEditor.view=W.photoPrep.initial();refreshPhotoFrame();}}
 async function applyPhotoFrame(){
- const e=photoEditor;if(!e?.ready||e.inspecting||busy||!currentPhotoEditor(e))return;
+ const e=photoEditor;if(!e?.ready||e.inspecting||e.drag||e.previewMode==='original'||busy||!currentPhotoEditor(e))return;
  if(e.preserved){closeSheet();return;} // exact accepted derivative remains untouched
  const job=new AbortController(),canvas=el('photo-frame'),geometry=W.photoPrep.geometry(e.view);
  e.applyController=job;e.applying=true;busy=true;document.body.setAttribute('aria-busy','true');
@@ -648,7 +706,7 @@ async function applyPhotoFrame(){
  }catch(error){if(currentPhotoEditor(e)){errMsg('photo-frame-error',(error?.code==='photo-timeout'?'Preparing the photo took too long. Try again.':'Could not prepare photo. Try again.')+' Your original and previous framing are unchanged.');}}
  finally{
   job.abort();e.applying=false;e.applyController=null;busy=false;document.body.removeAttribute('aria-busy');
-  if(currentPhotoEditor(e)){if(status)status.hidden=true;if(apply)apply.disabled=!e.ready||e.inspecting;}
+  if(currentPhotoEditor(e)){if(status)status.hidden=true;updateRemovalReview();}
   else render();
  }
 }
@@ -717,7 +775,7 @@ const actions={...feedbackActions,
  archivePiece:id=>{const g=closetItem(id);if(!g||state.mode!=='own')return;openSheet('Archive this piece?','<p class="sub">'+esc(g.name)+' will be hidden from the active closet and excluded from styling. Saved and worn outfits remain unchanged.</p>'+btn('Keep piece','item',id,'btn primary')+btn('Archive piece','confirmArchive',id,'btn danger'));},
  confirmArchive:id=>changeStatus(id,'archive'),restorePiece:id=>changeStatus(id,'restore'),toggleAvailability:id=>changeStatus(id,'toggleAvailability'),
  styleItem:id=>{const w=work(),g=getItem(id);if(!g)return;if(g.available===false){toast('This piece is unavailable.');return;}if(w.locked.includes(itemSlot(g))&&w.outfit[itemSlot(g)]!==id){closeSheet();state.tab='Style';render({reset:true});pieceSheet(itemSlot(g));toast('Unlock the current piece first.');return}if(!changePiece(w,itemSlot(g),id,{anchor:true})){toast(w.constructionNotice||'This piece cannot be selected in the current outfit.');return;}state.tab='Style';w.view=state.mode==='own'?'Layout':w.view;if(state.mode==='own')suggestOwned(w,{quiet:true});refreshAfterModal();toast(g.name+' locked.')},
- visionDownload:()=>visionDownload(),visionRemove:()=>visionDownload(true),visionCrop:()=>visionPrepare(false),visionCutout:()=>visionPrepare(true),preparePhoto,rotatePhoto,resetPhotoFrame,applyPhotoFrame,useOriginalPhoto,viewOriginal,togglePhotoBackground,tryContrastBackground:()=>tryPhotoBackground(true),inspectPhotoRemoval,suggestPhotoCrop:()=>suggestPhotoCrop(),suggestContrastCrop:()=>suggestPhotoCrop(true),
+ visionDownload:()=>visionDownload(),visionRemove:()=>visionDownload(true),visionCrop:()=>visionPrepare(false),visionCutout:()=>visionPrepare(true),preparePhoto,photoPreview:setPhotoPreview,rotatePhoto,resetPhotoFrame,applyPhotoFrame,useOriginalPhoto,viewOriginal,togglePhotoBackground,tryContrastBackground:()=>tryPhotoBackground(true),inspectPhotoRemoval,suggestPhotoCrop:()=>suggestPhotoCrop(),suggestContrastCrop:()=>suggestPhotoCrop(true),
  add:startAdd,cancelAdd:()=>{if(formDirty(state.form)){openSheet('Discard this draft?', '<p class="sub">Your unsaved photo or details will be discarded. Previously saved records stay unchanged.</p>'+btn('Keep editing','close','','btn primary')+btn('Discard draft','discardAdd','','btn danger'));}else actions.discardAdd()},
  discardAdd:()=>{state.form=null;state.editId=null;closeSheet();render({reset:true})},
  formRole:changeIntakeRole,confirmPhotoQuality,formColor:v=>{if(state.form.color!==v)clearFormMapping(state.form);state.form.color=v;closeSheet();render()},formFit:v=>{state.form.optionalOpen=true;clearFormMapping(state.form);state.form.fit=state.form.fit===v?'':v;render()},formAsset:v=>{if(chooseFormAsset(state.form,v))render()},
@@ -864,7 +922,7 @@ actions.reuseLook=reuseLook;actions.confirmReuse=confirmReuse;
 actions.chooseFile=id=>{if(id==='photo-input'&&!state.form?.role)return;if(['photo-input','worn-input','backup-input'].includes(id))el(id)?.click();};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||busy&&b.dataset.act!=='cancelRestoreValidation'&&!((photoEditor?.applying||photoEditor?.visionJob)&&b.dataset.act==='close'))return;const a=actions[b.dataset.act];if(a){const allowed=['reload','switch','workspace','settings','artDownloads','artDownload','artRemoveAsk','artRemove','close','hideToast','cancelAdd','discardAdd','cancelRestoreValidation'];if(state.mode==='own'&&storageStatus!=='ready'&&!allowed.includes(b.dataset.act))return;a(b.dataset.val||'')}});
 document.addEventListener('toggle',e=>{if(e.target.id==='optional-details'&&state.form&&e.target.isConnected)state.form.optionalOpen=e.target.open;},true);
-document.addEventListener('input',e=>{if(e.target.dataset?.samplePos!==undefined&&currentColorSampler()&&!busy){const i=Number(e.target.dataset.samplePos),p=[...colorSampler.point];if(i===0||i===1){p[i]=Number(e.target.value)/100;moveColorMarker(p);}return;}if(e.target.dataset?.photoTrim!==undefined&&photoEditor?.image&&!busy){clearCropSuggestion(photoEditor);forgetPreserved(photoEditor);photoEditor.view=W.photoPrep.trim(photoEditor.view,Number(e.target.dataset.photoTrim),Number(e.target.value));refreshPhotoFrame();return;}if(e.target.id==='search'&&!busy){const pos=e.target.selectionStart;state.search=e.target.value;render();const s=el('search');s.focus();try{s.setSelectionRange(pos,pos)}catch{}}});
+document.addEventListener('input',e=>{if(e.target.dataset?.samplePos!==undefined&&currentColorSampler()&&!busy){const i=Number(e.target.dataset.samplePos),p=[...colorSampler.point];if(i===0||i===1){p[i]=Number(e.target.value)/100;moveColorMarker(p);}return;}if(e.target.dataset?.photoTrim!==undefined&&photoEditor?.image&&!busy&&!photoEditor.drag&&!photoEditor.view.background){clearCropSuggestion(photoEditor);forgetPreserved(photoEditor);if(photoEditor.previewMode==='original')photoEditor.previewMode='prepared';photoEditor.view=W.photoPrep.trim(photoEditor.view,Number(e.target.dataset.photoTrim),Number(e.target.value));refreshPhotoFrame();return;}if(e.target.id==='search'&&!busy){const pos=e.target.selectionStart;state.search=e.target.value;render();const s=el('search');s.focus();try{s.setSelectionRange(pos,pos)}catch{}}});
 document.addEventListener('change',e=>{
  if(e.target.id==='closet-facet-color'){const v=e.target.value,preview=el('closet-facet-color-preview');if(preview)preview.innerHTML=v&&colors[titleCase(v)]?colorSwatch(titleCase(v)):'';}
  const file=e.target.files?.[0];

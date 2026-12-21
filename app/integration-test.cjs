@@ -147,6 +147,30 @@ const run=vm.runInNewContext(source+`
    await actions.applyPhotoFrame();assert(photoEditor);assert.equal(state.form.photoView,previousView);assert(el('photo-frame-error').textContent.includes('Previous framing')||el('photo-frame-error').textContent.includes('previous framing'));assert.equal(writes,0);
   }finally{WardrobeCaptureQuality.fromImage=qualityCheck;}
   await actions.applyPhotoFrame();assert(!photoEditor);assert.equal(state.form.photoView.edges.join(','),proposed.edges.join(','));assert.equal(state.form.photoView.image,preparedFixture);assert.equal(state.form.photo,image);assert.equal(writes,0);
+  // Exercise the actual direct pointer handlers with a controlled DOM stub.
+  // Native pointer capture and hit testing still require browser/device QA.
+  openCrop();const cropBox=el('photo-crop-stage'),cropImage=el('photo-crop-image'),gestureHandlers={};
+  const originalCropDraw=W.photoPrep.drawCropSource;
+  try{
+   cropBox.getBoundingClientRect=()=>({width:324,height:424});
+   cropImage.getBoundingClientRect=()=>({width:300,height:400});
+   cropImage.addEventListener=(kind,handler)=>gestureHandlers[kind]=handler;
+   cropImage.setPointerCapture=()=>{};cropImage.releasePointerCapture=()=>{};
+   W.photoPrep.drawCropSource=()=>({width:300,height:400});
+   bindCropStage(photoEditor);actions.photoPreview('original');assert(frameNode.hidden);assert(!el('photo-original-preview').hidden);assert(el('apply-photo-frame').disabled);
+   await actions.applyPhotoFrame();assert(photoEditor);assert.equal(state.form.photoView.edges.join(','),proposed.edges.join(','));
+   actions.photoPreview('crop');assert(!cropBox.hidden);assert(frameNode.hidden);
+   const event=(x,y)=>({button:0,pointerId:1,clientX:x,clientY:y,target:{dataset:{cropHandle:'nw'}},preventDefault(){}});
+   const accepted=state.form.photoView;
+   gestureHandlers.pointerdown(event(12,28));gestureHandlers.pointermove(event(42,68));assert(el('apply-photo-frame').disabled);assert.equal(photoEditor.view.edges.join(','),previousView.edges.join(','));
+   await actions.applyPhotoFrame();assert.equal(state.form.photoView,accepted);
+   gestureHandlers.pointercancel(event(42,68));assert(!photoEditor.drag);assert.equal(photoEditor.preserved,previousView);assert.equal(photoEditor.view.edges.join(','),previousView.edges.join(','));
+   gestureHandlers.pointerdown(event(12,28));gestureHandlers.pointerup(event(12,28));assert.equal(photoEditor.preserved,previousView);
+   gestureHandlers.pointerdown(event(12,28));gestureHandlers.pointermove(event(42,68));gestureHandlers.pointerup(event(42,68));
+   assert.equal(photoEditor.view.edges.join(','),'14,17,2,3');assert.equal(photoEditor.preserved,null);assert.equal(state.form.photoView,accepted);assert.equal(writes,0);
+   actions.photoPreview('prepared');assert(!frameNode.hidden);actions.close();assert.equal(state.form.photoView,accepted);
+   console.log('PASS actual direct crop handlers: original comparison and open drag block apply, cancel/no-op retain geometry and derivative, completed drag changes draft only, prepared view restored.');
+  }finally{W.photoPrep.drawCropSource=originalCropDraw;delete cropBox.getBoundingClientRect;delete cropImage.getBoundingClientRect;delete cropImage.addEventListener;}
   openCrop();photoEditor.view={...photoEditor.view,background:W.photoPrep.BACKGROUND};updateCropStatus();assert(el('photo-suggest-crop').disabled);const count=cropCalls;actions.suggestPhotoCrop();assert.equal(cropCalls,count);actions.close();
  }finally{W.photoPrep.suggestCrop=originalSuggest;W.photoPrep.draw=originalDraw;}
  actions.discardAdd();

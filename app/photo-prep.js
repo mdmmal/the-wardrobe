@@ -24,6 +24,34 @@ function trim(v,i,value){
  if(!validGeometry(v)||!Number.isInteger(i)||i<0||i>3||!Number.isFinite(value))throw Error('Invalid framing.');
  const next=plainGeometry(v);next.edges[i]=Math.max(0,Math.min(90-next.edges[(i+2)%4],Math.round(value)));return next;
 }
+// Direct crop gestures use the same whole-percentage, rotated coordinates
+// as the persisted v1 framing. No pixels or metadata change during a drag.
+function dragCrop(v,handle,dx,dy){
+ if(!validGeometry(v)||v.background||!['move','n','s','w','e','nw','ne','sw','se'].includes(handle)||!Number.isFinite(dx)||!Number.isFinite(dy))throw Error('Invalid crop gesture.');
+ const [l,t,r,b]=v.edges,clamp=(n,a,z)=>Math.max(a,Math.min(z,Math.round(n)));
+ let edges=[l,t,r,b];
+ if(handle==='move'){
+  const x=clamp(dx,-l,r),y=clamp(dy,-t,b);
+  edges=[l+x,t+y,r-x,b-y];
+ }else{
+  if(handle.includes('w'))edges[0]=clamp(l+dx,0,90-r);
+  if(handle.includes('n'))edges[1]=clamp(t+dy,0,90-b);
+  if(handle.includes('e'))edges[2]=clamp(r-dx,0,90-l);
+  if(handle.includes('s'))edges[3]=clamp(b-dy,0,90-t);
+ }
+ return {...plainGeometry(v),edges};
+}
+function drawCropSource(canvas,image,v){
+ const {w,h,rw,rh}=frameMapping(image,v),scale=Math.min(1,768/Math.max(rw,rh));
+ canvas.width=Math.max(1,Math.round(rw*scale));canvas.height=Math.max(1,Math.round(rh*scale));
+ const ctx=canvas.getContext('2d');if(!ctx)throw Error('Crop source unavailable.');
+ ctx.save();try{ctx.scale(canvas.width/rw,canvas.height/rh);
+ if(v.turn===1){ctx.translate(h,0);ctx.rotate(Math.PI/2);}
+ if(v.turn===2){ctx.translate(w,h);ctx.rotate(Math.PI);}
+ if(v.turn===3){ctx.translate(0,w);ctx.rotate(-Math.PI/2);}
+ ctx.drawImage(image,0,0,w,h);}finally{ctx.restore();}
+ return {width:rw,height:rh};
+}
 function frameMapping(image,v){
  if(!validGeometry(v))throw Error('Invalid framing.');
  const w=image.naturalWidth||image.width,h=image.naturalHeight||image.height;
@@ -291,6 +319,6 @@ async function verifyImage(blob){
  if(info.mime!=='image/png'||info.width!==WIDTH||info.height!==HEIGHT)throw Error('Invalid prepared photo dimensions.');
  return blob;
 }
-const api={WIDTH,HEIGHT,CAP,BACKGROUND,LEARNED,initial,validGeometry,geometry,plainGeometry,validViewShape,validView,rotate,trim,draw,suggestCrop,suggestContrastCrop,isolatePixels,isolateContrastPixels,isolate,automaticPlainFallback,verifyImage};
+const api={WIDTH,HEIGHT,CAP,BACKGROUND,LEARNED,initial,validGeometry,geometry,plainGeometry,validViewShape,validView,rotate,trim,dragCrop,drawCropSource,draw,suggestCrop,suggestContrastCrop,isolatePixels,isolateContrastPixels,isolate,automaticPlainFallback,verifyImage};
 if(typeof module!=='undefined')module.exports=api;else root.WardrobePhotoPrep=api;
 })(globalThis);
