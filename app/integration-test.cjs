@@ -10,7 +10,7 @@ const node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,inert:false,textCont
 const document={body:node('body'),activeElement:node('main'),getElementById:node,addEventListener:(type,fn)=>listeners[type]=fn};
 const verify=async blob=>{assert.equal(blob.type,'image/png');assert(Buffer.from(await blob.arrayBuffer()).equals(png));return blob;};
 const inputVerifier=blob=>require('./photo-input').verifyPhoto(blob,{decode:async p=>{const im=await loadImage(Buffer.from(await p.arrayBuffer()));return {width:im.width,height:im.height}}});
-const context={LocalStore:require('./store'),inputVerifier,Wardrobe:W,WardrobeFocus:require('./focus-policy'),WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeOrderPlanner:require('./order-planner'),WardrobeCapture:require('./capture-guide'),WardrobeAutoPrep:require('./auto-prep'),WardrobeCaptureQuality:{inspectBlob:async()=>({state:"clear",code:"framing",message:"Fixture framing"}),fromImage:()=>({state:"clear",code:"framing",message:"Fixture framing"})},WardrobeBackup:B,WardrobePhotoInput:require('./photo-input'),WardrobeCompactBackup:require('./compact-backup'),WardrobeStorage:{verifyPhoto:verify},Blob,URL,AbortController,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),preparedFixture,verify,Buffer};
+const context={LocalStore:require('./store'),inputVerifier,Wardrobe:W,WardrobeShapeSuggest:require('./shape-suggest'),WardrobeFocus:require('./focus-policy'),WardrobeCatalog:C,WardrobeMatcher:M,WardrobeShop:Shop,WardrobeOrderPlanner:require('./order-planner'),WardrobeCapture:require('./capture-guide'),WardrobeAutoPrep:require('./auto-prep'),WardrobeCaptureQuality:{inspectBlob:async()=>({state:"clear",code:"framing",message:"Fixture framing"}),fromImage:()=>({state:"clear",code:"framing",message:"Fixture framing"})},WardrobeBackup:B,WardrobePhotoInput:require('./photo-input'),WardrobeCompactBackup:require('./compact-backup'),WardrobeStorage:{verifyPhoto:verify},Blob,URL,AbortController,console,assert,structuredClone,document,ART:{},mannequinClient:{hydrate(){}},artPackClient:{hydrate(){}},setTimeout:()=>0,clearTimeout(){},image:new Blob([png],{type:'image/png'}),preparedFixture,verify,Buffer};
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 // Keep real UI action registration and rendering helpers; skip only live boot.
 const ui=read('ui.js').split("document.addEventListener('error'")[0];
@@ -430,6 +430,34 @@ const run=vm.runInNewContext(source+`
  assert(reviewDraft.photo===image&&reviewDraft.photoView===reviewed);
  actions.cancelAdd();actions.discardAdd();
  console.log('PASS: automatic reviewed-cutout choices highlight without preselecting, manual fallback stays accessible, stale context/photo hidden, explicit confirmation clears suggestion without changing image.');
+ // Actual accepted-raster review helper: a synthetic two-leg cutout,
+ // context-bound to its view; no automatic metadata or durable writes.
+ actions.add();actions.formRole('bottom');await intakePhoto(image);actions.formColor('Olive');
+ const shapeDraft=state.form,shapeView={...W.photoPrep.initial(),image:preparedFixture,background:W.photoPrep.LEARNED};
+ shapeDraft.photoView=shapeView;
+ const px=new Uint8ClampedArray(512*640*4);
+ for(let y=155;y<467;y++)for(let x=112;x<400;x++)if(y<279||x<234||x>=278){const i=(y*512+x)*4;px[i]=80;px[i+1]=100;px[i+2]=65;px[i+3]=255;}
+ const shapeCanvas={width:512,height:640,getContext:()=>({getImageData:()=>({data:px,width:512,height:640})})};
+ updateReviewedEvidence(shapeCanvas,shapeView,shapeDraft);
+ assert.equal(currentShapeHint(shapeDraft).value,'shorts');
+ assert(shapeSuggestion(shapeDraft,'').includes('Use Shorts'));
+ assert(!shapeDraft.details?.subtype);
+ const shapeWrites=writes;
+ assert(!Object.hasOwn(formRecord(shapeDraft),'shapeEvidence'));
+ actions.confirmShapeHint('subtype|jeans');assert(!shapeDraft.details?.subtype);
+ shapeDraft.details={subtype:'trousers'};assert.equal(currentShapeHint(shapeDraft),null);
+ shapeDraft.details={};shapeDraft.photoView=null;assert.equal(currentShapeHint(shapeDraft),null);
+ shapeDraft.photoView=shapeView;
+ actions.skipShapeHint();assert.equal(currentShapeHint(shapeDraft),null);
+ updateReviewedEvidence(shapeCanvas,shapeView,shapeDraft);
+ actions.confirmShapeHint('subtype|shorts');assert.equal(shapeDraft.details.subtype,'shorts');
+ assert.equal(writes,shapeWrites);assert.equal(shapeDraft.photoView,shapeView);assert.equal(shapeDraft.photo,image);
+ assert.equal(formRecord(shapeDraft).details.subtype,'shorts');assert(!Object.hasOwn(formRecord(shapeDraft),'shapeEvidence'));
+ assert.equal(currentShapeHint(shapeDraft),null);
+ shapeDraft.details={};updateReviewedEvidence(shapeCanvas,shapeView,shapeDraft);
+ actions.formRole('top');assert.equal(shapeDraft.shapeEvidence,null);
+ actions.cancelAdd();actions.discardAdd();
+ console.log('PASS: accepted-raster shape review, explicit confirmation only, skip, stale view/role, existing metadata and no writes or source changes.');
  console.log('PASS: local sample suggestion markup, distant-color abstention, explicit confirmation and untouched original/draft on cancel.');
  console.log('PASS: quick and full color picker display swatches, labels and accessible selection without changing canonical color keys.');
  // Reproduce catalog QA's hidden-sheet situation using actual action paths:

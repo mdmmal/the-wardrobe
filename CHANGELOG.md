@@ -1,3 +1,7 @@
+# Phase 2 reviewed silhouette garment-detail hints (December 22, 2026)
+- Bounded accepted-cutout geometry suggestions: short/long sleeves and short two-leg shape (Shorts) only; symmetry, connectedness and shape abstentions, no classification or material claim. Shared pixel read with color review; compact explicit confirmation or Skip, stale view/category invalidation, recorded subtype/field/mapping takes precedence. Existing canonical detail only on explicit Save; no photo, schema, history, art or API change.
+- Docs/96; full source suite 43/43 commands, 168 PASS lines, local PWA build 40f4a9b40c6ae438d543. Native silhouette assertions staged, not run. Previous hosted run 50729457286 failed all three jobs; browser files unavailable. No owner/device acceptance or publication.
+
 # Phase 2 contextual photograph color review (December 20, 2026)
 - Contextual Lab shade references and one candidate per existing family: both reported denim sample hex values rank Denim first; no opposing Forest suggestion. Known jeans/denim and leather/suede use appearance shades, not inferred fiber, wash or exact colorway. Separated closest match cue, no forced selection.
 - Immediate dominant-tone review after an accepted plain or learned cutout, multi-color/tie/distant abstentions, compact manual palette and sampler fallback, exact view/context lifetime. Confirm only canonical family; no schema, photo, history, art or API change.

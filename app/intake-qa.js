@@ -266,6 +266,7 @@
   click('togglePhotoBackground');ok(button('togglePhotoBackground').getAttribute('aria-pressed')==='true','cutout can be created after safe crop');
   click('applyPhotoFrame');await wait(()=>!busy()&&button('useOriginalPhoto'),'apply framed preview');
   ok(doc().querySelector('.photo-color-review')?.textContent.includes('Suggested from your cutout')&&doc().querySelector('.photo-color-review [data-act="formColor"][data-val="Navy"]')?.getAttribute('aria-pressed')==='false'&&doc().querySelector('#main .palette-current').textContent.includes('Cream'),'accepted plain cutout immediately offers color families without overriding recorded Cream');
+  ok(!doc().querySelector('.photo-shape-review'),'rectangular cutout gives no garment-detail guess');
   const previousFrameSrc=doc().querySelector('.photo-box img').src;
   await input(new File([fixture],'incorrect.png',{type:'image/webp'}));
   ok(doc().querySelector('.photo-box img').src===previousFrameSrc&&doc().querySelector('.photo-box img').alt.includes('Prepared'),'failed replacement retains the accepted prepared preview');
@@ -409,6 +410,22 @@
   click('refreshDraft');await idle();ok(main().includes('QA retry tee')&&doc().querySelector('.photo-box img'),'explicit refresh keeps draft');
   click('savePiece');await idle();
   d=(await read()).data;ok(d.items.length===9&&find(d,'QA external update')&&find(d,'QA retry tee'),'retry retains concurrent edit and adds draft once');
+  // Real UI path with a synthetic flat short-sleeve silhouette. No stored
+  // garment is changed: confirm one draft field and then discard the draft.
+  const shapeRevision=(await read()).revision;
+  const sc=document.createElement('canvas');sc.width=512;sc.height=640;const sx=sc.getContext('2d');
+  sx.fillStyle='#f6f3ec';sx.fillRect(0,0,512,640);sx.fillStyle='#3e526d';
+  sx.fillRect(145,104,222,406);sx.fillRect(54,158,404,106);
+  click('add');click('formRole','top');
+  await input(new File([await new Promise(r=>sc.toBlob(r,'image/png'))],'synthetic-sleeves.png',{type:'image/png'}));
+  if(button('confirmPhotoQuality'))click('confirmPhotoQuality');
+  click('preparePhotoAuto');await wait(()=>doc().getElementById('photo-auto-status')?.textContent.includes('ready.'),'automatic silhouette preparation');await idle();
+  click('inspectPhotoRemoval');click('applyPhotoFrame');await wait(()=>!busy()&&button('confirmShapeHint','sleeves|short'),'accepted shape hint');
+  ok(doc().getElementById('catalog-field-sleeves').value===''&&button('skipShapeHint'),'silhouette hint leaves sleeves unassigned');
+  const shapeSrc=doc().querySelector('.photo-box img').src;
+  click('confirmShapeHint','sleeves|short');
+  ok(doc().getElementById('catalog-field-sleeves').value==='short'&&!button('confirmShapeHint','sleeves|short')&&doc().querySelector('.photo-box img').src===shapeSrc&&(await read()).revision===shapeRevision,'explicit sleeve confirmation changes only draft detail');
+  click('cancelAdd');click('discardAdd');
   // Sample studio remains a separate non-persistent workspace.
   click('workspace');click('switch','sample');click('nav','Closet');
   ok(doc().querySelectorAll('.tile').length===6&&main().includes('not owned'),'example closet remains separate');
