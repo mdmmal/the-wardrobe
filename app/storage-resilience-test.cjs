@@ -32,7 +32,7 @@ function fakeFactory(initial){
     get(){const get={};queueMicrotask(()=>{
      if(fault==='read-error'){get.error=Error('read failed');get.onerror?.();tx.abort();return;}
      get.result=structuredClone(durable);get.onsuccess?.();
-     queueMicrotask(()=>{if(tx.aborted)return;if(staged!==undefined){durable=staged;if(fault==='corrupt-after-put')durable.data.items[1].photo=new Blob([new Uint8Array(original.size)],{type:original.type});}tx.oncomplete?.();});
+     queueMicrotask(()=>{if(tx.aborted)return;if(staged!==undefined){durable=staged;if(fault==='corrupt-after-put')new Uint8Array(durable.photoPayloads[durable.data.items[1].photo.photoRef].bytes).fill(0);}tx.oncomplete?.();});
     });return get;},
     put(value){assert.equal(mode,'readwrite');const put={};requests.push(put);
      if(fault==='quota'){queueMicrotask(()=>{put.error=Object.assign(Error('quota'),{name:'QuotaExceededError'});put.onerror?.();tx.abort();});}
@@ -138,12 +138,55 @@ function fakeFactory(initial){
  assert.equal((await fake.read()).revision,7);assert.equal(fake.read().data.items[0].name,before.data.items[0].name);
  fake.setFault('abort-after-put');await assert.rejects(a.save(7,next),/interrupted transaction/);assert.equal(fake.read().revision,7);
  fake.setFault(null);const committed=await a.save(7,next);assert.equal(committed.revision,8);assert.equal(fake.read().data.items[0].name,'Next edit');
+ const stored=fake.read();assert.equal(stored.version,6);assert.equal(stored.photoPayloads.length,2);
+ assert(stored.photoPayloads.every(p=>p.bytes instanceof ArrayBuffer&&p.bytes.byteLength>0));
+ function noBlob(x){if(x instanceof Blob)return false;if(x&&typeof x==='object'&&!(x instanceof ArrayBuffer))return Object.values(x).every(noBlob);return true;}
+ assert(noBlob(stored));assert.equal(stored.data.items[0].photo.photoRef,stored.data.worn[0].photo.photoRef);
+ const cold=await S.open({factory:fake.factory});const reopened=await cold.load();
+ await S.verifySavedPhotos(committed,reopened);assert.equal(reopened.data.items[0].name,'Next edit');
+ const auditBinary=await cold.auditPhotos({decode:async p=>assert([ph,view].includes(await sha(p)))});assert.equal(auditBinary.checked,13);
+ cold.close();
+ for(const version of [1,2,3,4,5]){
+  const legacy=fakeFactory({...S.envelope(start,3),version}),adapter=await S.open({factory:legacy.factory});
+  const loaded=await adapter.load();assert.equal(legacy.requests.length,0);assert.equal(legacy.read().version,version);
+  const change=S.cloneDraft(loaded.data);change.items[0].name='Metadata-only edit';
+  const saved=await adapter.save(3,change);assert.equal(saved.version,6);assert.equal(legacy.read().version,6);
+  await S.verifySavedPhotos(saved,await adapter.load());adapter.close();
+ }
+ console.log('PASS binary-only atomic record, two exact deduplicated payloads, cold reopen and audit, all five legacy markers migrate only on explicit save.');
  const puts=fake.requests.length;await assert.rejects(a.save(7,start),/another tab/);assert.equal(fake.requests.length,puts);assert.equal(fake.read().revision,8);
- assert.equal(await sha(fake.read().data.worn[0].photo),ph);assert.equal(await sha(fake.read().data.looks[0].items[0].photoView.image),view);
+ assert.equal(await sha(S.check(fake.read()).data.worn[0].photo),ph);assert.equal(await sha(S.check(fake.read()).data.looks[0].items[0].photoView.image),view);
  fake.setFault('read-error');await assert.rejects(a.load(),/read failed/);assert.equal(fake.read().revision,8);
  fake.setFault('closed');await assert.rejects(a.load(),/connection is closed/);a.close();
  fake.setFault(null);fake.setOpen('blocked');await assert.rejects(S.open({factory:fake.factory}),/Close other/);
  fake.setOpen('late');const closes=fake.closes();await assert.rejects(S.open({factory:fake.factory,timeout:1}),/timed out/);await new Promise(r=>setTimeout(r,30));assert.equal(fake.closes(),closes+1);
+ // This is a storage test, not a recognition test: each synthetic image
+ // has different valid PNG bytes. Alternate metadata edits and fresh opens
+ // so an unrelated image cannot hide behind deduplication of identical bytes.
+ const mixed=fixture(5,1,1);
+ for(let i=0;i<mixed.items.length;i++){
+  const c=createCanvas(40+i,50+i),ctx=c.getContext('2d');ctx.fillStyle=['#222222','#355778','#785d49','#646b3d','#dfd2bb'][i];ctx.fillRect(1,1,c.width-2,c.height-2);
+  mixed.items[i].photo=new Blob([c.toBuffer('image/png')],{type:'image/png'});
+ }
+ const hashes=await Promise.all(mixed.items.map(g=>sha(g.photo)));assert.equal(new Set(hashes).size,5);
+ const repeated=fakeFactory(S.envelope(mixed,41));
+ for(let i=0;i<12;i++){
+  const adapter=await S.open({factory:repeated.factory}),r=await adapter.load(),draft=S.cloneDraft(r.data);
+  assert.deepEqual(await Promise.all(r.data.items.map(g=>sha(g.photo))),hashes);
+  draft.items[i%5].name='Repeated metadata edit '+i;
+  const saved=await adapter.save(r.revision,draft);assert.equal(saved.version,6);
+  for(let j=0;j<5;j++)assert.equal(saved.data.items[j].photo,r.data.items[j].photo,'retain live detached preview identity');
+  assert.equal(saved.photoVerificationFailed,undefined);
+  await S.verifySavedPhotos(saved,await adapter.load());adapter.close();
+ }
+ const r=await S.open({factory:repeated.factory}),last=await r.load();
+ assert.equal(last.revision,53);assert.deepEqual(await Promise.all(last.data.items.map(g=>sha(g.photo))),hashes);
+ await S.verifySavedPhotos({version:6,revision:last.revision,data:mixed},last);
+ assert.deepEqual(last.data.looks,mixed.looks);assert.equal(await sha(last.data.worn[0].photo),ph);
+ const lastBackup=await B.encode(last.data);const restored=await B.decode(lastBackup,{verify:async()=>{}});
+ assert.deepEqual(await Promise.all(restored.items.map(g=>sha(g.photo))),hashes);
+ r.close();
+ console.log('PASS 12 successive metadata-only edits across fresh connections with five independently encoded photos, unchanged history and exact private backup roundtrip.');
  // Reproduce the owner edit sequence with five independent logical pieces,
  // including prepared and original data. Fault corrupts an unrelated durable
  // photo *after* the commit, despite valid MIME and length.
@@ -156,9 +199,12 @@ function fakeFactory(initial){
  const warning=await guard.save(22,second);
  assert.equal(warning.photoVerificationFailed,true);assert.equal(warning.revision,23);
  assert.equal(await sha(warning.data.items[1].photo),ph);
- assert.notEqual(await sha(f.read().data.items[1].photo),ph);
+ assert.notEqual(await sha(S.check(f.read()).data.items[1].photo),ph);
  assert.equal(await sha(warning.data.items[0].photoView.image),view);
- const writes=f.requests.length;
+ const badTable=f.read();badTable.photoPayloads[0].sha='bad';assert.throws(()=>S.check(badTable),/binary photo table/);
+ const badRef=f.read();badRef.data.items[0].photo.photoRef=99;assert.throws(()=>S.check(badRef),/binary photo table/);
+ const badCold=await S.open({factory:f.factory});await assert.rejects(badCold.load(),/integrity check/);
+ const writes=f.requests.length;await assert.rejects(badCold.save(23,second),/integrity check/);assert.equal(f.requests.length,writes);badCold.close();
  await assert.rejects(guard.save(23,second),e=>e.code==='photo-save-unverified');assert.equal(f.requests.length,writes);
  const sessionBackup=await B.encode(warning.data);assert.equal(await sha((await B.decode(sessionBackup,{verify:async()=>{}})).items[1].photo),ph);
  guard.close();

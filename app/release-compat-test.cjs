@@ -55,7 +55,7 @@ async function exact(a,b){
  const preFence=storage({...richRecord,version:1}),pre=await S.open({factory:preFence.factory,name:'synthetic-development-upgrade'});
  assert.equal((await pre.load()).version,2);assert.equal(preFence.read().version,1);assert.equal(preFence.puts(),0);
  await exact((await pre.load()).data,prepared);
- await pre.save(8,prepared);assert.equal(preFence.read().version,2);pre.close();
+ await pre.save(8,prepared);assert.equal(preFence.read().version,6);pre.close();
  
  assert.equal(S.VERSION,1,'IndexedDB object-store version stays unchanged');
  // Historical-only derivative must trigger the same protection.
@@ -78,8 +78,22 @@ async function exact(a,b){
  const sim=storage(cleanRecord),current=await S.open({factory:sim.factory,name:'synthetic-upgrade'});
  await exact((await current.load()).data,base);assert.equal(sim.read().version,1);assert.equal(sim.puts(),0);
  sim.fail(true);await assert.rejects(current.save(7,prepared),/interrupted write/);assert.equal(sim.read().version,1);assert.equal(sim.read().revision,7);
- sim.fail(false);const commit=await current.save(7,prepared);assert.equal(commit.version,2);assert.equal(sim.read().revision,8);await exact(sim.read().data,prepared);
+ sim.fail(false);const commit=await current.save(7,prepared);assert.equal(commit.version,6);assert.equal(sim.read().revision,8);await exact(S.check(sim.read()).data,prepared);
  await assert.rejects(current.save(7,base),/another tab/);
+ // Optional exact prior candidate source: verify the source pin, not a mock
+ // claiming to be the preceding reader. Never touches any real closet.
+ if(process.env.WARDROBE_PRIOR_STORE){
+  const source=fs.readFileSync(process.env.WARDROBE_PRIOR_STORE);
+  assert.equal(crypto.createHash('sha1').update('blob '+source.length+'\0').update(source).digest('hex'),'f2dfbd40b0dabfafeb2cca7421720b9820654b2f');
+  const prior={exports:{}};
+  require('node:vm').runInNewContext(source.toString(),{globalThis:{Wardrobe:W,crypto:globalThis.crypto},module:prior,require,Blob,Error,Number,Math,Array,Map,Set,WeakMap,WeakSet,Uint8Array,setTimeout,clearTimeout});
+  const old=await prior.exports.open({factory:sim.factory}),n=sim.puts();
+  await assert.rejects(old.load(),/unsupported local wardrobe record/i);
+  await assert.rejects(old.save(8,base),/unsupported local wardrobe record/i);
+  assert.equal(sim.puts(),n);await exact(S.check(sim.read()).data,prepared);old.close();
+  console.log('PASS pinned previous candidate store reader rejects marker 6 load/save, without a write or lost bytes.');
+ }
+
  const oldDir=process.argv[2]&&path.resolve(process.argv[2]);
  if(oldDir){
   // Verify the actual deployed-source readers, not a similarly labeled
@@ -100,29 +114,29 @@ async function exact(a,b){
   await assert.rejects(old.load(),/unsupported local wardrobe record/i);
   await assert.rejects(old.save(8,base),/unsupported local wardrobe record/i);
   await assert.rejects(oldB.decode(richBackup,{verify}),/Not a Wardrobe backup/i);
-  await exact(sim.read().data,prepared);assert.equal(sim.read().revision,8);
-  assert.equal(await sha(sim.read().data.worn[0].items[0].photoView.image),await sha(derivative));
+  await exact(S.check(sim.read()).data,prepared);assert.equal(sim.read().revision,8);
+  assert.equal(await sha(S.check(sim.read()).data.worn[0].items[0].photoView.image),await sha(derivative));
   old.close();
   console.log('PASS pinned deployed v3 reader: reproduced three silent omissions in unfenced JSON, compatible plain backup both ways, guarded older reads/writes/restores refused, prepared bytes unchanged.');
  }
  // Once a newer capability has been successfully written, avoid silently
  // downgrading its record marker even if photos are explicitly removed.
  const reduced=await current.save(8,base);
- assert.equal(reduced.version,2);assert.equal(sim.read().revision,9);
- await exact(sim.read().data,base);
+ assert.equal(reduced.version,6);assert.equal(sim.read().revision,9);
+ await exact(S.check(sim.read()).data,base);
  sim.fail(true);await assert.rejects(current.save(9,prepared,{requiresCompact:true}),/interrupted write/);
- assert.equal(sim.read().version,2);assert.equal(sim.read().revision,9);
+ assert.equal(sim.read().version,6);assert.equal(sim.read().revision,9);
  sim.fail(false);const compact=await current.save(9,prepared,{requiresCompact:true});
- assert.equal(compact.version,3);assert.equal(sim.read().revision,10);await exact(sim.read().data,prepared);
+ assert.equal(compact.version,6);assert.equal(sim.read().revision,10);await exact(S.check(sim.read()).data,prepared);
  await assert.rejects(current.save(9,base),/another tab/);
- assert.equal((await current.save(10,base)).version,3);assert.equal(sim.read().version,3);
- await exact(sim.read().data,base);
+ assert.equal((await current.save(10,base)).version,6);assert.equal(sim.read().version,6);
+ await exact(S.check(sim.read()).data,base);
  const feedbackData={...base,feedback:W.feedback.empty()};feedbackData.feedback.enabled=true;
- sim.fail(true);await assert.rejects(current.save(11,feedbackData),/interrupted write/);assert.equal(sim.read().version,3);assert.equal(sim.read().revision,11);
- sim.fail(false);assert.equal((await current.save(11,feedbackData)).version,4);assert.deepEqual(sim.read().data.feedback,feedbackData.feedback);
+ sim.fail(true);await assert.rejects(current.save(11,feedbackData),/interrupted write/);assert.equal(sim.read().version,6);assert.equal(sim.read().revision,11);
+ sim.fail(false);assert.equal((await current.save(11,feedbackData)).version,6);assert.deepEqual(S.check(sim.read()).data.feedback,feedbackData.feedback);
  await assert.rejects(current.save(11,base),/another tab/);
- assert.equal((await current.save(12,base)).version,4);assert.equal(sim.read().version,4);assert.equal(sim.read().data.feedback,undefined);current.close();
- console.log('PASS feedback record marker commits atomically and remains sticky after clearing feedback, without modifying history.');
- console.log('PASS compact-only compatibility marker commits atomically, refuses stale writes, sticks after reducing capacity.');
- console.log('PASS release compatibility: no automatic migration write, failed update preserves v1, atomic v2 fence, history-only detection, exact original/prepared bytes, previous JSON import and sticky compatibility marker.');
+ assert.equal((await current.save(12,base)).version,6);assert.equal(sim.read().version,6);assert.equal(S.check(sim.read()).data.feedback,undefined);current.close();
+ console.log('PASS feedback with protected binary record commits atomically and remains sticky after clearing feedback, without modifying history.');
+ console.log('PASS compact-only capacity with protected binary record commits atomically, refuses stale writes, sticks after reducing capacity.');
+ console.log('PASS release compatibility: no automatic migration write, failed update preserves v1, atomic v6 binary fence, history-only detection, exact original/prepared bytes, previous JSON import and sticky compatibility marker.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

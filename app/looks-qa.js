@@ -233,7 +233,7 @@
   ok(large.worn.length>0&&large.worn.length<99&&WardrobeBackup.estimate(large)<=WardrobeBackup.CAP,'fixture approaches old JSON cap without exceeding it');
   await mutate(d=>Object.assign(d,large));await open();
   const beforeCapacity=await read();click('wear');await idle();const crossed=await read();
-  ok(crossed.revision===beforeCapacity.revision+1&&crossed.data.worn.length===large.worn.length+1&&crossed.version===3&&WardrobeBackup.estimate(crossed.data)>WardrobeBackup.CAP,'actual wear crosses legacy capacity only with sticky v3 record and compact guard');
+  ok(crossed.revision===beforeCapacity.revision+1&&crossed.data.worn.length===large.worn.length+1&&crossed.version===6&&WardrobeBackup.estimate(crossed.data)>WardrobeBackup.CAP,'actual wear crosses legacy capacity only with sticky v3 record and compact guard');
   settings();ok(sheet().includes('compact backup required'),'settings discloses when the legacy JSON budget is exceeded');
   downloaded=null;doc().addEventListener('click',capture,true);click('exportBackup');await idle();await wait(()=>downloaded,'automatic compact download');
   const automatic=await downloaded;doc().removeEventListener('click',capture,true);
@@ -248,8 +248,8 @@
   await file(automatic,'backup-input','capacity.wardrobe-backup');
   ok(sheet().includes('Replace your local closet?')&&(await read()).revision===crossed.revision,'compact restore validates before replacement');
   click('confirmRestore');await idle();await open();const restored=await read();
-  ok(restored.version===3&&restored.data.worn.length===crossed.data.worn.length&&restored.data.worn[0].id===crossed.data.worn[0].id,'actual compact restore persists full history and v3 fence through restart');
-  await mutate(d=>Object.assign(d,Wardrobe.empty()));await open();ok((await read()).version===3,'native IndexedDB never demotes v3 even after reducing collection');
+  ok(restored.version===6&&restored.data.worn.length===crossed.data.worn.length&&restored.data.worn[0].id===crossed.data.worn[0].id,'actual compact restore persists full history and binary fence through restart');
+  await mutate(d=>Object.assign(d,Wardrobe.empty()));await open();ok((await read()).version===6,'native IndexedDB never demotes v6 even after reducing collection');
   log('ALL LOOKS & BACKUP UI CHECKS PASSED');
  }catch(e){log('FAIL '+e.stack);}
  finally{log(navigator.userAgent);document.querySelector('#cleanup').onclick=()=>{frame.src='about:blank';setTimeout(()=>{indexedDB.deleteDatabase(name);log('Disposed synthetic QA workspace.');},300);};}

@@ -4,6 +4,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {scenarios,sha,verifyShell,nextShell,loadFixtures,serve,waitForBuild,parseArgs}=require('./browser-runner.cjs');
 const vm=require('node:vm');
 (async()=>{
+ // Catch syntax errors in staged QA before a native browser is available.
+ for(const f of fs.readdirSync(__dirname).filter(f=>/-qa\.js$|-native-test\.cjs$|^vision-upgrade-test\.cjs$/.test(f)))new vm.Script(fs.readFileSync(path.join(__dirname,f),'utf8'),{filename:f});
  const fixtures=loadFixtures(),base=fixtures.initial,old=verifyShell(base),next=nextShell(base),newBuild=verifyShell(next);
  // Run the serialized wait predicate against both versions, missing control
  // and not-ready states; verify the Node argument is defined before calling.
@@ -69,6 +71,6 @@ const vm=require('node:vm');
    assert(html.includes('<style id="app-feedback-layout">#toast{position:static;'));
    assert(html.includes('#toast[hidden]{display:none}'));
   }
-  console.log('PASS: browser-runner infrastructure — exact QA allowlist, manifest digests, staged QA update bytes, protected production paths, synthetic asset integrity, loopback transport outage, feedback layout and scenario completion markers. No browser executed.');
+  console.log('PASS: browser-runner infrastructure — exact QA allowlist, manifest digests, staged QA update bytes, protected production paths, synthetic asset integrity, loopback transport outage, feedback layout and scenario completion markers and QA script syntax. No browser executed.');
  }finally{await server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -4,16 +4,16 @@
 const W=root.Wardrobe||(typeof require==='function'?require('./wardrobe-core.js'):null);
 const NAME='wardrobe-v1-local', VERSION=1, KEY='wardrobe';
 // IndexedDB database/object-store version remains 1. This separate record
-// compatibility marker protects prepared photos and compact-only capacity from older readers.
-const LEGACY_RECORD=1,PREPARED_RECORD=2,COMPACT_RECORD=3,FEEDBACK_RECORD=4,VISION_RECORD=5;
+// compatibility marker protects newer data and binary photo storage from older readers.
+const LEGACY_RECORD=1,PREPARED_RECORD=2,COMPACT_RECORD=3,FEEDBACK_RECORD=4,VISION_RECORD=5,BINARY_RECORD=6;
 function envelope(data=W.empty(),revision=0,previousVersion=LEGACY_RECORD,requiresCompact=false){
  W.validate(data);
  if(!Number.isSafeInteger(revision)||revision<0)throw Error('Invalid storage revision.');
- return {version:previousVersion===VISION_RECORD||W.requiresVisionReader(data)?VISION_RECORD:previousVersion===FEEDBACK_RECORD||W.requiresFeedbackReader(data)?FEEDBACK_RECORD:previousVersion===COMPACT_RECORD||requiresCompact?COMPACT_RECORD:previousVersion===PREPARED_RECORD||W.requiresPreparedReader(data)?PREPARED_RECORD:LEGACY_RECORD,revision,data};
+ return {version:previousVersion===BINARY_RECORD?BINARY_RECORD:previousVersion===VISION_RECORD||W.requiresVisionReader(data)?VISION_RECORD:previousVersion===FEEDBACK_RECORD||W.requiresFeedbackReader(data)?FEEDBACK_RECORD:previousVersion===COMPACT_RECORD||requiresCompact?COMPACT_RECORD:previousVersion===PREPARED_RECORD||W.requiresPreparedReader(data)?PREPARED_RECORD:LEGACY_RECORD,revision,data};
 }
 function check(record){
- if(!record||![LEGACY_RECORD,PREPARED_RECORD,COMPACT_RECORD,FEEDBACK_RECORD,VISION_RECORD].includes(record.version)||!Number.isSafeInteger(record.revision)||record.revision<0)throw Error('Missing or unsupported local wardrobe record. No data was reset.');
- return envelope(W.migrate(record.data),record.revision,record.version);
+ if(!record||![LEGACY_RECORD,PREPARED_RECORD,COMPACT_RECORD,FEEDBACK_RECORD,VISION_RECORD,BINARY_RECORD].includes(record.version)||!Number.isSafeInteger(record.revision)||record.revision<0)throw Error('Missing or unsupported local wardrobe record. No data was reset.');
+ return envelope(W.migrate(record.version===BINARY_RECORD?hydrateBinary(record):record.data),record.revision,record.version);
 }
 // Preserve photo identity when cloning metadata. In particular, do not
 // repeatedly structured-clone browser-backed Blob handles before reading them.
@@ -33,8 +33,63 @@ function cloneDraft(data){
  const {items,looks,worn,...metadata}=data;
  return {...W.clone(metadata),items:items.map(garment),looks:looks.map(look),worn:worn.map(look)};
 }
+// Store exact bytes as structured-cloned ArrayBuffers, not browser-managed
+// Blob backing-file handles. The reference table and metadata are committed in
+// the same atomic record. Runtime and backup consumers still receive Blobs.
+const photoError=()=>Error('Missing or unsupported local wardrobe record: invalid binary photo table. No data was reset.');
+const readError=()=>Error('A garment or outfit photo could not be read completely. No changes saved. Keep your existing private backup and original photos.');
+const digest=async bytes=>Array.from(new Uint8Array(await root.crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+const bytesEqual=(a,b)=>{const left=new Uint8Array(a),right=new Uint8Array(b);return left.length===right.length&&left.every((n,i)=>n===right[i]);};
+function hydrateBinary(record){
+ try{
+  const data=cloneDraft(record.data),slots=photoSlots(data),table=record.photoPayloads;
+  if(!Array.isArray(table)||table.length>slots.length)throw photoError();
+  const used=new Set(),blobs=table.map(p=>{
+   if(!p||Object.keys(p).sort().join(',')!=='bytes,mime,sha'||
+     !(p.bytes instanceof ArrayBuffer)||!p.bytes.byteLength||p.bytes.byteLength>8*1024*1024||
+     !['image/jpeg','image/png','image/webp'].includes(p.mime)||typeof p.sha!=='string'||!/^[a-f0-9]{64}$/.test(p.sha))throw photoError();
+   return new Blob([p.bytes],{type:p.mime});
+  });
+  for(const [g,k] of slots){
+   const ref=g[k];if(ref===null)continue;
+   if(!ref||Object.keys(ref).join(',')!=='photoRef'||!Number.isSafeInteger(ref.photoRef)||ref.photoRef<0||ref.photoRef>=blobs.length)throw photoError();
+   used.add(ref.photoRef);g[k]=blobs[ref.photoRef];
+  }
+  if(used.size!==table.length)throw photoError();
+  return data;
+ }catch(e){throw photoError();}
+}
+async function encodeBinary(data,revision,owned){
+ const P=root.WardrobePhotoInput||(typeof require==='function'?require('./photo-input.js'):null);
+ const raw=cloneDraft(data),logical=cloneDraft(data),table=[],blobs=[],seen=new WeakMap(),content=new Map();
+ const slots=photoSlots(raw),runtime=photoSlots(logical);
+ try{
+  for(let i=0;i<slots.length;i++){
+   const [g,k]=slots[i],blob=g[k];if(blob===null)continue;
+   let index=seen.get(blob);
+   if(index===undefined){
+    const bytes=await P.runPhotoTask(()=>blob.arrayBuffer(),{timeout:5000});
+    if(!(bytes instanceof ArrayBuffer)||!bytes.byteLength||bytes.byteLength!==blob.size)throw readError();
+    const sha=await digest(bytes),key=blob.type+':'+blob.size+':'+sha;
+    index=content.get(key);
+    if(index===undefined){index=table.length;table.push({mime:blob.type,sha,bytes});const detached=owned.has(blob)?blob:new Blob([bytes],{type:blob.type});blobs.push(detached);owned.add(detached);content.set(key,index);}
+    else if(!bytesEqual(table[index].bytes,bytes))throw readError();
+    seen.set(blob,index);
+   }
+   g[k]={photoRef:index};const [target,field]=runtime[i];target[field]=blobs[index];
+  }
+  return {raw:{version:BINARY_RECORD,revision,data:raw,photoPayloads:table},logical:envelope(logical,revision,BINARY_RECORD)};
+ }catch(e){throw readError();}
+}
+async function verifyRecord(record){
+ const logical=check(record);
+ if(record.version===BINARY_RECORD){
+  for(const p of record.photoPayloads)if(await digest(p.bytes)!==p.sha)throw Error('Stored photo bytes did not pass the integrity check. No data was reset. Keep your private backup and original photos.');
+ }
+ return logical;
+}
 // Copy readable bytes into independent memory before writing a whole-record
-// revision. The persisted schema and Blob representation are unchanged.
+// revision. Legacy records retain their original representation until an explicit save.
 // Match identical content within a pass to bound memory for repeated history.
 // An unreadable legacy image remains referenced on read, so records can still
 // be inspected and an explicitly chosen valid backup can replace them.
@@ -45,7 +100,8 @@ async function materialize(data,owned,{strict}){
   if(seen.has(blob)){g[k]=seen.get(blob);continue;}
   let ready;
   try{
-   const bytes=new Uint8Array(await blob.arrayBuffer());
+   const P=root.WardrobePhotoInput||(typeof require==='function'?require('./photo-input.js'):null);
+   const bytes=new Uint8Array(await P.runPhotoTask(()=>blob.arrayBuffer(),{timeout:5000}));
    if(!bytes.length||bytes.length!==blob.size)throw Error('Incomplete photo bytes.');
    if(owned.has(blob))ready=blob;
    else{
@@ -153,22 +209,26 @@ function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=
    const owned=new WeakSet();let writeBlocked=false;
    resolve({
     close:()=>db.close(),
-    load:async()=>{const r=await transaction(db,'readonly',null);return {...r,data:await materialize(r.data,owned,{strict:false})};},
+    load:async()=>{const raw=await transaction(db,'readonly',null),r=await verifyRecord(raw);if(raw.version===BINARY_RECORD){for(const [g,k] of photoSlots(r.data))if(g[k]!==null)owned.add(g[k]);return r;}return {...r,data:await materialize(r.data,owned,{strict:false})};},
     auditPhotos:async options=>{
      const P=root.WardrobePhotoInput||(typeof require==='function'?require('./photo-input.js'):null);
-     const r=await P.runPhotoTask(()=>transaction(db,'readonly',null),options);
+     const r=await P.runPhotoTask(async()=>verifyRecord(await transaction(db,'readonly',null)),options);
      return {revision:r.revision,...await inspectPhotos(r.data,options)};
     },
     save:async(expected,data,{requiresCompact=false}={})=>{
      if(writeBlocked)throw Object.assign(Error('Writes paused because the last saved photos could not be verified. Export the current private backup before further changes.'),{code:'photo-save-unverified'});
      W.validate(data);
-     const next=envelope(await materialize(data,owned,{strict:true}),expected+1,LEGACY_RECORD,requiresCompact);
-     const committed=await transaction(db,'readwrite',{expected,next});
+     // Validate the current durable binary table before replacing it. The
+     // subsequent transaction still fences concurrent revisions.
+     {const previous=await verifyRecord(await transaction(db,'readonly',null));
+      if(previous.revision!==expected)throw Error('Closet changed in another tab. Reload before retrying; your current draft has not been saved.');}
+     const {raw:next,logical:committed}=await encodeBinary(data,expected+1,owned);
+     await transaction(db,'readwrite',{expected,next});
      // Keep independent in-memory copies usable if durable readback fails.
      // Never attempt a second write or auto-restore over a possibly newer revision.
      try{
       const P=root.WardrobePhotoInput||(typeof require==='function'?require('./photo-input.js'):null);
-      const actual=await P.runPhotoTask(()=>transaction(db,'readonly',null),{timeout:6000});
+      const actual=await P.runPhotoTask(async()=>verifyRecord(await transaction(db,'readonly',null)),{timeout:6000});
       await verifySavedPhotos(committed,actual);
       return committed;
      }catch(e){
@@ -193,8 +253,8 @@ function transaction(db,mode,change){
    const store=tx.objectStore('state'),get=store.get(KEY);
    get.onsuccess=()=>{
     try{
-     const current=check(get.result);
      if(change){
+      const current=check(get.result);
       if(current.revision!==change.expected)throw Error('Closet changed in another tab. Reload before retrying; your current draft has not been saved.');
       // Never demote a protected record implicitly. A failed transaction
       // commits neither data nor this compatibility marker.
@@ -202,7 +262,7 @@ function transaction(db,mode,change){
       const put=store.put(change.next,KEY);
       put.onerror=()=>{problem=put.error;};
       output=change.next;
-     }else output=current;
+     }else output=get.result;
     }catch(e){problem=e;tx.abort();}
    };
    get.onerror=()=>{problem=get.error;};

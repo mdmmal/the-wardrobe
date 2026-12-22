@@ -249,13 +249,13 @@
   ok(doc().querySelector('.photo-box img').getAttribute('data-original-src')===beforeEncode&&(await read()).revision===revisionBefore,'retry succeeds with separate derivative and no database write');
   click('useOriginalPhoto');await idle();click('preparePhoto');await wait(()=>button('applyPhotoFrame')&&doc().getElementById('photo-frame')?.width===512,'reopen original for crop tests');
   // The fixture runs in a 390 × 844 iframe, not on physical iPhone.
-  const stage=doc().getElementById('photo-editor-stage'),tools=doc().getElementById('photo-editor-tools'),footer=doc().getElementById('apply-photo-frame');
+  const stage=doc().getElementById('photo-editor-stage'),tools=doc().getElementById('photo-editor-tools'),editorApply=doc().getElementById('apply-photo-frame');
   ok(doc().getElementById('sheet').getAttribute('data-photo-editor')==='true'&&stage.getBoundingClientRect().height>150,'full-height editor reserves useful preview area');
-  click('photoPreview','original');ok(!doc().getElementById('photo-original-preview').hidden&&footer.disabled,'original comparison cannot silently accept framing');
+  click('photoPreview','original');ok(!doc().getElementById('photo-original-preview').hidden&&editorApply.disabled,'original comparison cannot silently accept framing');
   click('photoPreview','crop');ok(!doc().getElementById('photo-crop-stage').hidden&&doc().getElementById('photo-crop-source').width>1&&doc().querySelectorAll('[data-crop-handle]').length===8,'crop view renders rotated source and eight handles');
-  const stageBefore=stage.getBoundingClientRect(),footerBefore=footer.getBoundingClientRect();
+  const stageBefore=stage.getBoundingClientRect(),editorApplyBefore=editorApply.getBoundingClientRect();
   tools.scrollTop=tools.scrollHeight;
-  ok(Math.abs(stageBefore.top-stage.getBoundingClientRect().top)<1&&Math.abs(footerBefore.top-footer.getBoundingClientRect().top)<1,'scrolling tools keeps preview and apply stationary');
+  ok(Math.abs(stageBefore.top-stage.getBoundingClientRect().top)<1&&Math.abs(editorApplyBefore.top-editorApply.getBoundingClientRect().top)<1,'scrolling tools keeps preview and apply stationary');
   tools.scrollTop=0;click('photoPreview','prepared');
   const initialTrim=[...doc().querySelectorAll('[data-photo-trim]')].map(i=>Number(i.value));
   click('suggestPhotoCrop');ok(button('suggestPhotoCrop').textContent==='Undo suggested crop'&&[...doc().querySelectorAll('[data-photo-trim]')].some(i=>Number(i.value)>0)&&doc().getElementById('photo-crop-status').textContent.includes('Suggested crop'),'suggested crop changes only preview edges');
@@ -300,8 +300,9 @@
   ok(d.items.length===8&&d.items.every(g=>g.provenance==='owned'&&g.asset===null&&g.photo instanceof Blob),'eight synthetic garments saved, no inferred equivalents');
   ok(await bytes(find(d,'QA cream tee').photo)===await bytes(fixture),'original photo bytes preserved');
   ok(find(d,'QA cream tee').photoView?.edges[2]===8&&find(d,'QA cream tee').photoView.background==='plain-border-v1'&&find(d,'QA cream tee').photoView.image.type==='image/png','prepared derivative persisted separately from original');
-  const durableVersion=await new Promise((resolve,reject)=>{const req=indexedDB.open(name,1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,tx=db.transaction('state','readonly'),get=tx.objectStore('state').get('wardrobe');get.onsuccess=()=>resolve(get.result.version);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close();};});
-  ok(record.version===2&&durableVersion===2,'prepared photos commit the record compatibility fence without upgrading the IndexedDB database');
+  const durableRecord=await new Promise((resolve,reject)=>{const req=indexedDB.open(name,1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,tx=db.transaction('state','readonly'),get=tx.objectStore('state').get('wardrobe');get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close();};});
+  const noBlob=v=>!(v instanceof Blob)&&(!v||typeof v!=='object'||v instanceof ArrayBuffer||Object.values(v).every(noBlob));
+  ok(record.version===6&&durableRecord.version===6&&durableRecord.photoPayloads.length>0&&durableRecord.photoPayloads.every(p=>p.bytes instanceof ArrayBuffer)&&noBlob(durableRecord),'prepared photos commit a raw ArrayBuffer table with no Blob handles and no IndexedDB version change');
   ok(find(d,'QA cream tee').cut==='boxy'&&find(d,'QA cream tee').lanes.includes('everyday'),'optional fit and occasion retained');
   frame.contentWindow.location.reload();await pause(350);await waitReady();click('nav','Closet');
   ok(main().includes('8 active')&&doc().querySelectorAll('.tile').length===8,'same-origin reload repopulates eight real-mode cards');
