@@ -90,6 +90,9 @@ function suggestReferences({role,details={},cut,color,allowTypeOnly=false}={}){
  if(!pool.length)return none('No illustrated reference exists for this type.');
  const results=[];
  for(const entry of pool){
+  // Boxy is width/fit, not body length. An explicitly cropped reference
+  // must not be suggested on fit alone. Manual browsing remains available.
+  if(entry.construction?.length==='cropped'&&details.length!=='cropped')continue;
   const reasons=[],unknown=[];
   let conflict=false,shape=0,model=0;
   const compare=(key,actual,expected,normalize=v=>v)=>{

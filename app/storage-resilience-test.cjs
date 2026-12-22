@@ -32,7 +32,7 @@ function fakeFactory(initial){
     get(){const get={};queueMicrotask(()=>{
      if(fault==='read-error'){get.error=Error('read failed');get.onerror?.();tx.abort();return;}
      get.result=structuredClone(durable);get.onsuccess?.();
-     queueMicrotask(()=>{if(tx.aborted)return;if(staged!==undefined)durable=staged;tx.oncomplete?.();});
+     queueMicrotask(()=>{if(tx.aborted)return;if(staged!==undefined){durable=staged;if(fault==='corrupt-after-put')durable.data.items[1].photo=new Blob([new Uint8Array(original.size)],{type:original.type});}tx.oncomplete?.();});
     });return get;},
     put(value){assert.equal(mode,'readwrite');const put={};requests.push(put);
      if(fault==='quota'){queueMicrotask(()=>{put.error=Object.assign(Error('quota'),{name:'QuotaExceededError'});put.onerror?.();tx.abort();});}
@@ -144,6 +144,25 @@ function fakeFactory(initial){
  fake.setFault('closed');await assert.rejects(a.load(),/connection is closed/);a.close();
  fake.setFault(null);fake.setOpen('blocked');await assert.rejects(S.open({factory:fake.factory}),/Close other/);
  fake.setOpen('late');const closes=fake.closes();await assert.rejects(S.open({factory:fake.factory,timeout:1}),/timed out/);await new Promise(r=>setTimeout(r,30));assert.equal(fake.closes(),closes+1);
+ // Reproduce the owner edit sequence with five independent logical pieces,
+ // including prepared and original data. Fault corrupts an unrelated durable
+ // photo *after* the commit, despite valid MIME and length.
+ const five=fixture(5,1,1),f=fakeFactory(S.envelope(five,21)),guard=await S.open({factory:f.factory});
+ const session=await guard.load(),edit=S.cloneDraft(session.data);edit.items[0].cut='boxy';
+ const exact=await guard.save(21,edit);assert.equal(exact.photoVerificationFailed,undefined);
+ assert.equal(f.read().revision,22);await S.verifySavedPhotos(exact,S.check(f.read()));
+ const second=S.cloneDraft(exact.data);second.items[0].cut='regular';
+ f.setFault('corrupt-after-put');
+ const warning=await guard.save(22,second);
+ assert.equal(warning.photoVerificationFailed,true);assert.equal(warning.revision,23);
+ assert.equal(await sha(warning.data.items[1].photo),ph);
+ assert.notEqual(await sha(f.read().data.items[1].photo),ph);
+ assert.equal(await sha(warning.data.items[0].photoView.image),view);
+ const writes=f.requests.length;
+ await assert.rejects(guard.save(23,second),e=>e.code==='photo-save-unverified');assert.equal(f.requests.length,writes);
+ const sessionBackup=await B.encode(warning.data);assert.equal(await sha((await B.decode(sessionBackup,{verify:async()=>{}})).items[1].photo),ph);
+ guard.close();
+ console.log('PASS five-piece metadata-only fit edit verifies fresh durable photo bytes; injected same-length corruption after commit preserves session originals/derivatives, pauses writes and allows private session backup.');
  const broken=fakeFactory(null),b=await S.open({factory:broken.factory});await assert.rejects(b.load(),/Missing or unsupported/);await assert.rejects(b.save(0,start),/Missing or unsupported/);assert.equal(broken.read(),null);b.close();
  console.log('PASS fault-injected actual storage adapter: quota request error, post-put abort, commit, stale revision, closed/read failure, blocked/timed-out open and missing-record no reset.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,3 +1,8 @@
+# Phase 2 real-photo evaluation and persistence safeguard (December 22, 2026)
+- Replaced illustration accuracy evidence with external genuine-photo exploratory benchmark (218 annotated scenes, 238 catalog images). Same frozen prompts/model; 95/162 scene context, 62/162 paired segmentation-mask and 189/238 catalog subtype first ranks; unknown rejection not qualified. Aggregate evidence only, no photos, no production recognition. Cropped references require confirmed cropped length, not boxy fit alone.
+- Owner recording reproduces metadata-only fit edit failure. Fresh readonly save verification compares all original/derivative/history bytes; unverified successful commit retains session copies, pauses writes, and offers separate private backup. Fault-injected same-length unrelated photo corruption regression. No proven iPhone fix, no migration or release.
+- Docs/99; full source 44/44 commands, 172 PASS lines. Native Chromium/WebKit and exact v6 upgrade not run (managed binary unavailable); physical owner trial remains failed.
+
 # Phase 2 local fashion recognition evaluation (December 22, 2026)
 - Isolated pinned FashionCLIP quantized vision/text encoders and fixed prompt bank; actual local CPU and single-thread Node WASM vision inference. All 84 non-private catalog cells ranked: 76/84 first, 84/84 top three; 21 close margins, illustrated sleeves 13/13 and collars 10/13 first. Not real-photo accuracy or phone performance.
 - Role/view/field frozen calibration versus disjoint holdout protocol, duplicate identity/exact-byte protection, label coverage, explicit unknown/margin abstention, private aggregate evidence, no model or bank in production. Research appearance prompts do not infer fibers/wash process.

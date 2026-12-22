@@ -1,0 +1,957 @@
+{
+  "scope": "external-real-photos-exploratory\u2014not-calibrated",
+  "dataset": "fashionpedia",
+  "revision": "d5b311410016060dc691fcc6b9ddbc61533e64b0",
+  "modelSha256": "ffd9b2a43e4221a1252f08bd1ecb327a873f793aa118549c2bc4a8401ba41b48",
+  "protocolSha256": "99efcc4f678814812353d4f0e1cf16a867ee7c7b68d58d6d3e43298c82d7c01f",
+  "bankSha256": "6fb2ab8dc353b978669fba62d2d52ca2fec9f7a8e0316bac9a41b00462e48c14",
+  "dataHashes": {
+    "annotations": "f831f415edad12d52acde8b138fe7ebd1592b57bf0dcd6a3b63ba8cabd208223",
+    "images": "44eb1685364b6ed6bda4595fe0dc07a252e9b923112b97b24ff4d440751a2acc"
+  },
+  "selectionSha256": "30877bfbaf6b7737e630f563fd398c5c290c0f7764cd80555a53537534462c73",
+  "perBucketTarget": 10,
+  "candidateCount": 1442,
+  "selectedCount": 218,
+  "exactDuplicateSkipped": 0,
+  "uniqueImageCount": 218,
+  "medianMs": 122.8,
+  "views": {
+    "context-box": {
+      "overall": {
+        "n": 358,
+        "knownN": 310,
+        "knownTop1": 191,
+        "knownTop3": 274,
+        "explicitUnknownN": 48,
+        "unknownTop1": 1
+      },
+      "field": {
+        "appearance": {
+          "n": 3,
+          "knownN": 3,
+          "knownTop1": 1,
+          "knownTop3": 2,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "pattern": {
+          "n": 170,
+          "knownN": 145,
+          "knownTop1": 95,
+          "knownTop3": 138,
+          "explicitUnknownN": 25,
+          "unknownTop1": 0
+        },
+        "subtype": {
+          "n": 185,
+          "knownN": 162,
+          "knownTop1": 95,
+          "knownTop3": 134,
+          "explicitUnknownN": 23,
+          "unknownTop1": 1
+        }
+      },
+      "roleField": {
+        "accessory/subtype": {
+          "n": 39,
+          "knownN": 39,
+          "knownTop1": 18,
+          "knownTop3": 30,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/appearance": {
+          "n": 1,
+          "knownN": 1,
+          "knownTop1": 0,
+          "knownTop3": 0,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/pattern": {
+          "n": 52,
+          "knownN": 42,
+          "knownTop1": 29,
+          "knownTop3": 40,
+          "explicitUnknownN": 10,
+          "unknownTop1": 0
+        },
+        "bottom/subtype": {
+          "n": 42,
+          "knownN": 31,
+          "knownTop1": 20,
+          "knownTop3": 26,
+          "explicitUnknownN": 11,
+          "unknownTop1": 0
+        },
+        "layer/appearance": {
+          "n": 2,
+          "knownN": 2,
+          "knownTop1": 1,
+          "knownTop3": 2,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/pattern": {
+          "n": 57,
+          "knownN": 52,
+          "knownTop1": 28,
+          "knownTop3": 50,
+          "explicitUnknownN": 5,
+          "unknownTop1": 0
+        },
+        "layer/subtype": {
+          "n": 63,
+          "knownN": 63,
+          "knownTop1": 36,
+          "knownTop3": 51,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/pattern": {
+          "n": 61,
+          "knownN": 51,
+          "knownTop1": 38,
+          "knownTop3": 48,
+          "explicitUnknownN": 10,
+          "unknownTop1": 0
+        },
+        "top/subtype": {
+          "n": 41,
+          "knownN": 29,
+          "knownTop1": 21,
+          "knownTop3": 27,
+          "explicitUnknownN": 12,
+          "unknownTop1": 1
+        }
+      },
+      "label": {
+        "accessory/subtype/belt": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 0,
+          "knownTop3": 5,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "accessory/subtype/eyewear": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 10,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "accessory/subtype/socks": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 5,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "accessory/subtype/tie": {
+          "n": 1,
+          "knownN": 1,
+          "knownTop1": 1,
+          "knownTop3": 1,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "accessory/subtype/watch": {
+          "n": 8,
+          "knownN": 8,
+          "knownTop1": 2,
+          "knownTop3": 4,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/appearance/suede-like": {
+          "n": 1,
+          "knownN": 1,
+          "knownTop1": 0,
+          "knownTop3": 0,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/pattern/checked": {
+          "n": 7,
+          "knownN": 7,
+          "knownTop1": 6,
+          "knownTop3": 7,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/pattern/graphic": {
+          "n": 2,
+          "knownN": 2,
+          "knownTop1": 2,
+          "knownTop3": 2,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/pattern/solid": {
+          "n": 27,
+          "knownN": 27,
+          "knownTop1": 17,
+          "knownTop3": 27,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/pattern/striped": {
+          "n": 6,
+          "knownN": 6,
+          "knownTop1": 4,
+          "knownTop3": 4,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/pattern/unknown": {
+          "n": 10,
+          "knownN": 0,
+          "knownTop1": 0,
+          "knownTop3": 0,
+          "explicitUnknownN": 10,
+          "unknownTop1": 0
+        },
+        "bottom/subtype/cargo": {
+          "n": 2,
+          "knownN": 2,
+          "knownTop1": 2,
+          "knownTop3": 2,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/subtype/jeans": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 7,
+          "knownTop3": 8,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/subtype/shorts": {
+          "n": 14,
+          "knownN": 14,
+          "knownTop1": 10,
+          "knownTop3": 12,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/subtype/sweatpants": {
+          "n": 4,
+          "knownN": 4,
+          "knownTop1": 0,
+          "knownTop3": 3,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/subtype/track-pants": {
+          "n": 1,
+          "knownN": 1,
+          "knownTop1": 1,
+          "knownTop3": 1,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/subtype/unknown": {
+          "n": 11,
+          "knownN": 0,
+          "knownTop1": 0,
+          "knownTop3": 0,
+          "explicitUnknownN": 11,
+          "unknownTop1": 0
+        },
+        "layer/appearance/suede-like": {
+          "n": 2,
+          "knownN": 2,
+          "knownTop1": 1,
+          "knownTop3": 2,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/pattern/checked": {
+          "n": 7,
+          "knownN": 7,
+          "knownTop1": 6,
+          "knownTop3": 7,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/pattern/graphic": {
+          "n": 1,
+          "knownN": 1,
+          "knownTop1": 1,
+          "knownTop3": 1,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/pattern/solid": {
+          "n": 34,
+          "knownN": 34,
+          "knownTop1": 14,
+          "knownTop3": 33,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/pattern/striped": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 7,
+          "knownTop3": 9,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/pattern/unknown": {
+          "n": 5,
+          "knownN": 0,
+          "knownTop1": 0,
+          "knownTop3": 0,
+          "explicitUnknownN": 5,
+          "unknownTop1": 0
+        },
+        "layer/subtype/cardigan": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 5,
+          "knownTop3": 7,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/subtype/coat": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 5,
+          "knownTop3": 9,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/subtype/hoodie": {
+          "n": 7,
+          "knownN": 7,
+          "knownTop1": 5,
+          "knownTop3": 5,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/subtype/jacket": {
+          "n": 16,
+          "knownN": 16,
+          "knownTop1": 11,
+          "knownTop3": 15,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/subtype/sweater": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 4,
+          "knownTop3": 7,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/subtype/vest": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 6,
+          "knownTop3": 8,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/pattern/checked": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 10,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/pattern/graphic": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 10,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/pattern/solid": {
+          "n": 21,
+          "knownN": 21,
+          "knownTop1": 13,
+          "knownTop3": 21,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/pattern/striped": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 5,
+          "knownTop3": 7,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/pattern/unknown": {
+          "n": 10,
+          "knownN": 0,
+          "knownTop1": 0,
+          "knownTop3": 0,
+          "explicitUnknownN": 10,
+          "unknownTop1": 0
+        },
+        "top/subtype/henley": {
+          "n": 2,
+          "knownN": 2,
+          "knownTop1": 0,
+          "knownTop3": 1,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/subtype/polo": {
+          "n": 2,
+          "knownN": 2,
+          "knownTop1": 1,
+          "knownTop3": 2,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/subtype/tank": {
+          "n": 13,
+          "knownN": 13,
+          "knownTop1": 12,
+          "knownTop3": 13,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/subtype/tee": {
+          "n": 12,
+          "knownN": 12,
+          "knownTop1": 8,
+          "knownTop3": 11,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/subtype/unknown": {
+          "n": 12,
+          "knownN": 0,
+          "knownTop1": 0,
+          "knownTop3": 0,
+          "explicitUnknownN": 12,
+          "unknownTop1": 1
+        }
+      },
+      "luminanceBin": {
+        "bright \u2265180": {
+          "n": 70,
+          "knownN": 63,
+          "knownTop1": 36,
+          "knownTop3": 57,
+          "explicitUnknownN": 7,
+          "unknownTop1": 0
+        },
+        "dark <70": {
+          "n": 132,
+          "knownN": 113,
+          "knownTop1": 72,
+          "knownTop3": 103,
+          "explicitUnknownN": 19,
+          "unknownTop1": 1
+        },
+        "mid 70\u2013179": {
+          "n": 156,
+          "knownN": 134,
+          "knownTop1": 83,
+          "knownTop3": 114,
+          "explicitUnknownN": 22,
+          "unknownTop1": 0
+        }
+      },
+      "occupancyBin": {
+        "<50%": {
+          "n": 346,
+          "knownN": 299,
+          "knownTop1": 184,
+          "knownTop3": 265,
+          "explicitUnknownN": 47,
+          "unknownTop1": 1
+        },
+        "\u226550%": {
+          "n": 12,
+          "knownN": 11,
+          "knownTop1": 7,
+          "knownTop3": 9,
+          "explicitUnknownN": 1,
+          "unknownTop1": 0
+        }
+      }
+    },
+    "oracle-mask": {
+      "overall": {
+        "n": 358,
+        "knownN": 310,
+        "knownTop1": 165,
+        "knownTop3": 251,
+        "explicitUnknownN": 48,
+        "unknownTop1": 6
+      },
+      "field": {
+        "appearance": {
+          "n": 3,
+          "knownN": 3,
+          "knownTop1": 1,
+          "knownTop3": 2,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "pattern": {
+          "n": 170,
+          "knownN": 145,
+          "knownTop1": 102,
+          "knownTop3": 135,
+          "explicitUnknownN": 25,
+          "unknownTop1": 0
+        },
+        "subtype": {
+          "n": 185,
+          "knownN": 162,
+          "knownTop1": 62,
+          "knownTop3": 114,
+          "explicitUnknownN": 23,
+          "unknownTop1": 6
+        }
+      },
+      "roleField": {
+        "accessory/subtype": {
+          "n": 39,
+          "knownN": 39,
+          "knownTop1": 17,
+          "knownTop3": 22,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/appearance": {
+          "n": 1,
+          "knownN": 1,
+          "knownTop1": 0,
+          "knownTop3": 0,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/pattern": {
+          "n": 52,
+          "knownN": 42,
+          "knownTop1": 34,
+          "knownTop3": 40,
+          "explicitUnknownN": 10,
+          "unknownTop1": 0
+        },
+        "bottom/subtype": {
+          "n": 42,
+          "knownN": 31,
+          "knownTop1": 12,
+          "knownTop3": 23,
+          "explicitUnknownN": 11,
+          "unknownTop1": 1
+        },
+        "layer/appearance": {
+          "n": 2,
+          "knownN": 2,
+          "knownTop1": 1,
+          "knownTop3": 2,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/pattern": {
+          "n": 57,
+          "knownN": 52,
+          "knownTop1": 26,
+          "knownTop3": 47,
+          "explicitUnknownN": 5,
+          "unknownTop1": 0
+        },
+        "layer/subtype": {
+          "n": 63,
+          "knownN": 63,
+          "knownTop1": 18,
+          "knownTop3": 47,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/pattern": {
+          "n": 61,
+          "knownN": 51,
+          "knownTop1": 42,
+          "knownTop3": 48,
+          "explicitUnknownN": 10,
+          "unknownTop1": 0
+        },
+        "top/subtype": {
+          "n": 41,
+          "knownN": 29,
+          "knownTop1": 15,
+          "knownTop3": 22,
+          "explicitUnknownN": 12,
+          "unknownTop1": 5
+        }
+      },
+      "label": {
+        "accessory/subtype/belt": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 2,
+          "knownTop3": 5,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "accessory/subtype/eyewear": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 10,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "accessory/subtype/socks": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 3,
+          "knownTop3": 5,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "accessory/subtype/tie": {
+          "n": 1,
+          "knownN": 1,
+          "knownTop1": 1,
+          "knownTop3": 1,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "accessory/subtype/watch": {
+          "n": 8,
+          "knownN": 8,
+          "knownTop1": 1,
+          "knownTop3": 1,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/appearance/suede-like": {
+          "n": 1,
+          "knownN": 1,
+          "knownTop1": 0,
+          "knownTop3": 0,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/pattern/checked": {
+          "n": 7,
+          "knownN": 7,
+          "knownTop1": 6,
+          "knownTop3": 7,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/pattern/graphic": {
+          "n": 2,
+          "knownN": 2,
+          "knownTop1": 2,
+          "knownTop3": 2,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/pattern/solid": {
+          "n": 27,
+          "knownN": 27,
+          "knownTop1": 23,
+          "knownTop3": 27,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/pattern/striped": {
+          "n": 6,
+          "knownN": 6,
+          "knownTop1": 3,
+          "knownTop3": 4,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/pattern/unknown": {
+          "n": 10,
+          "knownN": 0,
+          "knownTop1": 0,
+          "knownTop3": 0,
+          "explicitUnknownN": 10,
+          "unknownTop1": 0
+        },
+        "bottom/subtype/cargo": {
+          "n": 2,
+          "knownN": 2,
+          "knownTop1": 0,
+          "knownTop3": 1,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/subtype/jeans": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 9,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/subtype/shorts": {
+          "n": 14,
+          "knownN": 14,
+          "knownTop1": 3,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/subtype/sweatpants": {
+          "n": 4,
+          "knownN": 4,
+          "knownTop1": 0,
+          "knownTop3": 1,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/subtype/track-pants": {
+          "n": 1,
+          "knownN": 1,
+          "knownTop1": 0,
+          "knownTop3": 1,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/subtype/unknown": {
+          "n": 11,
+          "knownN": 0,
+          "knownTop1": 0,
+          "knownTop3": 0,
+          "explicitUnknownN": 11,
+          "unknownTop1": 1
+        },
+        "layer/appearance/suede-like": {
+          "n": 2,
+          "knownN": 2,
+          "knownTop1": 1,
+          "knownTop3": 2,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/pattern/checked": {
+          "n": 7,
+          "knownN": 7,
+          "knownTop1": 4,
+          "knownTop3": 5,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/pattern/graphic": {
+          "n": 1,
+          "knownN": 1,
+          "knownTop1": 1,
+          "knownTop3": 1,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/pattern/solid": {
+          "n": 34,
+          "knownN": 34,
+          "knownTop1": 14,
+          "knownTop3": 34,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/pattern/striped": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 7,
+          "knownTop3": 7,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/pattern/unknown": {
+          "n": 5,
+          "knownN": 0,
+          "knownTop1": 0,
+          "knownTop3": 0,
+          "explicitUnknownN": 5,
+          "unknownTop1": 0
+        },
+        "layer/subtype/cardigan": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 2,
+          "knownTop3": 5,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/subtype/coat": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 4,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/subtype/hoodie": {
+          "n": 7,
+          "knownN": 7,
+          "knownTop1": 6,
+          "knownTop3": 6,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/subtype/jacket": {
+          "n": 16,
+          "knownN": 16,
+          "knownTop1": 2,
+          "knownTop3": 16,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/subtype/sweater": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 3,
+          "knownTop3": 7,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/subtype/vest": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 1,
+          "knownTop3": 3,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/pattern/checked": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 10,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/pattern/graphic": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 10,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/pattern/solid": {
+          "n": 21,
+          "knownN": 21,
+          "knownTop1": 16,
+          "knownTop3": 21,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/pattern/striped": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 6,
+          "knownTop3": 7,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/pattern/unknown": {
+          "n": 10,
+          "knownN": 0,
+          "knownTop1": 0,
+          "knownTop3": 0,
+          "explicitUnknownN": 10,
+          "unknownTop1": 0
+        },
+        "top/subtype/henley": {
+          "n": 2,
+          "knownN": 2,
+          "knownTop1": 0,
+          "knownTop3": 0,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/subtype/polo": {
+          "n": 2,
+          "knownN": 2,
+          "knownTop1": 1,
+          "knownTop3": 1,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/subtype/tank": {
+          "n": 13,
+          "knownN": 13,
+          "knownTop1": 8,
+          "knownTop3": 12,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/subtype/tee": {
+          "n": 12,
+          "knownN": 12,
+          "knownTop1": 6,
+          "knownTop3": 9,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/subtype/unknown": {
+          "n": 12,
+          "knownN": 0,
+          "knownTop1": 0,
+          "knownTop3": 0,
+          "explicitUnknownN": 12,
+          "unknownTop1": 5
+        }
+      },
+      "luminanceBin": {
+        "bright \u2265180": {
+          "n": 70,
+          "knownN": 63,
+          "knownTop1": 30,
+          "knownTop3": 48,
+          "explicitUnknownN": 7,
+          "unknownTop1": 2
+        },
+        "dark <70": {
+          "n": 132,
+          "knownN": 113,
+          "knownTop1": 65,
+          "knownTop3": 100,
+          "explicitUnknownN": 19,
+          "unknownTop1": 3
+        },
+        "mid 70\u2013179": {
+          "n": 156,
+          "knownN": 134,
+          "knownTop1": 70,
+          "knownTop3": 103,
+          "explicitUnknownN": 22,
+          "unknownTop1": 1
+        }
+      },
+      "occupancyBin": {
+        "<50%": {
+          "n": 346,
+          "knownN": 299,
+          "knownTop1": 160,
+          "knownTop3": 242,
+          "explicitUnknownN": 47,
+          "unknownTop1": 6
+        },
+        "\u226550%": {
+          "n": 12,
+          "knownN": 11,
+          "knownTop1": 5,
+          "knownTop3": 9,
+          "explicitUnknownN": 1,
+          "unknownTop1": 0
+        }
+      }
+    }
+  }
+}

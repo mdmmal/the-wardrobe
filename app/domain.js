@@ -78,7 +78,7 @@ function setGarmentStatus(d,id,action){
   throw Error('Garment action unavailable.');
  });
 }
-let store=null,record=null,storageStatus='loading',storageError='',busy=false;
+let store=null,record=null,storageStatus='loading',storageError='',storageWarning='',busy=false;
 function syncOwned(data,{reset=false}={}){
  W.validate(data);
  const w=state.spaces.own;
@@ -111,6 +111,7 @@ async function boot(){
  render();
 }
 async function persist(change,{reset=false}={}){
+ if(storageWarning)throw Object.assign(Error(storageWarning),{code:'photo-save-unverified'});
  if(busy||storageStatus!=='ready')throw Error('Storage is not ready. No changes saved.');
  busy=true;document.body.setAttribute('aria-busy','true');
  try{
@@ -118,11 +119,15 @@ async function persist(change,{reset=false}={}){
   change(data);W.validate(data);const capacity=await WardrobeCompactBackup.checkWrite(record.data,data);
   const committed=await store.save(record.revision,data,{requiresCompact:capacity.requiresCompact});
   record=committed;syncOwned(record.data,{reset});
+  if(committed.photoVerificationFailed){
+   storageWarning='The last edit reached storage, but saved photos could not be verified. Your current session copies are kept. Further writes are paused. Export a separate private backup from Settings before closing or reloading.';
+   throw Object.assign(Error(storageWarning),{code:'photo-save-unverified'});
+  }
   return true;
  }finally{busy=false;document.body.removeAttribute('aria-busy');}
 }
 function saveFailure(e){
- const message='Not saved: '+(e?.message||'Local storage error.');
+ const message=e?.code==='photo-save-unverified'?e.message:'Not saved: '+(e?.message||'Local storage error.');
  if(!el('overlay').hidden){
   let note=el('sheet-error');if(!note){note=document.createElement('p');note.id='sheet-error';note.className='error';note.setAttribute('role','alert');el('sheet').append(note);}note.textContent=message;note.scrollIntoView({block:'nearest'});
  }else toast(message);

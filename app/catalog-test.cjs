@@ -66,6 +66,13 @@ assert(suggest(ambiguous).every(r=>r.reasons.length>0&&r.entry.status==='referen
 assert.deepEqual(ids({role:'top',details:{subtype:'tee',waist:'high'}}),[]);
 // Explicit conflict diagnostics only compare recorded shape/fields on both
 // sides. Do not invent construction or treat unknown as a contradiction.
+const boxyTee={role:'top',cut:'boxy',details:{subtype:'tee',length:'regular'},color:'black'};
+assert(!ids(boxyTee).includes('T03'));
+assert(!ids({...boxyTee,details:{subtype:'tee'}}).includes('T03'));
+assert(ids({...boxyTee,details:{subtype:'tee',length:'cropped'}}).includes('T03'));
+assert.deepEqual(C.artShapeConflicts({...boxyTee,reference:{id:'T03',version:C.version}}).map(x=>x.field),['length']);
+assert(C.validReference('top',boxyTee.details,{id:'T03',version:C.version})); // existing reference remains reference-only
+console.log('PASS boxy fit is independent of body length; cropped references require explicit cropped length for suggestions, known regular length conflicts with art, existing reference-only selection not rewritten.');
 const s07={role:'bottom',cut:'slim',details:{subtype:'trousers',hem:'open',waist:'low',waistband:'drawstring'},reference:{id:'S07',version:C.version}};
 assert.deepEqual(C.artShapeConflicts(s07).map(x=>x.field),['cut','waist','waistband','hem']);
 assert.deepEqual(C.artShapeConflicts({...s07,cut:'unknown',details:{subtype:'trousers'}}),[]);

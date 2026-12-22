@@ -3,3 +3,6 @@ numpy==2.3.5
 Pillow==13.0.0
 onnxruntime==1.23.2
 tokenizers==0.22.1
+
+# Optional external-catalog benchmark reader only.
+pyarrow==22.0.0

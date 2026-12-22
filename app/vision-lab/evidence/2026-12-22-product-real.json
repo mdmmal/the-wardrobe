@@ -1,0 +1,430 @@
+{
+  "scope": "external-real-photos-exploratory\u2014not-calibrated",
+  "dataset": "products",
+  "revision": "d5b311410016060dc691fcc6b9ddbc61533e64b0",
+  "modelSha256": "ffd9b2a43e4221a1252f08bd1ecb327a873f793aa118549c2bc4a8401ba41b48",
+  "protocolSha256": "99efcc4f678814812353d4f0e1cf16a867ee7c7b68d58d6d3e43298c82d7c01f",
+  "bankSha256": "6fb2ab8dc353b978669fba62d2d52ca2fec9f7a8e0316bac9a41b00462e48c14",
+  "dataHashes": {
+    "parquet": "0f9b4042c6eea3c77aa0794630c956d1985de791c365abdb332f9d9cfa78d00a"
+  },
+  "selectionSha256": "d7ce9bbb73f810d4f8ba2428bd6002ebc23f453f044045cf9432809e59866f3a",
+  "perBucketTarget": 10,
+  "candidateCount": 5783,
+  "selectedCount": 238,
+  "exactDuplicateSkipped": 0,
+  "uniqueImageCount": 238,
+  "medianMs": 119.9,
+  "views": {
+    "catalog": {
+      "overall": {
+        "n": 326,
+        "knownN": 326,
+        "knownTop1": 252,
+        "knownTop3": 311,
+        "explicitUnknownN": 0,
+        "unknownTop1": 0
+      },
+      "field": {
+        "pattern": {
+          "n": 82,
+          "knownN": 82,
+          "knownTop1": 57,
+          "knownTop3": 78,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "sleeves": {
+          "n": 6,
+          "knownN": 6,
+          "knownTop1": 6,
+          "knownTop3": 6,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "subtype": {
+          "n": 238,
+          "knownN": 238,
+          "knownTop1": 189,
+          "knownTop3": 227,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        }
+      },
+      "roleField": {
+        "accessory/subtype": {
+          "n": 70,
+          "knownN": 70,
+          "knownTop1": 69,
+          "knownTop3": 69,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/pattern": {
+          "n": 27,
+          "knownN": 27,
+          "knownTop1": 16,
+          "knownTop3": 23,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/subtype": {
+          "n": 45,
+          "knownN": 45,
+          "knownTop1": 38,
+          "knownTop3": 42,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/pattern": {
+          "n": 23,
+          "knownN": 23,
+          "knownTop1": 17,
+          "knownTop3": 23,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/sleeves": {
+          "n": 1,
+          "knownN": 1,
+          "knownTop1": 1,
+          "knownTop3": 1,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/subtype": {
+          "n": 37,
+          "knownN": 37,
+          "knownTop1": 13,
+          "knownTop3": 33,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "shoe/subtype": {
+          "n": 34,
+          "knownN": 34,
+          "knownTop1": 28,
+          "knownTop3": 31,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/pattern": {
+          "n": 32,
+          "knownN": 32,
+          "knownTop1": 24,
+          "knownTop3": 32,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/sleeves": {
+          "n": 5,
+          "knownN": 5,
+          "knownTop1": 5,
+          "knownTop3": 5,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/subtype": {
+          "n": 52,
+          "knownN": 52,
+          "knownTop1": 41,
+          "knownTop3": 52,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        }
+      },
+      "label": {
+        "accessory/subtype/bag": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 9,
+          "knownTop3": 9,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "accessory/subtype/belt": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 10,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "accessory/subtype/cap": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 10,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "accessory/subtype/eyewear": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 10,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "accessory/subtype/socks": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 10,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "accessory/subtype/tie": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 10,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "accessory/subtype/watch": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 10,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/pattern/checked": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 9,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/pattern/solid": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 6,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/pattern/striped": {
+          "n": 7,
+          "knownN": 7,
+          "knownTop1": 1,
+          "knownTop3": 3,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/subtype/jeans": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 8,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/subtype/shorts": {
+          "n": 24,
+          "knownN": 24,
+          "knownTop1": 23,
+          "knownTop3": 23,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "bottom/subtype/track-pants": {
+          "n": 11,
+          "knownN": 11,
+          "knownTop1": 7,
+          "knownTop3": 9,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/pattern/checked": {
+          "n": 6,
+          "knownN": 6,
+          "knownTop1": 3,
+          "knownTop3": 6,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/pattern/solid": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 7,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/pattern/striped": {
+          "n": 7,
+          "knownN": 7,
+          "knownTop1": 7,
+          "knownTop3": 7,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/sleeves/sleeveless": {
+          "n": 1,
+          "knownN": 1,
+          "knownTop1": 1,
+          "knownTop3": 1,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/subtype/jacket": {
+          "n": 11,
+          "knownN": 11,
+          "knownTop1": 3,
+          "knownTop3": 8,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/subtype/sweater": {
+          "n": 16,
+          "knownN": 16,
+          "knownTop1": 8,
+          "knownTop3": 16,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "layer/subtype/sweatshirt": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 2,
+          "knownTop3": 9,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "shoe/subtype/boot": {
+          "n": 4,
+          "knownN": 4,
+          "knownTop1": 3,
+          "knownTop3": 4,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "shoe/subtype/derby": {
+          "n": 1,
+          "knownN": 1,
+          "knownTop1": 0,
+          "knownTop3": 1,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "shoe/subtype/loafer": {
+          "n": 5,
+          "knownN": 5,
+          "knownTop1": 5,
+          "knownTop3": 5,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "shoe/subtype/oxford": {
+          "n": 7,
+          "knownN": 7,
+          "knownTop1": 5,
+          "knownTop3": 6,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "shoe/subtype/sandal": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 10,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "shoe/subtype/sneaker": {
+          "n": 7,
+          "knownN": 7,
+          "knownTop1": 5,
+          "knownTop3": 5,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/pattern/checked": {
+          "n": 1,
+          "knownN": 1,
+          "knownTop1": 0,
+          "knownTop3": 1,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/pattern/graphic": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 10,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/pattern/solid": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 6,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/pattern/striped": {
+          "n": 11,
+          "knownN": 11,
+          "knownTop1": 8,
+          "knownTop3": 11,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/sleeves/short": {
+          "n": 1,
+          "knownN": 1,
+          "knownTop1": 1,
+          "knownTop3": 1,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/sleeves/sleeveless": {
+          "n": 4,
+          "knownN": 4,
+          "knownTop1": 4,
+          "knownTop3": 4,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/subtype/dress-shirt": {
+          "n": 10,
+          "knownN": 10,
+          "knownTop1": 9,
+          "knownTop3": 10,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/subtype/polo": {
+          "n": 16,
+          "knownN": 16,
+          "knownTop1": 14,
+          "knownTop3": 16,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/subtype/rugby": {
+          "n": 5,
+          "knownN": 5,
+          "knownTop1": 3,
+          "knownTop3": 5,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        },
+        "top/subtype/tee": {
+          "n": 21,
+          "knownN": 21,
+          "knownTop1": 15,
+          "knownTop3": 21,
+          "explicitUnknownN": 0,
+          "unknownTop1": 0
+        }
+      },
+      "luminanceBin": {},
+      "occupancyBin": {}
+    }
+  }
+}

@@ -110,6 +110,27 @@ async function inspectPhotos(data,{signal,timeout=5000,decode,onProgress=()=>{}}
  }
  cancelled();return report;
 }
+// Validate from a fresh readonly transaction, never from the returned write
+// object or card URLs. Compare exact bytes across every logical photo slot.
+// Verification occurs after commit, so an error cannot claim rollback.
+async function verifySavedPhotos(expected,actual,{timeout=5000}={}){
+ const P=root.WardrobePhotoInput||(typeof require==='function'?require('./photo-input.js'):null);
+ if(expected.revision!==actual.revision||expected.version!==actual.version)throw Error('Saved revision changed before photo verification.');
+ const left=photoSlots(expected.data),right=photoSlots(actual.data),seen=new WeakMap();
+ if(left.length!==right.length)throw Error('Saved photo references differ.');
+ for(let i=0;i<left.length;i++){
+  const [a,k,scope]=left[i],[b,j,other]=right[i],x=a[k],y=b[j];
+  if(k!==j||scope!==other||(x===null)!==(y===null))throw Error('Saved photo references differ.');
+  if(x===null)continue;
+  if(x.type!==y.type||x.size!==y.size)throw Error('Saved photo metadata differs.');
+  let pairs=seen.get(x);if(!pairs){pairs=new WeakSet();seen.set(x,pairs);}
+  if(pairs.has(y))continue;
+  const u=new Uint8Array(await P.runPhotoTask(()=>x.arrayBuffer(),{timeout}));
+  const v=new Uint8Array(await P.runPhotoTask(()=>y.arrayBuffer(),{timeout}));
+  if(!u.length||u.length!==x.size||v.length!==u.length||!u.every((n,i)=>n===v[i]))throw Error('Saved photo bytes differ.');
+  pairs.add(y);
+ }
+}
 function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=>{}}={}){
  return new Promise((resolve,reject)=>{
   if(!factory){reject(Error('Local browser storage is unavailable.'));return;}
@@ -129,7 +150,7 @@ function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=
    if(done){db.close();return;}
    done=true;clearTimeout(timer);
    db.onversionchange=()=>{db.close();onVersionChange();};
-   const owned=new WeakSet();
+   const owned=new WeakSet();let writeBlocked=false;
    resolve({
     close:()=>db.close(),
     load:async()=>{const r=await transaction(db,'readonly',null);return {...r,data:await materialize(r.data,owned,{strict:false})};},
@@ -139,9 +160,21 @@ function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=
      return {revision:r.revision,...await inspectPhotos(r.data,options)};
     },
     save:async(expected,data,{requiresCompact=false}={})=>{
+     if(writeBlocked)throw Object.assign(Error('Writes paused because the last saved photos could not be verified. Export the current private backup before further changes.'),{code:'photo-save-unverified'});
      W.validate(data);
      const next=envelope(await materialize(data,owned,{strict:true}),expected+1,LEGACY_RECORD,requiresCompact);
-     return transaction(db,'readwrite',{expected,next});
+     const committed=await transaction(db,'readwrite',{expected,next});
+     // Keep independent in-memory copies usable if durable readback fails.
+     // Never attempt a second write or auto-restore over a possibly newer revision.
+     try{
+      const P=root.WardrobePhotoInput||(typeof require==='function'?require('./photo-input.js'):null);
+      const actual=await P.runPhotoTask(()=>transaction(db,'readonly',null),{timeout:6000});
+      await verifySavedPhotos(committed,actual);
+      return committed;
+     }catch(e){
+      writeBlocked=true;
+      return {...committed,photoVerificationFailed:true};
+     }
     }
    });
   };
@@ -179,6 +212,6 @@ function transaction(db,mode,change){
   }catch(e){reject(storageFailure(e));}
  });
 }
-const api={NAME,VERSION,envelope,check,open,cloneDraft,inspectPhotos};
+const api={NAME,VERSION,envelope,check,open,cloneDraft,inspectPhotos,verifySavedPhotos};
 if(typeof module!=='undefined')module.exports=api;else root.LocalStore=api;
 })(globalThis);
