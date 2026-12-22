@@ -1,3 +1,8 @@
+# Phase 2 compact intake review (December 22, 2026)
+- Group photo preview and preparation actions; a compact category select after photo acceptance, confirmed color swatch with Change color, garment type/hint, and one disclosure for fit, occasions, attributes and visual matching. Photo options exposes retake/replacement, with mandatory quality and refusal review outside it. Confirmed sleeve hint no longer opens advanced fields.
+- Reserved nonoverlapping bottom Save/Save & add another row, required-field/quality reasons, modal inertness, stable focus keys, narrow-width reflow; unchanged canonical save guard and photo/history/storage semantics.
+- Docs/97; full source suite 43/43 commands, 169 PASS lines, local build 8c694231b2cbbd1a80d6. Actual native UI checks staged, not run. Prior hosted run 51176022314 failed all three jobs; browser binary unavailable. Physical phone compactness and persistence remain unverified; no publication.
+
 # Phase 2 reviewed silhouette garment-detail hints (December 22, 2026)
 - Bounded accepted-cutout geometry suggestions: short/long sleeves and short two-leg shape (Shorts) only; symmetry, connectedness and shape abstentions, no classification or material claim. Shared pixel read with color review; compact explicit confirmation or Skip, stale view/category invalidation, recorded subtype/field/mapping takes precedence. Existing canonical detail only on explicit Save; no photo, schema, history, art or API change.
 - Docs/96; full source suite 43/43 commands, 168 PASS lines, local PWA build 40f4a9b40c6ae438d543. Native silhouette assertions staged, not run. Previous hosted run 50729457286 failed all three jobs; browser files unavailable. No owner/device acceptance or publication.

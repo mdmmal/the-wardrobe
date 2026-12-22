@@ -86,8 +86,8 @@ function canSaveForm(f){return !!(f&&(f.photo||f.original?.photo===null)&&f.role
 function formName(f){return (f.name||'').trim()||[f.color,f.fit,f.details?.subtype?C.label(f.details.subtype):roleName[f.role]].filter(Boolean).join(' ')}
 
 // Form metadata is user-entered; absence is not inferred from a photograph.
-function blankForm(){return {photo:null,photoView:null,role:'',color:'',fit:'',tags:[],name:'',details:{},reference:null,referencePhoto:null,referenceBasis:null,artLink:null,asset:null,assetPhoto:null,original:null,error:'',pending:'',optionalOpen:false}}
-function formFromItem(g){const f=blankForm();Object.assign(f,{photo:g.photo,photoView:g.photoView||null,role:uiRole(g.role),color:titleCase(g.color),fit:g.cut==='unknown'?'':titleCase(g.cut),tags:g.lanes.map(l=>intentByLane[l]),name:g.name,optionalOpen:g.cut!=='unknown'||g.lanes.length>0});f.original=g;f.asset=g.asset;f.assetPhoto=g.photo;f.details={...g.details};f.reference=g.reference?{...g.reference}:null;f.artLink=g.artLink?{...g.artLink}:null;f.referencePhoto=g.photo;f.referenceBasis=referenceBasis(f);f.optionalOpen=f.optionalOpen||Object.keys(f.details).length>0;return f;}
+function blankForm(){return {photo:null,photoView:null,role:'',color:'',fit:'',tags:[],name:'',details:{},reference:null,referencePhoto:null,referenceBasis:null,artLink:null,asset:null,assetPhoto:null,original:null,error:'',pending:'',optionalOpen:false,photoOptionsOpen:false}}
+function formFromItem(g){const f=blankForm();Object.assign(f,{photo:g.photo,photoView:g.photoView||null,role:uiRole(g.role),color:titleCase(g.color),fit:g.cut==='unknown'?'':titleCase(g.cut),tags:g.lanes.map(l=>intentByLane[l]),name:g.name,optionalOpen:false});f.original=g;f.asset=g.asset;f.assetPhoto=g.photo;f.details={...g.details};f.reference=g.reference?{...g.reference}:null;f.artLink=g.artLink?{...g.artLink}:null;f.referencePhoto=g.photo;f.referenceBasis=referenceBasis(f);return f;}
 function formDirty(f){
  if(!f)return false;
  const old=f.original;

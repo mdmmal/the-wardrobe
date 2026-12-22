@@ -24,6 +24,8 @@
  const png=async(hex)=>{const c=document.createElement('canvas');c.width=192;c.height=288;const ctx=c.getContext('2d');ctx.scale(3,3);ctx.fillStyle='#f6f3ec';ctx.fillRect(0,0,64,96);ctx.fillStyle=hex;ctx.fillRect(10,10,44,76);const b=await new Promise(r=>c.toBlob(r,'image/png'));return new File([b],'synthetic-qa.png',{type:'image/png'});};
  const fixture=await png('#3e526d'),replacement=await png('#8c523c');
  const bytes=async f=>String(new Uint8Array(await f.arrayBuffer()));
+ const changeRole=r=>{const field=doc().getElementById('intake-category');if(!field){click('formRole',r);return;}field.value=r;field.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));};
+ const photoOptions=()=>{if(button('toggleIntakePhoto')?.getAttribute('aria-expanded')==='false')click('toggleIntakePhoto');};
  const setName=n=>{click('editName');doc().getElementById('editname').value=n;click('applyName');};
  const search=q=>{const x=doc().getElementById('search');x.value=q;x.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));};
  const waitReady=()=>wait(()=>doc()?.getElementById('main')&&button('nav','Closet')&&!main().includes('Opening your closet')&&!main().includes('could not be opened'),'boot complete');
@@ -58,11 +60,17 @@
   await input(await qualityFile());ok(button('savePiece').disabled&&doc().getElementById('form-error').textContent.includes('dark'),'no-detail dark import refused before replacing photo');
   qc.fillStyle='#eee8db';qc.fillRect(0,0,320,400);qc.fillStyle='#303947';qc.fillRect(55,70,85,240);qc.fillRect(180,70,85,240);
   await input(await qualityFile());ok(button('savePiece').disabled&&doc().getElementById('photo-quality').textContent.includes('Several distinct objects'),'multi-item top import requires crop or retake');
-  click('formRole','shoes');ok(button('savePiece').disabled&&button('confirmPhotoQuality'),'category change to pair still requires review');
+  changeRole('shoes');ok(button('savePiece').disabled&&button('confirmPhotoQuality'),'category change to pair still requires review');
   click('confirmPhotoQuality');ok(!button('savePiece').disabled,'explicit pair review unlocks save without writing');
-  click('formRole','top');ok(button('savePiece').disabled,'return to single-item role blocks pair');
+  changeRole('top');ok(button('savePiece').disabled,'return to single-item role blocks pair');
   await input(fixture);
   ok(!button('savePiece').disabled&&doc().querySelector('.photo-box img'),'valid PNG previews and enables save');
+  const footer=doc().getElementById('intake-footer'),mainScroll=doc().getElementById('main');
+  ok(footer.contains(button('savePiece'))&&!mainScroll.contains(button('savePiece'))&&doc().getElementById('intake-category').value==='top'&&!doc().getElementById('optional-details').open,'compact review: reserved save row, category select, optional metadata collapsed');
+  ok(!button('openCaptureGuide')&&button('toggleIntakePhoto').getAttribute('aria-expanded')==='false'&&main().includes('Prepare automatically'),'photo fallback controls are collapsed while preparation is prominent');
+  const footerAt=footer.getBoundingClientRect().top;mainScroll.scrollTop=mainScroll.scrollHeight;await pause(30);
+  ok(Math.abs(footer.getBoundingClientRect().top-footerAt)<1&&mainScroll.getBoundingClientRect().bottom<=footerAt+1,'save row remains visible and does not cover scrolling fields');
+  mainScroll.scrollTop=0;photoOptions();ok(button('openCaptureGuide')&&button('chooseFile','photo-input'),'retake and replacement reachable in Photo options');click('toggleIntakePhoto');
   const autoOriginal=doc().querySelector('.photo-box img').src,autoRevision=(await read()).revision;
   click('preparePhotoAuto');await wait(()=>doc().getElementById('photo-auto-status')?.textContent.includes('ready.'),'automatic local preparation');
   await idle();ok(!doc().getElementById('photo-removal-review').hidden&&button('applyPhotoFrame').disabled,'one-tap automatic preparation produces a reviewed cutout without model download');
@@ -98,7 +106,7 @@
    const replace=fn=>Object.defineProperty(md,'getUserMedia',{value:fn,configurable:true});
    try{
     replace(async()=>{requested++;throw Object.assign(new Error('Synthetic permission rejection'),{name:'NotAllowedError'});});
-    click('openCaptureGuide');
+    photoOptions();click('openCaptureGuide');
     ok(requested===0&&doc().querySelector('#capture-outline svg')&&button('capturePicker'),'guides visible with native picker and no implicit camera request');
     const guide=doc().getElementById('capture-guide-choice');guide.value='boxy-top';guide.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));
     ok(guide.value==='boxy-top'&&doc().getElementById('capture-guide-tip').textContent.includes('wider, shorter'),'boxy short top guide gives proportions choice');
@@ -115,7 +123,7 @@
       requested++;if(constraints.audio!==false||constraints.video.facingMode.ideal!=='environment')throw Error('Unexpected camera constraints');
       paint();stream=src.captureStream(12);track=stream.getVideoTracks()[0];clearInterval(timer);timer=setInterval(paint,80);return stream;
      });
-     const take=async()=>{click('openCaptureGuide');click('captureStart');await wait(()=>button('captureTake'),'synthetic stream live');
+     const take=async()=>{photoOptions();click('openCaptureGuide');click('captureStart');await wait(()=>button('captureTake'),'synthetic stream live');
       const stage=doc().getElementById('capture-stage').getBoundingClientRect();
       ok(Math.abs(stage.width/stage.height-4/3)<.04,'preview retains full synthetic camera aspect');
       click('captureTake');await wait(()=>button('captureUse'),'synthetic review');
@@ -370,7 +378,7 @@
   const beforeMedia=await allMedia(d);
   ok(await decodeCloset(),'all eight closet photos decode before unrelated metadata edit');
   const urlsBefore=[...doc().querySelectorAll('.tile img')].map(im=>im.src);
-  click('item',top.id);click('editPiece',top.id);click('formRole','layer');click('savePiece');await idle();
+  click('item',top.id);click('editPiece',top.id);changeRole('layer');click('savePiece');await idle();
   ok(await decodeCloset()&&JSON.stringify([...doc().querySelectorAll('.tile img')].map(im=>im.src))===JSON.stringify(urlsBefore),'metadata-only edit retains live preview URLs and all eight images decode');
   ok(await allMedia((await read()).data)===beforeMedia,'independent native read after metadata-only edit preserves every original, derivative and historical photo byte');
   click('nav','Style');ok(button('piece','top').getAttribute('aria-label').includes('empty'),'category change clears invalid selected slot and lock');

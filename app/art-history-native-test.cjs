@@ -115,7 +115,7 @@ async function run(){
   for(const g of initial.data.items){
    await click('item',g.id);await click('editPiece',g.id);
    const key=await page.evaluate(({id,pid})=>A.linkKey(formArtOptions(state.form).find(l=>l.packId===pid)),{id:g.id,pid:np.packId});
-   assert(key);await click('formArtLink',key);await click('savePiece');await idle();
+   assert(key);await page.locator('#optional-details summary').click();await click('formArtLink',key);await click('savePiece');await idle();
    await page.waitForFunction(()=>!state.form,null,{timeout:deadline});
   }
   r=await read();assert.deepEqual(r.data.looks,[savedOld]);assert.deepEqual(r.data.worn,[wornOld]);assert.deepEqual(r.data.items.map(g=>g.photo),initial.data.items.map(g=>g.photo));assert(r.data.items.every(g=>g.artLink.packId===np.packId));

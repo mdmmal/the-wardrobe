@@ -25,6 +25,12 @@ nav.hidden=false;replacement.disabled=true;assert.equal(F.resolve(doc,key),null)
 const edit=make('search',main),oldKey=F.key(edit);edit.isConnected=false;
 const newEdit=make('search',main);assert.equal(F.restore(doc,edit,oldKey),newEdit);
 assert.equal(F.visible(stale),false);assert.equal(F.visible(toast),false);
+const footer=make('intake-footer'),save=make(null,footer,{dataset:{act:'savePiece',val:''}}),saveKey=F.key(save);
+assert.equal(saveKey.scope,'intake-footer');save.isConnected=false;
+const newSave=make(null,footer,{dataset:{act:'savePiece',val:''}});
+assert.equal(F.resolve(doc,saveKey),newSave);footer.inert=true;
+assert.equal(F.resolve(doc,saveKey),null);footer.inert=false;footer.hidden=true;
+assert.equal(F.resolve(doc,saveKey),null);footer.hidden=false;
 overlay.hidden=false;header.inert=main.inert=nav.inert=toast.inert=true;
 const close=make(null,sheet,{dataset:{act:'close',val:''}}),hidden=make(null,sheet,{hidden:true}),file=make('photo-input',sheet,{ariaHidden:true,tabIndex:-1}),disabled=make(null,sheet,{disabled:true}),link=make('external',sheet),gone=make(null,sheet,{noBox:true}),concealed=make(null,sheet,{visibility:'hidden'}),last=make(null,sheet);
 stale.hidden=true;

@@ -37,10 +37,10 @@
   choose('layer',id('jacket'));await composed('loafer-1-0');choose('accessory',id('cap'));await composed('loafer-1-1');ok(true,'layer and cap independently recomposed');
   click('save');await idle();click('wear');await idle();let now=await read();ok(now.looks[0].items.every(i=>i.asset)&&now.worn[0].items.every(i=>i.asset),'saved and worn snapshots keep explicit equivalents');
   click('nav','Looks');click('look',now.looks[0].id);click('snapshotMannequin',now.looks[0].id);await wait(()=>doc().querySelector('#sheet img[data-render-mode="composed"]')?.dataset.mannequinKey==='loafer-1-1','historical composition');ok(true,'history can open saved illustration independently of layout and real worn photo');click('close');
-  click('nav','Closet');click('item',id('tee'));click('editPiece',id('tee'));click('formAsset','');click('savePiece');await idle();
+  click('nav','Closet');click('item',id('tee'));click('editPiece',id('tee'));doc().getElementById('optional-details').open=true;await pause(60);click('formAsset','');click('savePiece');await idle();
   now=await read();ok(now.items.find(i=>i.id===id('tee')).asset===null&&now.looks[0].items.find(i=>i.id===id('tee')).asset==='tee','removing mapping preserves historical illustration');
   frame.contentWindow.location.reload();await pause(500);await ready();click('view','Mannequin');ok(main().includes('Illustration unavailable'),'unmapped current outfit abstains after reload');
-  click('nav','Closet');click('item',id('tee'));click('editPiece',id('tee'));click('formAsset','tee');click('savePiece');await idle();
+  click('nav','Closet');click('item',id('tee'));click('editPiece',id('tee'));doc().getElementById('optional-details').open=true;await pause(60);click('formAsset','tee');click('savePiece');await idle();
   click('nav','Style');click('view','Mannequin');await composed('runner-0-0');ok(true,'reassigning existing photo restores composition after restart');
   log('ALL MANNEQUIN UI CHECKS PASSED');
  }catch(e){log('FAIL '+e.stack);}

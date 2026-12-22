@@ -392,6 +392,19 @@ const run=vm.runInNewContext(source+`
  actions.formColor('Burgundy');
  assert(markup.includes('palette-current')&&markup.includes('background-color:#813d48')&&state.form.color==='Burgundy');
  actions.moreColors();assert(el('sheet').innerHTML.includes('data-val="Burgundy" aria-pressed="true"'));actions.close();
+ assert(intakeSaveFooter(state.form).includes('Choose a category.'));
+ const compactBefore=writes;
+ actions.formRole('top');assert(intakeSaveFooter(state.form).includes('Add a garment photo.'));
+ await intakePhoto(image);
+ assert(markup.includes('id="intake-category"')&&markup.includes('id="intake-photo-options" class="intake-photo-options" hidden'));
+ assert(markup.includes('Prepare automatically')&&markup.includes('Change color')&&!markup.includes('palette-quick'));
+ assert(!markup.includes('data-act="savePiece"')&&intakeSaveFooter(state.form).includes('Save &amp; add another'));
+ assert(markup.includes('<details id="optional-details" >'));
+ const compactDraft=state.form,priorRecord=compactDraft.photo;
+ actions.toggleIntakePhoto();assert(compactDraft.photoOptionsOpen&&markup.includes('aria-expanded="true"'));
+ actions.toggleIntakePhoto();assert(!compactDraft.photoOptionsOpen&&compactDraft.photo===priorRecord&&writes===compactBefore);
+ actions.moreColors();assert(el('intake-footer').inert);actions.close();assert(!el('intake-footer').inert);
+ console.log('PASS compact intake review: category control after photo, visible confirmed color, optional details, reserved guarded save renderer, photo fallback disclosure and inert footer; draft/data unchanged.');
  // Supply bounded synthetic pixel buffers directly (no browser decoding).
  actions.formRole('top');await intakePhoto(image);
  assert(markup.includes('openColorSampler'));

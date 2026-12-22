@@ -2,7 +2,7 @@
  * source tests. Never searches a closed/inert sheet for an action. */
 (function(root){
 'use strict';
-const scopes=['header','main','nav','toast'];
+const scopes=['header','main','nav','toast','intake-footer'];
 function visible(node){
  if(!node||node.isConnected===false||node.disabled||node.hidden||node.inert||node.closest?.('[hidden],[inert],[aria-hidden="true"]'))return false;
  if(node.getClientRects&&node.getClientRects().length===0)return false;
