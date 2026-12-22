@@ -1,3 +1,8 @@
+# Phase 2 local fashion recognition evaluation (December 22, 2026)
+- Isolated pinned FashionCLIP quantized vision/text encoders and fixed prompt bank; actual local CPU and single-thread Node WASM vision inference. All 84 non-private catalog cells ranked: 76/84 first, 84/84 top three; 21 close margins, illustrated sleeves 13/13 and collars 10/13 first. Not real-photo accuracy or phone performance.
+- Role/view/field frozen calibration versus disjoint holdout protocol, duplicate identity/exact-byte protection, label coverage, explicit unknown/margin abstention, private aggregate evidence, no model or bank in production. Research appearance prompts do not infer fibers/wash process.
+- Docs/98; source 44/44 commands / 170 PASS lines, unchanged PWA 8c694231b2cbbd1a80d6. Local browser installation HTTP 403; previous hosted run 51179787448 failed all three jobs. Owner persistence blocker open; no release.
+
 # Phase 2 compact intake review (December 22, 2026)
 - Group photo preview and preparation actions; a compact category select after photo acceptance, confirmed color swatch with Change color, garment type/hint, and one disclosure for fit, occasions, attributes and visual matching. Photo options exposes retake/replacement, with mandatory quality and refusal review outside it. Confirmed sleeve hint no longer opens advanced fields.
 - Reserved nonoverlapping bottom Save/Save & add another row, required-field/quality reasons, modal inertness, stable focus keys, narrow-width reflow; unchanged canonical save guard and photo/history/storage semantics.

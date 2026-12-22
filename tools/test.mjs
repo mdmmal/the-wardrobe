@@ -13,7 +13,7 @@ const app = [
   'art-offline-test.cjs', 'style-rules-test.cjs', 'feedback-test.cjs', 'style-evidence-audit-test.cjs',
   'shop-test.cjs', 'order-planner-test.cjs', 'order-planner-audit-test.cjs',
   'pwa-test.cjs', 'pwa-client-test.cjs', 'integration-test.cjs',
-  'browser-runner-test.cjs',
+  'browser-runner-test.cjs', 'vision-lab/attribute-eval-test.cjs',
 ];
 const scope = process.argv[2] || 'all';
 if (!['all','design','pilot','app'].includes(scope) || process.argv.length > 3) {
