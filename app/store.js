@@ -250,6 +250,84 @@ async function verifySavedPhotos(expected,actual,{timeout=5000}={}){
   pairs.add(y);
  }
 }
+// Explicit, bounded collection of old, unreachable payloads. Recovery
+// manifests are roots even when their bytes are damaged or missing.
+const cleanupKey=/^wardrobe-photo-(0|[1-9][0-9]{0,15})-(0|[1-9][0-9]{0,5})$/;
+const recoveryKey=/^wardrobe-recovery-(0|[1-9][0-9]{0,15})$/;
+const cleanupError=()=>Error('Unused photo storage could not be safely reviewed. No photos were removed.');
+function recoveryRoots(raw,revision){
+ if(!binaryHeader(raw)||raw.revision!==revision)throw cleanupError();
+ if(raw.version===BINARY_RECORD){check(raw);return [];}
+ const table=manifestEntries(raw),used=new Set();
+ for(const [g,k] of photoSlots(raw.data)){
+  const ref=g[k];if(ref===null)continue;
+  if(!ref||Object.keys(ref).join(',')!=='photoRef'||!Number.isSafeInteger(ref.photoRef)||ref.photoRef<0||ref.photoRef>=table.length)throw cleanupError();
+  used.add(ref.photoRef);
+ }
+ if(used.size!==table.length)throw cleanupError();
+ return table.map(p=>p.key);
+}
+function scanCleanup(db,prior,approved){
+ return new Promise((resolve,reject)=>{
+  let tx,output,problem;
+  try{
+   tx=db.transaction('state',approved?'readwrite':'readonly');
+   const store=tx.objectStore('state'),abort=e=>{problem=e;tx.abort();};
+   const request=(req,fn)=>{
+    req.onerror=()=>{problem=req.error;};
+    req.onsuccess=()=>{try{fn(req.result);}catch(e){abort(e);}};
+   };
+   const each=(list,fn,done)=>{let i=0;const next=()=>i===list.length?done():fn(list[i++],next);next();};
+   tx.oncomplete=()=>resolve(output);
+   tx.onabort=()=>reject(storageFailure(problem||tx.error));
+   tx.onerror=()=>{};
+   request(store.getAllKeys(undefined,10001),keys=>{
+    if(keys.length>10000||!keys.includes(KEY))throw cleanupError();
+    const photos=[],recoveries=[];
+    for(const key of keys){
+     if(key===KEY)continue;
+     if(typeof key!=='string')throw cleanupError();
+     const p=cleanupKey.exec(key),r=recoveryKey.exec(key);
+     if(p&&Number.isSafeInteger(+p[1])&&+p[1]<=prior.record.revision)photos.push(key);
+     else if(r&&Number.isSafeInteger(+r[1])&&+r[1]<prior.record.revision)recoveries.push([key,+r[1]]);
+     else throw cleanupError();
+    }
+    if(recoveries.length>32)throw cleanupError();
+    request(store.get(KEY),raw=>{
+     if(raw?.version!==SEPARATE_RECORD||JSON.stringify(raw)!==JSON.stringify(prior.record))throw conflict();
+     const entries=manifestEntries(raw),protectedKeys=new Set(entries.map(p=>p.key));
+     each(entries,(p,next)=>request(store.get(p.key),bytes=>{
+      if(!(bytes instanceof ArrayBuffer)||!bytesEqual(bytes,prior.payloads.get(p.key)))throw photoError();
+      next();
+     }),()=>each(recoveries,([key,revision],next)=>request(store.get(key),recovery=>{
+      for(const key of recoveryRoots(recovery,revision))protectedKeys.add(key);
+      next();
+     }),()=>{
+      const possible=photos.filter(key=>!protectedKeys.has(key)&&+cleanupKey.exec(key)[1]<raw.revision).sort();
+      const plan={revision:raw.revision,recoveryCount:recoveries.length,candidates:[],bytes:0,more:false};
+      let i=0;
+      const complete=()=>{
+       if(approved&&JSON.stringify(plan)!==JSON.stringify(approved))throw Error('Unused photo storage changed. Review it again before removing anything.');
+       output=plan;
+       if(approved)each(plan.candidates,(entry,next)=>request(store.delete(entry.key),next),()=>{});
+      };
+      const next=()=>{
+       if(i===possible.length){complete();return;}
+       if(plan.candidates.length===64){plan.more=true;complete();return;}
+       const key=possible[i++];
+       request(store.get(key),bytes=>{
+        if(!(bytes instanceof ArrayBuffer)||!validSize(bytes.byteLength))throw cleanupError();
+        if(plan.bytes+bytes.byteLength>64*1024*1024){plan.more=true;complete();return;}
+        plan.candidates.push({key,size:bytes.byteLength});plan.bytes+=bytes.byteLength;next();
+       });
+      };
+      next();
+     }));
+    });
+   });
+  }catch(e){if(tx){problem=e;tx.abort();}else reject(storageFailure(e));}
+ });
+}
 function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=>{}}={}){
  return new Promise((resolve,reject)=>{
   if(!factory){reject(Error('Local browser storage is unavailable.'));return;}
@@ -269,7 +347,7 @@ function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=
    if(done){db.close();return;}
    done=true;clearTimeout(timer);
    db.onversionchange=()=>{db.close();onVersionChange();};
-   const owned=new WeakSet();let writeBlocked=false,preparedRecovery=null,recovering=false,recoverySequence=0;
+   const owned=new WeakSet();let writeBlocked=false,preparedRecovery=null,recovering=false,recoverySequence=0,preparedCleanup=null,cleanupSequence=0,cleaning=false;
    async function finishCommit(committed){
     // Preserve detached session copies, even if post-commit readback fails.
     try{
@@ -280,15 +358,37 @@ function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=
     }catch(e){writeBlocked=true;return {...committed,photoVerificationFailed:true};}
    }
    resolve({
-    close:()=>{recoverySequence++;preparedRecovery=null;db.close();},
+    close:()=>{recoverySequence++;cleanupSequence++;preparedRecovery=null;preparedCleanup=null;db.close();},
     load:async()=>{const {record:raw,payloads}=await transaction(db,'readonly',null),r=await verifyRecord(raw,payloads);if(raw.version>=BINARY_RECORD){for(const [g,k] of photoSlots(r.data))if(g[k]!==null)owned.add(g[k]);return r;}return {...r,data:await materialize(r.data,owned,{strict:false})};},
     auditPhotos:async options=>{
      const P=root.WardrobePhotoInput||(typeof require==='function'?require('./photo-input.js'):null);
      const r=await P.runPhotoTask(async()=>readVerified(db),options);
      return {revision:r.revision,...await inspectPhotos(r.data,options)};
     },
+    prepareCleanup:async expected=>{
+     if(writeBlocked||recovering||cleaning)throw cleanupError();
+     preparedCleanup=null;const sequence=++cleanupSequence;
+     const prior=await transaction(db,'readonly',null),logical=await verifyRecord(prior.record,prior.payloads);
+     if(logical.version!==SEPARATE_RECORD||logical.revision!==expected)throw cleanupError();
+     const plan=await scanCleanup(db,prior);
+     if(sequence!==cleanupSequence)throw Error('Storage review cancelled.');
+     const ticket=Object.freeze({revision:plan.revision,count:plan.candidates.length,bytes:plan.bytes,more:plan.more,recoveryCount:plan.recoveryCount});
+     preparedCleanup={ticket,plan};return ticket;
+    },
+    cancelCleanup:()=>{cleanupSequence++;preparedCleanup=null;},
+    cleanup:async ticket=>{
+     if(writeBlocked||recovering||cleaning||preparedCleanup?.ticket!==ticket||!ticket?.count)throw Error('Review unused photo storage before confirming removal.');
+     cleaning=true;const {plan}=preparedCleanup;preparedCleanup=null;cleanupSequence++;
+     try{
+      const prior=await transaction(db,'readonly',null),logical=await verifyRecord(prior.record,prior.payloads);
+      if(logical.version!==SEPARATE_RECORD||logical.revision!==ticket.revision)throw conflict();
+      await scanCleanup(db,prior,plan);
+      const verified=await finishCommit(logical);
+      return {count:ticket.count,bytes:ticket.bytes,more:ticket.more,photoVerificationFailed:!!verified.photoVerificationFailed};
+     }finally{cleaning=false;}
+    },
     prepareRecovery:async(file,options={})=>{
-     if(writeBlocked||recovering)throw Error('Export your current session backup and reload before recovery.');
+     if(writeBlocked||recovering||cleaning)throw Error('Export your current session backup and reload before recovery.');
      preparedRecovery=null;const sequence=++recoverySequence;
      const revision=await damagedRevision(db);
      const K=root.WardrobeCompactBackup||(typeof require==='function'?require('./compact-backup.js'):null);
@@ -305,7 +405,7 @@ function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=
     },
     cancelRecovery:ticket=>{if(preparedRecovery?.ticket===ticket)preparedRecovery=null;},
     recover:async ticket=>{
-     if(writeBlocked||recovering||!preparedRecovery||preparedRecovery.ticket!==ticket)throw Error('Recovery requires a freshly validated backup and explicit confirmation.');
+     if(writeBlocked||recovering||cleaning||!preparedRecovery||preparedRecovery.ticket!==ticket)throw Error('Recovery requires a freshly validated backup and explicit confirmation.');
      recovering=true;
      try{
       const {data}=preparedRecovery,expected=ticket.revision;
@@ -320,7 +420,7 @@ function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=
      }finally{recovering=false;}
     },
     save:async(expected,data,{requiresCompact=false}={})=>{
-     if(recovering)throw Error('Recovery is in progress. No changes saved.');
+     if(recovering||cleaning)throw Error('Storage maintenance is in progress. No changes saved.');
      if(writeBlocked)throw Object.assign(Error('Writes paused because the last saved photos could not be verified. Export the current private backup before further changes.'),{code:'photo-save-unverified'});
      W.validate(data);
      // Validate the current durable manifest and payloads before replacing it.

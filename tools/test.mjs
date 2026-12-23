@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const app = [
-  'test.cjs', 'storage-resilience-test.cjs', 'storage-health-test.cjs', 'release-compat-test.cjs',
+  'test.cjs', 'storage-resilience-test.cjs', 'storage-retention-test.cjs', 'storage-health-test.cjs', 'release-compat-test.cjs',
   'qa/compact-backup-test.cjs', 'compact-capacity-test.cjs', 'focus-policy-test.cjs', 'photo-input-test.cjs', 'photo-lifetime-test.cjs',
   'photo-prep-test.cjs', 'photo-editor-geometry-test.cjs', 'vision-record-test.cjs', 'vision-crop-region-test.cjs', 'vision-mask-quality-test.cjs', 'vision-fallback-test.cjs', 'auto-prep-test.cjs', 'presentation-test.cjs', 'shape-suggest-test.cjs', 'photo-crop-test.cjs', 'capture-guide-test.cjs', 'capture-quality-test.cjs',
   'photo-isolation-test.cjs', 'photo-quality-review.cjs', 'color-sample-test.cjs',

@@ -534,6 +534,22 @@ const run=vm.runInNewContext(source+`
   }finally{URL.createObjectURL=originalURL;document.createElement=oldCreate;document.body.append=oldAppend;}
  }finally{LocalStore.open=oldOpen;store=activeStore;record=activeRecord;storageWarning='';storageStatus='ready';state.mode=activeMode;syncOwned(record.data);}
  console.log('PASS: actual cold-recovery UI permits only explicit validated confirmation, cancels safely, keeps damaged status on refusal, and exports retained session bytes without reading failed storage.');
+ {
+ const maintenanceStore=store,maintenanceRecord=record;
+ const cleanupPlan=Object.freeze({revision:record.revision,count:2,bytes:2500,more:false,recoveryCount:1});
+ let reviewed=0,removed=0,cancelled=0;
+ try{
+  store={prepareCleanup:async rev=>{assert.equal(rev,cleanupPlan.revision);reviewed++;return cleanupPlan;},cancelCleanup:()=>cancelled++,cleanup:async t=>{assert.equal(t,cleanupPlan);removed++;return {count:2,bytes:2500,more:false,photoVerificationFailed:removed===2};}};
+  record={...record,version:7};
+  await actions.reviewPhotoCleanup();assert.equal(reviewed,1);assert.equal(removed,0);assert(el('cleanup-status').innerHTML.includes('Remove unused photo copies'));
+  closeSheet();assert(cancelled>0);await actions.confirmPhotoCleanup();assert.equal(removed,0);
+  await actions.reviewPhotoCleanup();await actions.confirmPhotoCleanup();assert.equal(removed,1);assert.match(el('cleanup-status').textContent,/Retained photo bytes verified/);assert.equal(record.revision,cleanupPlan.revision);
+  closeSheet();await actions.reviewPhotoCleanup();await actions.confirmPhotoCleanup();assert.equal(removed,2);assert.equal(storageWarning,unverifiedPhotoMessage);
+  assert.match(el('cleanup-status').textContent,/Writes are paused/);closeSheet();
+  await actions.reviewPhotoCleanup();assert.equal(reviewed,3);
+ }finally{store=maintenanceStore;record=maintenanceRecord;storageWarning='';}
+ }
+ console.log('PASS: actual maintenance UI reviews without deletion, requires fresh explicit confirmation, retains revision, and blocks maintenance after failed readback.');
  console.log('PASS: integrated action workflow: photo intake, styling/lock/tuck/belt, unsupported art, revision-aware undo, save/wear/photo history, shop/sample isolation, failed save, backup/restore and archive/no-match.');
 })()
 `,{...context,listeners});

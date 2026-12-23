@@ -285,6 +285,18 @@
   ok(forward.version===7&&forward.revision===legacy.revision+1&&newManifest.photoPayloads.every(p=>!('bytes' in p)),'explicit native marker-6 edit migrates to a separate-photo manifest');
   await LocalStore.verifySavedPhotos({...legacy,version:7,revision:forward.revision},forward);
   ok(await bytes(new Blob([await raw(damageKey)]))===damagedBytes,'migration retains the earlier quarantined payload');
+  // The dedicated maintenance page must not delete anything until approval.
+  settings();click('reviewPhotoCleanup');
+  await wait(()=>b('confirmPhotoCleanup'),'unused photo review');
+  const oldUnreferenced=goodManifest.photoPayloads[0].key;
+  ok(!!(await raw(oldUnreferenced))&&JSON.stringify(await raw())===JSON.stringify(newManifest),'native cleanup review is read-only');
+  click('close');ok(!!(await raw(oldUnreferenced)),'cancel cleanup leaves unused copies untouched');
+  settings();click('reviewPhotoCleanup');await wait(()=>b('confirmPhotoCleanup'),'fresh unused review');
+  click('confirmPhotoCleanup');await idle();
+  ok(sheet().includes('Retained photo bytes verified')&&!(await raw(oldUnreferenced)),'explicit native cleanup removes only reviewed old unused copies');
+  ok(JSON.stringify(await raw())===JSON.stringify(newManifest)&&await bytes(new Blob([await raw(damageKey)]))===damagedBytes&&!!(await raw('wardrobe-recovery-'+recoveryRev)),'native cleanup leaves manifest and damaged recovery root intact');
+  await open();await LocalStore.verifySavedPhotos(forward,await read());
+  ok(true,'cold native reopen after cleanup preserves exact active and historical photo bytes');
   log('ALL LOOKS & BACKUP UI CHECKS PASSED');
  }catch(e){log('FAIL '+e.stack);}
  finally{log(navigator.userAgent);document.querySelector('#cleanup').onclick=()=>{frame.src='about:blank';setTimeout(()=>{indexedDB.deleteDatabase(name);log('Disposed synthetic QA workspace.');},300);};}

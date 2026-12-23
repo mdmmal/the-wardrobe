@@ -7,11 +7,13 @@ function fakeFactory(initial,initialPayloads=new Map()){
   const req={result:{close(){closes++;},transaction(_name,mode){
    if(mode==='readwrite'&&beforeWrite){const hook=beforeWrite;beforeWrite=null;hook(records);}
    if(fault==='closed')throw Object.assign(Error('closed'),{name:'InvalidStateError'});
-   const staged=new Map();let pending=0,completed=false;
+   const staged=new Map(),deleted=new Set();let pending=0,completed=false;
    const tx={error:null,aborted:false,abort(){if(tx.aborted)return;tx.aborted=true;queueMicrotask(()=>tx.onabort?.());}};
    const finish=()=>{
     if(pending||completed||tx.aborted)return;
     completed=true;
+    for(const key of deleted)records.delete(key);
+    if(fault==='read-error-after-delete'&&deleted.size)fault='read-error';
     for(const [key,value] of staged)records.set(key,value);
     if(fault==='corrupt-after-put'&&staged.has('wardrobe')){
      const raw=records.get('wardrobe'),p=raw.photoPayloads[raw.data.items[1].photo.photoRef];
@@ -29,6 +31,15 @@ function fakeFactory(initial,initialPayloads=new Map()){
     get(key='wardrobe'){return event(r=>{
      if(fault==='read-error'||(fault==='payload-read-error'&&key.startsWith('wardrobe-photo-'))){error(r,'Error','read failed');return;}
      r.result=structuredClone(staged.has(key)?staged.get(key):records.get(key));r.onsuccess?.();
+    });},
+    getAllKeys(_query,limit){return event(r=>{
+     if(fault==='key-read-error'){error(r,'Error','key scan failed');return;}
+     r.result=[...new Set([...records.keys(),...staged.keys()])].filter(k=>!deleted.has(k)).slice(0,limit);r.onsuccess?.();
+    });},
+    delete(key){assert.equal(mode,'readwrite');requests.push({key,kind:'delete'});return event(r=>{
+     if(fault==='delete-error'){error(r,'Error','delete failed');return;}
+     deleted.add(key);r.onsuccess?.();
+     if(fault==='abort-after-delete'){tx.error=Error('interrupted cleanup');tx.abort();}
     });},
     add(value,key){
      assert.equal(mode,'readwrite');const isPhoto=key.startsWith('wardrobe-photo-');

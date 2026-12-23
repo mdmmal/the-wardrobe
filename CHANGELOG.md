@@ -1,3 +1,7 @@
+# Phase 8 explicit photo retention candidate (December 22, 2026)
+- Healthy marker-7 settings review proposes only old payloads unreachable from current, archived, prepared, saved/worn and quarantined records. Explicit single-use confirmation, fresh exact-byte and revision validation, atomic root recheck and bounded deletion; no automatic garbage collection or manifest change. Uncertain post-cleanup readback pauses writes.
+- Docs/103; 45/45 source commands / 188 PASS lines including pinned prior reader, build ab993d00f7d95e537edc. Fault-injected and action-handler tests pass; native cleanup scenario staged, previous hosted run failed, physical device gate open. No publication.
+
 # Phase 8 immutable photo payload candidate (December 22, 2026)
 - Sticky marker 7 separates exact ArrayBuffer payloads from wardrobe metadata, using immutable revision-scoped keys in the same IndexedDB object store. Atomic add + manifest commit, exact reusable payload validation, revision fence, explicit migration from markers 1–6 and guarded marker-6/7 recovery preserve earlier raw records and payloads. Backup formats unchanged.
 - Same five-distinct-photo fixture inserts 3,706 photo bytes once, then twelve metadata-only edits submit zero photo bytes versus 44,472 before; genuinely new photo inserts only its bytes. No physical disk or performance measurement. No automatic garbage collection; storage growth and retention policy remain open.
