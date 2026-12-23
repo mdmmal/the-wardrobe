@@ -233,7 +233,7 @@
   ok(large.worn.length>0&&large.worn.length<99&&WardrobeBackup.estimate(large)<=WardrobeBackup.CAP,'fixture approaches old JSON cap without exceeding it');
   await mutate(d=>Object.assign(d,large));await open();
   const beforeCapacity=await read();click('wear');await idle();const crossed=await read();
-  ok(crossed.revision===beforeCapacity.revision+1&&crossed.data.worn.length===large.worn.length+1&&crossed.version===6&&WardrobeBackup.estimate(crossed.data)>WardrobeBackup.CAP,'actual wear crosses legacy capacity only with sticky binary record and compact guard');
+  ok(crossed.revision===beforeCapacity.revision+1&&crossed.data.worn.length===large.worn.length+1&&crossed.version===7&&WardrobeBackup.estimate(crossed.data)>WardrobeBackup.CAP,'actual wear crosses legacy capacity only with sticky separate-photo record and compact guard');
   settings();ok(sheet().includes('compact backup required'),'settings discloses when the legacy JSON budget is exceeded');
   downloaded=null;doc().addEventListener('click',capture,true);click('exportBackup');await idle();await wait(()=>downloaded,'automatic compact download');
   const automatic=await downloaded;doc().removeEventListener('click',capture,true);
@@ -248,8 +248,8 @@
   await file(automatic,'backup-input','capacity.wardrobe-backup');
   ok(sheet().includes('Replace your local closet?')&&(await read()).revision===crossed.revision,'compact restore validates before replacement');
   click('confirmRestore');await idle();await open();const restored=await read();
-  ok(restored.version===6&&restored.data.worn.length===crossed.data.worn.length&&restored.data.worn[0].id===crossed.data.worn[0].id,'actual compact restore persists full history and binary fence through restart');
-  await mutate(d=>Object.assign(d,Wardrobe.empty()));await open();ok((await read()).version===6,'native IndexedDB never demotes v6 even after reducing collection');
+  ok(restored.version===7&&restored.data.worn.length===crossed.data.worn.length&&restored.data.worn[0].id===crossed.data.worn[0].id,'actual compact restore persists full history and binary fence through restart');
+  await mutate(d=>Object.assign(d,Wardrobe.empty()));await open();ok((await read()).version===7,'native IndexedDB never demotes v7 even after reducing collection');
   // Corrupt only this disposable QA database, using native IndexedDB and
   // independent raw probes. The active record must never disappear on cancel.
   await mutate(d=>Object.assign(d,decoded));
@@ -257,20 +257,34 @@
    const db=await new Promise((resolve,reject)=>{const q=indexedDB.open(name,1);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});
    try{return await new Promise((resolve,reject)=>{
     const tx=db.transaction('state',damage?'readwrite':'readonly'),os=tx.objectStore('state'),q=os.get(key);let value;
-    q.onsuccess=()=>{value=q.result;if(damage){new Uint8Array(value.photoPayloads[0].bytes)[0]^=255;os.put(value,key);}};
+    q.onsuccess=()=>{value=q.result;if(damage){new Uint8Array(value)[0]^=255;os.put(value,key);}};
     tx.oncomplete=()=>resolve(value);tx.onabort=()=>reject(tx.error);
    });}finally{db.close();}
   };
-  const damaged=await raw('wardrobe',true),recoveryRev=damaged.revision,damagedBytes=await bytes(new Blob([damaged.photoPayloads[0].bytes]));
+  const damaged=await raw(),recoveryRev=damaged.revision,damageKey=damaged.photoPayloads[0].key,damagedBytes=await bytes(new Blob([await raw(damageKey,true)]));
   await open();ok(main().includes('Recover from private backup')&&main().includes('integrity check'),'cold native photo integrity failure exposes guarded recovery, not a reset');
   click('settings');ok(sheet().includes('Choose recovery backup')&&!b('exportBackup'),'recovery offers a separate backup, not an invalid export');
   await file(backup,'backup-input','recovery.json');ok(sheet().includes('Recover your local closet?')&&(await raw()).revision===recoveryRev,'validated recovery confirmation does not write');
   click('close');ok(!(await raw('wardrobe-recovery-'+recoveryRev))&&(await raw()).revision===recoveryRev,'cancel retains damaged active record without quarantine write');
   settings();await file(backup,'backup-input','recovery.json');click('confirmRestore');await idle();await open();
   const repaired=await read(),held=await raw('wardrobe-recovery-'+recoveryRev);
-  ok(repaired.revision===recoveryRev+1&&held.revision===recoveryRev&&await bytes(new Blob([held.photoPayloads[0].bytes]))===damagedBytes,'confirmed native recovery keeps exact damaged record and advances active revision');
+  ok(repaired.revision===recoveryRev+1&&held.revision===recoveryRev&&held.photoPayloads[0].key===damageKey&&await bytes(new Blob([await raw(damageKey)]))===damagedBytes,'confirmed native recovery keeps exact damaged record and advances active revision');
   ok(JSON.stringify(held.data)===JSON.stringify(damaged.data)&&repaired.data.items.length===decoded.items.length&&repaired.data.looks.length===decoded.looks.length&&repaired.data.worn.length===decoded.worn.length,'recovery retains prior metadata and restores full backup history');
   for(let i=0;i<decoded.items.length;i++)ok(await sha(repaired.data.items[i].photo)===await sha(decoded.items[i].photo),'recovered exact original '+i);
+  // Construct a disposable marker-6 fixture using the exact recovered
+  // bytes. This exercises native migration, not an actual old release shell.
+  const goodManifest=await raw(),inline={...goodManifest,version:6,photoPayloads:await Promise.all(goodManifest.photoPayloads.map(async p=>({mime:p.mime,sha:p.sha,bytes:await raw(p.key)})))};
+  frame.src='about:blank';await pause(100);
+  const fixtureDb=await new Promise((resolve,reject)=>{const q=indexedDB.open(name,1);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});
+  try{await new Promise((resolve,reject)=>{const tx=fixtureDb.transaction('state','readwrite');tx.objectStore('state').put(inline,'wardrobe');tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error);});}finally{fixtureDb.close();}
+  await open();const legacy=await read();
+  ok(legacy.version===6&&(await raw()).version===6&&legacy.revision===repaired.revision,'native marker-6 fixture cold opens without an automatic migration');
+  await LocalStore.verifySavedPhotos({...repaired,version:6},legacy);
+  await mutate(data=>{data.items[0].name='Synthetic migration metadata edit';});
+  await open();const forward=await read(),newManifest=await raw();
+  ok(forward.version===7&&forward.revision===legacy.revision+1&&newManifest.photoPayloads.every(p=>!('bytes' in p)),'explicit native marker-6 edit migrates to a separate-photo manifest');
+  await LocalStore.verifySavedPhotos({...legacy,version:7,revision:forward.revision},forward);
+  ok(await bytes(new Blob([await raw(damageKey)]))===damagedBytes,'migration retains the earlier quarantined payload');
   log('ALL LOOKS & BACKUP UI CHECKS PASSED');
  }catch(e){log('FAIL '+e.stack);}
  finally{log(navigator.userAgent);document.querySelector('#cleanup').onclick=()=>{frame.src='about:blank';setTimeout(()=>{indexedDB.deleteDatabase(name);log('Disposed synthetic QA workspace.');},300);};}

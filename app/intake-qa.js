@@ -300,9 +300,14 @@
   ok(d.items.length===8&&d.items.every(g=>g.provenance==='owned'&&g.asset===null&&g.photo instanceof Blob),'eight synthetic garments saved, no inferred equivalents');
   ok(await bytes(find(d,'QA cream tee').photo)===await bytes(fixture),'original photo bytes preserved');
   ok(find(d,'QA cream tee').photoView?.edges[2]===8&&find(d,'QA cream tee').photoView.background==='plain-border-v1'&&find(d,'QA cream tee').photoView.image.type==='image/png','prepared derivative persisted separately from original');
-  const durableRecord=await new Promise((resolve,reject)=>{const req=indexedDB.open(name,1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result,tx=db.transaction('state','readonly'),get=tx.objectStore('state').get('wardrobe');get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close();};});
+  const durableProbe=async()=>await new Promise((resolve,reject)=>{const req=indexedDB.open(name,1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{
+   const db=req.result,tx=db.transaction('state','readonly'),os=tx.objectStore('state'),q=os.get('wardrobe'),payloads=[];let manifest;
+   q.onsuccess=()=>{manifest=q.result;for(const p of manifest.photoPayloads){const get=os.get(p.key);get.onsuccess=()=>payloads.push({key:p.key,bytes:get.result,size:p.size});}};
+   tx.oncomplete=()=>{db.close();resolve({manifest,payloads});};tx.onabort=()=>{db.close();reject(tx.error);};
+  };});
+  const {manifest:durableRecord,payloads}=await durableProbe();
   const noBlob=v=>!(v instanceof Blob)&&(!v||typeof v!=='object'||v instanceof ArrayBuffer||Object.values(v).every(noBlob));
-  ok(record.version===6&&durableRecord.version===6&&durableRecord.photoPayloads.length>0&&durableRecord.photoPayloads.every(p=>p.bytes instanceof ArrayBuffer)&&noBlob(durableRecord),'prepared photos commit a raw ArrayBuffer table with no Blob handles and no IndexedDB version change');
+  ok(record.version===7&&durableRecord.version===7&&payloads.length>0&&payloads.length===durableRecord.photoPayloads.length&&durableRecord.photoPayloads.every(p=>!('bytes' in p))&&payloads.every(p=>p.bytes instanceof ArrayBuffer&&p.bytes.byteLength===p.size)&&noBlob(durableRecord),'prepared photos commit separate exact ArrayBuffer keys and a metadata-only manifest with no Blob handles or IndexedDB version change');
   ok(find(d,'QA cream tee').cut==='boxy'&&find(d,'QA cream tee').lanes.includes('everyday'),'optional fit and occasion retained');
   frame.contentWindow.location.reload();await pause(350);await waitReady();click('nav','Closet');
   ok(main().includes('8 active')&&doc().querySelectorAll('.tile').length===8,'same-origin reload repopulates eight real-mode cards');
@@ -376,12 +381,14 @@
    const photo=async g=>[g.id,g.photo&&await bytes(g.photo),g.photoView&&await bytes(g.photoView.image)];
    return JSON.stringify([await Promise.all(d.items.map(photo)),await Promise.all([...d.looks,...d.worn].map(async l=>[l.id,l.photo&&await bytes(l.photo),await Promise.all(l.items.map(photo))]))]);
   };
-  const beforeMedia=await allMedia(d);
+  const beforeMedia=await allMedia(d),beforeRaw=await durableProbe();
   ok(await decodeCloset(),'all eight closet photos decode before unrelated metadata edit');
   const urlsBefore=[...doc().querySelectorAll('.tile img')].map(im=>im.src);
   click('item',top.id);click('editPiece',top.id);changeRole('layer');click('savePiece');await idle();
   ok(await decodeCloset()&&JSON.stringify([...doc().querySelectorAll('.tile img')].map(im=>im.src))===JSON.stringify(urlsBefore),'metadata-only edit retains live preview URLs and all eight images decode');
   ok(await allMedia((await read()).data)===beforeMedia,'independent native read after metadata-only edit preserves every original, derivative and historical photo byte');
+  const afterRaw=await durableProbe();
+  ok(JSON.stringify(afterRaw.manifest.photoPayloads)===JSON.stringify(beforeRaw.manifest.photoPayloads),'metadata-only edit retains the same immutable photo keys');
   click('nav','Style');ok(button('piece','top').getAttribute('aria-label').includes('empty'),'category change clears invalid selected slot and lock');
   click('nav','Closet');ok(await decodeCloset(),'Style-to-Closet navigation retains all eight image previews');
   const priorAudit=await read();

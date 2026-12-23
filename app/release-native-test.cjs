@@ -68,9 +68,10 @@ async function main(){
   // Compare all ordered metadata and full SHA-256 of every Blob, not display names.
   const raw=()=>probe.evaluate(async()=>{
    const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('wardrobe-v1-local',1);r.onupgradeneeded=()=>{r.transaction.abort();reject(Error('Unexpected missing database'));};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
-   let value;try{value=await new Promise((resolve,reject)=>{const tx=db.transaction('state','readonly'),r=tx.objectStore('state').get('wardrobe');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}finally{db.close();}
+   let value;try{value=await new Promise((resolve,reject)=>{const tx=db.transaction('state','readonly'),os=tx.objectStore('state'),q=os.get('wardrobe');let raw;
+    q.onsuccess=()=>{raw=q.result;if(raw.version===7)for(const p of raw.photoPayloads){const r=os.get(p.key);r.onsuccess=()=>{p.bytes=r.result;};}};tx.oncomplete=()=>resolve(raw);tx.onabort=()=>reject(tx.error);});}finally{db.close();}
    const walk=async v=>{if(v instanceof Blob)return {blobType:v.type,bytes:v.size,sha256:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await v.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('')};if(Array.isArray(v))return Promise.all(v.map(walk));if(v&&typeof v==='object'){const result={};for(const k of Object.keys(v).sort())result[k]=await walk(v[k]);return result;}return v;};
-   if(value.version===6){
+   if([6,7].includes(value.version)){
     const table=value.photoPayloads;
     const blobs=await Promise.all(table.map(async p=>{if(!(p.bytes instanceof ArrayBuffer))throw Error('Raw photo is not an ArrayBuffer');const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',p.bytes)),n=>n.toString(16).padStart(2,'0')).join('');if(hash!==p.sha)throw Error('Raw photo digest mismatch');return new Blob([p.bytes],{type:p.mime});}));
     function expand(x){if(x&&typeof x==='object'){if(Object.keys(x).join(',')==='photoRef'){if(!Number.isSafeInteger(x.photoRef)||!blobs[x.photoRef])throw Error('Invalid raw photo reference');return blobs[x.photoRef];}if(x instanceof Blob)throw Error('Unexpected raw Blob');if(Array.isArray(x))return x.map(expand);return Object.fromEntries(Object.entries(x).map(([k,v])=>[k,expand(v)]));}return x;}
@@ -173,9 +174,9 @@ async function main(){
   await close();server.block(true);await context.setOffline(true);
   const transport=await probe.evaluate(async()=>{try{await fetch('/probe',{cache:'no-store',signal:AbortSignal.timeout(4000)});return true;}catch{return false;}});assert(!transport);
   await open(current.build,true);await idle();await click('rateSuggestion');await app.locator('#feedback-reason').fill('Synthetic recovery rehearsal');await click('saveFeedbackRating','wearable');await app.waitForFunction(()=>document.getElementById('toast').textContent.includes('Rating recorded privately.'));
-  const protectedRecord=await raw();assert.equal(protectedRecord.version,6);assert.equal(protectedRecord.revision,baseline.revision+1);assert.equal(protectedRecord.data.feedback.ratings[0].verdict,'wearable');
+  const protectedRecord=await raw();assert.equal(protectedRecord.version,7);assert.equal(protectedRecord.revision,baseline.revision+1);assert.equal(protectedRecord.data.feedback.ratings[0].verdict,'wearable');
   for(const k of ['items','looks','worn'])assert.deepEqual(protectedRecord.data[k],baseline.data[k],k);
-  pass('cold offline actual current shell writes sticky marker 6 via rating UI, preserving every prior photo byte and history field');
+  pass('cold offline actual current shell writes sticky marker 7 via rating UI, preserving every prior photo byte and history field');
   stage='reconnect and intentionally stage old release only on disposable profile';
   server.block(false);await context.setOffline(false);server.select(prior);
   // Reopen online with current worker, explicit old staging; avoid race with
@@ -195,10 +196,10 @@ async function main(){
   pass('forward-compatible exact bundle recovers full record and visible rating after rejected older rollback');
   stage='explicit clear retains sticky rollback fence';
   await click('feedbackLog');await click('clearFeedbackAsk');await click('clearFeedback');await app.waitForFunction(()=>document.getElementById('toast').textContent.includes('Feedback cleared.'));
-  const cleared=await raw();assert.equal(cleared.version,6);assert.equal(cleared.revision,protectedRecord.revision+1);assert.equal(cleared.data.feedback,undefined);
+  const cleared=await raw();assert.equal(cleared.version,7);assert.equal(cleared.revision,protectedRecord.revision+1);assert.equal(cleared.data.feedback,undefined);
   for(const k of ['items','looks','worn'])assert.deepEqual(cleared.data[k],baseline.data[k],k);
   await close();await open(current.build);assert.deepEqual(await raw(),cleared);
-  assert.equal(report.errors.length,0,report.errors.join('; '));pass('explicit clear and cold reopen retain marker 6 and all original bytes/history; no uncaught page errors');
+  assert.equal(report.errors.length,0,report.errors.join('; '));pass('explicit clear and cold reopen retain marker 7 and all original bytes/history; no uncaught page errors');
   report.status='pass';
  }catch(e){report.status='fail';report.stage=stage;report.failure=String(e.stack||e);console.error('FAIL '+stage+': '+e.message);process.exitCode=1;}
  finally{if(server){server.block(false);report.transport=server.counts();}await context?.close();await browser?.close();await server?.close();const dest=path.join(__dirname,v4?'qa/local/release-native-v4-upgrade.json':'qa/local/release-native.json');fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,JSON.stringify(report,null,2)+'\n');console.log('Evidence: '+dest);}

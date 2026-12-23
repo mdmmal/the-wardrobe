@@ -508,7 +508,7 @@ const run=vm.runInNewContext(source+`
   close:()=>openCloses++,
   prepareRecovery:async(file,opts)=>{prepareCalls++;assert.equal(file,backup);assert.equal(typeof opts.verify,'function');return ticket;},
   cancelRecovery:t=>{assert.equal(t,ticket);cancelCalls++;},
-  recover:async t=>{assert.equal(t,ticket);recoveryCalls++;if(failRecovery)throw Error('Quota exceeded');return {version:6,revision:56,data:structuredClone(activeRecord.data),recovered:true};}
+  recover:async t=>{assert.equal(t,ticket);recoveryCalls++;if(failRecovery)throw Error('Quota exceeded');return {version:7,revision:56,data:structuredClone(activeRecord.data),recovered:true};}
  };
  try{
   LocalStore.open=async()=>candidateStore;
