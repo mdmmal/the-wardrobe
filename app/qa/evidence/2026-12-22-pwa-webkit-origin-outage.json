@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-23T04:09:53.403Z",
+  "engine": "webkit",
+  "platform": "linux",
+  "sourceBuild": "f146ea459e56c0a2cc06",
+  "browserVersion": "26.5",
+  "binary": "Playwright-managed",
+  "selected": [
+    "pwa"
+  ],
+  "focused": true,
+  "profile": "disposable persistent per scenario",
+  "networkMode": "origin outage only",
+  "results": [
+    {
+      "id": "foundation",
+      "status": "not-run"
+    },
+    {
+      "id": "intake",
+      "status": "not-run"
+    },
+    {
+      "id": "catalog",
+      "status": "not-run"
+    },
+    {
+      "id": "construction",
+      "status": "not-run"
+    },
+    {
+      "id": "matcher",
+      "status": "not-run"
+    },
+    {
+      "id": "shop",
+      "status": "not-run"
+    },
+    {
+      "id": "looks",
+      "status": "not-run"
+    },
+    {
+      "id": "mannequin",
+      "status": "not-run"
+    },
+    {
+      "id": "art-offline",
+      "status": "not-run"
+    },
+    {
+      "id": "accessibility",
+      "status": "not-run"
+    },
+    {
+      "id": "pwa",
+      "status": "pass",
+      "checks": 11,
+      "log": "PASS secure loopback install, verified worker control and synthetic closet\nPASS cold offline navigation from worker with origin unreachable and three persisted items\nPASS offline saved and worn writes; persistent Save Undo did not block Wear\nPASS offline history survives page restart\nPASS origin reachable after reconnect\nPASS damaged cached icon detected and repaired to exact bytes\nPASS damaged offline shell shows explicit reconnect instead of executing\nPASS online exact shell recovery preserves history\nPASS updated worker waits; active and newly controlled pages retain exact old shell\nPASS new verified build activates after old clients close; closet and history unchanged\nPASS previous scoped shell removed only after activation",
+      "errors": [],
+      "transportChecks": [
+        {
+          "offline": false,
+          "received": true,
+          "status": 200,
+          "online": true
+        },
+        {
+          "offline": true,
+          "received": false,
+          "error": "TypeError",
+          "online": true
+        },
+        {
+          "offline": false,
+          "received": true,
+          "status": 200,
+          "online": true
+        },
+        {
+          "offline": true,
+          "received": false,
+          "error": "TypeError",
+          "online": true
+        },
+        {
+          "offline": false,
+          "received": true,
+          "status": 200,
+          "online": true
+        }
+      ],
+      "blockedRequests": 9
+    }
+  ],
+  "scope": "synthetic localhost; not target phone or released app"
+}

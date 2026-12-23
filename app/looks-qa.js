@@ -266,6 +266,27 @@
   click('settings');ok(sheet().includes('Choose recovery backup')&&!b('exportBackup'),'recovery offers a separate backup, not an invalid export');
   await file(backup,'backup-input','recovery.json');ok(sheet().includes('Recover your local closet?')&&(await raw()).revision===recoveryRev,'validated recovery confirmation does not write');
   click('close');ok(!(await raw('wardrobe-recovery-'+recoveryRev))&&(await raw()).revision===recoveryRev,'cancel retains damaged active record without quarantine write');
+  // Queue a real native readwrite repair immediately before the recovery
+  // transaction begins, without advancing the revision. The hook exists
+  // only in this synthetic harness and is restored even on failure.
+  const raceStore=await LocalStore.open({name});
+  const raceTicket=await raceStore.prepareRecovery(new Blob([backup],{type:backup.type}));
+  const fixedBytes=await raw(damageKey);new Uint8Array(fixedBytes)[0]^=255;
+  const originalTransaction=IDBDatabase.prototype.transaction;
+  let injected=false,refused=false;
+  try{
+   IDBDatabase.prototype.transaction=function(stores,mode,...options){
+    if(!injected&&this.name===name&&mode==='readwrite'){
+     injected=true;
+     const repair=originalTransaction.call(this,'state','readwrite');
+     repair.objectStore('state').put(fixedBytes,damageKey);
+    }
+    return originalTransaction.call(this,stores,mode,...options);
+   };
+   try{await raceStore.recover(raceTicket);}catch(e){refused=/changed/i.test(e.message);}
+  }finally{IDBDatabase.prototype.transaction=originalTransaction;raceStore.close();}
+  ok(injected&&refused&&(await read()).revision===recoveryRev&&!(await raw('wardrobe-recovery-'+recoveryRev)),'native recovery refuses repair queued immediately before write without advancing revision');
+  ok(await bytes(new Blob([await raw(damageKey,true)]))===damagedBytes,'restore synthetic corruption for ordinary recovery acceptance scenario');
   settings();await file(backup,'backup-input','recovery.json');click('confirmRestore');await idle();await open();
   const repaired=await read(),held=await raw('wardrobe-recovery-'+recoveryRev);
   ok(repaired.revision===recoveryRev+1&&held.revision===recoveryRev&&held.photoPayloads[0].key===damageKey&&await bytes(new Blob([await raw(damageKey)]))===damagedBytes,'confirmed native recovery keeps exact damaged record and advances active revision');

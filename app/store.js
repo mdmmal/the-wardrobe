@@ -143,14 +143,36 @@ async function verifyRecord(record,payloads){
 // Only a positively identified damaged, supported binary record qualifies.
  // Missing storage, unknown/later schemas, unavailable crypto and ordinary
  // transaction errors must not be treated as permission to replace a closet.
-async function damagedRevision(db,expected){
- const {record:raw,payloads}=await transaction(db,'readonly',null);
+async function damagedSnapshot(db,expected){
+ const snapshot=await transaction(db,'readonly',null),{record:raw,payloads}=snapshot;
  if(!binaryHeader(raw))throw Error('No supported damaged photo record is available for recovery. No data was reset.');
  if(expected!==undefined&&raw.revision!==expected)throw conflict();
  try{await verifyRecord(raw,payloads);}
- catch(e){if(e?.code==='photo-record-corrupt')return raw.revision;throw e;}
+ catch(e){if(e?.code==='photo-record-corrupt')return snapshot;throw e;}
  throw Error('Closet photos now pass integrity checks. Reload before making changes.');
 }
+// Compare the last verified-damaged read with the write transaction's own
+// snapshot. JSON equality alone would omit marker-6 inline ArrayBuffers.
+// Unsupported structured values or excessive nesting fail closed; no digest
+// awaits inside the native transaction and no durable format change.
+function sameStoredValue(a,b,depth=0){
+ if(Object.is(a,b))return a===null||typeof a!=='object';
+ if(depth>64||a===null||b===null||typeof a!=='object'||typeof b!=='object')return false;
+ if(a instanceof ArrayBuffer||b instanceof ArrayBuffer)return a instanceof ArrayBuffer&&b instanceof ArrayBuffer&&bytesEqual(a,b);
+ if(Array.isArray(a)!==Array.isArray(b))return false;
+ if(Array.isArray(a)){if(a.length!==b.length)return false;}
+ else if(Object.getPrototypeOf(a)!==Object.prototype||Object.getPrototypeOf(b)!==Object.prototype)return false;
+ const left=Object.keys(a),right=Object.keys(b);
+ return left.length===right.length&&left.every((key,i)=>key===right[i]&&sameStoredValue(a[key],b[key],depth+1));
+}
+function sameDamagedSnapshot(prior,record,payloads){
+ if(!prior||!sameStoredValue(prior.record,record)||prior.payloads.size!==payloads.size)return false;
+ for(const [key,value] of payloads){
+  if(!prior.payloads.has(key)||!sameStoredValue(prior.payloads.get(key),value))return false;
+ }
+ return true;
+}
+
 // Copy readable bytes into independent memory before writing a whole-record
 // revision. Legacy records retain their original representation until an explicit save.
 // Match identical content within a pass to bound memory for repeated history.
@@ -390,14 +412,14 @@ function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=
     prepareRecovery:async(file,options={})=>{
      if(writeBlocked||recovering||cleaning)throw Error('Export your current session backup and reload before recovery.');
      preparedRecovery=null;const sequence=++recoverySequence;
-     const revision=await damagedRevision(db);
+     const revision=(await damagedSnapshot(db)).record.revision;
      const K=root.WardrobeCompactBackup||(typeof require==='function'?require('./compact-backup.js'):null);
      // Use the normal private backup parser, including all photo decodes,
      // exact payload checks and prepared-view validation. A caller cannot
      // supply a replacement logical object directly to recover().
      const data=await K.decode(file,{verify:options.verify,signal:options.signal,onProgress:options.onProgress});
      if(options.signal?.aborted||sequence!==recoverySequence)throw Error('Backup validation cancelled.');
-     await damagedRevision(db,revision);
+     await damagedSnapshot(db,revision);
      if(options.signal?.aborted||sequence!==recoverySequence)throw Error('Backup validation cancelled.');
      const ticket=Object.freeze({revision,items:data.items.length,looks:data.looks.length,worn:data.worn.length,ratings:data.feedback?.ratings.length||0,favorites:data.feedback?.favorites.length||0});
      preparedRecovery={ticket,data};
@@ -409,12 +431,12 @@ function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=
      recovering=true;
      try{
       const {data}=preparedRecovery,expected=ticket.revision;
-      await damagedRevision(db,expected);
+      await damagedSnapshot(db,expected);
       const {raw:next,logical:committed,adds}=await encodeSeparate(data,expected+1,owned);
       // Recheck after the potentially lengthy encoding; the atomic write
       // also fences concurrent revisions. No automatic recovery attempt.
-      await damagedRevision(db,expected);
-      await transaction(db,'readwrite',{expected,next,adds,recovery:true});
+      const previous=await damagedSnapshot(db,expected);
+      await transaction(db,'readwrite',{expected,next,adds,recovery:true,previous});
       preparedRecovery=null;
       return {...await finishCommit(committed),recovered:true};
      }finally{recovering=false;}
@@ -469,7 +491,10 @@ function transaction(db,mode,change){
        if(prior?.record.version!==SEPARATE_RECORD||JSON.stringify(raw.photoPayloads)!==JSON.stringify(prior.record.photoPayloads))throw conflict();
        for(const p of raw.photoPayloads)if(!bytesEqual(payloads.get(p.key),prior.payloads.get(p.key)))throw photoError();
       }
-      if(change.recovery)add(raw,'wardrobe-recovery-'+raw.revision);
+      if(change.recovery){
+       if(!sameDamagedSnapshot(change.previous,raw,payloads))throw Error('Damaged closet data changed or could not be compared safely. Reload and review before recovery; nothing was replaced.');
+       add(raw,'wardrobe-recovery-'+raw.revision);
+      }
       // New payloads and the manifest commit together. add() protects every
       // prior key, including orphaned and quarantined photo bytes.
       for(const [key,bytes] of change.adds)add(bytes,key);
@@ -479,12 +504,12 @@ function transaction(db,mode,change){
       output=change.next;
      }catch(e){abort(e);}
     };
-    if(raw?.version!==SEPARATE_RECORD||change?.recovery){finish();return;}
+    if(raw?.version!==SEPARATE_RECORD){finish();return;}
     let entries;
     try{entries=manifestEntries(raw);}catch(e){
      // Return an invalid read snapshot so the recovery path can classify it;
      // never issue arbitrary requests using malformed keys.
-     if(!change){finish();return;}abort(e);return;
+     if(!change||change.recovery){finish();return;}abort(e);return;
     }
     if(!entries.length){finish();return;}
     let pending=entries.length;

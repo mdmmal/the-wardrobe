@@ -248,6 +248,28 @@ const {fakeFactory}=require('./storage-test-fixture.cjs');
  const duplicate=fakeFactory(damaged,f.payloads());duplicate.hold('wardrobe-recovery-23',damaged);
  const dupe=await S.open({factory:duplicate.factory}),dt=await dupe.prepareRecovery(backupFile,options);
  await assert.rejects(dupe.recover(dt));assert.deepEqual(duplicate.read(),damaged);assert.deepEqual(duplicate.quarantine('wardrobe-recovery-23'),damaged);dupe.close();
+ // A same-revision change after the last async integrity check must
+ // not turn a stale recovery confirmation into a new active record.
+ const damagedKey=damaged.photoPayloads[damaged.data.items[1].photo.photoRef].key;
+ const healthyBytes=await warning.data.items[1].photo.arrayBuffer();
+ for(const action of ['repair','metadata','read-error']){
+  const racing=fakeFactory(damaged,damagedPayloads),adapter=await S.open({factory:racing.factory});
+  const plan=await adapter.prepareRecovery(backupFile,options);
+  racing.beforeWrite(records=>{
+   if(action==='repair')records.set(damagedKey,healthyBytes.slice(0));
+   if(action==='metadata'){const changed=records.get('wardrobe');changed.data.items[0].name='Changed at same revision';}
+   if(action==='read-error')racing.setFault('payload-read-error');
+  });
+  const count=racing.requests.length;
+  await assert.rejects(adapter.recover(plan),/changed|read failed/i);
+  racing.setFault(null);
+  assert.equal(racing.read().revision,23);assert.equal(racing.requests.length,count);
+  assert.equal(racing.quarantine('wardrobe-recovery-23'),undefined);
+  if(action==='repair'){assert.deepEqual(racing.payloads().get(damagedKey),healthyBytes);await adapter.load();}
+  if(action==='metadata')assert.equal(racing.read().data.items[0].name,'Changed at same revision');
+  adapter.close();
+ }
+ console.log('PASS recovery refuses same-revision byte repair, metadata mutation and fresh payload-read error inside the write transaction.');
  const repaired=await recovery.recover(ticket);assert.equal(repaired.recovered,true);assert.equal(repaired.photoVerificationFailed,undefined);assert.equal(repaired.revision,24);
  assert.deepEqual(f.quarantine('wardrobe-recovery-23'),damaged);
  for(const [key,bytes] of damagedPayloads)assert.deepEqual(f.payloads().get(key),bytes);
@@ -286,6 +308,13 @@ const {fakeFactory}=require('./storage-test-fixture.cjs');
  await S.verifySavedPhotos({...migratedFrom,revision:migratedTo.revision,version:7},migratedTo);
  await S.verifySavedPhotos(migratedTo,await m.load());m.close();
  const damaged6=structuredClone(raw6);new Uint8Array(damaged6.photoPayloads[0].bytes)[0]^=255;
+ const legacyRace=fakeFactory(damaged6),legacyAdapter=await S.open({factory:legacyRace.factory});
+ const legacyTicket=await legacyAdapter.prepareRecovery(await B.encode(migratedFrom.data),options);
+ legacyRace.beforeWrite(records=>{records.get('wardrobe').photoPayloads[0].bytes=raw6.photoPayloads[0].bytes.slice(0);});
+ await assert.rejects(legacyAdapter.recover(legacyTicket),/changed/);
+ assert.deepEqual(legacyRace.read(),raw6);assert.equal(legacyRace.requests.length,0);
+ await S.verifySavedPhotos(migratedFrom,await legacyAdapter.load());legacyAdapter.close();
+ console.log('PASS marker-6 recovery compares and preserves repaired inline ArrayBuffer bytes, not just JSON metadata.');
  const oldDamage=fakeFactory(damaged6),oldRecover=await S.open({factory:oldDamage.factory});
  await assert.rejects(oldRecover.load(),e=>e.code==='photo-record-corrupt');
  const oldPlan=await oldRecover.prepareRecovery(await B.encode(migratedFrom.data),options),oldFixed=await oldRecover.recover(oldPlan);

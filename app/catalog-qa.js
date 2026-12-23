@@ -112,6 +112,6 @@
   const fp=async data=>{const out=[];const walk=async x=>{if(x instanceof Blob){out.push(await bytes(x));return;}if(x&&typeof x==='object')for(const k of Object.keys(x).sort())await walk(x[k]);};await walk(data);return JSON.stringify([data,out]);};
   ok(before.revision===after.revision&&await fp(before.data)===await fp(after.data),'all browse actions leave native record revision, metadata, original and historical bytes unchanged');
   log('ALL CATALOG UI CHECKS PASSED');
- }catch(e){log('FAIL '+e.stack)}
+ }catch(e){log('FAIL '+String(e)+'\n'+(e?.stack||''))}
  finally{log(navigator.userAgent);document.querySelector('#cleanup').onclick=()=>{frame.src='about:blank';setTimeout(()=>indexedDB.deleteDatabase(name),300)}}
 })();

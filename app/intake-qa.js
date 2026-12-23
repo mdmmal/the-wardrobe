@@ -449,7 +449,7 @@
   ok(doc().querySelectorAll('.tile').length===9,'owned closet remains separate after workspace switch');
   ok(doc().documentElement.scrollWidth<=390,'390px viewport has no document-level horizontal overflow');
   log('ALL INTAKE UI CHECKS PASSED');
- }catch(e){log('FAIL '+e.stack);}
+ }catch(e){log('FAIL '+String(e)+'\n'+(e?.stack||''));}
  finally{
   log(navigator.userAgent);
   // Close isolated connections and delete only this generated test database

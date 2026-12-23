@@ -2,7 +2,7 @@
  * profile. All browser storage belongs to new disposable contexts and QA-only
  * generated pages served by an ephemeral loopback server. */
 'use strict';
-const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const dist=path.join(__dirname,'dist');
 const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const scenarios=[
@@ -125,7 +125,7 @@ async function runHarness(browser,server,scenario){
 function waitForBuild(page,build){
  return page.waitForFunction(expected=>window.WardrobePWA?.ready===true&&window.WardrobePWA.build===expected&&!!navigator.serviceWorker.controller,build,{timeout:deadline});
 }
-async function runPwa(browser,server,fixtures){
+async function runPwa(browser,server,fixtures,{originOutageOnly=false}={}){
  const context=await browser.newContext(mobile),setup=await context.newPage(),steps=[],errors=[];
  const scope=server.base+'/pwa-qa/',oldBuild=verifyShell(fixtures.initial),newBuild=verifyShell(fixtures.updated);
  let app=null,offline=false,stage='setup';
@@ -138,7 +138,7 @@ async function runPwa(browser,server,fixtures){
  const pass=s=>steps.push('PASS '+s);
  const openApp=async()=>{
   app=await context.newPage();app.on('pageerror',e=>errors.push(e.message));
-  if(offline)await context.setOffline(true);
+  if(offline&&!originOutageOnly)await context.setOffline(true);
   const response=await app.goto(scope,{waitUntil:'load',timeout:deadline});
   if(offline)assert(response?.fromServiceWorker(),'Offline cold navigation must be served by the worker');
   return response;
@@ -146,7 +146,7 @@ async function runPwa(browser,server,fixtures){
  const setOffline=async value=>{
   offline=value;
   server.setNetworkBlocked(value);
-  await context.setOffline(value);
+  if(!originOutageOnly)await context.setOffline(value);
   // This page is outside the worker scope; no cached shell can satisfy it.
   const probe=await setup.evaluate(async url=>{
    try{const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(5000)});return {received:true,status:r.status,online:navigator.onLine};}
@@ -234,25 +234,51 @@ async function runPwa(browser,server,fixtures){
 }
 function output(report){
  const dir=path.join(__dirname,'qa/local');fs.mkdirSync(dir,{recursive:true});
- const dest=path.join(dir,'browser-'+report.engine+(report.focused?'-focused':'')+'.json');
+ const dest=path.join(dir,'browser-'+report.engine+(report.networkMode==='origin outage only'?'-origin-outage':'')+(report.focused?'-focused':'')+'.json');
  fs.writeFileSync(dest,JSON.stringify(report,null,2)+'\n');
  console.log('Evidence: '+path.relative(process.cwd(),dest));
+}
+// A newly created disposable profile is useful for native legacy-Blob and
+// service-worker tests on WebKit implementations whose ephemeral contexts have
+// different persistence behavior. Never accept a caller-supplied profile path.
+function persistentProfiles(type){
+ const profiles=[];
+ return {
+  browserType:()=>type,
+  async newContext(options){
+   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'wardrobe-qa-profile-')),entry={dir,context:null};profiles.push(entry);
+   entry.context=await type.launchPersistentContext(dir,{...options,headless:true});
+   return entry.context;
+  },
+  async close(){
+   const failures=[];
+   for(const {dir,context} of profiles){
+    try{await context?.close();}catch(e){failures.push(e);}
+    try{fs.rmSync(dir,{recursive:true,force:true});}catch(e){failures.push(e);}
+   }
+   if(failures.length)throw new AggregateError(failures,'Disposable profile cleanup failed');
+  }
+ };
 }
 function parseArgs(flags){
  const engine=flags.includes('--webkit')?'webkit':'chromium',ids=[...scenarios.map(([id])=>id),'accessibility','pwa'];
  const only=flags.filter(x=>x.startsWith('--only=')),overrides=flags.filter(x=>x.startsWith('--chromium-executable='));
- if(only.length>1||overrides.length>1||flags.some(x=>!['--webkit','--preflight'].includes(x)&&!x.startsWith('--only=')&&!x.startsWith('--chromium-executable=')))throw Error('Usage: node app/browser-runner.cjs [--webkit] [--preflight] [--only=catalog,pwa] [--chromium-executable=/absolute/path]');
+ if(only.length>1||overrides.length>1||flags.some(x=>!['--webkit','--preflight','--persistent-profile','--origin-outage-only'].includes(x)&&!x.startsWith('--only=')&&!x.startsWith('--chromium-executable=')))throw Error('Usage: node app/browser-runner.cjs [--webkit] [--preflight] [--persistent-profile] [--origin-outage-only] [--only=catalog,pwa] [--chromium-executable=/absolute/path]');
  const selected=only.length?only[0].slice(7).split(','):ids;
  if(!selected.length||new Set(selected).size!==selected.length||selected.some(x=>!ids.includes(x)))throw Error('Unknown or duplicate browser scenario.');
  const override=overrides.length?overrides[0].slice('--chromium-executable='.length):null;
  if(overrides.length&&(engine!=='chromium'||!path.isAbsolute(override)))throw Error('An explicit absolute Chromium executable is allowed only with Chromium.');
- return {engine,selected,focused:!!only.length,preflight:flags.includes('--preflight'),override};
+ const persistent=flags.includes('--persistent-profile');
+ if(persistent&&engine!=='webkit')throw Error('Disposable persistent profiles are currently supported only with WebKit.');
+ const originOutageOnly=flags.includes('--origin-outage-only');
+ if(originOutageOnly&&(!persistent||engine!=='webkit'||selected.length!==1||selected[0]!=='pwa'))throw Error('Origin-only diagnostic requires --webkit --persistent-profile --only=pwa.');
+ return {engine,selected,focused:!!only.length,preflight:flags.includes('--preflight'),override,persistent,originOutageOnly};
 }
 async function main(){
- const {engine,selected,focused,preflight,override}=parseArgs(process.argv.slice(2));
+ const {engine,selected,focused,preflight,override,persistent,originOutageOnly}=parseArgs(process.argv.slice(2));
  const results=[...scenarios.map(([id])=>({id,status:'not-run'})),{id:'accessibility',status:'not-run'},{id:'pwa',status:'not-run'}];
- const report={date:new Date().toISOString(),engine,platform:process.platform,sourceBuild:null,browserVersion:null,binary:override?'explicit Chromium override':'Playwright-managed',selected,focused,results,scope:'synthetic localhost; not target phone or released app'};
- let browser,server;
+ const report={date:new Date().toISOString(),engine,platform:process.platform,sourceBuild:null,browserVersion:null,binary:override?'explicit Chromium override':'Playwright-managed',selected,focused,profile:persistent?'disposable persistent per scenario':'ephemeral per scenario',networkMode:originOutageOnly?'origin outage only':'browser offline plus origin outage',results,scope:'synthetic localhost; not target phone or released app'};
+ let browser,server,profiles;
  try{
   const fixtures=loadFixtures();report.sourceBuild=verifyShell(fixtures.initial);
   let playwright;try{playwright=require('playwright');}catch{throw Error('Playwright missing. Run npm install, then npx playwright install '+engine+'.');}
@@ -260,6 +286,7 @@ async function main(){
   if(!fs.existsSync(installed))throw Error('Browser executable not installed: '+installed+'. Run npx playwright install '+engine+' on a suitable local development machine.');
   if(preflight){report.preflight='fixture and executable checks only; not browser evidence';output(report);return;}
   browser=await type.launch({headless:true,...(override?{executablePath:override}:{})});report.browserVersion=browser.version();
+  if(persistent){await browser.close();browser=null;profiles=persistentProfiles(type);browser=profiles;}
   server=await serve(fixtures);
   for(const [i,scenario] of scenarios.entries()){
    if(!selected.includes(scenario[0]))continue;
@@ -272,7 +299,7 @@ async function main(){
    if(a11y.log)console.log(a11y.log);
   }
   if(selected.includes('pwa')){
-   results[scenarios.length+1]=await runPwa(browser,server,fixtures);
+   results[scenarios.length+1]=await runPwa(browser,server,fixtures,{originOutageOnly});
    const pwa=results.at(-1);
    console.log(pwa.status.toUpperCase()+' pwa'+(pwa.error?': '+pwa.error:''));
    if(pwa.log)console.log(pwa.log);
@@ -284,5 +311,5 @@ async function main(){
  }catch(e){report.blocker=e.message;console.error('NOT RUN: '+e.message);process.exitCode=2;}
  finally{await browser?.close();await server?.close();if(!preflight||report.blocker)output(report);}
 }
-module.exports={scenarios,sha,verifyShell,nextShell,loadFixtures,serve,waitForBuild,parseArgs};
+module.exports={scenarios,sha,verifyShell,nextShell,loadFixtures,serve,waitForBuild,parseArgs,persistentProfiles};
 if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=2;});

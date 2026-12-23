@@ -49,6 +49,6 @@
   click('wear');await idle();d=(await read()).data;ok(d.worn[0].styleAssessment?.recipe==='academic'&&d.worn[0].styleAssessment?.engine==='style-rules-2','actual versioned style provenance saved with worn outfit');
   ok(doc().documentElement.scrollWidth<=390,'390px viewport no document-level horizontal overflow');
   log('ALL CONSTRUCTION UI CHECKS PASSED');
- }catch(e){log('FAIL '+e.stack)}
+ }catch(e){log('FAIL '+String(e)+'\n'+(e?.stack||''))}
  finally{log(navigator.userAgent);document.querySelector('#cleanup').onclick=()=>{frame.src='about:blank';setTimeout(()=>indexedDB.deleteDatabase(name),300)}}
 })();

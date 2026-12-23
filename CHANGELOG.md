@@ -1,3 +1,8 @@
+# Phase 8 native WebKit recovery review (December 22, 2026)
+- Reproduced and fixed a same-revision guarded-recovery race: the write transaction compares the verified damaged record and payload bytes before replacing/quarantining. Native synthetic repair queued just before write is refused; ordinary recovery, migration, retention and history cold reopen pass. No storage-format change.
+- Official headless Linux WPE WebKit completed 9/11 persistent-profile scenarios, 288 checks in passing scenarios. Legacy Blob fixture failure isolated to ephemeral contexts; intake synthetic stream and context-offline PWA cold launch still fail. Separate actual origin-only outage PWA 11/11, not airplane-mode or full acceptance. Explicit opt-in diagnostics, no relaxed default CI.
+- Docs/104; full source 45/45 / 190 PASS, release ebc9fa9784ec0f1b3a96. Chromium and hosted CI not established; real owner persistence/recovery remains P0. No publication or new owner data.
+
 # Phase 8 explicit photo retention candidate (December 22, 2026)
 - Healthy marker-7 settings review proposes only old payloads unreachable from current, archived, prepared, saved/worn and quarantined records. Explicit single-use confirmation, fresh exact-byte and revision validation, atomic root recheck and bounded deletion; no automatic garbage collection or manifest change. Uncertain post-cleanup readback pauses writes.
 - Docs/103; 45/45 source commands / 188 PASS lines including pinned prior reader, build ab993d00f7d95e537edc. Fault-injected and action-handler tests pass; native cleanup scenario staged, previous hosted run failed, physical device gate open. No publication.

@@ -1,7 +1,7 @@
 // The runner's infrastructure is independently tested without any browser.
 // This suite never claims that a browser scenario has passed.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {scenarios,sha,verifyShell,nextShell,loadFixtures,serve,waitForBuild,parseArgs}=require('./browser-runner.cjs');
+const {scenarios,sha,verifyShell,nextShell,loadFixtures,serve,waitForBuild,parseArgs,persistentProfiles}=require('./browser-runner.cjs');
 const vm=require('node:vm');
 (async()=>{
  // Catch syntax errors in staged QA before a native browser is available.
@@ -19,6 +19,21 @@ const vm=require('node:vm');
  assert.equal(parseArgs([]).selected.length,11);assert.deepEqual(parseArgs(['--only=accessibility']).selected,['accessibility']);assert.equal(parseArgs(['--webkit']).engine,'webkit');
  assert.throws(()=>parseArgs(['--only=pwa,pwa']),/duplicate/);assert.throws(()=>parseArgs(['--only=unknown']),/Unknown/);
  assert.equal(parseArgs(['--chromium-executable='+path.resolve('chromium')]).override,path.resolve('chromium'));assert.throws(()=>parseArgs(['--chromium-executable=relative']),/absolute/);assert.throws(()=>parseArgs(['--webkit','--chromium-executable='+path.resolve('chromium')]),/only with Chromium/);
+ assert.equal(parseArgs(['--webkit','--persistent-profile']).persistent,true);
+ assert.equal(parseArgs(['--webkit']).persistent,false);
+ assert.throws(()=>parseArgs(['--persistent-profile']),/only with WebKit/);
+ assert.equal(parseArgs(['--webkit','--persistent-profile','--only=pwa','--origin-outage-only']).originOutageOnly,true);
+ assert.equal(parseArgs(['--webkit','--persistent-profile','--only=pwa']).originOutageOnly,false);
+ assert.throws(()=>parseArgs(['--webkit','--origin-outage-only']),/Origin-only diagnostic requires/);
+ const created=[],closed=[];
+ const fake=persistentProfiles({name:()=> 'webkit',launchPersistentContext:async(dir,options)=>{
+  assert(fs.existsSync(dir)&&options.headless&&options.isMobile);created.push(dir);
+  return{close:async()=>{closed.push(dir)}};
+ }});
+ assert.equal(fake.browserType().name(),'webkit');await fake.newContext({isMobile:true});await fake.newContext({isMobile:true});
+ assert.notEqual(created[0],created[1]);await fake.close();assert.deepEqual(closed,created);assert(created.every(dir=>!fs.existsSync(dir)));
+ const failedDirs=[],failed=persistentProfiles({launchPersistentContext:async dir=>{failedDirs.push(dir);throw Error('synthetic launch failure');}});
+ await assert.rejects(failed.newContext({}),/synthetic launch failure/);await failed.close();assert(failedDirs.every(dir=>!fs.existsSync(dir)));
  assert.notEqual(old,newBuild);assert.equal(verifyShell(base),old,'The original fixture was not mutated');
  assert(next['app-shell.txt'].toString().includes('name="wardrobe-qa-update" content="fixture-only"'));
  assert(next['index.html'].toString().includes("const NAME='wardrobe-v1-pwa-qa'"));
