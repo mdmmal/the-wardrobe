@@ -1,3 +1,7 @@
+# Consolidated production workflow (December 22, 2026)
+- Owner approved six milestone-sized development packages, efficient model/reasoning routing, targeted in-package tests and full integration/release gates, one application integrator, isolated art work, and concise repo-based thread handoffs. AGENTS and docs/105 establish the workflow; the 73 acceptance requirements and current P0 priority are unchanged.
+- No runtime code, artwork, status counts, deployment, paid usage or existing owner data changed.
+
 # Phase 8 native WebKit recovery review (December 22, 2026)
 - Reproduced and fixed a same-revision guarded-recovery race: the write transaction compares the verified damaged record and payload bytes before replacing/quarantining. Native synthetic repair queued just before write is refused; ordinary recovery, migration, retention and history cold reopen pass. No storage-format change.
 - Official headless Linux WPE WebKit completed 9/11 persistent-profile scenarios, 288 checks in passing scenarios. Legacy Blob fixture failure isolated to ephemeral contexts; intake synthetic stream and context-offline PWA cold launch still fail. Separate actual origin-only outage PWA 11/11, not airplane-mode or full acceptance. Explicit opt-in diagnostics, no relaxed default CI.
