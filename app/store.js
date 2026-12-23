@@ -36,7 +36,10 @@ function cloneDraft(data){
 // Store exact bytes as structured-cloned ArrayBuffers, not browser-managed
 // Blob backing-file handles. The reference table and metadata are committed in
 // the same atomic record. Runtime and backup consumers still receive Blobs.
-const photoError=()=>Error('Missing or unsupported local wardrobe record: invalid binary photo table. No data was reset.');
+const corruptError=message=>Object.assign(Error(message),{code:'photo-record-corrupt'});
+const photoError=()=>corruptError('Missing or unsupported local wardrobe record: invalid binary photo table. No data was reset.');
+const binaryHeader=r=>r?.version===BINARY_RECORD&&Number.isSafeInteger(r.revision)&&r.revision>=0&&r.revision<Number.MAX_SAFE_INTEGER;
+const conflict=()=>Error('Closet changed in another tab. Reload before retrying; your current draft has not been saved.');
 const readError=()=>Error('A garment or outfit photo could not be read completely. No changes saved. Keep your existing private backup and original photos.');
 const digest=async bytes=>Array.from(new Uint8Array(await root.crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
 const bytesEqual=(a,b)=>{const left=new Uint8Array(a),right=new Uint8Array(b);return left.length===right.length&&left.every((n,i)=>n===right[i]);};
@@ -84,9 +87,20 @@ async function encodeBinary(data,revision,owned){
 async function verifyRecord(record){
  const logical=check(record);
  if(record.version===BINARY_RECORD){
-  for(const p of record.photoPayloads)if(await digest(p.bytes)!==p.sha)throw Error('Stored photo bytes did not pass the integrity check. No data was reset. Keep your private backup and original photos.');
+  for(const p of record.photoPayloads)if(await digest(p.bytes)!==p.sha)throw corruptError('Stored photo bytes did not pass the integrity check. No data was reset. Keep your private backup and original photos.');
  }
  return logical;
+}
+// Only a positively identified damaged, supported binary record qualifies.
+ // Missing storage, unknown/later schemas, unavailable crypto and ordinary
+ // transaction errors must not be treated as permission to replace a closet.
+async function damagedRevision(db,expected){
+ const raw=await transaction(db,'readonly',null);
+ if(!binaryHeader(raw))throw Error('No supported damaged photo record is available for recovery. No data was reset.');
+ if(expected!==undefined&&raw.revision!==expected)throw conflict();
+ try{await verifyRecord(raw);}
+ catch(e){if(e?.code==='photo-record-corrupt')return raw.revision;throw e;}
+ throw Error('Closet photos now pass integrity checks. Reload before making changes.');
 }
 // Copy readable bytes into independent memory before writing a whole-record
 // revision. Legacy records retain their original representation until an explicit save.
@@ -206,35 +220,67 @@ function open({factory=root.indexedDB,name=NAME,timeout=6000,onVersionChange=()=
    if(done){db.close();return;}
    done=true;clearTimeout(timer);
    db.onversionchange=()=>{db.close();onVersionChange();};
-   const owned=new WeakSet();let writeBlocked=false;
+   const owned=new WeakSet();let writeBlocked=false,preparedRecovery=null,recovering=false,recoverySequence=0;
+   async function finishCommit(committed){
+    // Preserve detached session copies, even if post-commit readback fails.
+    try{
+     const P=root.WardrobePhotoInput||(typeof require==='function'?require('./photo-input.js'):null);
+     const actual=await P.runPhotoTask(async()=>verifyRecord(await transaction(db,'readonly',null)),{timeout:6000});
+     await verifySavedPhotos(committed,actual);
+     return committed;
+    }catch(e){writeBlocked=true;return {...committed,photoVerificationFailed:true};}
+   }
    resolve({
-    close:()=>db.close(),
+    close:()=>{recoverySequence++;preparedRecovery=null;db.close();},
     load:async()=>{const raw=await transaction(db,'readonly',null),r=await verifyRecord(raw);if(raw.version===BINARY_RECORD){for(const [g,k] of photoSlots(r.data))if(g[k]!==null)owned.add(g[k]);return r;}return {...r,data:await materialize(r.data,owned,{strict:false})};},
     auditPhotos:async options=>{
      const P=root.WardrobePhotoInput||(typeof require==='function'?require('./photo-input.js'):null);
      const r=await P.runPhotoTask(async()=>verifyRecord(await transaction(db,'readonly',null)),options);
      return {revision:r.revision,...await inspectPhotos(r.data,options)};
     },
+    prepareRecovery:async(file,options={})=>{
+     if(writeBlocked||recovering)throw Error('Export your current session backup and reload before recovery.');
+     preparedRecovery=null;const sequence=++recoverySequence;
+     const revision=await damagedRevision(db);
+     const K=root.WardrobeCompactBackup||(typeof require==='function'?require('./compact-backup.js'):null);
+     // Use the normal private backup parser, including all photo decodes,
+     // exact payload checks and prepared-view validation. A caller cannot
+     // supply a replacement logical object directly to recover().
+     const data=await K.decode(file,options);
+     if(options.signal?.aborted||sequence!==recoverySequence)throw Error('Backup validation cancelled.');
+     await damagedRevision(db,revision);
+     if(options.signal?.aborted||sequence!==recoverySequence)throw Error('Backup validation cancelled.');
+     const ticket=Object.freeze({revision,items:data.items.length,looks:data.looks.length,worn:data.worn.length,ratings:data.feedback?.ratings.length||0,favorites:data.feedback?.favorites.length||0});
+     preparedRecovery={ticket,data};
+     return ticket;
+    },
+    cancelRecovery:ticket=>{if(preparedRecovery?.ticket===ticket)preparedRecovery=null;},
+    recover:async ticket=>{
+     if(writeBlocked||recovering||!preparedRecovery||preparedRecovery.ticket!==ticket)throw Error('Recovery requires a freshly validated backup and explicit confirmation.');
+     recovering=true;
+     try{
+      const {data}=preparedRecovery,expected=ticket.revision;
+      await damagedRevision(db,expected);
+      const {raw:next,logical:committed}=await encodeBinary(data,expected+1,owned);
+      // Recheck after the potentially lengthy encoding; the atomic write
+      // also fences concurrent revisions. No automatic recovery attempt.
+      await damagedRevision(db,expected);
+      await transaction(db,'readwrite',{expected,next,recovery:true});
+      preparedRecovery=null;
+      return {...await finishCommit(committed),recovered:true};
+     }finally{recovering=false;}
+    },
     save:async(expected,data,{requiresCompact=false}={})=>{
+     if(recovering)throw Error('Recovery is in progress. No changes saved.');
      if(writeBlocked)throw Object.assign(Error('Writes paused because the last saved photos could not be verified. Export the current private backup before further changes.'),{code:'photo-save-unverified'});
      W.validate(data);
      // Validate the current durable binary table before replacing it. The
      // subsequent transaction still fences concurrent revisions.
      {const previous=await verifyRecord(await transaction(db,'readonly',null));
-      if(previous.revision!==expected)throw Error('Closet changed in another tab. Reload before retrying; your current draft has not been saved.');}
+      if(previous.revision!==expected)throw conflict();}
      const {raw:next,logical:committed}=await encodeBinary(data,expected+1,owned);
      await transaction(db,'readwrite',{expected,next});
-     // Keep independent in-memory copies usable if durable readback fails.
-     // Never attempt a second write or auto-restore over a possibly newer revision.
-     try{
-      const P=root.WardrobePhotoInput||(typeof require==='function'?require('./photo-input.js'):null);
-      const actual=await P.runPhotoTask(async()=>verifyRecord(await transaction(db,'readonly',null)),{timeout:6000});
-      await verifySavedPhotos(committed,actual);
-      return committed;
-     }catch(e){
-      writeBlocked=true;
-      return {...committed,photoVerificationFailed:true};
-     }
+     return finishCommit(committed);
     }
    });
   };
@@ -254,8 +300,16 @@ function transaction(db,mode,change){
    get.onsuccess=()=>{
     try{
      if(change){
-      const current=check(get.result);
-      if(current.revision!==change.expected)throw Error('Closet changed in another tab. Reload before retrying; your current draft has not been saved.');
+      const current=change.recovery?get.result:check(get.result);
+      if(change.recovery&&!binaryHeader(current))throw Error('Unsupported recovery record. No changes saved.');
+      if(current.revision!==change.expected)throw conflict();
+      if(change.recovery){
+       // add (not put) retains a damaged record at a unique revision key.
+       // Both writes are in one transaction; a duplicate/quota/abort leaves
+       // the prior active record and all previous quarantine copies intact.
+       const held=store.add(current,'wardrobe-recovery-'+current.revision);
+       held.onerror=()=>{problem=held.error;};
+      }
       // Never demote a protected record implicitly. A failed transaction
       // commits neither data nor this compatibility marker.
       change.next.version=Math.max(current.version,change.next.version);

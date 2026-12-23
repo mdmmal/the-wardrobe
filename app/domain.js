@@ -106,9 +106,14 @@ async function boot(){
  try{
   store=await LocalStore.open({onVersionChange:()=>{storageStatus='error';storageError='Storage version changed. Reload this page.';render();}});
   record=await store.load();syncOwned(record.data);storageStatus='ready';
- }catch(e){storageStatus='error';storageError=e.message;store?.close();}
+ }catch(e){storageStatus=e?.code==='photo-record-corrupt'?'recovery':'error';storageError=e.message;if(storageStatus!=='recovery')store?.close();}
  if(storageStatus==='ready'&&state.mode==='own'){try{suggestOwned(state.spaces.own,{quiet:true});}catch{state.spaces.own.match=null;}}
  render();
+}
+const unverifiedPhotoMessage='The last change reached storage, but saved photos could not be verified. Your current session copies are kept. Further writes are paused. Export a separate private backup from Settings before closing or reloading.';
+function acceptCommit(committed,{reset=false}={}){
+ record=committed;syncOwned(record.data,{reset});
+ if(committed.photoVerificationFailed){storageWarning=unverifiedPhotoMessage;throw Object.assign(Error(storageWarning),{code:'photo-save-unverified'});}
 }
 async function persist(change,{reset=false}={}){
  if(storageWarning)throw Object.assign(Error(storageWarning),{code:'photo-save-unverified'});
@@ -118,11 +123,7 @@ async function persist(change,{reset=false}={}){
   const data=LocalStore.cloneDraft(record.data);
   change(data);W.validate(data);const capacity=await WardrobeCompactBackup.checkWrite(record.data,data);
   const committed=await store.save(record.revision,data,{requiresCompact:capacity.requiresCompact});
-  record=committed;syncOwned(record.data,{reset});
-  if(committed.photoVerificationFailed){
-   storageWarning='The last edit reached storage, but saved photos could not be verified. Your current session copies are kept. Further writes are paused. Export a separate private backup from Settings before closing or reloading.';
-   throw Object.assign(Error(storageWarning),{code:'photo-save-unverified'});
-  }
+  acceptCommit(committed,{reset});
   return true;
  }finally{busy=false;document.body.removeAttribute('aria-busy');}
 }

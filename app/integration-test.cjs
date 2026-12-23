@@ -498,6 +498,42 @@ const run=vm.runInNewContext(source+`
  assert.equal(editedShoe.details.model,'Nike Air Force 1 Low');
  await verify(editedShoe.photo);
  console.log('PASS: active edit form removes the selected reference despite retained hidden sheet markup; saved cut, owned identity and exact original photo verified.');
+ // Actual UI actions with a controlled store adapter. The real recovery
+ // adapter and atomic quarantine are independently fault-tested.
+ const activeStore=store,activeRecord=record,activeMode=state.mode;
+ const oldOpen=LocalStore.open;let recoveryCalls=0,cancelCalls=0,prepareCalls=0,openCloses=0,failRecovery=false;
+ const ticket={revision:55,items:5,looks:1,worn:1,ratings:0,favorites:0};
+ const candidateStore={
+  load:async()=>{throw Object.assign(Error('Stored photo integrity check failed. No data was reset.'),{code:'photo-record-corrupt'});},
+  close:()=>openCloses++,
+  prepareRecovery:async(file,opts)=>{prepareCalls++;assert.equal(file,backup);assert.equal(typeof opts.verify,'function');return ticket;},
+  cancelRecovery:t=>{assert.equal(t,ticket);cancelCalls++;},
+  recover:async t=>{assert.equal(t,ticket);recoveryCalls++;if(failRecovery)throw Error('Quota exceeded');return {version:6,revision:56,data:structuredClone(activeRecord.data),recovered:true};}
+ };
+ try{
+  LocalStore.open=async()=>candidateStore;
+  await boot();assert.equal(storageStatus,'recovery');assert.equal(openCloses,0);
+  await prepareRestore(backup);assert.equal(prepareCalls,1);assert.equal(recoveryCalls,0);
+  assert(el('sheet').innerHTML.includes('damaged record will be kept separately'));
+  closeSheet();assert.equal(cancelCalls,1);await actions.confirmRestore();assert.equal(recoveryCalls,0);
+  await prepareRestore(backup);failRecovery=true;await actions.confirmRestore();
+  assert.equal(storageStatus,'recovery');assert(pendingRestore);assert.match(el('backup-status').textContent,/Damaged record not replaced/);
+  failRecovery=false;await actions.confirmRestore();assert.equal(storageStatus,'ready');assert.equal(record.revision,56);assert(!pendingRestore);assert.equal(recoveryCalls,2);
+  // Confirmed save readback failure: export from retained session, not the
+  // failing durable load. Capture the actual Blob passed to the download.
+  const originalURL=URL.createObjectURL,oldCreate=document.createElement,oldAppend=document.body.append;
+  let download,downloadName,attempts=0;
+  store={load:async()=>{attempts++;throw Error('disk unreadable');}};
+  storageWarning=unverifiedPhotoMessage;
+  URL.createObjectURL=blob=>{download=blob;return 'blob:fixture-session';};
+  document.createElement=()=>({click(){downloadName=this.download;},remove(){}});
+  document.body.append=()=>{};
+  try{await exportPrivateBackup(true);assert.equal(attempts,0);assert(downloadName.startsWith('wardrobe-session-'));assert.match(el('backup-status').textContent,/Retained session backup/);
+   const exported=await WardrobeCompactBackup.decode(download,{verify});assert.equal(exported.items.length,record.data.items.length);assert.deepEqual(await Promise.all(exported.items.map(g=>g.photo.arrayBuffer())),await Promise.all(record.data.items.map(g=>g.photo.arrayBuffer())));
+   await prepareRestore(backup);assert(!pendingRestore);
+  }finally{URL.createObjectURL=originalURL;document.createElement=oldCreate;document.body.append=oldAppend;}
+ }finally{LocalStore.open=oldOpen;store=activeStore;record=activeRecord;storageWarning='';storageStatus='ready';state.mode=activeMode;syncOwned(record.data);}
+ console.log('PASS: actual cold-recovery UI permits only explicit validated confirmation, cancels safely, keeps damaged status on refusal, and exports retained session bytes without reading failed storage.');
  console.log('PASS: integrated action workflow: photo intake, styling/lock/tuck/belt, unsupported art, revision-aware undo, save/wear/photo history, shop/sample isolation, failed save, backup/restore and archive/no-match.');
 })()
 `,{...context,listeners});

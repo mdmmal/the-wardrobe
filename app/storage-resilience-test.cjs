@@ -21,20 +21,24 @@ function fixture(count,saved,worn){
 // Minimal deterministic event fixture for the supported storage interactions.
 // Staged put does not become durable until tx.oncomplete. No browser claims.
 function fakeFactory(initial){
- let durable=structuredClone(initial),fault=null,openFault=null,closes=0;
+ let durable=structuredClone(initial),fault=null,openFault=null,closes=0;const quarantine=new Map();
  const requests=[];
  const factory={open(){
   const req={result:{close(){closes++;},transaction(_name,mode){
    if(fault==='closed')throw Object.assign(Error('closed'),{name:'InvalidStateError'});
    const tx={error:null,aborted:false,abort(){if(tx.aborted)return;tx.aborted=true;queueMicrotask(()=>tx.onabort?.());}};
-   let staged;
+   let staged,held;
    tx.objectStore=()=>({
     get(){const get={};queueMicrotask(()=>{
      if(fault==='read-error'){get.error=Error('read failed');get.onerror?.();tx.abort();return;}
      get.result=structuredClone(durable);get.onsuccess?.();
-     queueMicrotask(()=>{if(tx.aborted)return;if(staged!==undefined){durable=staged;if(fault==='corrupt-after-put')new Uint8Array(durable.photoPayloads[durable.data.items[1].photo.photoRef].bytes).fill(0);}tx.oncomplete?.();});
+     queueMicrotask(()=>{if(tx.aborted)return;if(held)quarantine.set(held.key,held.value);if(staged!==undefined){durable=staged;if(fault==='corrupt-after-put')new Uint8Array(durable.photoPayloads[durable.data.items[1].photo.photoRef].bytes).fill(0);}tx.oncomplete?.();});
     });return get;},
-    put(value){assert.equal(mode,'readwrite');const put={};requests.push(put);
+    add(value,key){assert.equal(mode,'readwrite');const add={};requests.push(add);
+     if(quarantine.has(key)||fault==='quarantine-quota'){queueMicrotask(()=>{add.error=Object.assign(Error('quarantine add failed'),{name:fault==='quarantine-quota'?'QuotaExceededError':'ConstraintError'});add.onerror?.();tx.abort();});}
+     else {held={key,value:structuredClone(value)};queueMicrotask(()=>add.onsuccess?.());}
+     return add;},
+    put(value){assert.equal(mode,'readwrite');const put={payloadBytes:value?.photoPayloads?.reduce((n,p)=>n+p.bytes.byteLength,0)||0};requests.push(put);
      if(fault==='quota'){queueMicrotask(()=>{put.error=Object.assign(Error('quota'),{name:'QuotaExceededError'});put.onerror?.();tx.abort();});}
      else{staged=structuredClone(value);queueMicrotask(()=>{put.onsuccess?.();if(fault==='abort-after-put'){tx.error=Error('interrupted transaction');tx.abort();}});}
      return put;}
@@ -46,7 +50,7 @@ function fakeFactory(initial){
   else queueMicrotask(()=>req.onsuccess?.());
   return req;
  }};
- return {factory,setFault:v=>fault=v,setOpen:v=>openFault=v,read:()=>structuredClone(durable),requests,closes:()=>closes};
+ return {factory,setFault:v=>fault=v,setOpen:v=>openFault=v,read:()=>structuredClone(durable),replace:v=>{durable=structuredClone(v);},quarantine:key=>structuredClone(quarantine.get(key)),hold:(key,v)=>quarantine.set(key,structuredClone(v)),requests,closes:()=>closes};
 }
 (async()=>{
  const d=fixture(150,100,100),backup=await B.encode(d),budget=B.budget(d);
@@ -179,6 +183,9 @@ function fakeFactory(initial){
   assert.equal(saved.photoVerificationFailed,undefined);
   await S.verifySavedPhotos(saved,await adapter.load());adapter.close();
  }
+ const tableBytes=repeated.read().photoPayloads.reduce((n,p)=>n+p.bytes.byteLength,0);
+ assert.equal(repeated.requests.length,12);assert(repeated.requests.every(p=>p.payloadBytes===tableBytes));
+ console.log('PASS write-amplification observation: '+tableBytes+' exact photo bytes submitted per whole-record put × 12 metadata edits = '+(12*tableBytes)+' logical bytes (not measured physical disk writes).');
  const r=await S.open({factory:repeated.factory}),last=await r.load();
  assert.equal(last.revision,53);assert.deepEqual(await Promise.all(last.data.items.map(g=>sha(g.photo))),hashes);
  await S.verifySavedPhotos({version:6,revision:last.revision,data:mixed},last);
@@ -207,6 +214,61 @@ function fakeFactory(initial){
  const writes=f.requests.length;await assert.rejects(badCold.save(23,second),/integrity check/);assert.equal(f.requests.length,writes);badCold.close();
  await assert.rejects(guard.save(23,second),e=>e.code==='photo-save-unverified');assert.equal(f.requests.length,writes);
  const sessionBackup=await B.encode(warning.data);assert.equal(await sha((await B.decode(sessionBackup,{verify:async()=>{}})).items[1].photo),ph);
+ // Recovery uses the session's verified backup and preserves the failed raw
+ // record, including data newer than the backup. Test the real adapter's
+ // event order using this deliberately limited transactional fixture.
+ f.setFault(null);const damaged=f.read(),recovery=await S.open({factory:f.factory});
+ await assert.rejects(recovery.load(),e=>e.code==='photo-record-corrupt');
+ const options={verify:async p=>{const im=await require('@napi-rs/canvas').loadImage(Buffer.from(await p.arrayBuffer()));assert(im.width>0&&im.height>0);}};
+ const backupFile=await require('./compact-backup').encode(warning.data);
+ const noWrites=f.requests.length;
+ await assert.rejects(recovery.recover({revision:23}),/freshly validated/);
+ await assert.rejects(recovery.prepareRecovery(new Blob(['bad']),options));
+ await assert.rejects(recovery.prepareRecovery(backupFile,{verify:async()=>{throw Error('decode refused');}}),/decode refused/);
+ const stop=new AbortController();stop.abort();await assert.rejects(recovery.prepareRecovery(backupFile,{...options,signal:stop.signal}),/cancelled/);
+ const cancelled=await recovery.prepareRecovery(backupFile,options);assert.equal(cancelled.items,5);recovery.cancelRecovery(cancelled);
+ await assert.rejects(recovery.recover(cancelled),/freshly validated/);assert.equal(f.requests.length,noWrites);
+ const ticket=await recovery.prepareRecovery(backupFile,options);assert.equal(ticket.revision,23);
+ await assert.rejects(recovery.recover({...ticket}),/freshly validated/);
+ assert.deepEqual(f.read(),damaged);assert.equal(f.requests.length,noWrites);
+ for(const fault of ['quarantine-quota','quota','abort-after-put']){
+  f.setFault(fault);await assert.rejects(recovery.recover(ticket));assert.deepEqual(f.read(),damaged);assert.equal(f.quarantine('wardrobe-recovery-23'),undefined);
+ }
+ f.setFault(null);
+ const moved=structuredClone(damaged);moved.revision++;f.replace(moved);
+ await assert.rejects(recovery.recover(ticket),/another tab/);assert.deepEqual(f.read(),moved);
+ f.replace(damaged);
+ // A previously retained key must never be overwritten.
+ const duplicate=fakeFactory(damaged);duplicate.hold('wardrobe-recovery-23',damaged);
+ const dupe=await S.open({factory:duplicate.factory}),dt=await dupe.prepareRecovery(backupFile,options);
+ await assert.rejects(dupe.recover(dt));assert.deepEqual(duplicate.read(),damaged);assert.deepEqual(duplicate.quarantine('wardrobe-recovery-23'),damaged);dupe.close();
+ const repaired=await recovery.recover(ticket);assert.equal(repaired.recovered,true);assert.equal(repaired.photoVerificationFailed,undefined);assert.equal(repaired.revision,24);
+ assert.deepEqual(f.quarantine('wardrobe-recovery-23'),damaged);
+ await S.verifySavedPhotos(repaired,await recovery.load());await S.verifySavedPhotos({...warning,revision:24},repaired);
+ await assert.rejects(recovery.recover(ticket),/freshly validated/);await assert.rejects(recovery.prepareRecovery(backupFile,options),/now pass integrity/);
+ const recoveryReopen=await S.open({factory:f.factory});await S.verifySavedPhotos(repaired,await recoveryReopen.load());recoveryReopen.close();
+ assert.deepEqual(f.quarantine('wardrobe-recovery-23'),damaged);
+ recovery.close();
+ console.log('PASS cold integrity recovery: verified compact backup, no writes on validation/cancel/forged ticket; quarantine plus replacement atomic on quota/abort/duplicate/conflict; exact recovered photos/history and fresh open.');
+ // Structural corruption uses the same explicit recovery; unknown versions
+ // and missing or simply unreadable storage must not qualify.
+ for(const raw of [badTable,badRef]){
+  const sim=fakeFactory(raw),adapter=await S.open({factory:sim.factory});
+  await assert.rejects(adapter.load(),e=>e.code==='photo-record-corrupt');
+  const plan=await adapter.prepareRecovery(sessionBackup,options),done=await adapter.recover(plan);
+  assert.equal(done.photoVerificationFailed,undefined);assert.deepEqual(sim.quarantine('wardrobe-recovery-23'),raw);await S.verifySavedPhotos(done,await adapter.load());adapter.close();
+ }
+ for(const raw of [null,{...damaged,version:99},S.envelope(start,7)]){
+  const sim=fakeFactory(raw),adapter=await S.open({factory:sim.factory});
+  await assert.rejects(adapter.prepareRecovery(backupFile,options),/No supported damaged/);assert.equal(sim.requests.length,0);adapter.close();
+ }
+ const failed=fakeFactory(damaged),adapter=await S.open({factory:failed.factory});failed.setFault('read-error');
+ await assert.rejects(adapter.prepareRecovery(backupFile,options),/read failed/);assert.equal(failed.requests.length,0);
+ failed.setFault(null);const plan=await adapter.prepareRecovery(backupFile,options);failed.setFault('corrupt-after-put');
+ const unverified=await adapter.recover(plan);assert.equal(unverified.photoVerificationFailed,true);assert.deepEqual(failed.quarantine('wardrobe-recovery-23'),damaged);
+ await S.verifySavedPhotos({...warning,revision:24},unverified);
+ await assert.rejects(adapter.save(24,unverified.data),e=>e.code==='photo-save-unverified');adapter.close();
+ console.log('PASS recovery refuses unknown/missing/unavailable storage, accepts validated JSON for structural photo corruption, and preserves session plus quarantine on unverified recovery commit.');
  guard.close();
  console.log('PASS five-piece metadata-only fit edit verifies fresh durable photo bytes; injected same-length corruption after commit preserves session originals/derivatives, pauses writes and allows private session backup.');
  const broken=fakeFactory(null),b=await S.open({factory:broken.factory});await assert.rejects(b.load(),/Missing or unsupported/);await assert.rejects(b.save(0,start),/Missing or unsupported/);assert.equal(broken.read(),null);b.close();

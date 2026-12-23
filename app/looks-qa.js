@@ -233,7 +233,7 @@
   ok(large.worn.length>0&&large.worn.length<99&&WardrobeBackup.estimate(large)<=WardrobeBackup.CAP,'fixture approaches old JSON cap without exceeding it');
   await mutate(d=>Object.assign(d,large));await open();
   const beforeCapacity=await read();click('wear');await idle();const crossed=await read();
-  ok(crossed.revision===beforeCapacity.revision+1&&crossed.data.worn.length===large.worn.length+1&&crossed.version===6&&WardrobeBackup.estimate(crossed.data)>WardrobeBackup.CAP,'actual wear crosses legacy capacity only with sticky v3 record and compact guard');
+  ok(crossed.revision===beforeCapacity.revision+1&&crossed.data.worn.length===large.worn.length+1&&crossed.version===6&&WardrobeBackup.estimate(crossed.data)>WardrobeBackup.CAP,'actual wear crosses legacy capacity only with sticky binary record and compact guard');
   settings();ok(sheet().includes('compact backup required'),'settings discloses when the legacy JSON budget is exceeded');
   downloaded=null;doc().addEventListener('click',capture,true);click('exportBackup');await idle();await wait(()=>downloaded,'automatic compact download');
   const automatic=await downloaded;doc().removeEventListener('click',capture,true);
@@ -250,6 +250,27 @@
   click('confirmRestore');await idle();await open();const restored=await read();
   ok(restored.version===6&&restored.data.worn.length===crossed.data.worn.length&&restored.data.worn[0].id===crossed.data.worn[0].id,'actual compact restore persists full history and binary fence through restart');
   await mutate(d=>Object.assign(d,Wardrobe.empty()));await open();ok((await read()).version===6,'native IndexedDB never demotes v6 even after reducing collection');
+  // Corrupt only this disposable QA database, using native IndexedDB and
+  // independent raw probes. The active record must never disappear on cancel.
+  await mutate(d=>Object.assign(d,decoded));
+  const raw=async(key='wardrobe',damage=false)=>{
+   const db=await new Promise((resolve,reject)=>{const q=indexedDB.open(name,1);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});
+   try{return await new Promise((resolve,reject)=>{
+    const tx=db.transaction('state',damage?'readwrite':'readonly'),os=tx.objectStore('state'),q=os.get(key);let value;
+    q.onsuccess=()=>{value=q.result;if(damage){new Uint8Array(value.photoPayloads[0].bytes)[0]^=255;os.put(value,key);}};
+    tx.oncomplete=()=>resolve(value);tx.onabort=()=>reject(tx.error);
+   });}finally{db.close();}
+  };
+  const damaged=await raw('wardrobe',true),recoveryRev=damaged.revision,damagedBytes=await bytes(new Blob([damaged.photoPayloads[0].bytes]));
+  await open();ok(main().includes('Recover from private backup')&&main().includes('integrity check'),'cold native photo integrity failure exposes guarded recovery, not a reset');
+  click('settings');ok(sheet().includes('Choose recovery backup')&&!b('exportBackup'),'recovery offers a separate backup, not an invalid export');
+  await file(backup,'backup-input','recovery.json');ok(sheet().includes('Recover your local closet?')&&(await raw()).revision===recoveryRev,'validated recovery confirmation does not write');
+  click('close');ok(!(await raw('wardrobe-recovery-'+recoveryRev))&&(await raw()).revision===recoveryRev,'cancel retains damaged active record without quarantine write');
+  settings();await file(backup,'backup-input','recovery.json');click('confirmRestore');await idle();await open();
+  const repaired=await read(),held=await raw('wardrobe-recovery-'+recoveryRev);
+  ok(repaired.revision===recoveryRev+1&&held.revision===recoveryRev&&await bytes(new Blob([held.photoPayloads[0].bytes]))===damagedBytes,'confirmed native recovery keeps exact damaged record and advances active revision');
+  ok(JSON.stringify(held.data)===JSON.stringify(damaged.data)&&repaired.data.items.length===decoded.items.length&&repaired.data.looks.length===decoded.looks.length&&repaired.data.worn.length===decoded.worn.length,'recovery retains prior metadata and restores full backup history');
+  for(let i=0;i<decoded.items.length;i++)ok(await sha(repaired.data.items[i].photo)===await sha(decoded.items[i].photo),'recovered exact original '+i);
   log('ALL LOOKS & BACKUP UI CHECKS PASSED');
  }catch(e){log('FAIL '+e.stack);}
  finally{log(navigator.userAgent);document.querySelector('#cleanup').onclick=()=>{frame.src='about:blank';setTimeout(()=>{indexedDB.deleteDatabase(name);log('Disposed synthetic QA workspace.');},300);};}
